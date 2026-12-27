@@ -34,6 +34,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
   final List<GlobalKey> _stepKeys = List.generate(7, (_) => GlobalKey());
   final TextEditingController _noteCtrl = TextEditingController();
   bool _compareView = false;
+  int _ayatViewTab = 0; // 0: Arabic+English, 1: Transliteration, 2: Word by Word
+  double _audioSpeed = 1.0;
 
   @override
   void initState() {
@@ -410,84 +412,175 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const StepSectionHeading(number: 2, title: 'The Ayat'),
-                const SizedBox(height: 18),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 34,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.navy900,
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: AppColors.onNavyBorder),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Color(0x3008111E),
-                        blurRadius: 30,
-                        offset: Offset(0, 14),
+                const SizedBox(height: 14),
+                SegmentedButton<int>(
+                  segments: const [
+                    ButtonSegment(value: 0, label: Text('Arabic + English')),
+                    ButtonSegment(value: 1, label: Text('Transliteration')),
+                    ButtonSegment(value: 2, label: Text('Word by Word')),
+                  ],
+                  selected: {_ayatViewTab},
+                  onSelectionChanged: (sel) =>
+                      setState(() => _ayatViewTab = sel.first),
+                ),
+                const SizedBox(height: 16),
+                if (_ayatViewTab == 2)
+                  Container(
+                    padding: const EdgeInsets.all(22),
+                    decoration: BoxDecoration(
+                      color: AppColors.adaptiveWarm(context),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: AppColors.adaptiveBorder(context),
                       ),
-                    ],
-                  ),
-                  child: Column(
-                    children: [
-                      Directionality(
-                        textDirection: TextDirection.rtl,
-                        child: Text(
-                          entry.step2Ayat.arabic,
-                          textAlign: TextAlign.center,
-                          style: AppTextStyles.arabic(
-                            34,
-                            color: Colors.white,
-                            height: 2.15,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const StatusBadge(
+                          label: 'Research pending',
+                          tone: BadgeTone.pending,
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          'Word-by-word breakdown',
+                          style: AppTextStyles.display(
+                            24,
+                            color: AppColors.adaptiveHeading(context),
                           ),
                         ),
-                      ),
-                      if (entry.step2Ayat.transliteration != null) ...[
-                        const SizedBox(height: 14),
+                        const SizedBox(height: 6),
                         Text(
-                          entry.step2Ayat.transliteration!,
-                          textAlign: TextAlign.center,
+                          'Research pending — verified word-by-word root and meaning entries will appear here once checked against a cited source. No word meanings are guessed or invented.',
                           style: AppTextStyles.body(
-                            14,
-                            color: AppColors.onNavyMuted,
-                            style: FontStyle.italic,
+                            14.5,
+                            color: AppColors.adaptiveInkSoft(context),
                           ),
                         ),
                       ],
-                      const SizedBox(height: 18),
-                      Text(
-                        '“${entry.step2Ayat.translation}”',
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.display(
-                          25,
-                          color: AppColors.gold300,
-                          height: 1.35,
+                    ),
+                  )
+                else if (_ayatViewTab == 1)
+                  Container(
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: AppColors.navy900,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: AppColors.onNavyBorder),
+                    ),
+                    child: Column(
+                      children: [
+                        Text(
+                          'TRANSLITERATION',
+                          style: AppTextStyles.eyebrow(color: AppColors.gold300),
                         ),
-                      ),
-                      const SizedBox(height: 14),
-                      Text(
-                        '${entry.step2Ayat.reference} · ${entry.step2Ayat.translationSource}',
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.body(
-                          12.5,
-                          color: AppColors.onNavyMuted,
+                        const SizedBox(height: 12),
+                        Text(
+                          entry.step2Ayat.transliteration ??
+                              'Transliteration pending.',
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.display(
+                            25,
+                            color: Colors.white,
+                            style: FontStyle.italic,
+                            height: 1.4,
+                          ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 12),
+                        Text(
+                          '“${entry.step2Ayat.translation}”',
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.body(
+                            15,
+                            color: AppColors.gold300,
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                else
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 34,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.navy900,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: AppColors.onNavyBorder),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x3008111E),
+                          blurRadius: 30,
+                          offset: Offset(0, 14),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      children: [
+                        Directionality(
+                          textDirection: TextDirection.rtl,
+                          child: Text(
+                            entry.step2Ayat.arabic,
+                            textAlign: TextAlign.center,
+                            style: AppTextStyles.arabic(
+                              34,
+                              color: Colors.white,
+                              height: 2.15,
+                            ),
+                          ),
+                        ),
+                        if (entry.step2Ayat.transliteration != null) ...[
+                          const SizedBox(height: 14),
+                          Text(
+                            entry.step2Ayat.transliteration!,
+                            textAlign: TextAlign.center,
+                            style: AppTextStyles.body(
+                              14,
+                              color: AppColors.onNavyMuted,
+                              style: FontStyle.italic,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 18),
+                        Text(
+                          '“${entry.step2Ayat.translation}”',
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.display(
+                            25,
+                            color: AppColors.gold300,
+                            height: 1.35,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        Text(
+                          '${entry.step2Ayat.reference} · ${entry.step2Ayat.translationSource}',
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.body(
+                            12.5,
+                            color: AppColors.onNavyMuted,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
                 if (entry.step2Ayat.readingNote.isNotEmpty) ...[
                   const SizedBox(height: 14),
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: AppColors.paperWarm,
+                      color: AppColors.adaptiveWarm(context),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(
+                        color: AppColors.adaptiveBorder(context),
+                      ),
                     ),
                     child: Text(
                       entry.step2Ayat.readingNote,
-                      style: AppTextStyles.body(14.5, color: AppColors.inkSoft),
+                      style: AppTextStyles.body(
+                        14.5,
+                        color: AppColors.adaptiveInkSoft(context),
+                      ),
                     ),
                   ),
                 ],
@@ -495,40 +588,61 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 16,
-                    vertical: 12,
+                    vertical: 14,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.surface,
+                    color: AppColors.adaptiveSurface(context),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: AppColors.adaptiveBorder(context)),
                   ),
-                  child: Row(
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 12,
+                    runSpacing: 10,
                     children: [
-                      const Icon(
-                        Icons.volume_up_outlined,
-                        size: 19,
-                        color: AppColors.gold600,
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          entry.audioRecitationUrl != null
-                              ? 'Audio recitation (${entry.audioReciter ?? 'Verified reciter'})'
-                              : 'Audio recitation: verified link pending',
-                          style: AppTextStyles.body(
-                            13.5,
-                            color: AppColors.inkSoft,
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.volume_up_outlined,
+                            size: 20,
+                            color: AppColors.adaptiveGold(context),
                           ),
-                        ),
-                      ),
-                      if (entry.audioRecitationUrl != null)
-                        OutlinedButton(
-                          onPressed: () => openExternalUrl(
-                            context,
-                            entry.audioRecitationUrl!,
+                          const SizedBox(width: 10),
+                          Text(
+                            entry.audioRecitationUrl != null
+                                ? 'Audio (${entry.audioReciter ?? 'Verified reciter'})'
+                                : 'Audio recitation: verified link pending',
+                            style: AppTextStyles.body(
+                              13.5,
+                              color: AppColors.adaptiveInkSoft(context),
+                            ),
                           ),
-                          child: const Text('Listen ↗'),
-                        ),
+                        ],
+                      ),
+                      Wrap(
+                        spacing: 6,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          for (final speed in [0.75, 1.0, 1.25])
+                            ChoiceChip(
+                              label: Text('${speed}x'),
+                              selected: _audioSpeed == speed,
+                              onSelected: (_) =>
+                                  setState(() => _audioSpeed = speed),
+                            ),
+                          if (entry.audioRecitationUrl != null)
+                            FilledButton.icon(
+                              onPressed: () => openExternalUrl(
+                                context,
+                                entry.audioRecitationUrl!,
+                              ),
+                              icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                              label: const Text('Play'),
+                            ),
+                        ],
+                      ),
                     ],
                   ),
                 ),
