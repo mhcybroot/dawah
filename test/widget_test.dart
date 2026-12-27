@@ -281,7 +281,7 @@ void main() {
     await tester.runAsync(() => controller.initialize());
     await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
     await settle(tester);
-    await tester.tap(find.text('Settings').first);
+    await tester.tap(find.byKey(const Key('home-settings-button')));
     await settle(tester);
     // Language is first in the sheet, visible without any scrolling.
     expect(find.text('Language'), findsOneWidget);
@@ -294,5 +294,9 @@ void main() {
       find.textContaining('research pending'),
       findsWidgets,
     );
+    // Language rows sit above Dark mode, at the top of the one sheet.
+    final languageY = tester.getTopLeft(find.text('Language')).dy;
+    final darkY = tester.getTopLeft(find.text('Dark mode')).dy;
+    expect(languageY, lessThan(darkY));
   });
 }
