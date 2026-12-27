@@ -378,6 +378,35 @@ abstract final class CuratedGuides {
     ),
   ];
 
+  /// Street dawah structure only. Pamphlet text, poster wording, and
+  /// campaign rules stay research pending until sources are verified.
+  static const List<StreetKitItem> streetDawahKit = [
+    StreetKitItem(
+      title: 'Printable pamphlets',
+      summary:
+          'One simple question on paper, with a short link to read more online.',
+      statusNote: 'Pamphlet text research pending',
+    ),
+    StreetKitItem(
+      title: 'QR poster',
+      summary:
+          'A clear poster people can scan to open today\'s ayat on their phone.',
+      statusNote: 'Poster wording research pending',
+    ),
+    StreetKitItem(
+      title: 'QR campaign links',
+      summary:
+          'A separate link for each place, so we can learn which posters help people most.',
+      statusNote: 'Campaign tracking research pending',
+    ),
+    StreetKitItem(
+      title: 'Volunteer kit',
+      summary:
+          'A simple checklist for a kind, calm conversation. Listen first, never pressure.',
+      statusNote: 'Volunteer guide research pending',
+    ),
+  ];
+
   static const List<StarterGuideItem> newMuslimStarterGuide = [
     StarterGuideItem(
       title: 'Shahada meaning',
@@ -402,6 +431,18 @@ abstract final class CuratedGuides {
 
 class LearningProgramItem {
   const LearningProgramItem({
+    required this.title,
+    required this.summary,
+    required this.statusNote,
+  });
+
+  final String title;
+  final String summary;
+  final String statusNote;
+}
+
+class StreetKitItem {
+  const StreetKitItem({
     required this.title,
     required this.summary,
     required this.statusNote,
