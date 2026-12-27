@@ -255,12 +255,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                           const SizedBox(height: 12),
                                           Row(
                                             children: [
-                                              Text(
+                                              Flexible(
+                                                child: Text(
                                                 'Tap to read',
                                                 style: AppTextStyles.body(
                                                   13,
                                                   color: AppColors.gold600,
                                                   weight: FontWeight.w600,
+                                                ),
                                                 ),
                                               ),
                                               const SizedBox(width: 4),
@@ -424,14 +426,18 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(
+                                      Expanded(
+                                        child: Text(
                                         n.name,
                                         style: AppTextStyles.display(
                                           23,
                                           color: AppColors.navy900,
                                         ),
+                                        ),
                                       ),
-                                      Directionality(
+                                      const SizedBox(width: 12),
+                                      Flexible(
+                                        child: Directionality(
                                         textDirection: TextDirection.rtl,
                                         child: Text(
                                           n.arabic,
@@ -440,6 +446,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                             color: AppColors.gold600,
                                             height: 1.4,
                                           ),
+                                        ),
                                         ),
                                       ),
                                     ],
