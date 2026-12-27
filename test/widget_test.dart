@@ -140,7 +140,9 @@ void main() {
     // No overflow error, and the first clear action is still there.
     for (final details in errors) {
       debugPrint('OVERFLOW WHERE: ${details.context}');
-      debugPrint(details.toStringDeep());
+      for (final node in details.diagnostics) {
+        debugPrint(node.toStringDeep());
+      }
     }
     expect(errors, isEmpty);
     expect(tester.takeException(), isNull);
