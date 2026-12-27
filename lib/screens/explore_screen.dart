@@ -686,6 +686,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         TextField(
                           controller: _gratitudeCtrl,
                           maxLines: 2,
+                          textInputAction: TextInputAction.done,
+                          keyboardType: TextInputType.multiline,
                           decoration: const InputDecoration(
                             labelText: 'What are you grateful for today?',
                             hintText: 'Saved privately on this device...',
@@ -1139,6 +1141,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     TextField(
                       controller: _questionCtrl,
                       maxLines: 3,
+                      textInputAction: TextInputAction.next,
+                      keyboardType: TextInputType.multiline,
                       decoration: const InputDecoration(
                         labelText: 'Type your question here',
                         hintText: 'Ask anything gently...',
@@ -1148,6 +1152,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     TextField(
                       controller: _emailCtrl,
                       keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.done,
+                      autofillHints: const [AutofillHints.email],
                       decoration: const InputDecoration(
                         labelText: 'Your email, only if you want a reply',
                       ),
