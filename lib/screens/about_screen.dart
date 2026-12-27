@@ -220,7 +220,7 @@ class AboutScreen extends StatelessWidget {
                             vertical: 16,
                           ),
                         ),
-                        label: const Flexible(child: Text('Read the ayat archive')),
+                        label: const Text('Read the ayat archive'),
                       ),
                       OutlinedButton.icon(
                         onPressed: () => openExternalUrl(
@@ -235,7 +235,7 @@ class AboutScreen extends StatelessWidget {
                           ),
                         ),
                         icon: const Icon(Icons.mail_outline_rounded, size: 17),
-                        label: const Flexible(child: Text('Email us: ${AppConfig.contactEmail}')),
+                        label: const Text('Email us: ${AppConfig.contactEmail}'),
                       ),
                       if (kIsWeb && onOpenAdminWebOnly != null)
                         TextButton.icon(
