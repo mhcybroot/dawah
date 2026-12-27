@@ -325,27 +325,46 @@ class _AppShellState extends State<AppShell> {
                       color: Theme.of(ctx).colorScheme.onSurface,
                     ),
                   ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Make reading easy for your eyes. '
+                    'Changes save on this device.',
+                    style: AppTextStyles.body(13, color: AppColors.inkMuted),
+                  ),
                   const SizedBox(height: 12),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Night sky dark mode'),
-                    subtitle: const Text('Calm deep navy reading surface'),
+                    secondary: const Icon(Icons.dark_mode_rounded),
+                    title: const Text('Dark mode'),
+                    subtitle: const Text('Dark screen, easier at night'),
                     value: c.isDarkMode,
                     onChanged: c.setDarkMode,
                   ),
                   const Divider(height: 16),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const Text(
                         'Text size',
-                        style: TextStyle(fontWeight: FontWeight.w500),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Choose small, medium or large letters.',
+                        style: AppTextStyles.body(
+                          12.5,
+                          color: AppColors.inkMuted,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
                       SegmentedButton<double>(
                         segments: const [
-                          ButtonSegment(value: 0.95, label: Text('S')),
-                          ButtonSegment(value: 1.0, label: Text('M')),
-                          ButtonSegment(value: 1.15, label: Text('L')),
+                          ButtonSegment(value: 0.95, label: Text('Small')),
+                          ButtonSegment(value: 1.0, label: Text('Medium')),
+                          ButtonSegment(value: 1.15, label: Text('Large')),
                         ],
                         selected: {
                           c.fontScale <= 0.97
@@ -406,11 +425,11 @@ class _AppShellState extends State<AppShell> {
                   const Divider(height: 20),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Daily in-app ayat reminder'),
+                    title: const Text('Daily reminder in this app'),
                     subtitle: Text(
                       c.dailyReminderEnabled
                           ? 'Topic: ${c.dailyReminderTopic} (${c.dailyReminderTime})'
-                          : 'Remind me gently inside the app each day',
+                          : 'One gentle reminder each day, inside this app',
                     ),
                     value: c.dailyReminderEnabled,
                     onChanged: (v) => c.setDailyReminder(enabled: v),
@@ -419,7 +438,7 @@ class _AppShellState extends State<AppShell> {
                     DropdownButtonFormField<String>(
                       initialValue: c.dailyReminderTopic,
                       decoration: const InputDecoration(
-                        labelText: 'Reminder focus topic',
+                        labelText: 'Choose a topic for the reminder',
                       ),
                       items: [
                         'Any topic',
@@ -442,7 +461,7 @@ class _AppShellState extends State<AppShell> {
                       Icon(Icons.accessibility_new_rounded, size: 20),
                       SizedBox(width: 8),
                       Text(
-                        'Accessibility',
+                        'Help for reading and listening',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -461,8 +480,8 @@ class _AppShellState extends State<AppShell> {
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.motion_photos_off_rounded),
-                    title: const Text('Reduce motion'),
-                    subtitle: const Text('Less animation on screen'),
+                    title: const Text('Less movement on screen'),
+                    subtitle: const Text('Calm screen, less moving pictures'),
                     value: c.reduceMotion,
                     onChanged: (v) => c.setAccessibility(reduceMotion: v),
                   ),
@@ -514,6 +533,9 @@ class _AppShellState extends State<AppShell> {
                   ),
                   const SizedBox(height: 8),
                   FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(52),
+                    ),
                     onPressed: c.entries.isEmpty
                         ? null
                         : () async {
@@ -529,7 +551,7 @@ class _AppShellState extends State<AppShell> {
                             }
                           },
                     icon: const Icon(Icons.save_alt_rounded),
-                    label: const Text('Save all ayat for offline'),
+                    label: const Text('Save ayat to read without internet'),
                   ),
                   const SizedBox(height: 4),
                   Row(
@@ -537,7 +559,7 @@ class _AppShellState extends State<AppShell> {
                     children: [
                       Expanded(
                         child: Text(
-                          'Sync: ${c.isUsingAppwrite ? (c.isReaderSignedIn ? 'Connected' : 'Optional') : 'Local device'}',
+                          'Your reading is saved: ${c.isUsingAppwrite ? (c.isReaderSignedIn ? 'online account' : 'this device, account is optional') : 'this device'}',
                           style: AppTextStyles.body(12, color: AppColors.inkMuted),
                         ),
                       ),
@@ -546,7 +568,7 @@ class _AppShellState extends State<AppShell> {
                           Navigator.of(sheetCtx).pop();
                           _openOnboardingDialog();
                         },
-                        child: const Text('Welcome guide'),
+                        child: const Text('Open welcome guide'),
                       ),
                     ],
                   ),
