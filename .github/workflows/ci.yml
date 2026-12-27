@@ -26,4 +26,4 @@ jobs:
       - name: Check code
         run: flutter analyze --no-fatal-infos
       - name: Run tests
-        run: flutter test --timeout 90s
+        run: timeout 240s flutter test -r expanded --timeout 60s
