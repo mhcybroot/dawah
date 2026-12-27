@@ -84,3 +84,7 @@ are thought of, added here, and built the same way.
       where it helps, done and next keys in the right places
 - [x] Admin editor at biggest text size, rows wrap, covered by a widget
       test, Check code green 27 Dec 2026 night
+- [x] Plain punctuation guarded by a test, long dash cannot creep back
+      into app, seed or docs text
+- [x] Robots and sitemap, share image when the site link is posted
+- [x] Web server gzips sitemap and plain text files too
