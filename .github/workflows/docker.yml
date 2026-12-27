@@ -6,6 +6,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: docker-main
+  cancel-in-progress: true
+
 permissions:
   contents: read
   packages: write
