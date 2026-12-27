@@ -167,7 +167,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'Beginner path, guided topic journeys, plain-English glossary, common questions, and a direct place to ask anything.',
+                    'Pick how you feel, follow 7 opening questions, learn key words in plain English, or ask your own question. Tap any card to begin.',
                     style: AppTextStyles.body(15, color: AppColors.onNavySoft),
                   ),
                 ],
@@ -188,6 +188,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   Text(
                     'How are you feeling right now?',
                     style: AppTextStyles.display(30, color: AppColors.navy900),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Tap a feeling. We will show one ayat for it.',
+                    style: AppTextStyles.body(14, color: AppColors.inkMuted),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -243,6 +248,25 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                               13,
                                               color: AppColors.inkMuted,
                                             ),
+                                          ),
+                                          const SizedBox(height: 12),
+                                          Row(
+                                            children: [
+                                              Text(
+                                                'Tap to read',
+                                                style: AppTextStyles.body(
+                                                  13,
+                                                  color: AppColors.gold600,
+                                                  weight: FontWeight.w600,
+                                                ),
+                                              ),
+                                              const SizedBox(width: 4),
+                                              const Icon(
+                                                Icons.arrow_forward_rounded,
+                                                size: 16,
+                                                color: AppColors.gold600,
+                                              ),
+                                            ],
                                           ),
                                         ],
                                       ),
@@ -825,11 +849,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                 foregroundColor: AppColors.onNavy,
                                 shape: const StadiumBorder(),
                               ),
-                              child: const Text('Read'),
+                              child: const Text('Read now'),
                             )
                           else
                             const StatusBadge(
-                              label: 'Upcoming',
+                              label: 'Coming soon',
                               tone: BadgeTone.pending,
                             ),
                         ],
@@ -1019,6 +1043,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     'Honest answers for first-time readers',
                     style: AppTextStyles.display(30, color: AppColors.navy900),
                   ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Tap a question to open its answer.',
+                    style: AppTextStyles.body(14, color: AppColors.inkMuted),
+                  ),
                   const SizedBox(height: 12),
                   ...CuratedGuides.faqs.map(
                     (f) => Card(
@@ -1090,7 +1119,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       controller: _questionCtrl,
                       maxLines: 3,
                       decoration: const InputDecoration(
-                        labelText: 'Your question',
+                        labelText: 'Type your question here',
                         hintText: 'Ask anything gently...',
                       ),
                     ),
@@ -1099,7 +1128,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       controller: _emailCtrl,
                       keyboardType: TextInputType.emailAddress,
                       decoration: const InputDecoration(
-                        labelText: 'Your email (optional, if you want a reply)',
+                        labelText: 'Your email, only if you want a reply',
                       ),
                     ),
                     if (_submitted) ...[
