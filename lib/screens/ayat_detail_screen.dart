@@ -1233,6 +1233,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       TextField(
                         controller: _noteCtrl,
                         maxLines: 3,
+                        textInputAction: TextInputAction.done,
+                        keyboardType: TextInputType.multiline,
                         decoration: const InputDecoration(
                           labelText: 'Personal reflection note (saved on device)',
                           hintText: 'Write a private thought or question...',
