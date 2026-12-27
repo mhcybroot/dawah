@@ -111,16 +111,22 @@ void main() {
     final controller = AppController();
     await controller.initialize();
     await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
-    await tester.pumpAndSettle();
+    // Bounded pumps, never pumpAndSettle, so a loading spinner or a
+    // slow network answer can never hang this test.
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 300));
+    }
 
     // No overflow error, and the first clear action is still there.
     expect(tester.takeException(), isNull);
     expect(find.text('Start reading'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Start reading'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     await tester.tap(find.text('Start reading'));
-    await tester.pumpAndSettle();
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 300));
+    }
 
     // Ayat page at large text: step words and reading choices visible.
     expect(tester.takeException(), isNull);
