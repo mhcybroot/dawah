@@ -56,6 +56,10 @@ class AppController extends ChangeNotifier {
   String dailyReminderTime = '08:00';
   String dailyReminderTopic = 'Any topic';
   String languageCode = 'en';
+  bool reduceMotion = false;
+  bool signLanguage = false;
+  bool brailleExport = false;
+  bool audioNavigation = false;
   final Map<String, AyatEntry> _offlineCache = {};
 
   // Reader feedback & Admin operational logs
@@ -148,6 +152,10 @@ class AppController extends ChangeNotifier {
       languageCode =
           AppStrings.isSupported(snap.languageCode) ? snap.languageCode : 'en';
       AppStrings.setLocale(languageCode);
+      reduceMotion = snap.reduceMotion;
+      signLanguage = snap.signLanguage;
+      brailleExport = snap.brailleExport;
+      audioNavigation = snap.audioNavigation;
       questionsInbox = snap.localQuestions;
       errorReports = snap.localErrorReports;
       auditLogs = snap.localAuditLogs;
@@ -294,6 +302,20 @@ class AppController extends ChangeNotifier {
     await _savePrefs();
   }
 
+  Future<void> setAccessibility({
+    bool? reduceMotion,
+    bool? signLanguage,
+    bool? brailleExport,
+    bool? audioNavigation,
+  }) async {
+    if (reduceMotion != null) this.reduceMotion = reduceMotion;
+    if (signLanguage != null) this.signLanguage = signLanguage;
+    if (brailleExport != null) this.brailleExport = brailleExport;
+    if (audioNavigation != null) this.audioNavigation = audioNavigation;
+    notifyListeners();
+    await _savePrefs();
+  }
+
   Future<void> setDailyReminder({
     required bool enabled,
     String? time,
@@ -381,6 +403,10 @@ class AppController extends ChangeNotifier {
       dailyReminderTime: dailyReminderTime,
       dailyReminderTopic: dailyReminderTopic,
       languageCode: languageCode,
+      reduceMotion: reduceMotion,
+      signLanguage: signLanguage,
+      brailleExport: brailleExport,
+      audioNavigation: audioNavigation,
     );
   }
 
