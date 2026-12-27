@@ -22,9 +22,11 @@ Allah or any prophet, no business details.
 
 ## Next
 
-- [ ] Dokploy live on dawah.mhr.bd
-- [ ] Appwrite database, collections, bucket, admin user, seed sync
-- [ ] Deep UI audit, every screen, class 5 clarity
+- [x] Dokploy live on dawah.mhr.bd, image from GitHub Actions, one build at a time
+- [x] Appwrite database, 8 collections, bucket and platforms provisioned
+- [ ] Appwrite admin user and seed rows, admin password is set by Mahmudul
+- [x] Deep UI audit, home, archive, explore, about, ayat detail, onboarding,
+      settings, admin, galaxy, ayat card and mistake report in plain words
 - [x] Feeling finder, anxious, lonely, grateful, searching
 - [x] Galaxy progress, 6,236 stars lighting up
 - [x] Misconceptions library with citations
@@ -43,3 +45,13 @@ Allah or any prophet, no business details.
 
 Work continues step by step until this list is done, then new features
 are thought of, added here, and built the same way.
+
+## Night queue, added 27 Dec 2026
+
+- [ ] Check every Explore guide for a cited source, remove or label any
+      claim with no source, never invent religious content
+- [ ] Empty, loading and error states on admin ops panel
+- [ ] Keyboard and screen reader pass on web, focus order and labels
+- [ ] Small phone width pass, no cut off buttons or text
+- [ ] Offline reading check, saved ayat open with no internet
+- [ ] Search with no result gives a kind, clear next step
