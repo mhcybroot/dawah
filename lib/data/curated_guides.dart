@@ -407,6 +407,36 @@ abstract final class CuratedGuides {
     ),
   ];
 
+  /// Social sharing structure only. Calendar entries, reel scripts,
+  /// podcast episodes, and newsletter text stay research pending until
+  /// each ayat and its sources are verified.
+  static const List<SocialChannelItem> socialChannels = [
+    SocialChannelItem(
+      title: 'Social calendar',
+      summary:
+          'One gentle post a day, planned ahead so no ayat is skipped or repeated.',
+      statusNote: 'Calendar content research pending',
+    ),
+    SocialChannelItem(
+      title: 'Reel scripts',
+      summary:
+          'A short, simple script for each ayat, with its source shown on screen.',
+      statusNote: 'Reel scripts research pending',
+    ),
+    SocialChannelItem(
+      title: 'Daily podcast',
+      summary:
+          'Listen to today\'s question and reflection on a walk or on the way to work.',
+      statusNote: 'Podcast episodes research pending',
+    ),
+    SocialChannelItem(
+      title: 'Weekly newsletter',
+      summary:
+          'The week\'s seven ayat in one calm email, for readers who like to catch up slowly.',
+      statusNote: 'Newsletter text research pending',
+    ),
+  ];
+
   static const List<StarterGuideItem> newMuslimStarterGuide = [
     StarterGuideItem(
       title: 'Shahada meaning',
@@ -443,6 +473,18 @@ class LearningProgramItem {
 
 class StreetKitItem {
   const StreetKitItem({
+    required this.title,
+    required this.summary,
+    required this.statusNote,
+  });
+
+  final String title;
+  final String summary;
+  final String statusNote;
+}
+
+class SocialChannelItem {
+  const SocialChannelItem({
     required this.title,
     required this.summary,
     required this.statusNote,

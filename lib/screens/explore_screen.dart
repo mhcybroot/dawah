@@ -1503,6 +1503,115 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
             ),
           ),
+          // 7. Social sharing structure. Calendar, reel, podcast, and
+          // newsletter content stays research pending until verified.
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 38),
+            child: ContentContainer(
+              maxWidth: 960,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('SHARE ONLINE', style: AppTextStyles.eyebrow()),
+                  const SizedBox(height: 6),
+                  Text(
+                    'One ayat, many ways to share',
+                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Posts, short videos, listening, and email are being prepared. Every piece will cite its ayat source before it goes out.',
+                    style: AppTextStyles.body(14, color: AppColors.inkSoft),
+                  ),
+                  const SizedBox(height: 18),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final cardWidth = constraints.maxWidth >= 720
+                          ? (constraints.maxWidth - 14) / 2
+                          : constraints.maxWidth;
+                      const icons = [
+                        Icons.calendar_month_outlined,
+                        Icons.smart_display_outlined,
+                        Icons.podcasts_outlined,
+                        Icons.mark_email_unread_outlined,
+                      ];
+                      return Wrap(
+                        spacing: 14,
+                        runSpacing: 14,
+                        children: [
+                          for (final entry
+                              in CuratedGuides.socialChannels.asMap().entries)
+                            SizedBox(
+                              width: cardWidth,
+                              child: Container(
+                                padding: const EdgeInsets.all(18),
+                                decoration: BoxDecoration(
+                                  color: AppColors.surface,
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(color: AppColors.border),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          icons[entry.key],
+                                          size: 26,
+                                          color: AppColors.gold600,
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          child: Text(
+                                            entry.value.title,
+                                            style: AppTextStyles.body(
+                                              17,
+                                              color: AppColors.navy900,
+                                              weight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 10),
+                                    Text(
+                                      entry.value.summary,
+                                      style: AppTextStyles.body(
+                                        14,
+                                        color: AppColors.inkSoft,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 12),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.paperWarm,
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Text(
+                                        entry.value.statusNote,
+                                        style: AppTextStyles.body(
+                                          12,
+                                          color: AppColors.inkMuted,
+                                          weight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
           const SiteFooter(),
         ],
       ),
