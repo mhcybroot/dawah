@@ -121,6 +121,11 @@ class _AppShellState extends State<AppShell> {
       builder: (context, _) {
         final width = MediaQuery.sizeOf(context).width;
         final isWide = width >= 760;
+        // At the biggest reading size the top bar keeps the logo and
+        // icon buttons only, so no word is cut off. Every button keeps
+        // a plain tooltip and screen reader label.
+        final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+        final compactBar = largeText && !isWide;
 
         final activeEntry = _activeAyatSlug == null
             ? null
@@ -177,15 +182,17 @@ class _AppShellState extends State<AppShell> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const DawnLogoMark(size: 30),
-                    const SizedBox(width: 10),
-                    Text(
-                      AppConfig.appTitle,
-                      style: AppTextStyles.display(
-                        22,
-                        color: AppColors.onNavy,
-                        weight: FontWeight.w600,
+                    if (!compactBar) ...[
+                      const SizedBox(width: 10),
+                      Text(
+                        AppConfig.appTitle,
+                        style: AppTextStyles.display(
+                          22,
+                          color: AppColors.onNavy,
+                          weight: FontWeight.w600,
+                        ),
                       ),
-                    ),
+                    ],
                   ],
                 ),
               ),
@@ -228,7 +235,9 @@ class _AppShellState extends State<AppShell> {
                   ),
                 ],
               ] else if (kIsWeb) ...[
-                TextButton.icon(
+                Tooltip(
+                  message: 'Admin',
+                  child: TextButton.icon(
                   onPressed: _openAdmin,
                   icon: Icon(
                     Icons.edit_note_rounded,
@@ -237,19 +246,24 @@ class _AppShellState extends State<AppShell> {
                         ? AppColors.gold300
                         : AppColors.onNavyMuted,
                   ),
-                  label: Text(
-                    'Admin',
-                    style: AppTextStyles.body(
-                      13,
-                      color: _showAdmin
-                          ? AppColors.gold300
-                          : AppColors.onNavyMuted,
-                      weight: FontWeight.w500,
-                    ),
+                  label: compactBar
+                      ? const SizedBox.shrink()
+                      : Text(
+                          'Admin',
+                          style: AppTextStyles.body(
+                            13,
+                            color: _showAdmin
+                                ? AppColors.gold300
+                                : AppColors.onNavyMuted,
+                            weight: FontWeight.w500,
+                          ),
+                        ),
                   ),
                 ),
               ],
-              TextButton.icon(
+              Tooltip(
+                message: 'Settings',
+                child: TextButton.icon(
                 onPressed: () => _openReaderSettings(context),
                 icon: Icon(
                   widget.controller.isDarkMode
@@ -258,13 +272,16 @@ class _AppShellState extends State<AppShell> {
                   color: AppColors.onNavySoft,
                   size: 18,
                 ),
-                label: Text(
-                  'Settings',
-                  style: AppTextStyles.body(
-                    13,
-                    color: AppColors.onNavySoft,
-                    weight: FontWeight.w500,
-                  ),
+                label: compactBar
+                    ? const SizedBox.shrink()
+                    : Text(
+                        'Settings',
+                        style: AppTextStyles.body(
+                          13,
+                          color: AppColors.onNavySoft,
+                          weight: FontWeight.w500,
+                        ),
+                      ),
                 ),
               ),
               const SizedBox(width: 8),
@@ -368,20 +385,26 @@ class _AppShellState extends State<AppShell> {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      SegmentedButton<double>(
-                        segments: const [
-                          ButtonSegment(value: 0.95, label: Text('Small')),
-                          ButtonSegment(value: 1.0, label: Text('Medium')),
-                          ButtonSegment(value: 1.15, label: Text('Large')),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final (value, label) in const [
+                            (0.95, 'Small'),
+                            (1.0, 'Medium'),
+                            (1.15, 'Large'),
+                          ])
+                            ChoiceChip(
+                              label: Text(label),
+                              selected: (c.fontScale <= 0.97
+                                      ? 0.95
+                                      : c.fontScale >= 1.1
+                                          ? 1.15
+                                          : 1.0) ==
+                                  value,
+                              onSelected: (_) => c.setFontScale(value),
+                            ),
                         ],
-                        selected: {
-                          c.fontScale <= 0.97
-                              ? 0.95
-                              : c.fontScale >= 1.1
-                                  ? 1.15
-                                  : 1.0,
-                        },
-                        onSelectionChanged: (sel) => c.setFontScale(sel.first),
                       ),
                     ],
                   ),
