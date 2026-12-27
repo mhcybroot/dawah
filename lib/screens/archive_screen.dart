@@ -141,6 +141,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                       children: [
                         TextField(
                           controller: _searchController,
+                          textInputAction: TextInputAction.search,
                           onChanged: (_) => setState(() {}),
                           decoration: InputDecoration(
                             labelText:
@@ -339,7 +340,33 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                     ],
                   ),
                   const SizedBox(height: 14),
-                  if (filtered.isEmpty)
+                  if (controller.isLoading && controller.entries.isEmpty)
+                    Container(
+                      padding: const EdgeInsets.all(36),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Column(
+                        children: [
+                          const CircularProgressIndicator(
+                            color: AppColors.gold600,
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            'Loading ayat, please wait',
+                            textAlign: TextAlign.center,
+                            style: AppTextStyles.body(
+                              15,
+                              color: AppColors.inkSoft,
+                              weight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  else if (filtered.isEmpty)
                     Container(
                       padding: const EdgeInsets.all(36),
                       decoration: BoxDecoration(
@@ -352,10 +379,21 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                       ),
                       child: Column(
                         children: [
+                          Icon(
+                            _onlyBookmarked
+                                ? Icons.bookmark_border_rounded
+                                : Icons.search_off_rounded,
+                            size: 40,
+                            color: AppColors.gold600,
+                          ),
+                          const SizedBox(height: 14),
                           Text(
                             _onlyBookmarked
-                                ? 'No saved bookmarks yet'
-                                : 'No matching entries found',
+                                ? 'No saved ayat yet'
+                                : _selectedCollection != null
+                                    ? 'This collection is empty'
+                                    : 'Nothing found',
+                            textAlign: TextAlign.center,
                             style: AppTextStyles.display(
                               26,
                               color: AppColors.navy900,
@@ -364,18 +402,27 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                           const SizedBox(height: 8),
                           Text(
                             _onlyBookmarked
-                                ? 'Tap the bookmark icon on any ayat to save it here for later reading.'
-                                : 'Try a different keyword, surah name, or reset the topic filter.',
+                                ? 'Tap Save on any ayat and it will wait for you here.'
+                                : _selectedCollection != null
+                                    ? 'Save an ayat into this collection and it will appear here.'
+                                    : query.isNotEmpty
+                                        ? 'No ayat matches "${_searchController.text.trim()}". Check the spelling, or try a surah name or number like 52:35.'
+                                        : 'No ayat under this topic yet. New ayat arrive one day at a time.',
                             textAlign: TextAlign.center,
                             style: AppTextStyles.body(
                               14.5,
                               color: AppColors.inkMuted,
+                              height: 1.5,
                             ),
                           ),
-                          const SizedBox(height: 16),
-                          OutlinedButton(
+                          const SizedBox(height: 18),
+                          OutlinedButton.icon(
                             onPressed: _clearFilters,
-                            child: const Text('Show all entries'),
+                            icon: const Icon(Icons.restart_alt_rounded),
+                            label: const Text('Show all ayat'),
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(180, 48),
+                            ),
                           ),
                         ],
                       ),
