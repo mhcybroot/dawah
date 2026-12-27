@@ -165,15 +165,19 @@ class AyatCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  Row(
+                  Flexible(
+                    child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
+                      Flexible(
+                        child: Text(
                         'Read in 7 easy steps',
+                        overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.body(
                           13,
                           color: AppColors.navy800,
                           weight: FontWeight.w600,
+                        ),
                         ),
                       ),
                       const SizedBox(width: 3),
@@ -183,6 +187,7 @@ class AyatCard extends StatelessWidget {
                         color: AppColors.gold600,
                       ),
                     ],
+                    ),
                   ),
                 ],
               ),
