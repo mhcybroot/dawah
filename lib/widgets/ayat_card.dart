@@ -64,17 +64,17 @@ class AyatCard extends StatelessWidget {
                         ),
                         StatusBadge(
                           label: entry.isPublished
-                              ? 'Published'
+                              ? 'Ready to read'
                               : entry.isApprovedDraft
-                                  ? 'Approved · 28 Dec'
-                                  : 'Draft',
+                                  ? 'Coming 28 Dec'
+                                  : 'Not ready yet',
                           tone: entry.isPublished
                               ? BadgeTone.verified
                               : BadgeTone.draft,
                         ),
                         if (isRead)
                           const StatusBadge(
-                            label: 'Read',
+                            label: 'You read this',
                             tone: BadgeTone.gold,
                           ),
                       ],
@@ -99,7 +99,7 @@ class AyatCard extends StatelessWidget {
                       size: 19,
                     ),
                     label: Text(
-                      isBookmarked ? 'Saved' : 'Save',
+                      isBookmarked ? 'Saved for later' : 'Save for later',
                       style: AppTextStyles.body(
                         12.5,
                         color: isBookmarked
@@ -163,7 +163,7 @@ class AyatCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        '7 steps',
+                        'Read in 7 easy steps',
                         style: AppTextStyles.body(
                           13,
                           color: AppColors.navy800,
