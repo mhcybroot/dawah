@@ -136,9 +136,9 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
       '1. Question',
       '2. Ayat',
       '3. Context',
-      '4. Five Tafsirs',
-      '5. Agree & Differ',
-      '6. For You & Lessons',
+      '4. Five Scholars',
+      '5. Agree or Differ',
+      '6. Lessons for You',
       '7. Think About It',
     ];
 
@@ -294,7 +294,12 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
+                  Text(
+                    'Read this ayat in 7 small steps. Take your time. No pressure.',
+                    style: AppTextStyles.body(14, color: AppColors.onNavySoft),
+                  ),
+                  const SizedBox(height: 10),
                   Text(
                     entry.step1Question.headline,
                     style: AppTextStyles.display(
@@ -330,7 +335,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
           // Step jump strip
           Container(
             color: AppColors.paperWarm,
-            padding: const EdgeInsets.symmetric(vertical: 10),
+            padding: const EdgeInsets.symmetric(vertical: 12),
             child: ContentContainer(
               maxWidth: 820,
               child: SingleChildScrollView(
@@ -346,7 +351,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         backgroundColor: AppColors.surface,
                         side: const BorderSide(color: AppColors.border),
                         labelStyle: AppTextStyles.body(
-                          12.5,
+                          13.5,
                           color: AppColors.inkSoft,
                           weight: FontWeight.w500,
                         ),
