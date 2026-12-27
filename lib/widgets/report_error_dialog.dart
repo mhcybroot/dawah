@@ -39,6 +39,8 @@ Future<void> showReportErrorDialog(
               TextField(
                 controller: descCtrl,
                 maxLines: 3,
+                textInputAction: TextInputAction.next,
+                keyboardType: TextInputType.multiline,
                 decoration: const InputDecoration(
                   labelText: 'What looks wrong?',
                   hintText: 'For example, a wrong word or a link that does not open',
@@ -49,6 +51,8 @@ Future<void> showReportErrorDialog(
               TextField(
                 controller: emailCtrl,
                 keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.done,
+                autofillHints: const [AutofillHints.email],
                 decoration: const InputDecoration(
                   labelText: 'Your email, only if you want a reply',
                   helperText: 'You may leave this empty.',
