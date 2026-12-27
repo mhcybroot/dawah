@@ -51,22 +51,47 @@ class HomeScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: AppColors.gold500.withValues(alpha: 0.4)),
                   ),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.notifications_active_outlined,
-                          color: AppColors.gold700, size: 20),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          'Daily reminder (${controller.dailyReminderTime}): "${featured.step1Question.headline}" is ready for your quiet read today.',
-                          style: AppTextStyles.body(13.5, color: AppColors.ink),
-                        ),
-                      ),
-                      TextButton(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final largeText =
+                          MediaQuery.textScalerOf(context).scale(1) > 1.3;
+                      final message = Text(
+                        'Daily reminder (${controller.dailyReminderTime}): "${featured.step1Question.headline}" is ready for your quiet read today.',
+                        style: AppTextStyles.body(13.5, color: AppColors.ink),
+                      );
+                      final button = TextButton(
                         onPressed: () => onOpenAyat(featured),
                         child: const Text('Read now'),
-                      ),
-                    ],
+                      );
+                      if (largeText || constraints.maxWidth < 420) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Icon(
+                                    Icons.notifications_active_outlined,
+                                    color: AppColors.gold700,
+                                    size: 20),
+                                const SizedBox(width: 12),
+                                Expanded(child: message),
+                              ],
+                            ),
+                            button,
+                          ],
+                        );
+                      }
+                      return Row(
+                        children: [
+                          const Icon(Icons.notifications_active_outlined,
+                              color: AppColors.gold700, size: 20),
+                          const SizedBox(width: 12),
+                          Expanded(child: message),
+                          button,
+                        ],
+                      );
+                    },
                   ),
                 ),
               ),
