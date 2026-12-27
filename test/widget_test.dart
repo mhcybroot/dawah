@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:why_are_we_here/main.dart';
 import 'package:why_are_we_here/repositories/ayat_repository.dart';
+import 'package:why_are_we_here/repositories/reader_state_repository.dart';
 import 'package:why_are_we_here/state/app_controller.dart';
 
 void main() {
@@ -31,6 +32,16 @@ void main() {
         .firstWhere((t) => t.name == 'Maariful Quran');
     expect(maariful5235.isPending, isTrue);
     expect(maariful5235.summary.toLowerCase(), contains('research pending'));
+  });
+
+  test('Offline cache saves ayat and loads them back with no internet', () async {
+    final entries = await SeedAyatRepository().fetchEntries();
+    final readerRepo = ReaderStateRepository();
+    await readerRepo.saveOfflineCache(entries);
+    final snapshot = await readerRepo.load();
+    expect(snapshot.cachedEntries.map((e) => e.slug),
+        containsAll(['51-56', '52-35']));
+    expect(snapshot.cachedEntries.where((e) => e.isPublished).length, 1);
   });
 
   testWidgets('Home, Explore, Archive, Ayat 7-step detail, and About render cleanly', (tester) async {
