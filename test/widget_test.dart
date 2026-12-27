@@ -93,7 +93,7 @@ void main() {
     await settle(tester);
     expect(find.text('Showing 1 of 2 entries'), findsOneWidget);
 
-    // Open 52:35 detail page and verify 7 steps + Lessons + Research pending.
+    // Open 52:35 detail page and verify 7 steps + Lessons + verified tafsirs.
     await tester.ensureVisible(find.text('Read in 7 easy steps').first);
     await settle(tester);
     await tester.tap(find.text('Read in 7 easy steps').first);
@@ -106,7 +106,7 @@ void main() {
     expect(find.text('What This Means For You'), findsOneWidget);
     expect(find.text('Lessons from this Ayat'), findsOneWidget);
     expect(find.text('Think About It'), findsOneWidget);
-    expect(find.text('Research pending'), findsWidgets);
+    expect(find.text('Verified source'), findsWidgets);
 
     // Toggle bookmark & mark read.
     await tester.tap(find.text('Save').first);
