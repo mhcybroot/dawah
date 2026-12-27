@@ -436,13 +436,54 @@ class _AppShellState extends State<AppShell> {
                     ),
                     const SizedBox(height: 10),
                   ],
+                  const Divider(height: 20),
+                  const Row(
+                    children: [
+                      Icon(Icons.download_done_rounded, size: 20),
+                      SizedBox(width: 8),
+                      Text(
+                        'Offline reading',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${c.offlineCachedCount} ayat saved on this device. '
+                    'Saved ayat open without internet. '
+                    'On the web, use your browser menu, Add to Home screen, '
+                    'to install this app.',
+                    style: AppTextStyles.body(12.5, color: AppColors.inkMuted),
+                  ),
+                  const SizedBox(height: 8),
+                  FilledButton.icon(
+                    onPressed: c.entries.isEmpty
+                        ? null
+                        : () async {
+                            await c.saveAllOffline();
+                            if (sheetCtx.mounted) {
+                              ScaffoldMessenger.of(sheetCtx).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Saved. You can read offline now.',
+                                  ),
+                                ),
+                              );
+                            }
+                          },
+                    icon: const Icon(Icons.save_alt_rounded),
+                    label: const Text('Save all ayat for offline'),
+                  ),
                   const SizedBox(height: 4),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Expanded(
                         child: Text(
-                          'Offline cache: ${c.offlineCachedCount} saved · Sync: ${c.isUsingAppwrite ? (c.isReaderSignedIn ? 'Connected' : 'Optional') : 'Local device'}',
+                          'Sync: ${c.isUsingAppwrite ? (c.isReaderSignedIn ? 'Connected' : 'Optional') : 'Local device'}',
                           style: AppTextStyles.body(12, color: AppColors.inkMuted),
                         ),
                       ),

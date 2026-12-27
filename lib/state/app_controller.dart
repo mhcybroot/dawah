@@ -384,6 +384,15 @@ class AppController extends ChangeNotifier {
     );
   }
 
+  /// Save every loaded ayat on this device for offline reading.
+  Future<void> saveAllOffline() async {
+    for (final entry in entries) {
+      _offlineCache[entry.slug] = entry;
+    }
+    await _readerStateRepo.saveOfflineCache(_offlineCache.values.toList());
+    notifyListeners();
+  }
+
   Future<void> _syncOfflineCacheForReadAndBookmarked() async {
     var changed = false;
     for (final entry in entries) {
