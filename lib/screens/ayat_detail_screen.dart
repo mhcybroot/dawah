@@ -418,15 +418,24 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               children: [
                 const StepSectionHeading(number: 2, title: 'The Ayat'),
                 const SizedBox(height: 14),
-                SegmentedButton<int>(
-                  segments: const [
-                    ButtonSegment(value: 0, label: Text('Arabic + English')),
-                    ButtonSegment(value: 1, label: Text('Transliteration')),
-                    ButtonSegment(value: 2, label: Text('Word by Word')),
+                // Chips wrap to the next line at large text sizes,
+                // a segmented bar would cut the words off.
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final (value, label) in const [
+                      (0, 'Arabic + English'),
+                      (1, 'Transliteration'),
+                      (2, 'Word by Word'),
+                    ])
+                      ChoiceChip(
+                        label: Text(label),
+                        selected: _ayatViewTab == value,
+                        onSelected: (_) =>
+                            setState(() => _ayatViewTab = value),
+                      ),
                   ],
-                  selected: {_ayatViewTab},
-                  onSelectionChanged: (sel) =>
-                      setState(() => _ayatViewTab = sel.first),
                 ),
                 const SizedBox(height: 16),
                 if (_ayatViewTab == 2)
@@ -615,13 +624,15 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             color: AppColors.adaptiveGold(context),
                           ),
                           const SizedBox(width: 10),
-                          Text(
+                          Flexible(
+                            child: Text(
                             entry.audioRecitationUrl != null
                                 ? 'Audio (${entry.audioReciter ?? 'Verified reciter'})'
                                 : 'Audio recitation: verified link pending',
                             style: AppTextStyles.body(
                               13.5,
                               color: AppColors.adaptiveInkSoft(context),
+                            ),
                             ),
                           ),
                         ],
@@ -759,21 +770,30 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   spacing: 12,
                   runSpacing: 8,
                   children: [
-                    const SizedBox(
-                      width: 300,
+                    const ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: 300),
                       child: StepSectionHeading(
                         number: 4,
                         title: 'Five Tafsirs',
                       ),
                     ),
-                    SegmentedButton<bool>(
-                      segments: const [
-                        ButtonSegment(value: false, label: Text('Cards')),
-                        ButtonSegment(value: true, label: Text('Compare View')),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        ChoiceChip(
+                          label: const Text('Cards'),
+                          selected: !_compareView,
+                          onSelected: (_) =>
+                              setState(() => _compareView = false),
+                        ),
+                        ChoiceChip(
+                          label: const Text('Compare View'),
+                          selected: _compareView,
+                          onSelected: (_) =>
+                              setState(() => _compareView = true),
+                        ),
                       ],
-                      selected: {_compareView},
-                      onSelectionChanged: (sel) =>
-                          setState(() => _compareView = sel.first),
                     ),
                   ],
                 ),
