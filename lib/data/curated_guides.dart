@@ -79,6 +79,58 @@ abstract final class CuratedGuides {
     ),
   ];
 
+  static const List<({String name, String arabic, String meaning, String source, bool pending})>
+      namesOfAllah = [
+    (
+      name: 'Al-Khaliq',
+      arabic: 'الخالق',
+      meaning: 'The Creator — the One who brought us into existence after we were nothing.',
+      source: 'Quran 52:35 (Ibn Kathir)',
+      pending: false,
+    ),
+    (
+      name: 'Ar-Razzaq',
+      arabic: 'الرزاق',
+      meaning: 'The All-Provider — the One who sustains every creature while needing nothing.',
+      source: 'Quran 51:58 (linked in 51:56 Ibn Kathir)',
+      pending: false,
+    ),
+    (
+      name: 'Al-Matin',
+      arabic: 'المتين',
+      meaning: 'The Most Strong — Owner of steady, unshakeable power.',
+      source: 'Quran 51:58 (linked in 51:56 Ibn Kathir)',
+      pending: false,
+    ),
+    (
+      name: 'Remaining 96 Names',
+      arabic: 'أسماء الله الحسنى',
+      meaning: 'Research pending — each name will be added only with verified Quranic/tafsir citations.',
+      source: 'Research pending',
+      pending: true,
+    ),
+  ];
+
+  static const List<({String title, String note, bool pending})> duas = [
+    (
+      title: 'Dua for Guidance & Clarity',
+      note: 'Research pending — verified Arabic text, simple English meaning, and authentic source link will be added here.',
+      pending: true,
+    ),
+    (
+      title: 'Dua for Peace in Hard Times',
+      note: 'Research pending — verified Arabic text, simple English meaning, and authentic source link will be added here.',
+      pending: true,
+    ),
+  ];
+
+  static const ({String text, String source, String ayatSlug}) hadithOfTheDay = (
+    text:
+        'Jubayr ibn Mut\'im (not yet Muslim at the time) heard the Prophet recite Surah At-Tur (52:35–37) in the Maghrib prayer and said: "I felt my heart would fly away."',
+    source: 'Sahih al-Bukhari (cited in Tafsir Ibn Kathir on 52:35)',
+    ayatSlug: '52-35',
+  );
+
   static const List<({int number, String question, String? slug, String status})>
       beginnerPath = [
     (
