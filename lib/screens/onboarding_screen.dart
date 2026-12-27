@@ -27,19 +27,19 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
       eyebrow: 'WELCOME',
       title: 'For curious minds.\nNo pressure.',
       body:
-          'You do not need to be Muslim—or know any Arabic—to explore here. Take one question at a time, read quietly, and leave whenever you wish.',
+          'You do not need to be Muslim. You do not need to know Arabic. Read one question at a time, in simple English. You can close this and come back any time.',
     ),
     (
       eyebrow: 'HOW EACH AYAT WORKS',
-      title: 'Seven calm steps,\nfive real sources.',
+      title: 'Seven easy steps,\nfive real sources.',
       body:
-          'Every verse is presented in 7 steps: a human question, the Arabic & simple English, historical context, 5 respected tafsirs with real citations, where they agree or differ, practical lessons, and one closing question.',
+          'An ayat is one verse of the Quran. A tafsir is an explanation of that verse. Each ayat page shows: 1) a question, 2) the verse in Arabic and simple English, 3) its background, 4) five explanations with sources, 5) where they agree or differ, 6) lessons for daily life, and 7) one question to think about.',
     ),
     (
       eyebrow: 'THE 17-YEAR JOURNEY',
       title: 'From 7 big questions\nto all 6,236 ayat.',
       body:
-          'We begin with 7 thematic opening questions—starting with "Why are we here?" (51:56)—before walking through the Quran in revelation order from Al-Alaq 96:1.',
+          'First, we ask 7 big questions. The first is "Why are we here?" (Quran 51:56). Then we read every ayat, one each day, in the order the verses were first revealed, starting with Al-Alaq 96:1. No ayat is skipped.',
     ),
   ];
 
@@ -64,12 +64,14 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const DawnLogoMark(size: 28),
-                  TextButton(
+                  TextButton.icon(
                     onPressed: widget.onComplete,
                     style: TextButton.styleFrom(
                       foregroundColor: AppColors.onNavyMuted,
+                      minimumSize: const Size(48, 48),
                     ),
-                    child: const Text('Skip'),
+                    icon: const Icon(Icons.close, size: 18),
+                    label: const Text('Skip for now'),
                   ),
                 ],
               ),
@@ -107,19 +109,46 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                       ),
                     ),
                   ),
-                  const Spacer(),
+                  const SizedBox(width: 8),
+                  Text(
+                    'Step ${_step + 1} of ${_pages.length}',
+                    style: AppTextStyles.body(
+                      12.5,
+                      color: AppColors.onNavyMuted,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Wrap(
+                alignment: WrapAlignment.end,
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  if (_step > 0)
+                    TextButton.icon(
+                      onPressed: () => setState(() => _step -= 1),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.onNavySoft,
+                        minimumSize: const Size(48, 48),
+                      ),
+                      icon: const Icon(Icons.arrow_back, size: 18),
+                      label: const Text('Back'),
+                    ),
                   if (_step < _pages.length - 1)
-                    FilledButton(
+                    FilledButton.icon(
                       onPressed: () => setState(() => _step += 1),
                       style: FilledButton.styleFrom(
                         backgroundColor: AppColors.gold400,
                         foregroundColor: AppColors.navy950,
+                        minimumSize: const Size(48, 48),
                         shape: const StadiumBorder(),
                       ),
-                      child: const Text('Next'),
+                      icon: const Icon(Icons.arrow_forward, size: 18),
+                      label: const Text('Next step'),
                     )
                   else
-                    FilledButton(
+                    FilledButton.icon(
                       onPressed: () {
                         widget.onComplete();
                         widget.onStartFirstQuestion();
@@ -127,9 +156,11 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                       style: FilledButton.styleFrom(
                         backgroundColor: AppColors.gold400,
                         foregroundColor: AppColors.navy950,
+                        minimumSize: const Size(48, 48),
                         shape: const StadiumBorder(),
                       ),
-                      child: const Text('Start Question #1'),
+                      icon: const Icon(Icons.play_arrow, size: 18),
+                      label: const Text('Start with Question 1'),
                     ),
                 ],
               ),
