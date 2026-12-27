@@ -254,7 +254,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                         .map(
                           (s) => ListTile(
                             title: Text(
-                              'Surah ${s.surahNumber}: ${s.name} (${s.arabicName}) — "${s.meaning}"',
+                              'Surah ${s.surahNumber}: ${s.name} (${s.arabicName}), "${s.meaning}"',
                               style: AppTextStyles.body(
                                 14,
                                 color: AppColors.navy900,

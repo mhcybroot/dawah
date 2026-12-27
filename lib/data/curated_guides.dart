@@ -9,7 +9,7 @@ abstract final class CuratedGuides {
       label: 'Anxious',
       subtitle: 'Too much on your mind?',
       reflection:
-          'When life feels heavy and your thoughts will not slow down, it helps to remember you do not have to carry the whole universe by yourself. In Quran 51:56, God reminds us that He created us—not because He needs anything from us, but so we can stay anchored to Him.',
+          'When life feels heavy and your thoughts will not slow down, it helps to remember you do not have to carry the whole universe by yourself. In Quran 51:56, God reminds us that He created us, not because He needs anything from us, but so we can stay anchored to Him.',
       ayatSlug: '51-56',
       ayatRef: 'Quran 51:56 (Adh-Dhariyat)',
       ayatQuote: 'I created jinn and mankind only to worship Me.',
@@ -19,7 +19,7 @@ abstract final class CuratedGuides {
       label: 'Lonely',
       subtitle: 'Feeling unseen or far away?',
       reflection:
-          'Even when nobody around you understands what you are carrying, you were not made by accident or left here by mistake. Quran 52:35 gently asks where we came from—pointing to a Creator who intentionally brought you into existence.',
+          'Even when nobody around you understands what you are carrying, you were not made by accident or left here by mistake. Quran 52:35 gently asks where we came from, pointing to a Creator who intentionally brought you into existence.',
       ayatSlug: '52-35',
       ayatRef: 'Quran 52:35 (At-Tur)',
       ayatQuote:
@@ -30,7 +30,7 @@ abstract final class CuratedGuides {
       label: 'Grateful',
       subtitle: 'Thankful for today?',
       reflection:
-          'Gratitude naturally makes us ask: who do we thank for the breath, people, and quiet moments we did not invent? Quran 51:56 connects gratitude to purpose—knowing and appreciating the One who made us.',
+          'Gratitude naturally makes us ask: who do we thank for the breath, people, and quiet moments we did not invent? Quran 51:56 connects gratitude to purpose, knowing and appreciating the One who made us.',
       ayatSlug: '51-56',
       ayatRef: 'Quran 51:56 (Adh-Dhariyat)',
       ayatQuote: 'I created jinn and mankind only to worship Me.',
@@ -40,7 +40,7 @@ abstract final class CuratedGuides {
       label: 'Searching',
       subtitle: 'Looking for honest answers?',
       reflection:
-          'Curiosity is a good place to start. Quran 52:35 does not force you—it simply puts one clear question on the table so you can think honestly about why anything exists at all.',
+          'Curiosity is a good place to start. Quran 52:35 does not force you, it simply puts one clear question on the table so you can think honestly about why anything exists at all.',
       ayatSlug: '52-35',
       ayatRef: 'Quran 52:35 (At-Tur)',
       ayatQuote:
@@ -52,7 +52,7 @@ abstract final class CuratedGuides {
     MisconceptionItem(
       question: 'Does Islam force people to believe?',
       answer:
-          'No. The Quran states clearly that there is no compulsion in religion—faith is only meaningful when chosen freely with an open heart.',
+          'No. The Quran states clearly that there is no compulsion in religion, faith is only meaningful when chosen freely with an open heart.',
       reference: 'Quran 2:256 (Al-Baqarah)',
       ayatSlug: null,
     ),
@@ -66,14 +66,14 @@ abstract final class CuratedGuides {
     MisconceptionItem(
       question: 'What is the purpose of life?',
       answer:
-          'The Quran explains that humans and jinn were created to know, love, and worship the One Creator—not because God needs us, but for our own meaning.',
+          'The Quran explains that humans and jinn were created to know, love, and worship the One Creator, not because God needs us, but for our own meaning.',
       reference: 'Quran 51:56 (Adh-Dhariyat)',
       ayatSlug: '51-56',
     ),
     MisconceptionItem(
       question: 'Who created you?',
       answer:
-          'Rather than lecturing, the Quran asks whether we came from nothing or created ourselves—inviting honest reflection on our Creator.',
+          'Rather than lecturing, the Quran asks whether we came from nothing or created ourselves, inviting honest reflection on our Creator.',
       reference: 'Quran 52:35 (At-Tur)',
       ayatSlug: '52-35',
     ),
@@ -84,28 +84,28 @@ abstract final class CuratedGuides {
     (
       name: 'Al-Khaliq',
       arabic: 'الخالق',
-      meaning: 'The Creator — the One who brought us into existence after we were nothing.',
+      meaning: 'The Creator, the One who brought us into existence after we were nothing.',
       source: 'Quran 52:35 (Ibn Kathir)',
       pending: false,
     ),
     (
       name: 'Ar-Razzaq',
       arabic: 'الرزاق',
-      meaning: 'The All-Provider — the One who sustains every creature while needing nothing.',
+      meaning: 'The All-Provider, the One who sustains every creature while needing nothing.',
       source: 'Quran 51:58 (linked in 51:56 Ibn Kathir)',
       pending: false,
     ),
     (
       name: 'Al-Matin',
       arabic: 'المتين',
-      meaning: 'The Most Strong — Owner of steady, unshakeable power.',
+      meaning: 'The Most Strong, Owner of steady, unshakeable power.',
       source: 'Quran 51:58 (linked in 51:56 Ibn Kathir)',
       pending: false,
     ),
     (
       name: 'Remaining 96 Names',
       arabic: 'أسماء الله الحسنى',
-      meaning: 'Research pending — each name will be added only with verified Quranic/tafsir citations.',
+      meaning: 'Research pending, each name will be added only with verified Quranic/tafsir citations.',
       source: 'Research pending',
       pending: true,
     ),
@@ -114,12 +114,12 @@ abstract final class CuratedGuides {
   static const List<({String title, String note, bool pending})> duas = [
     (
       title: 'Dua for Guidance & Clarity',
-      note: 'Research pending — verified Arabic text, simple English meaning, and authentic source link will be added here.',
+      note: 'Research pending, verified Arabic text, simple English meaning, and authentic source link will be added here.',
       pending: true,
     ),
     (
       title: 'Dua for Peace in Hard Times',
-      note: 'Research pending — verified Arabic text, simple English meaning, and authentic source link will be added here.',
+      note: 'Research pending, verified Arabic text, simple English meaning, and authentic source link will be added here.',
       pending: true,
     ),
   ];
@@ -141,7 +141,7 @@ abstract final class CuratedGuides {
     ),
     (
       number: 2,
-      question: 'Could everything really come from nothing—or from ourselves?',
+      question: 'Could everything really come from nothing, or from ourselves?',
       slug: '52-35',
       status: 'Approved · 28 Dec 2026 · Quran 52:35',
     ),
@@ -183,7 +183,7 @@ abstract final class CuratedGuides {
       title: 'Purpose of Life',
       subtitle: 'Why do humans exist?',
       description:
-          'Starts with Quran 51:56 and explores what "worship" means in everyday human life—knowing, loving, and staying anchored to your Creator.',
+          'Starts with Quran 51:56 and explores what "worship" means in everyday human life, knowing, loving, and staying anchored to your Creator.',
       ayatSlugs: ['51-56', '52-35'],
       statusNote: '2 opening ayat ready · grows as daily entries publish',
     ),
@@ -192,7 +192,7 @@ abstract final class CuratedGuides {
       title: 'Who is God?',
       subtitle: 'Creator, Sustainer, One',
       description:
-          'Looks at how the Quran introduces Allah—not as a distant tribal deity or a human-like figure, but as the self-sufficient Creator of everything.',
+          'Looks at how the Quran introduces Allah, not as a distant tribal deity or a human-like figure, but as the self-sufficient Creator of everything.',
       ayatSlugs: ['52-35', '51-56'],
       statusNote: '2 opening ayat ready · expanding with Al-Alaq & Al-Ikhlas',
     ),
@@ -210,7 +210,7 @@ abstract final class CuratedGuides {
       title: 'Life After Death',
       subtitle: 'Accountability & hope',
       description:
-          'Explores why the Quran links justice, mercy, and life beyond this world—answering whether our choices truly matter.',
+          'Explores why the Quran links justice, mercy, and life beyond this world, answering whether our choices truly matter.',
       ayatSlugs: ['51-56'],
       statusNote: '1 foundational ayat linked · more entries scheduled',
     ),
@@ -224,7 +224,7 @@ abstract final class CuratedGuides {
       meaning: 'The Winnowing Winds',
       period: 'Meccan (majority scholarly view)',
       summary:
-          'Opens with quiet natural imagery—winds, clouds, ships—and moves to human purpose, stories of earlier prophets, and a reminder that God needs nothing from us while providing everything we need.',
+          'Opens with quiet natural imagery, winds, clouds, ships, and moves to human purpose, stories of earlier prophets, and a reminder that God needs nothing from us while providing everything we need.',
     ),
     SurahIntro(
       surahNumber: 52,
@@ -233,7 +233,7 @@ abstract final class CuratedGuides {
       meaning: 'The Mount',
       period: 'Meccan (majority scholarly view)',
       summary:
-          'Addresses skeptics in Makkah with calm, direct questions about existence, creation, and revelation—inviting listeners to pause and think honestly rather than dismiss the message out of habit.',
+          'Addresses skeptics in Makkah with calm, direct questions about existence, creation, and revelation, inviting listeners to pause and think honestly rather than dismiss the message out of habit.',
     ),
   ];
 
@@ -281,7 +281,7 @@ abstract final class CuratedGuides {
       term: 'Ayat (Ayah)',
       arabic: 'آية',
       meaning:
-          'Literally "a sign" or "evidence." Used for each individual verse of the Quran—because every verse is meant as a sign to reflect on.',
+          'Literally "a sign" or "evidence." Used for each individual verse of the Quran, because every verse is meant as a sign to reflect on.',
     ),
     GlossaryTerm(
       term: 'Surah',
@@ -299,7 +299,7 @@ abstract final class CuratedGuides {
       term: 'Ibadah',
       arabic: 'عبادة',
       meaning:
-          'Often translated "worship," it means far more than ritual prayer—it covers conscious devotion, gratitude, honesty, and orienting your life toward God.',
+          'Often translated "worship," it means far more than ritual prayer, it covers conscious devotion, gratitude, honesty, and orienting your life toward God.',
     ),
     GlossaryTerm(
       term: 'Fitrah',
@@ -317,7 +317,7 @@ abstract final class CuratedGuides {
       term: 'Revelation Order',
       arabic: 'ترتيب النزول',
       meaning:
-          'The historical sequence in which verses were revealed over 23 years—starting with "Read!" (Al-Alaq 96:1)—rather than the printed book order.',
+          'The historical sequence in which verses were revealed over 23 years, starting with "Read!" (Al-Alaq 96:1), rather than the printed book order.',
     ),
   ];
 
@@ -325,12 +325,12 @@ abstract final class CuratedGuides {
     CommonFaq(
       question: 'Do I have to be Muslim or want to convert to read this?',
       answer:
-          'Not at all. This project is written for curious minds of any background—or no religious background. Read at your own pace, ask questions, and take what makes sense to you. No pressure.',
+          'Not at all. This project is written for curious minds of any background, or no religious background. Read at your own pace, ask questions, and take what makes sense to you. No pressure.',
     ),
     CommonFaq(
       question: 'Why start with 7 thematic posts before Al-Alaq 96:1?',
       answer:
-          'Going verse by verse in revelation order takes 17 years (6,236 days). The 7 opening posts answer the biggest universal questions first—like "Why are we here?" and "Who created you?"—before the daily chronological journey begins.',
+          'Going verse by verse in revelation order takes 17 years (6,236 days). The 7 opening posts answer the biggest universal questions first, like "Why are we here?" and "Who created you?", before the daily chronological journey begins.',
     ),
     CommonFaq(
       question: 'Why do some tafsir slots say "Research pending"?',

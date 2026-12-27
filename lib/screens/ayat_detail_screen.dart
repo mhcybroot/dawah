@@ -64,7 +64,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
   Future<void> _copyPrintableSummary(AyatEntry entry) async {
     final buf = StringBuffer()
       ..writeln('# ${entry.step1Question.headline}')
-      ..writeln('${entry.reference} — ${entry.topic}')
+      ..writeln('${entry.reference}, ${entry.topic}')
       ..writeln()
       ..writeln('1. THE QUESTION')
       ..writeln(entry.step1Question.hook)
@@ -383,7 +383,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 ),
               ),
             ),
-          // STEP 1 — The Question
+          // STEP 1, The Question
           _StepWrapper(
             key: _stepKeys[0],
             child: Column(
@@ -410,7 +410,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               ],
             ),
           ),
-          // STEP 2 — The Ayat
+          // STEP 2, The Ayat
           _StepWrapper(
             key: _stepKeys[1],
             child: Column(
@@ -465,7 +465,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Research pending — verified word-by-word root and meaning entries will appear here once checked against a cited source. No word meanings are guessed or invented.',
+                          'Research pending, verified word-by-word root and meaning entries will appear here once checked against a cited source. No word meanings are guessed or invented.',
                           style: AppTextStyles.body(
                             14.5,
                             color: AppColors.adaptiveInkSoft(context),
@@ -665,7 +665,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               ],
             ),
           ),
-          // STEP 3 — The Context
+          // STEP 3, The Context
           _StepWrapper(
             key: _stepKeys[2],
             child: Column(
@@ -758,7 +758,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               ],
             ),
           ),
-          // STEP 4 — Five Tafsirs
+          // STEP 4, Five Tafsirs
           _StepWrapper(
             key: _stepKeys[3],
             child: Column(
@@ -843,7 +843,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                       padding: const EdgeInsets.symmetric(
                                         vertical: 8,
                                       ),
-                                      child: Text('${t.summary}\n— ${t.citation}'),
+                                      child: Text('${t.summary}\nSource: ${t.citation}'),
                                     ),
                                   ),
                                 ),
@@ -863,7 +863,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               ],
             ),
           ),
-          // STEP 5 — Where They Agree and Differ
+          // STEP 5, Where They Agree and Differ
           _StepWrapper(
             key: _stepKeys[4],
             child: Column(
@@ -922,7 +922,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               ],
             ),
           ),
-          // STEP 6 — What This Means For You + Lessons from this Ayat
+          // STEP 6, What This Means For You + Lessons from this Ayat
           _StepWrapper(
             key: _stepKeys[5],
             child: Column(
@@ -1028,7 +1028,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               ],
             ),
           ),
-          // STEP 7 — Think About It + Facebook Companion + Prev/Next
+          // STEP 7, Think About It + Facebook Companion + Prev/Next
           _StepWrapper(
             key: _stepKeys[6],
             showBorder: false,
@@ -1179,7 +1179,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           (h) => Padding(
                             padding: const EdgeInsets.only(top: 10),
                             child: Text(
-                              '“${h.text}” — ${h.source} (${h.grade})',
+                              '“${h.text}”, ${h.source} (${h.grade})',
                               style: AppTextStyles.body(
                                 13.5,
                                 color: AppColors.adaptiveInkSoft(context),
@@ -1636,7 +1636,7 @@ class _PagerCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 enabled
-                    ? '${entry!.surahName} ${entry!.shortRef} — ${entry!.topic}'
+                    ? '${entry!.surahName} ${entry!.shortRef}, ${entry!.topic}'
                     : 'More entries coming soon',
                 textAlign: alignEnd ? TextAlign.right : TextAlign.left,
                 style: AppTextStyles.display(

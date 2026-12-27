@@ -30,7 +30,7 @@ Future<void> shareAyatCard(BuildContext context, AyatEntry entry) async {
   final text = '${entry.step1Question.headline}\n\n'
       '${entry.step2Ayat.arabic}\n'
       '“${entry.step2Ayat.translation}”\n'
-      '— ${entry.reference}\n\n'
+      ',  ${entry.reference}\n\n'
       'Read all 7 steps & 5 tafsirs: $url';
   await Clipboard.setData(ClipboardData(text: text));
   if (context.mounted) {
