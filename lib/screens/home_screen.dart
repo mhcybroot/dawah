@@ -172,7 +172,7 @@ class HomeScreen extends StatelessWidget {
                   Text('THE JOURNEY', style: AppTextStyles.eyebrow()),
                   const SizedBox(height: 8),
                   Text(
-                    'In order of revelation — not book serial',
+                    'In order of revelation, not book serial',
                     style: AppTextStyles.display(
                       isWide ? 36 : 29,
                       color: AppColors.navy900,
@@ -182,7 +182,7 @@ class HomeScreen extends StatelessWidget {
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 680),
                     child: Text(
-                      'The short Facebook post opens the door. Here you get the full detail for every ayat—one day at a time, skipping none of the 6,236 verses. After ${AppConfig.openingPostsCount} thematic opening posts, we begin the chronological order of revelation at ${AppConfig.firstRevelationRef}.',
+                      'The short Facebook post opens the door. Here you get the full detail for every ayat, one day at a time, skipping none of the 6,236 verses. After ${AppConfig.openingPostsCount} thematic opening posts, we begin the chronological order of revelation at ${AppConfig.firstRevelationRef}.',
                       style: AppTextStyles.body(15.5, color: AppColors.inkSoft),
                     ),
                   ),
@@ -752,11 +752,11 @@ class _SevenStepsOverview extends StatelessWidget {
   static const _steps = [
     ('01', 'The Question', 'A universal human question anyone would pause at.'),
     ('02', 'The Ayat', 'Arabic RTL, simple English, and exact reference.'),
-    ('03', 'The Context', 'When and why revealed — uncertainty honestly noted.'),
+    ('03', 'The Context', 'When and why revealed, uncertainty honestly noted.'),
     ('04', 'Five Tafsirs', 'Verified summaries with real citations and links.'),
     ('05', 'Agree & Differ', 'Where scholars align and where emphasis differs.'),
     ('06', 'For You & Lessons', 'Gentle reflection plus 3–5 sourced lessons.'),
-    ('07', 'Think About It', 'One quiet closing question — zero pressure.'),
+    ('07', 'Think About It', 'One quiet closing question, zero pressure.'),
   ];
 
   @override
