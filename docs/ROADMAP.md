@@ -38,7 +38,7 @@ Allah or any prophet, no business details.
 - [x] Courses, live classes, certificates, teacher dashboard structure, content research pending
 - [x] Street dawah kit, pamphlets, QR campaigns structure, content research pending
 - [x] Social calendar, reel scripts, podcast, newsletter structure, content research pending
-- [ ] Accessibility, sign language, braille, audio navigation
+- [x] Accessibility, sign language, braille, audio navigation structure, content research pending
 - [ ] Admin research checklist, scholar review, analytics, backup
 
 Work continues step by step until this list is done, then new features

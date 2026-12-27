@@ -439,6 +439,60 @@ class _AppShellState extends State<AppShell> {
                   const Divider(height: 20),
                   const Row(
                     children: [
+                      Icon(Icons.accessibility_new_rounded, size: 20),
+                      SizedBox(width: 8),
+                      Text(
+                        'Accessibility',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Choose what helps you. Sign language videos, '
+                    'braille files and full audio navigation are '
+                    'research pending. Your choices are saved on '
+                    'this device and will turn on when ready.',
+                    style: AppTextStyles.body(12.5, color: AppColors.inkMuted),
+                  ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    secondary: const Icon(Icons.motion_photos_off_rounded),
+                    title: const Text('Reduce motion'),
+                    subtitle: const Text('Less animation on screen'),
+                    value: c.reduceMotion,
+                    onChanged: (v) => c.setAccessibility(reduceMotion: v),
+                  ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    secondary: const Icon(Icons.sign_language_rounded),
+                    title: const Text('Sign language'),
+                    subtitle: const Text('Videos research pending'),
+                    value: c.signLanguage,
+                    onChanged: (v) => c.setAccessibility(signLanguage: v),
+                  ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    secondary: const Icon(Icons.blind_rounded),
+                    title: const Text('Braille export'),
+                    subtitle: const Text('Braille files research pending'),
+                    value: c.brailleExport,
+                    onChanged: (v) => c.setAccessibility(brailleExport: v),
+                  ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    secondary: const Icon(Icons.headphones_rounded),
+                    title: const Text('Audio navigation'),
+                    subtitle: const Text('Listen and move by voice, research pending'),
+                    value: c.audioNavigation,
+                    onChanged: (v) => c.setAccessibility(audioNavigation: v),
+                  ),
+                  const Divider(height: 20),
+                  const Row(
+                    children: [
                       Icon(Icons.download_done_rounded, size: 20),
                       SizedBox(width: 8),
                       Text(

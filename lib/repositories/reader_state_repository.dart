@@ -25,6 +25,10 @@ class ReaderPrefsSnapshot {
     required this.localAuditLogs,
     this.gratitudeEntries = const [],
     this.languageCode = 'en',
+    this.reduceMotion = false,
+    this.signLanguage = false,
+    this.brailleExport = false,
+    this.audioNavigation = false,
   });
 
   final bool hasSeenOnboarding;
@@ -45,6 +49,10 @@ class ReaderPrefsSnapshot {
   final List<AuditLogEntry> localAuditLogs;
   final List<String> gratitudeEntries;
   final String languageCode;
+  final bool reduceMotion;
+  final bool signLanguage;
+  final bool brailleExport;
+  final bool audioNavigation;
 }
 
 /// Persists onboarding flag, bookmarks & collections, personal notes,
@@ -69,6 +77,10 @@ class ReaderStateRepository {
   static const String _errorReportsKey = 'dawah_error_reports_v1';
   static const String _auditLogsKey = 'dawah_audit_logs_v1';
   static const String _languageKey = 'dawah_language_code_v1';
+  static const String _reduceMotionKey = 'dawah_reduce_motion_v1';
+  static const String _signLanguageKey = 'dawah_sign_language_v1';
+  static const String _brailleKey = 'dawah_braille_export_v1';
+  static const String _audioNavKey = 'dawah_audio_navigation_v1';
 
   Future<ReaderPrefsSnapshot> load() async {
     final prefs = await SharedPreferences.getInstance();
@@ -153,6 +165,10 @@ class ReaderStateRepository {
       localAuditLogs: localAuditLogs,
       gratitudeEntries: prefs.getStringList(_gratitudeKey) ?? const [],
       languageCode: prefs.getString(_languageKey) ?? 'en',
+      reduceMotion: prefs.getBool(_reduceMotionKey) ?? false,
+      signLanguage: prefs.getBool(_signLanguageKey) ?? false,
+      brailleExport: prefs.getBool(_brailleKey) ?? false,
+      audioNavigation: prefs.getBool(_audioNavKey) ?? false,
     );
   }
 
@@ -200,9 +216,17 @@ class ReaderStateRepository {
     required String dailyReminderTime,
     required String dailyReminderTopic,
     required String languageCode,
+    required bool reduceMotion,
+    required bool signLanguage,
+    required bool brailleExport,
+    required bool audioNavigation,
   }) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_languageKey, languageCode);
+    await prefs.setBool(_reduceMotionKey, reduceMotion);
+    await prefs.setBool(_signLanguageKey, signLanguage);
+    await prefs.setBool(_brailleKey, brailleExport);
+    await prefs.setBool(_audioNavKey, audioNavigation);
     await prefs.setBool(_darkModeKey, isDarkMode);
     await prefs.setDouble(_fontScaleKey, fontScale);
     await prefs.setBool(_reminderEnabledKey, dailyReminderEnabled);
