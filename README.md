@@ -2,11 +2,11 @@
 
 **Discover Islam, one question at a time. For curious minds. No pressure.**
 
-One Flutter codebase powering the **Android & iOS reader app** first, plus the **Flutter web reader & web-only admin portal** designed to be hosted on **Appwrite Sites** at `dawah.mhr.bd`. **Appwrite** is the only backend.
+One Flutter codebase powering the **Android & iOS reader app** first, plus the **Flutter web reader & web-only admin portal** live on **Dokploy** at `dawah.mhr.bd`. **Appwrite** is the only backend.
 
 - Contact email: `dawah@mhr.bd`
 - Facebook: https://www.facebook.com/WhyAreWeHereQuestions
-- Planned domain: `dawah.mhr.bd` (not deployed yet)
+- Live website: https://dawah.mhr.bd, 1 ayat published on Facebook so far, 1 approved draft ready
 
 > **Editorial rules:** Simple English for non-Muslims worldwide. Gentle, no pressure, no sectarian arguing, no politics, no belittling. No phone, address, location, or opening hours anywhere. No depiction of Allah or any prophet anywhere. Every tafsir summary must be verified from a real source with a link—otherwise it must be honestly marked **Research pending**.
 
@@ -30,7 +30,7 @@ One Flutter codebase powering the **Android & iOS reader app** first, plus the *
   - **Databases:** `ayat_entries`, `tafsir_citations`, `topics`
   - **Storage:** `ayat_photos` bucket for Facebook companion photos
   - **Auth:** Email/password with `admin` label role for the **web-only** admin portal
-  - **Hosting:** Appwrite Sites (serving `build/web` with SPA fallback `index.html`)
+  - **Hosting:** Dokploy, Docker image from GitHub Actions, nginx serving the Flutter web build with SPA fallback `index.html`. Appwrite is backend only
 - **Local Persistence:** `shared_preferences` for reader bookmarks & reading progress
 
 ---
@@ -67,7 +67,7 @@ assets/
     ├── 52-35.json                     # Approved draft for 28 Dec 2026
     └── template.json                  # Copy-paste template for new entries
 appwrite/
-└── collections.json                   # Database schema, indexes, permissions, bucket, Sites config
+└── collections.json                   # Database schema, indexes, permissions and bucket
 .env.example                           # Placeholder environment variable names (NO secrets)
 ```
 
@@ -137,28 +137,19 @@ Full machine-readable schema is in [`appwrite/collections.json`](appwrite/collec
 
 ---
 
-## Appwrite Sites Deployment Config (Do Not Deploy Yet)
+## Deployment, Dokploy
 
-When ready to host `dawah.mhr.bd` on **Appwrite Sites**:
+The website is live at https://dawah.mhr.bd on Dokploy.
 
-- **Framework:** Flutter
-- **Install command:** `flutter pub get`
-- **Build command:**
-  ```bash
-  flutter build web --release \
-    --dart-define=APPWRITE_ENDPOINT=$APPWRITE_ENDPOINT \
-    --dart-define=APPWRITE_PROJECT_ID=$APPWRITE_PROJECT_ID \
-    --dart-define=APPWRITE_DATABASE_ID=dawah_db \
-    --dart-define=APPWRITE_AYAT_COLLECTION_ID=ayat_entries \
-    --dart-define=APPWRITE_TAFSIR_COLLECTION_ID=tafsir_citations \
-    --dart-define=APPWRITE_TOPICS_COLLECTION_ID=topics \
-    --dart-define=APPWRITE_BUCKET_ID=ayat_photos \
-    --dart-define=APPWRITE_ADMIN_LABEL=admin
-  ```
-- **Output directory:** `build/web`
-- **Fallback file (SPA):** `index.html`
-- **Environment variables:** Set `APPWRITE_ENDPOINT` and `APPWRITE_PROJECT_ID` in the Appwrite Sites dashboard (no private API key is needed by the client).
-- **Custom domain:** Attach `dawah.mhr.bd` only after owner preview and confirmation.
+- Push to `main` only through a pull request. GitHub Actions then builds
+  one Docker image at a time and pushes `ghcr.io/mhcybroot/dawah:latest`.
+- Dokploy runs that image, container port 80, and serves the Flutter web
+  build through nginx. Redeploy the Dokploy app to pull the newest image.
+- Appwrite settings are build time `--dart-define` values in the
+  `Dockerfile`. No private API key is needed by the reader app or website,
+  and no secret belongs in this repository.
+- After a redeploy, open https://dawah.mhr.bd and check the published
+  count still matches Facebook before calling the step done.
 
 ---
 
