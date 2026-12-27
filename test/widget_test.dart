@@ -141,7 +141,7 @@ void main() {
     // No overflow error, and the first clear action is still there.
     for (final details in errors) {
       debugPrint('OVERFLOW WHERE: ${details.context}');
-      debugPrint('${details.exception}');
+      debugPrint(details.toString());
     }
     expect(errors, isEmpty);
     expect(tester.takeException(), isNull);
@@ -213,9 +213,11 @@ void main() {
       }
       for (final details in errors) {
         debugPrint('OVERFLOW $label WHERE: ${details.context}');
-        debugPrint('${details.exception}');
+        debugPrint(details.toString());
       }
+      FlutterError.onError = oldOnError;
       expect(errors, isEmpty, reason: '$label overflowed at large text');
+      FlutterError.onError = errors.add;
       expect(tester.takeException(), isNull);
       expect(find.textContaining(heading), findsWidgets,
           reason: '$label heading missing at large text');
