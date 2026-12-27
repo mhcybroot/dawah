@@ -21,7 +21,7 @@ class AboutScreen extends StatelessWidget {
     final tafsirs = const [
       ('Tafsir Ibn Kathir', 'Isma\'il ibn Kathir · 14th century CE'),
       ('Maariful Quran', 'Mufti Muhammad Shafi Usmani · 20th century CE'),
-      ('Tafsir al-Jalalayn', 'al-Mahalli & al-Suyuti · 15th–16th century CE'),
+      ('Tafsir al-Jalalayn', 'al-Mahalli & al-Suyuti · 15th-16th century CE'),
       ("Tafsir as-Sa'di", "Abd ar-Rahman as-Sa'di · 20th century CE"),
       ('Tafsir Ahsanul Bayan', 'Hafiz Salahuddin Yusuf · 20th century CE'),
     ];

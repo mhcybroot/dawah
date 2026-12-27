@@ -122,7 +122,7 @@ Full machine-readable schema is in [`appwrite/collections.json`](appwrite/collec
 1. **Create Database:** `dawah_db`
 2. **Create Collections:**
    - `ayat_entries`, Document ID = `slug` (e.g. `51-56`). Public `read("any")` for published/approved entries; `create`/`update`/`delete` restricted to `label:admin`.
-   - `tafsir_citations`, Linked by `ayatSlug` (`sortOrder` 1–5). Same permissions.
+   - `tafsir_citations`, Linked by `ayatSlug` (`sortOrder` 1-5). Same permissions.
    - `topics`, Unique `slug` and `name`. Public read, `label:admin` write.
 3. **Create Storage Bucket:** `ayat_photos`
    - Allowed extensions: `jpg`, `jpeg`, `png`, `webp` (max 5 MB)
@@ -158,12 +158,12 @@ The website is live at https://dawah.mhr.bd on Dokploy.
 ### Option A, Via Web Admin Portal (Once Appwrite is Connected)
 1. Open the web build and visit `/admin` (or **About → Editor portal (web only)**).
 2. Sign in with your Appwrite account carrying the `admin` label.
-3. Click **New ayat entry**, fill in all 7 steps, all 5 tafsir citations (honestly marking any unverified tafsir as **Research pending**), **3–5 short Lessons from this Ayat** drawn strictly from the verified tafsirs, optional photo upload, and Facebook post URL.
+3. Click **New ayat entry**, fill in all 7 steps, all 5 tafsir citations (honestly marking any unverified tafsir as **Research pending**), **3-5 short Lessons from this Ayat** drawn strictly from the verified tafsirs, optional photo upload, and Facebook post URL.
 4. Click **Save to Appwrite**.
 
 ### Option B, Adding a Local Seed Entry
 1. Copy `assets/seed/template.json` to `assets/seed/<surah>-<ayah>.json`.
-2. Fill in every field including `revelationOrder` (or `null` for thematic opening posts), all 5 entries in `step4Tafsirs`, and 3–5 bullets in `lessons` (`{ "text": "...", "sourceTafsirs": "..." }`).
+2. Fill in every field including `revelationOrder` (or `null` for thematic opening posts), all 5 entries in `step4Tafsirs`, and 3-5 bullets in `lessons` (`{ "text": "...", "sourceTafsirs": "..." }`).
 3. Register the new path in both `assets/seed/index.json` and `pubspec.yaml` (`flutter.assets`).
 4. Run `flutter test` and verify the page renders cleanly.
 

@@ -755,7 +755,7 @@ class _SevenStepsOverview extends StatelessWidget {
     ('03', 'The Context', 'When and why revealed, uncertainty honestly noted.'),
     ('04', 'Five Tafsirs', 'Verified summaries with real citations and links.'),
     ('05', 'Agree & Differ', 'Where scholars align and where emphasis differs.'),
-    ('06', 'For You & Lessons', 'Gentle reflection plus 3–5 sourced lessons.'),
+    ('06', 'For You & Lessons', 'Gentle reflection plus 3-5 sourced lessons.'),
     ('07', 'Think About It', 'One quiet closing question, zero pressure.'),
   ];
 

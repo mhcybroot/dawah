@@ -126,7 +126,7 @@ abstract final class CuratedGuides {
 
   static const ({String text, String source, String ayatSlug}) hadithOfTheDay = (
     text:
-        'Jubayr ibn Mut\'im (not yet Muslim at the time) heard the Prophet recite Surah At-Tur (52:35–37) in the Maghrib prayer and said: "I felt my heart would fly away."',
+        'Jubayr ibn Mut\'im (not yet Muslim at the time) heard the Prophet recite Surah At-Tur (52:35-37) in the Maghrib prayer and said: "I felt my heart would fly away."',
     source: 'Sahih al-Bukhari (cited in Tafsir Ibn Kathir on 52:35)',
     ayatSlug: '52-35',
   );
