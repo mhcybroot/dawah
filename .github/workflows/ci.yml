@@ -16,6 +16,7 @@ permissions:
 jobs:
   analyze-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     container: ghcr.io/cirruslabs/flutter:stable
     steps:
       - name: Checkout repository
@@ -25,4 +26,4 @@ jobs:
       - name: Check code
         run: flutter analyze --no-fatal-infos
       - name: Run tests
-        run: flutter test
+        run: flutter test --timeout 90s
