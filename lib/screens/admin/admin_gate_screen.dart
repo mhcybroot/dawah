@@ -67,7 +67,8 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
   Widget build(BuildContext context) {
     // Hard guard: admin UI must never render on mobile/native builds.
     if (!kIsWeb) {
-      return Center(
+      return SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 32),
         child: ContentContainer(
           maxWidth: 520,
           child: Column(
@@ -75,6 +76,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
             children: [
               Text(
                 'Web-only admin workspace',
+                textAlign: TextAlign.center,
                 style: AppTextStyles.display(28, color: AppColors.navy900),
               ),
               const SizedBox(height: 10),
