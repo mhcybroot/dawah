@@ -51,9 +51,19 @@ are thought of, added here, and built the same way.
 - [x] Check every Explore guide for a cited source, remove or label any
       claim with no source, never invent religious content
 - [x] Empty states on admin ops panel
-- [ ] Keyboard and screen reader labels on cards and footer links done,
-      focus order check still open on live web
+- [x] Keyboard and screen reader labels on cards, footer links and top
+      and bottom navigation, with plain tooltips, focus order check on
+      live web still to confirm by hand
 - [x] Small phone width pass on feeling and ayat cards, no cut off text
 - [x] Offline reading check, saved ayat load back from device cache,
       covered by a test
 - [x] Search with no result gives a kind, clear next step
+
+- [x] README and admin gate match the live Dokploy site, no old Appwrite
+      Sites words left
+- [x] Web server sends gzip and safe headers, app code still never cached
+- [x] Web page shows kind loading words, and clear help if JavaScript is off
+- [ ] Dokploy redeploy after each night batch, then check dawah.mhr.bd
+      still shows 1 published ayat
+- [ ] Large text pass on home and ayat detail, no cut off words at the
+      biggest reading size
