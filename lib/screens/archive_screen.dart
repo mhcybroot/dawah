@@ -310,15 +310,32 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                           weight: FontWeight.w500,
                         ),
                       ),
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           if (hasActiveFilters)
                             TextButton(
                               onPressed: _clearFilters,
                               child: const Text('Reset filters'),
                             ),
-                          SegmentedButton<bool>(
+                          if (MediaQuery.textScalerOf(context).scale(1) >
+                              1.3) ...[
+                            ChoiceChip(
+                              label: const Text('Cards'),
+                              selected: !_timelineView,
+                              onSelected: (_) =>
+                                  setState(() => _timelineView = false),
+                            ),
+                            ChoiceChip(
+                              label: const Text('Timeline'),
+                              selected: _timelineView,
+                              onSelected: (_) =>
+                                  setState(() => _timelineView = true),
+                            ),
+                          ] else
+                            SegmentedButton<bool>(
                             segments: const [
                               ButtonSegment(
                                 value: false,
