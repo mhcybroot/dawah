@@ -52,7 +52,7 @@ abstract final class CuratedGuides {
     MisconceptionItem(
       question: 'Does Islam force people to believe?',
       answer:
-          'No. The Quran states clearly that there is no compulsion in religion, faith is only meaningful when chosen freely with an open heart.',
+          'No. The Quran states clearly that no one may be forced in religion, faith is only meaningful when chosen freely with an open heart.',
       reference: 'Quran 2:256 (Al-Baqarah)',
       ayatSlug: null,
     ),
@@ -212,7 +212,7 @@ abstract final class CuratedGuides {
       description:
           'Explores why the Quran links justice, mercy, and life beyond this world, answering whether our choices truly matter.',
       ayatSlugs: ['51-56'],
-      statusNote: '1 foundational ayat linked · more entries scheduled',
+      statusNote: '1 first ayat linked · more entries scheduled',
     ),
   ];
 
@@ -330,7 +330,7 @@ abstract final class CuratedGuides {
     CommonFaq(
       question: 'Why start with 7 thematic posts before Al-Alaq 96:1?',
       answer:
-          'Going verse by verse in revelation order takes 17 years (6,236 days). The 7 opening posts answer the biggest universal questions first, like "Why are we here?" and "Who created you?", before the daily chronological journey begins.',
+          'Going verse by verse in revelation order takes 17 years (6,236 days). The 7 opening posts answer the biggest universal questions first, like "Why are we here?" and "Who created you?", before the daily journey begins, in the order the Quran was revealed.',
     ),
     CommonFaq(
       question: 'Why do some tafsir slots say "Research pending"?',
@@ -451,10 +451,10 @@ abstract final class CuratedGuides {
       statusNote: 'Step-by-step guide: Research pending',
     ),
     StarterGuideItem(
-      title: 'Mosque visit etiquette',
+      title: 'How to visit a mosque kindly',
       summary:
           'Wear clean, modest clothes, take off your shoes at the entrance rack, keep your phone on silent, and feel free to ask a greeter for help.',
-      statusNote: 'Detailed etiquette: Research pending',
+      statusNote: 'Kind visit guide: Research pending',
     ),
   ];
 }
