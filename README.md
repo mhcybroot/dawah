@@ -8,7 +8,7 @@ One Flutter codebase powering the **Android & iOS reader app** first, plus the *
 - Facebook: https://www.facebook.com/WhyAreWeHereQuestions
 - Live website: https://dawah.mhr.bd, 1 ayat published on Facebook so far, 1 approved draft ready
 
-> **Editorial rules:** Simple English for non-Muslims worldwide. Gentle, no pressure, no sectarian arguing, no politics, no belittling. No phone, address, location, or opening hours anywhere. No depiction of Allah or any prophet anywhere. Every tafsir summary must be verified from a real source with a link—otherwise it must be honestly marked **Research pending**.
+> **Editorial rules:** Simple English for non-Muslims worldwide. Gentle, no pressure, no sectarian arguing, no politics, no belittling. No phone, address, location, or opening hours anywhere. No depiction of Allah or any prophet anywhere. Every tafsir summary must be verified from a real source with a link, otherwise it must be honestly marked **Research pending**.
 
 ---
 
@@ -25,7 +25,7 @@ One Flutter codebase powering the **Android & iOS reader app** first, plus the *
 
 ## Tech Stack
 
-- **App & Web Frontend:** Flutter (Dart) — single codebase targeting Android, iOS, and Web
+- **App & Web Frontend:** Flutter (Dart), single codebase targeting Android, iOS, and Web
 - **Backend (only backend):** Appwrite
   - **Databases:** `ayat_entries`, `tafsir_citations`, `topics`
   - **Storage:** `ayat_photos` bucket for Facebook companion photos
@@ -73,7 +73,7 @@ appwrite/
 
 ---
 
-## Run Locally (Local Seed Mode — No Appwrite Needed)
+## Run Locally (Local Seed Mode, No Appwrite Needed)
 
 The app renders out of the box with the two real seed entries (`51:56` and `52:35`).
 
@@ -121,9 +121,9 @@ Full machine-readable schema is in [`appwrite/collections.json`](appwrite/collec
 
 1. **Create Database:** `dawah_db`
 2. **Create Collections:**
-   - `ayat_entries` — Document ID = `slug` (e.g. `51-56`). Public `read("any")` for published/approved entries; `create`/`update`/`delete` restricted to `label:admin`.
-   - `tafsir_citations` — Linked by `ayatSlug` (`sortOrder` 1–5). Same permissions.
-   - `topics` — Unique `slug` and `name`. Public read, `label:admin` write.
+   - `ayat_entries`, Document ID = `slug` (e.g. `51-56`). Public `read("any")` for published/approved entries; `create`/`update`/`delete` restricted to `label:admin`.
+   - `tafsir_citations`, Linked by `ayatSlug` (`sortOrder` 1–5). Same permissions.
+   - `topics`, Unique `slug` and `name`. Public read, `label:admin` write.
 3. **Create Storage Bucket:** `ayat_photos`
    - Allowed extensions: `jpg`, `jpeg`, `png`, `webp` (max 5 MB)
    - Permissions: `read("any")`, `create`/`update`/`delete` for `label:admin`.
@@ -155,13 +155,13 @@ The website is live at https://dawah.mhr.bd on Dokploy.
 
 ## Adding the Next Daily Ayat
 
-### Option A — Via Web Admin Portal (Once Appwrite is Connected)
+### Option A, Via Web Admin Portal (Once Appwrite is Connected)
 1. Open the web build and visit `/admin` (or **About → Editor portal (web only)**).
 2. Sign in with your Appwrite account carrying the `admin` label.
 3. Click **New ayat entry**, fill in all 7 steps, all 5 tafsir citations (honestly marking any unverified tafsir as **Research pending**), **3–5 short Lessons from this Ayat** drawn strictly from the verified tafsirs, optional photo upload, and Facebook post URL.
 4. Click **Save to Appwrite**.
 
-### Option B — Adding a Local Seed Entry
+### Option B, Adding a Local Seed Entry
 1. Copy `assets/seed/template.json` to `assets/seed/<surah>-<ayah>.json`.
 2. Fill in every field including `revelationOrder` (or `null` for thematic opening posts), all 5 entries in `step4Tafsirs`, and 3–5 bullets in `lessons` (`{ "text": "...", "sourceTafsirs": "..." }`).
 3. Register the new path in both `assets/seed/index.json` and `pubspec.yaml` (`flutter.assets`).
