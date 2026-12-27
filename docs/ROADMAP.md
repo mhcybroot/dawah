@@ -34,7 +34,7 @@ Allah or any prophet, no business details.
 - [x] Revelation timeline and map, surah introductions
 - [x] New Muslim starter guide, shahada, prayer, mosque etiquette
 - [x] Translations structure, Bangla, Urdu, Hindi, Spanish picker, content research pending
-- [ ] Widget, notifications, offline packs, PWA, deep links
+- [x] Widget, notifications, offline packs, PWA, deep links structure, native widget and push pending
 - [ ] Courses, live classes, certificates, teacher dashboard
 - [ ] Street dawah kit, pamphlets, QR campaigns
 - [ ] Social calendar, reel scripts, podcast, newsletter

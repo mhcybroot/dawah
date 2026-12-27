@@ -1,13 +1,20 @@
 {
   "name": "Why Are We Here?",
-  "short_name": "WhyHere",
-  "start_url": ".",
+  "short_name": "Why Are We Here?",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#08111E",
   "theme_color": "#08111E",
   "description": "Discover Islam, one question at a time. For curious minds. No pressure.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
+  "lang": "en",
+  "categories": [
+    "education",
+    "books"
+  ],
   "icons": [
     {
       "src": "icons/Icon-192.png",
@@ -30,6 +37,41 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today's ayat",
+      "short_name": "Today",
+      "url": "/",
+      "icons": [
+        {
+          "src": "icons/Icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Explore questions",
+      "short_name": "Explore",
+      "url": "/explore",
+      "icons": [
+        {
+          "src": "icons/Icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Ayat archive",
+      "short_name": "Archive",
+      "url": "/archive",
+      "icons": [
+        {
+          "src": "icons/Icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

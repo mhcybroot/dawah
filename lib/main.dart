@@ -25,8 +25,10 @@ class WhyAreWeHereApp extends StatelessWidget {
     String? initialSlug;
     bool showAdmin = false;
 
-    if (segments.isEmpty) {
+    if (segments.isEmpty || segments.first == 'home') {
       initialTab = AppTab.home;
+    } else if (segments.first == 'explore') {
+      initialTab = AppTab.explore;
     } else if (segments.first == 'archive') {
       initialTab = AppTab.archive;
     } else if (segments.first == 'about') {
@@ -34,7 +36,7 @@ class WhyAreWeHereApp extends StatelessWidget {
     } else if (segments.first == 'admin') {
       showAdmin = true;
     } else if (segments.first == 'ayat' && segments.length >= 2) {
-      initialSlug = segments[1];
+      initialSlug = Uri.decodeComponent(segments[1]);
     }
 
     return MaterialPageRoute<void>(
@@ -59,7 +61,8 @@ class WhyAreWeHereApp extends StatelessWidget {
           theme: buildAppTheme(),
           darkTheme: buildAppDarkTheme(),
           themeMode: controller.isDarkMode ? ThemeMode.dark : ThemeMode.light,
-          initialRoute: '/',
+          // No fixed initialRoute, so web deep links like /ayat/51-56,
+          // /explore and /archive open where the link points.
           onGenerateRoute: _onGenerateRoute,
           builder: (context, child) {
             final mq = MediaQuery.of(context);
