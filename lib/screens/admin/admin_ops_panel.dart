@@ -117,7 +117,7 @@ class AdminOpsPanel extends StatelessWidget {
                 _CheckRow(
                   ok: target.lessons.length >= 3 && target.lessons.length <= 5,
                   label:
-                      'Lessons from this Ayat: ${target.lessons.length} bullets (target 3–5)',
+                      'Lessons from this Ayat: ${target.lessons.length} bullets (target 3-5)',
                 ),
                 _CheckRow(
                   ok: target.step4Tafsirs.every(
