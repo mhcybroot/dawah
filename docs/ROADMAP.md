@@ -78,3 +78,9 @@ are thought of, added here, and built the same way.
 - [x] Keyboard focus ring is clear on every button, light and dark,
       covered by a test
 - [ ] Keyboard focus checked by hand on live web after Dokploy redeploy
+- [x] Plain punctuation and plainer words, no em dash in app or seed text,
+      hard words changed to words a class 5 reader knows
+- [x] Every form asks for the right keyboard, email and password autofill
+      where it helps, done and next keys in the right places
+- [ ] Admin editor at biggest text size, test added 27 Dec 2026 night,
+      confirm Check code green then tick this
