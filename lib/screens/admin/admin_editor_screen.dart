@@ -440,7 +440,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Manage Daily Ayat Entries',
+                          'Add or edit one ayat',
                           style: AppTextStyles.display(30, color: Colors.white),
                         ),
                       ],
@@ -451,7 +451,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                     style: TextButton.styleFrom(
                       foregroundColor: AppColors.onNavySoft,
                     ),
-                    child: const Text('Sign out'),
+                    child: const Text('Sign out of admin'),
                   ),
                   const SizedBox(width: 8),
                   OutlinedButton(
@@ -460,7 +460,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                       foregroundColor: AppColors.gold300,
                       side: const BorderSide(color: Color(0x66F2D599)),
                     ),
-                    child: const Text('Reader view'),
+                    child: const Text('See reader page'),
                   ),
                 ],
               ),
@@ -479,23 +479,23 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                     runSpacing: 12,
                     children: [
                       _AdminStatChip(
-                        label: 'Total entries',
+                        label: 'Ayat entries saved',
                         value: '${widget.controller.seededOrLiveCount} / 6,236',
                       ),
                       _AdminStatChip(
-                        label: 'Published',
+                        label: 'Published ayat',
                         value: '${widget.controller.publishedCount}',
                       ),
                       _AdminStatChip(
-                        label: 'Approved drafts',
+                        label: 'Approved, not posted yet',
                         value: '${widget.controller.approvedDraftCount}',
                       ),
                       _AdminStatChip(
-                        label: 'Drafts',
+                        label: 'Drafts, not ready',
                         value: '${widget.controller.draftCount}',
                       ),
                       _AdminStatChip(
-                        label: 'Tafsirs verified',
+                        label: 'Tafsirs checked',
                         value:
                             '${widget.controller.totalVerifiedTafsirs} (${widget.controller.totalPendingTafsirs} pending)',
                       ),
@@ -509,7 +509,8 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                           controller: _adminSearch,
                           onChanged: (_) => setState(() {}),
                           decoration: const InputDecoration(
-                            labelText: 'Search entries by surah, ayat, or topic',
+                            labelText: 'Find an ayat',
+                            hintText: 'Type a surah name, number like 52:35, or topic',
                             prefixIcon: Icon(Icons.search_rounded),
                           ),
                         ),
@@ -518,7 +519,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                       FilledButton.icon(
                         onPressed: _loadBlank,
                         icon: const Icon(Icons.add_rounded, size: 18),
-                        label: const Text('New ayat entry'),
+                        label: const Text('Start a new ayat'),
                       ),
                     ],
                   ),
@@ -548,7 +549,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         _EditorCard(
-                          title: 'Entry Metadata & Facebook Companion',
+                          title: 'Ayat details and Facebook link',
                           children: [
                             Wrap(
                               spacing: 12,
@@ -584,7 +585,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                   onChanged: (v) =>
                                       setState(() => _isThematicOpening = v ?? false),
                                 ),
-                                const Text('Thematic opening entry'),
+                                const Text('Opening question ayat (first 7 days)'),
                               ],
                             ),
                             const SizedBox(height: 10),
@@ -764,7 +765,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                               shape: const StadiumBorder(),
                             ),
                             icon: const Icon(Icons.save_outlined, size: 18),
-                            label: Text(_saving ? 'Saving...' : 'Save to Appwrite'),
+                            label: Text(_saving ? 'Saving, please wait...' : 'Save this ayat'),
                           ),
                         ),
                       ],
