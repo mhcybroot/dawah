@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../config/app_config.dart';
 import '../data/curated_guides.dart';
 import '../models/ayat_entry.dart';
+import '../models/reader_extras.dart';
 import '../services/link_helper.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
@@ -10,6 +11,7 @@ import '../widgets/common_widgets.dart';
 import '../widgets/report_error_dialog.dart';
 
 /// Explore screen for curious non-Muslims:
+/// - Feeling Finder (Anxious, Lonely, Grateful, Searching)
 /// - Beginner Path (7 thematic opening questions)
 /// - Guided Topic Journeys (Who is God, Jesus in Islam, Life After Death, Purpose of Life)
 /// - Simple-English Glossary
@@ -54,6 +56,78 @@ class _ExploreScreenState extends State<ExploreScreen> {
     });
   }
 
+  void _openFeelingDialog(FeelingGuide feeling) {
+    final entry = widget.controller.findBySlug(feeling.ayatSlug);
+    showDialog<void>(
+      context: context,
+      builder: (dialogCtx) => AlertDialog(
+        title: Text(feeling.label),
+        content: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 460),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                feeling.reflection,
+                style: AppTextStyles.body(15, color: AppColors.inkSoft),
+              ),
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: AppColors.navy900,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      feeling.ayatRef,
+                      style: AppTextStyles.body(
+                        12.5,
+                        color: AppColors.gold300,
+                        weight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      '“${feeling.ayatQuote}”',
+                      style: AppTextStyles.display(
+                        20,
+                        color: Colors.white,
+                        style: FontStyle.italic,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogCtx).pop(),
+            child: const Text('Close'),
+          ),
+          if (entry != null)
+            FilledButton.icon(
+              onPressed: () {
+                Navigator.of(dialogCtx).pop();
+                widget.onOpenAyat(entry);
+              },
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.navy900,
+                foregroundColor: AppColors.onNavy,
+              ),
+              icon: const Icon(Icons.auto_stories_outlined, size: 17),
+              label: const Text('Read all 7 steps'),
+            ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -90,6 +164,91 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   Text(
                     'Beginner path, guided topic journeys, plain-English glossary, common questions, and a direct place to ask anything.',
                     style: AppTextStyles.body(15, color: AppColors.onNavySoft),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          // 0. Feeling Finder — Anxious, Lonely, Grateful, Searching
+          Container(
+            color: AppColors.paperWarm,
+            padding: const EdgeInsets.symmetric(vertical: 34),
+            child: ContentContainer(
+              maxWidth: 960,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('FEELING FINDER', style: AppTextStyles.eyebrow()),
+                  const SizedBox(height: 6),
+                  Text(
+                    'How are you feeling right now?',
+                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                  ),
+                  const SizedBox(height: 16),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final cols = constraints.maxWidth >= 680 ? 4 : 2;
+                      const spacing = 12.0;
+                      final w = (constraints.maxWidth - spacing * (cols - 1)) / cols;
+                      IconData iconFor(String id) => switch (id) {
+                            'anxious' => Icons.air_rounded,
+                            'lonely' => Icons.nights_stay_outlined,
+                            'grateful' => Icons.wb_sunny_outlined,
+                            _ => Icons.explore_outlined,
+                          };
+                      return Wrap(
+                        spacing: spacing,
+                        runSpacing: spacing,
+                        children: CuratedGuides.feelings
+                            .map(
+                              (f) => SizedBox(
+                                width: w,
+                                child: Material(
+                                  color: AppColors.surface,
+                                  borderRadius: BorderRadius.circular(14),
+                                  child: InkWell(
+                                    onTap: () => _openFeelingDialog(f),
+                                    borderRadius: BorderRadius.circular(14),
+                                    child: Container(
+                                      padding: const EdgeInsets.all(18),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(14),
+                                        border: Border.all(color: AppColors.border),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Icon(
+                                            iconFor(f.id),
+                                            size: 24,
+                                            color: AppColors.gold600,
+                                          ),
+                                          const SizedBox(height: 10),
+                                          Text(
+                                            f.label,
+                                            style: AppTextStyles.display(
+                                              24,
+                                              color: AppColors.navy900,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            f.subtitle,
+                                            style: AppTextStyles.body(
+                                              13,
+                                              color: AppColors.inkMuted,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            )
+                            .toList(),
+                      );
+                    },
                   ),
                 ],
               ),

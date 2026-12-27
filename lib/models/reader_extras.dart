@@ -1,3 +1,23 @@
+class FeelingGuide {
+  const FeelingGuide({
+    required this.id,
+    required this.label,
+    required this.subtitle,
+    required this.reflection,
+    required this.ayatSlug,
+    required this.ayatRef,
+    required this.ayatQuote,
+  });
+
+  final String id;
+  final String label;
+  final String subtitle;
+  final String reflection;
+  final String ayatSlug;
+  final String ayatRef;
+  final String ayatQuote;
+}
+
 class RelatedHadith {
   const RelatedHadith({
     required this.text,

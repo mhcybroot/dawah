@@ -3,6 +3,51 @@ import '../models/reader_extras.dart';
 /// Curated, non-sectarian, simple-English reference material for curious
 /// non-Muslims. Contains no invented hadith or tafsir claims.
 abstract final class CuratedGuides {
+  static const List<FeelingGuide> feelings = [
+    FeelingGuide(
+      id: 'anxious',
+      label: 'Anxious',
+      subtitle: 'Too much on your mind?',
+      reflection:
+          'When life feels heavy and your thoughts will not slow down, it helps to remember you do not have to carry the whole universe by yourself. In Quran 51:56, God reminds us that He created us—not because He needs anything from us, but so we can stay anchored to Him.',
+      ayatSlug: '51-56',
+      ayatRef: 'Quran 51:56 (Adh-Dhariyat)',
+      ayatQuote: 'I created jinn and mankind only to worship Me.',
+    ),
+    FeelingGuide(
+      id: 'lonely',
+      label: 'Lonely',
+      subtitle: 'Feeling unseen or far away?',
+      reflection:
+          'Even when nobody around you understands what you are carrying, you were not made by accident or left here by mistake. Quran 52:35 gently asks where we came from—pointing to a Creator who intentionally brought you into existence.',
+      ayatSlug: '52-35',
+      ayatRef: 'Quran 52:35 (At-Tur)',
+      ayatQuote:
+          'Or were they created by nothing, or were they the creators of themselves?',
+    ),
+    FeelingGuide(
+      id: 'grateful',
+      label: 'Grateful',
+      subtitle: 'Thankful for today?',
+      reflection:
+          'Gratitude naturally makes us ask: who do we thank for the breath, people, and quiet moments we did not invent? Quran 51:56 connects gratitude to purpose—knowing and appreciating the One who made us.',
+      ayatSlug: '51-56',
+      ayatRef: 'Quran 51:56 (Adh-Dhariyat)',
+      ayatQuote: 'I created jinn and mankind only to worship Me.',
+    ),
+    FeelingGuide(
+      id: 'searching',
+      label: 'Searching',
+      subtitle: 'Looking for honest answers?',
+      reflection:
+          'Curiosity is a good place to start. Quran 52:35 does not force you—it simply puts one clear question on the table so you can think honestly about why anything exists at all.',
+      ayatSlug: '52-35',
+      ayatRef: 'Quran 52:35 (At-Tur)',
+      ayatQuote:
+          'Or were they created by nothing, or were they the creators of themselves?',
+    ),
+  ];
+
   static const List<({int number, String question, String? slug, String status})>
       beginnerPath = [
     (

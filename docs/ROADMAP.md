@@ -25,7 +25,7 @@ Allah or any prophet, no business details.
 - [ ] Dokploy live on dawah.mhr.bd
 - [ ] Appwrite database, collections, bucket, admin user, seed sync
 - [ ] Deep UI audit, every screen, class 5 clarity
-- [ ] Feeling finder, anxious, lonely, grateful, searching
+- [x] Feeling finder, anxious, lonely, grateful, searching
 - [ ] Galaxy progress, 6,236 stars lighting up
 - [ ] Misconceptions library with citations
 - [ ] Names of Allah journey, dua collection, hadith of the day
