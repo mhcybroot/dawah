@@ -283,8 +283,10 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Settings').first);
     await settle(tester);
-    await tester.scrollUntilVisible(find.text('Language'), 300);
-    await settle(tester);
+    for (var i = 0; i < 6 && find.text('Language').evaluate().isEmpty; i++) {
+      await tester.drag(find.byType(ListView).last, const Offset(0, -400));
+      await settle(tester);
+    }
     expect(find.text('Language'), findsOneWidget);
     expect(find.text('English'), findsWidgets);
   });
