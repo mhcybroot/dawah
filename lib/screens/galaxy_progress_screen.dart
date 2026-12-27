@@ -42,25 +42,25 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
   @override
   Widget build(BuildContext context) {
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
-    final publishedCount = widget.controller.seededOrLiveCount;
+    final publishedCount = widget.controller.publishedCount;
     final readCount = widget.controller.readCount;
     final remainingCount =
         (AppConfig.totalQuranAyat - publishedCount).clamp(0, AppConfig.totalQuranAyat);
 
     final legendInfo = switch (_selectedLegendKey) {
       'read' =>
-        'Bright gold stars are ayat you have already read ($readCount so far). Every day you read lights up one more star.',
+        'Bright stars are ayat you have read. You have read $readCount so far.',
       'published' =>
-        'Warm amber stars are ayat published and ready to read right now ($publishedCount of 6,236).',
+        'Gold stars are ayat ready to read now. $publishedCount of 6,236 ayat are ready.',
       'dim' =>
-        'Dim stars are the remaining $remainingCount ayat waiting for their day in the 17-year journey.',
+        'Small dim stars are ayat coming later. $remainingCount ayat are still to come, one each day.',
       _ =>
-        'Tap any legend item below to see what each star means in simple words.',
+        'Tap a button below. It will tell you what the stars mean.',
     };
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('6,236-Star Galaxy'),
+        title: const Text('All 6,236 ayat'),
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -75,17 +75,17 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'JOURNEY GALAXY',
+                      'OUR LONG JOURNEY',
                       style: AppTextStyles.eyebrow(color: AppColors.gold300),
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '6,236 ayat as stars in the night sky',
+                      'Every ayat is one star',
                       style: AppTextStyles.display(32, color: Colors.white),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'One star for every ayat in the Quran. As each day\'s entry is published and read, the sky slowly lights up.',
+                      'The Quran has 6,236 ayat. One new ayat comes each day. When it is ready, its star lights up.',
                       style: AppTextStyles.body(14.5, color: AppColors.onNavySoft),
                     ),
                     const SizedBox(height: 20),
@@ -98,7 +98,11 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                           border: Border.all(color: AppColors.onNavyBorder),
                           borderRadius: BorderRadius.circular(18),
                         ),
-                        child: AnimatedBuilder(
+                        child: Semantics(
+                          label:
+                              'Star picture. $publishedCount ayat are ready to read. '
+                              'You have read $readCount. $remainingCount ayat are coming later.',
+                          child: AnimatedBuilder(
                           animation: _pulseCtrl,
                           builder: (context, _) {
                             return CustomPaint(
@@ -111,6 +115,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                               size: Size.infinite,
                             );
                           },
+                          ),
                         ),
                       ),
                     ),
@@ -122,7 +127,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                       children: [
                         _LegendChip(
                           color: AppColors.gold300,
-                          label: 'Read ($readCount)',
+                          label: 'You read ($readCount)',
                           selected: _selectedLegendKey == 'read',
                           onTap: () => setState(() {
                             _selectedLegendKey =
@@ -131,7 +136,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                         ),
                         _LegendChip(
                           color: AppColors.gold500,
-                          label: 'Published ($publishedCount)',
+                          label: 'Ready to read ($publishedCount)',
                           selected: _selectedLegendKey == 'published',
                           onTap: () => setState(() {
                             _selectedLegendKey =
@@ -142,7 +147,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                         ),
                         _LegendChip(
                           color: Colors.white.withValues(alpha: 0.28),
-                          label: 'Upcoming ($remainingCount)',
+                          label: 'Coming later ($remainingCount)',
                           selected: _selectedLegendKey == 'dim',
                           onTap: () => setState(() {
                             _selectedLegendKey =
