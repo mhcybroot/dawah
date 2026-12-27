@@ -283,11 +283,16 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Settings').first);
     await settle(tester);
-    for (var i = 0; i < 6 && find.text('Language').evaluate().isEmpty; i++) {
-      await tester.drag(find.byType(ListView).last, const Offset(0, -400));
-      await settle(tester);
-    }
+    // Language is first in the sheet, visible without any scrolling.
     expect(find.text('Language'), findsOneWidget);
     expect(find.text('English'), findsWidgets);
+    expect(find.textContaining('Bangla'), findsWidgets);
+    expect(find.textContaining('Urdu'), findsWidgets);
+    expect(find.textContaining('Hindi'), findsWidgets);
+    expect(find.textContaining('Spanish'), findsWidgets);
+    expect(
+      find.textContaining('research pending'),
+      findsWidgets,
+    );
   });
 }

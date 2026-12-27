@@ -336,8 +336,12 @@ class _AppShellState extends State<AppShell> {
           animation: widget.controller,
           builder: (ctx, _) {
             final c = widget.controller;
-            return SingleChildScrollView(
-              child: Padding(
+            return FractionallySizedBox(
+              heightFactor: 0.92,
+              child: Scrollbar(
+                thumbVisibility: true,
+                child: SingleChildScrollView(
+                  child: Padding(
               padding: const EdgeInsets.fromLTRB(22, 8, 22, 28),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -357,6 +361,54 @@ class _AppShellState extends State<AppShell> {
                     style: AppTextStyles.body(13, color: AppColors.inkMuted),
                   ),
                   const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      const Icon(Icons.language_rounded, size: 20),
+                      const SizedBox(width: 8),
+                      Text(
+                        AppStrings.t('settings_language'),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    AppStrings.t('settings_language_note'),
+                    style: AppTextStyles.body(12.5, color: AppColors.inkMuted),
+                  ),
+                  const SizedBox(height: 8),
+                  for (final language in AppStrings.supportedLanguages)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      minTileHeight: 52,
+                      leading: Icon(
+                        c.languageCode == language.code
+                            ? Icons.check_circle_rounded
+                            : Icons.radio_button_unchecked_rounded,
+                        color: c.languageCode == language.code
+                            ? AppColors.gold600
+                            : AppColors.inkMuted,
+                      ),
+                      title: Text(
+                        language.code == 'en'
+                            ? 'English'
+                            : '${language.nativeName} (${language.englishName})',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      subtitle: Text(
+                        language.isReady
+                            ? 'Ready'
+                            : 'Translation research pending, English for now',
+                      ),
+                      onTap: () => c.setLanguage(language.code),
+                    ),
+                  const Divider(height: 20),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.dark_mode_rounded),
@@ -408,51 +460,6 @@ class _AppShellState extends State<AppShell> {
                       ),
                     ],
                   ),
-                  const Divider(height: 20),
-                  Row(
-                    children: [
-                      const Icon(Icons.language_rounded, size: 20),
-                      const SizedBox(width: 8),
-                      Text(
-                        AppStrings.t('settings_language'),
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    AppStrings.t('settings_language_note'),
-                    style: AppTextStyles.body(12.5, color: AppColors.inkMuted),
-                  ),
-                  const SizedBox(height: 8),
-                  for (final language in AppStrings.supportedLanguages)
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      minTileHeight: 56,
-                      leading: Icon(
-                        c.languageCode == language.code
-                            ? Icons.check_circle_rounded
-                            : Icons.radio_button_unchecked_rounded,
-                        color: c.languageCode == language.code
-                            ? AppColors.gold600
-                            : AppColors.inkMuted,
-                      ),
-                      title: Text(
-                        language.nativeName,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      subtitle: Text(
-                        '${language.englishName} · ${language.statusLabel}'
-                        '${language.isReady ? '' : ', English for now'}',
-                      ),
-                      onTap: () => c.setLanguage(language.code),
-                    ),
                   const Divider(height: 20),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
@@ -604,6 +611,8 @@ class _AppShellState extends State<AppShell> {
                   ),
                 ],
               ),
+                  ),
+                ),
               ),
             );
           },
