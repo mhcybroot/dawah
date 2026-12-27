@@ -135,7 +135,9 @@ void main() {
     // No overflow error, and the first clear action is still there.
     final homeError = tester.takeException();
     if (homeError is FlutterError) {
-      debugPrint(homeError.toStringDeep());
+      for (final node in homeError.diagnostics) {
+        debugPrint(node.toStringDeep());
+      }
     }
     expect(homeError, isNull);
     expect(find.text('Start reading'), findsOneWidget);
