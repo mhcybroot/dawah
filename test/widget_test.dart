@@ -84,7 +84,9 @@ void main() {
     expect(find.text('Showing 1 of 2 entries'), findsOneWidget);
 
     // Open 52:35 detail page and verify 7 steps + Lessons + Research pending.
-    await tester.tap(find.text('7 steps').first);
+    await tester.ensureVisible(find.text('Read in 7 easy steps').first);
+    await settle(tester);
+    await tester.tap(find.text('Read in 7 easy steps').first);
     await settle(tester);
     expect(find.text('The Question'), findsOneWidget);
     expect(find.text('The Ayat'), findsOneWidget);
@@ -97,7 +99,7 @@ void main() {
     expect(find.text('Research pending'), findsWidgets);
 
     // Toggle bookmark & mark read.
-    await tester.tap(find.byTooltip('Save bookmark'));
+    await tester.tap(find.text('Save').first);
     await settle(tester);
     expect(controller.bookmarkedSlugs.contains('52-35'), isTrue);
 
@@ -131,7 +133,11 @@ void main() {
     }
 
     // No overflow error, and the first clear action is still there.
-    expect(tester.takeException(), isNull);
+    final homeError = tester.takeException();
+    if (homeError is FlutterError) {
+      debugPrint(homeError.toStringDeep());
+    }
+    expect(homeError, isNull);
     expect(find.text('Start reading'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Start reading'));
