@@ -35,7 +35,7 @@ Allah or any prophet, no business details.
 - [x] New Muslim starter guide, shahada, prayer, mosque etiquette
 - [x] Translations structure, Bangla, Urdu, Hindi, Spanish picker, content research pending
 - [x] Widget, notifications, offline packs, PWA, deep links structure, native widget and push pending
-- [ ] Courses, live classes, certificates, teacher dashboard
+- [x] Courses, live classes, certificates, teacher dashboard structure, content research pending
 - [ ] Street dawah kit, pamphlets, QR campaigns
 - [ ] Social calendar, reel scripts, podcast, newsletter
 - [ ] Accessibility, sign language, braille, audio navigation
