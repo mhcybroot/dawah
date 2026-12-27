@@ -45,7 +45,7 @@ String generateFacebookCaption(AyatEntry entry) {
   return '$boldTitle\n\n'
       '${entry.step2Ayat.arabic}\n'
       '$italicTrans\n'
-      '— ${entry.reference}\n\n'
+      '${entry.reference}\n\n'
       '${entry.step1Question.hook}\n\n'
       'Read all 7 steps & 5 researched tafsirs (no pressure):\n'
       '$url\n\n'
@@ -77,8 +77,13 @@ class AdminOpsPanel extends StatelessWidget {
       children: [
         // 1. Scheduling Queue & Draft Review
         _OpsCard(
-          title: 'Scheduling Queue & Draft Review',
-          child: Column(
+          title: 'Ayat list and dates',
+          child: controller.entries.isEmpty
+              ? Text(
+                  'No ayat entries yet. Add the first entry in the editor above.',
+                  style: AppTextStyles.body(13.5, color: AppColors.inkMuted),
+                )
+              : Column(
             children: controller.entries
                 .map(
                   (e) => ListTile(
@@ -100,7 +105,7 @@ class AdminOpsPanel extends StatelessWidget {
         // 2. Research Checklist & Broken Citation Link Check
         if (target != null)
           _OpsCard(
-            title: 'Research Checklist & Citation Link Check (${target.shortRef})',
+            title: 'Check research and sources (${target.shortRef})',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -141,7 +146,7 @@ class AdminOpsPanel extends StatelessWidget {
         // 3. Facebook Caption Generator (Unicode bold/italic + ayat link)
         if (target != null)
           _OpsCard(
-            title: 'Facebook Caption Generator (${target.shortRef})',
+            title: 'Facebook post text (${target.shortRef})',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -166,13 +171,13 @@ class AdminOpsPanel extends StatelessWidget {
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                            content: Text('Unicode-formatted Facebook caption copied.'),
+                            content: Text('Facebook post text copied. You can paste it now.'),
                           ),
                         );
                       }
                     },
                     icon: const Icon(Icons.copy_rounded, size: 16),
-                    label: const Text('Copy Facebook caption'),
+                    label: const Text('Copy post text'),
                   ),
                 ),
               ],
@@ -181,14 +186,14 @@ class AdminOpsPanel extends StatelessWidget {
         // 4. Questions Inbox & Error Reports
         _OpsCard(
           title:
-              'Questions Inbox (${controller.questionsInbox.length}) & Error Reports (${controller.errorReports.length})',
+              'Reader questions (${controller.questionsInbox.length}) and mistake reports (${controller.errorReports.length})',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (controller.questionsInbox.isEmpty &&
                   controller.errorReports.isEmpty)
                 Text(
-                  'No reader questions or error reports submitted yet.',
+                  'Nothing here yet. New questions and mistake reports will show here.',
                   style: AppTextStyles.body(13.5, color: AppColors.inkMuted),
                 )
               else ...[
@@ -245,24 +250,24 @@ class AdminOpsPanel extends StatelessWidget {
         ),
         // 6. Analytics, simple counts from loaded data, no tracking
         _OpsCard(
-          title: 'Analytics',
+          title: 'Counts',
           child: Wrap(
             spacing: 10,
             runSpacing: 10,
             children: [
-              _StatChip(label: 'Published', value: controller.publishedCount),
-              _StatChip(label: 'Approved drafts', value: controller.approvedDraftCount),
-              _StatChip(label: 'Drafts', value: controller.draftCount),
+              _StatChip(label: 'Ready to read', value: controller.publishedCount),
+              _StatChip(label: 'Ready, coming soon', value: controller.approvedDraftCount),
+              _StatChip(label: 'Not ready yet', value: controller.draftCount),
               _StatChip(label: 'Verified tafsirs', value: controller.totalVerifiedTafsirs),
               _StatChip(label: 'Pending tafsirs', value: controller.totalPendingTafsirs),
               _StatChip(label: 'Questions', value: controller.questionsInbox.length),
-              _StatChip(label: 'Error reports', value: controller.errorReports.length),
+              _StatChip(label: 'Mistake reports', value: controller.errorReports.length),
             ],
           ),
         ),
         // 7. Backup / Export & Audit Log
         _OpsCard(
-          title: 'Backup / Export & Audit Log (${controller.auditLogs.length})',
+          title: 'Save a copy and recent changes (${controller.auditLogs.length})',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -273,14 +278,21 @@ class AdminOpsPanel extends StatelessWidget {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Full JSON backup copied to clipboard.'),
+                        content: Text('Copy saved. Paste it in a safe file.'),
                       ),
                     );
                   }
                 },
                 icon: const Icon(Icons.download_rounded, size: 17),
-                label: const Text('Copy full JSON backup'),
+                label: const Text('Copy all entries'),
               ),
+              if (controller.auditLogs.isEmpty) ...[
+                const SizedBox(height: 10),
+                Text(
+                  'No changes recorded yet.',
+                  style: AppTextStyles.body(13.5, color: AppColors.inkMuted),
+                ),
+              ],
               if (controller.auditLogs.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 ...controller.auditLogs.take(8).map(
