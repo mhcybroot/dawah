@@ -1,0 +1,88 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:why_are_we_here/main.dart';
+import 'package:why_are_we_here/repositories/ayat_repository.dart';
+import 'package:why_are_we_here/state/app_controller.dart';
+
+void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({'dawah_onboarding_seen_v1': true});
+  });
+
+  test('Seed repository loads exactly 51:56 and 52:35 with honest tafsir status and lessons', () async {
+    final repo = SeedAyatRepository();
+    final entries = await repo.fetchEntries();
+
+    expect(entries.length, 2);
+    expect(entries[0].slug, '51-56');
+    expect(entries[1].slug, '52-35');
+
+    // Both entries must carry 5 tafsirs and 3-5 grounded lessons.
+    for (final entry in entries) {
+      expect(entry.step4Tafsirs.length, 5);
+      expect(entry.lessons.length, inInclusiveRange(3, 5));
+      expect(entry.revelationOrder, isNull); // Thematic opening posts
+    }
+
+    // 52:35 Maariful Quran must remain honestly pending unless verified.
+    final maariful5235 = entries[1]
+        .step4Tafsirs
+        .firstWhere((t) => t.name == 'Maariful Quran');
+    expect(maariful5235.isPending, isTrue);
+    expect(maariful5235.summary.toLowerCase(), contains('research pending'));
+  });
+
+  testWidgets('Home, Explore, Archive, Ayat 7-step detail, and About render cleanly', (tester) async {
+    final controller = AppController();
+    await controller.initialize();
+
+    await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
+    await tester.pumpAndSettle();
+
+    // Home shows identity and honest 2 of 6,236 count.
+    expect(find.text('Why Are We Here?'), findsWidgets);
+    expect(find.textContaining('2 '), findsWidgets);
+    expect(find.textContaining('of 6,236'), findsOneWidget);
+    expect(find.textContaining('dawah@mhr.bd'), findsOneWidget);
+
+    // Navigate to Explore (Beginner Path, Guided Journeys, Glossary, Q&A).
+    await tester.tap(find.text('Explore').first);
+    await tester.pumpAndSettle();
+    expect(find.text('The 7 opening questions before Al-Alaq 96:1'), findsOneWidget);
+
+    // Navigate to Archive via bottom/top nav.
+    await tester.tap(find.text('Archive').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Showing 2 of 2 entries'), findsOneWidget);
+
+    // Search filters to 52:35.
+    await tester.enterText(find.byType(TextField), 'At-Tur');
+    await tester.pumpAndSettle();
+    expect(find.text('Showing 1 of 2 entries'), findsOneWidget);
+
+    // Open 52:35 detail page and verify 7 steps + Lessons + Research pending.
+    await tester.tap(find.text('7 steps').first);
+    await tester.pumpAndSettle();
+    expect(find.text('The Question'), findsOneWidget);
+    expect(find.text('The Ayat'), findsOneWidget);
+    expect(find.text('The Context'), findsOneWidget);
+    expect(find.text('Five Tafsirs'), findsOneWidget);
+    expect(find.text('Where They Agree and Differ'), findsOneWidget);
+    expect(find.text('What This Means For You'), findsOneWidget);
+    expect(find.text('Lessons from this Ayat'), findsOneWidget);
+    expect(find.text('Think About It'), findsOneWidget);
+    expect(find.text('Research pending'), findsWidgets);
+
+    // Toggle bookmark & mark read.
+    await tester.tap(find.byTooltip('Save bookmark'));
+    await tester.pumpAndSettle();
+    expect(controller.bookmarkedSlugs.contains('52-35'), isTrue);
+
+    // About screen renders 17-year journey.
+    await tester.tap(find.text('About').first);
+    await tester.pumpAndSettle();
+    expect(find.text('A 17-year journey, one ayat a day'), findsOneWidget);
+    expect(find.text('17 years'), findsOneWidget);
+  });
+}

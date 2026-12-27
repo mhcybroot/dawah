@@ -1,0 +1,965 @@
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
+
+import '../../config/app_config.dart';
+import '../../models/ayat_entry.dart';
+import '../../state/app_controller.dart';
+import '../../theme/app_theme.dart';
+import '../../widgets/common_widgets.dart';
+import 'admin_ops_panel.dart';
+
+/// Web-only CRUD editor for daily ayat entries (all 7 steps, 5 tafsir citations,
+/// 3-5 lessons, topic tags, Appwrite Storage photo upload, and Facebook post URL).
+class AdminEditorScreen extends StatefulWidget {
+  const AdminEditorScreen({
+    super.key,
+    required this.controller,
+    required this.onExitAdmin,
+  });
+
+  final AppController controller;
+  final VoidCallback onExitAdmin;
+
+  @override
+  State<AdminEditorScreen> createState() => _AdminEditorScreenState();
+}
+
+class _AdminEditorScreenState extends State<AdminEditorScreen> {
+  final _formKey = GlobalKey<FormState>();
+
+  final _adminSearch = TextEditingController();
+  bool _saving = false;
+  bool _uploadingPhoto = false;
+  String? _selectedSlug;
+
+  // Core metadata
+  final _surahNum = TextEditingController();
+  final _surahName = TextEditingController();
+  final _surahArabic = TextEditingController();
+  final _ayahNum = TextEditingController();
+  final _topic = TextEditingController();
+  final _topicsCsv = TextEditingController();
+  final _keywordsCsv = TextEditingController();
+  final _statusLabel = TextEditingController();
+  final _publishedDate = TextEditingController();
+  final _pubOrder = TextEditingController();
+  final _revOrder = TextEditingController();
+  final _revOrderNote = TextEditingController();
+  final _metaDesc = TextEditingController();
+  final _fbPostUrl = TextEditingController();
+  final _photoUrl = TextEditingController();
+  final _photoAlt = TextEditingController();
+  String? _photoFileId;
+  String _status = 'draft';
+  bool _isThematicOpening = false;
+
+  // Steps 1-3, 5-7
+  final _qHeadline = TextEditingController();
+  final _qHook = TextEditingController();
+  final _arabic = TextEditingController();
+  final _translit = TextEditingController();
+  final _translation = TextEditingController();
+  final _translationSrc = TextEditingController();
+  final _readingNote = TextEditingController();
+  final _ctxPeriod = TextEditingController();
+  String _ctxPeriodCertainty = 'uncertain';
+  final _ctxSummary = TextEditingController();
+  final _ctxReason = TextEditingController();
+  String _ctxReasonCertainty = 'uncertain';
+  final _agreeLines = TextEditingController();
+  final _differLines = TextEditingController();
+  final _compareNote = TextEditingController();
+  final _reflectionLines = TextEditingController();
+  final _closingQ = TextEditingController();
+  final _closingInv = TextEditingController();
+
+  // Step 4: exactly 5 tafsir controllers
+  late final List<_TafsirFields> _tafsirs;
+  // Step 6: Lessons (up to 5, min 3 required)
+  late final List<_LessonFields> _lessons;
+
+  @override
+  void initState() {
+    super.initState();
+    _tafsirs = List.generate(
+      AppConfig.requiredTafsirs.length,
+      (i) => _TafsirFields(name: AppConfig.requiredTafsirs[i]),
+    );
+    _lessons = List.generate(5, (_) => _LessonFields());
+    _loadBlank();
+  }
+
+  @override
+  void dispose() {
+    _adminSearch.dispose();
+    for (final c in [
+      _surahNum,
+      _surahName,
+      _surahArabic,
+      _ayahNum,
+      _topic,
+      _topicsCsv,
+      _keywordsCsv,
+      _statusLabel,
+      _publishedDate,
+      _pubOrder,
+      _revOrder,
+      _revOrderNote,
+      _metaDesc,
+      _fbPostUrl,
+      _photoUrl,
+      _photoAlt,
+      _qHeadline,
+      _qHook,
+      _arabic,
+      _translit,
+      _translation,
+      _translationSrc,
+      _readingNote,
+      _ctxPeriod,
+      _ctxSummary,
+      _ctxReason,
+      _agreeLines,
+      _differLines,
+      _compareNote,
+      _reflectionLines,
+      _closingQ,
+      _closingInv,
+    ]) {
+      c.dispose();
+    }
+    for (final t in _tafsirs) {
+      t.dispose();
+    }
+    for (final l in _lessons) {
+      l.dispose();
+    }
+    super.dispose();
+  }
+
+  void _loadBlank() {
+    setState(() {
+      _selectedSlug = null;
+      _status = 'draft';
+      _isThematicOpening = false;
+      _photoFileId = null;
+      _surahNum.clear();
+      _surahName.clear();
+      _surahArabic.clear();
+      _ayahNum.clear();
+      _topic.clear();
+      _topicsCsv.clear();
+      _keywordsCsv.clear();
+      _statusLabel.text = 'Draft';
+      _publishedDate.text = DateTime.now().toIso8601String().substring(0, 10);
+      _pubOrder.text = '${widget.controller.entries.length + 1}';
+      _revOrder.clear();
+      _revOrderNote.clear();
+      _metaDesc.clear();
+      _fbPostUrl.clear();
+      _photoUrl.clear();
+      _photoAlt.clear();
+      _qHeadline.clear();
+      _qHook.clear();
+      _arabic.clear();
+      _translit.clear();
+      _translation.clear();
+      _translationSrc.clear();
+      _readingNote.clear();
+      _ctxPeriod.clear();
+      _ctxPeriodCertainty = 'uncertain';
+      _ctxSummary.clear();
+      _ctxReason.clear();
+      _ctxReasonCertainty = 'uncertain';
+      _agreeLines.clear();
+      _differLines.clear();
+      _compareNote.clear();
+      _reflectionLines.clear();
+      _closingQ.clear();
+      _closingInv.clear();
+      for (final t in _tafsirs) {
+        t.reset();
+      }
+      for (final l in _lessons) {
+        l.reset();
+      }
+    });
+  }
+
+  void _loadEntry(AyatEntry e) {
+    setState(() {
+      _selectedSlug = e.slug;
+      _status = e.status;
+      _isThematicOpening = e.isThematicOpening;
+      _photoFileId = e.photoFileId;
+      _surahNum.text = '${e.surahNumber}';
+      _surahName.text = e.surahName;
+      _surahArabic.text = e.surahArabicName;
+      _ayahNum.text = '${e.ayahNumber}';
+      _topic.text = e.topic;
+      _topicsCsv.text = e.topics.join(', ');
+      _keywordsCsv.text = e.keywords.join(', ');
+      _statusLabel.text = e.statusLabel;
+      _publishedDate.text = e.publishedDate;
+      _pubOrder.text = '${e.publicationOrder}';
+      _revOrder.text = e.revelationOrder?.toString() ?? '';
+      _revOrderNote.text = e.revelationOrderNote;
+      _metaDesc.text = e.metaDescription;
+      _fbPostUrl.text = e.facebook.postUrl ?? '';
+      _photoUrl.text = e.facebook.photo ?? '';
+      _photoAlt.text = e.facebook.photoAlt;
+      _qHeadline.text = e.step1Question.headline;
+      _qHook.text = e.step1Question.hook;
+      _arabic.text = e.step2Ayat.arabic;
+      _translit.text = e.step2Ayat.transliteration ?? '';
+      _translation.text = e.step2Ayat.translation;
+      _translationSrc.text = e.step2Ayat.translationSource;
+      _readingNote.text = e.step2Ayat.readingNote;
+      _ctxPeriod.text = e.step3Context.period;
+      _ctxPeriodCertainty = e.step3Context.periodCertainty;
+      _ctxSummary.text = e.step3Context.summary;
+      _ctxReason.text = e.step3Context.reasonForRevelation;
+      _ctxReasonCertainty = e.step3Context.reasonCertainty;
+      _agreeLines.text = e.step5Comparison.agree.join('\n');
+      _differLines.text = e.step5Comparison.differ.join('\n');
+      _compareNote.text = e.step5Comparison.note;
+      _reflectionLines.text = e.step6Reflection.paragraphs.join('\n\n');
+      _closingQ.text = e.step7ClosingQuestion.question;
+      _closingInv.text = e.step7ClosingQuestion.invitation;
+
+      for (final tf in _tafsirs) {
+        final match = e.step4Tafsirs
+            .where((t) => t.name == tf.name)
+            .firstOrNull;
+        if (match != null) {
+          tf.load(match);
+        } else {
+          tf.reset();
+        }
+      }
+      for (var i = 0; i < _lessons.length; i++) {
+        if (i < e.lessons.length) {
+          _lessons[i].text.text = e.lessons[i].text;
+          _lessons[i].sources.text = e.lessons[i].sourceTafsirs;
+        } else {
+          _lessons[i].reset();
+        }
+      }
+    });
+  }
+
+  Future<void> _pickAndUploadPhoto() async {
+    final service = widget.controller.appwriteService;
+    if (service == null) return;
+    setState(() => _uploadingPhoto = true);
+    try {
+      final picked = await FilePicker.pickFiles(
+        type: FileType.image,
+      );
+      if (picked.isEmpty) return;
+      final file = picked.first;
+      final bytes = await file.readAsBytes();
+      final res = await service.uploadPhoto(
+        fileName: file.name,
+        bytes: bytes,
+      );
+      setState(() {
+        _photoFileId = res.fileId;
+        _photoUrl.text = res.viewUrl;
+      });
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Photo uploaded to Appwrite Storage.')),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Photo upload failed: $e')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _uploadingPhoto = false);
+    }
+  }
+
+  Future<void> _save() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    final lessons = _lessons
+        .where((l) => l.text.text.trim().isNotEmpty)
+        .map(
+          (l) => LessonItem(
+            text: l.text.text.trim(),
+            sourceTafsirs: l.sources.text.trim(),
+          ),
+        )
+        .toList();
+
+    if (lessons.length < 3 || lessons.length > 5) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Include between 3 and 5 short Lessons from this Ayat drawn from researched tafsirs.',
+          ),
+        ),
+      );
+      return;
+    }
+
+    final surah = int.parse(_surahNum.text.trim());
+    final ayah = int.parse(_ayahNum.text.trim());
+    final slug = '$surah-$ayah';
+    final reference = 'Quran $surah:$ayah (Surah ${_surahName.text.trim()})';
+
+    final entry = AyatEntry(
+      slug: slug,
+      surahNumber: surah,
+      surahName: _surahName.text.trim(),
+      surahArabicName: _surahArabic.text.trim(),
+      ayahNumber: ayah,
+      reference: reference,
+      topic: _topic.text.trim(),
+      topics: _topicsCsv.text
+          .split(',')
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toList(),
+      keywords: _keywordsCsv.text
+          .split(',')
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toList(),
+      status: _status,
+      statusLabel: _statusLabel.text.trim(),
+      publishedDate: _publishedDate.text.trim(),
+      isThematicOpening: _isThematicOpening,
+      publicationOrder: int.tryParse(_pubOrder.text.trim()) ?? 1,
+      revelationOrder: int.tryParse(_revOrder.text.trim()),
+      revelationOrderNote: _revOrderNote.text.trim(),
+      facebook: FacebookInfo(
+        postUrl: _fbPostUrl.text.trim().isEmpty ? null : _fbPostUrl.text.trim(),
+        photo: _photoUrl.text.trim().isEmpty ? null : _photoUrl.text.trim(),
+        photoAlt: _photoAlt.text.trim(),
+      ),
+      metaDescription: _metaDesc.text.trim(),
+      step1Question: Step1Question(
+        headline: _qHeadline.text.trim(),
+        hook: _qHook.text.trim(),
+      ),
+      step2Ayat: Step2Ayat(
+        arabic: _arabic.text.trim(),
+        transliteration:
+            _translit.text.trim().isEmpty ? null : _translit.text.trim(),
+        translation: _translation.text.trim(),
+        translationSource: _translationSrc.text.trim(),
+        reference: reference,
+        readingNote: _readingNote.text.trim(),
+      ),
+      step3Context: Step3Context(
+        period: _ctxPeriod.text.trim(),
+        periodCertainty: _ctxPeriodCertainty,
+        summary: _ctxSummary.text.trim(),
+        reasonForRevelation: _ctxReason.text.trim(),
+        reasonCertainty: _ctxReasonCertainty,
+        sources: const [],
+      ),
+      step4Tafsirs: _tafsirs.map((t) => t.toCitation()).toList(),
+      step5Comparison: Step5Comparison(
+        agree: _splitLines(_agreeLines.text),
+        differ: _splitLines(_differLines.text),
+        note: _compareNote.text.trim(),
+      ),
+      step6Reflection: Step6Reflection(
+        paragraphs: _reflectionLines.text
+            .split(RegExp(r'\n\s*\n'))
+            .map((p) => p.trim())
+            .where((p) => p.isNotEmpty)
+            .toList(),
+      ),
+      lessons: lessons,
+      step7ClosingQuestion: Step7ClosingQuestion(
+        question: _closingQ.text.trim(),
+        invitation: _closingInv.text.trim(),
+      ),
+      photoFileId: _photoFileId,
+    );
+
+    setState(() => _saving = true);
+    try {
+      await widget.controller.saveEntry(entry);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Saved Quran $surah:$ayah to Appwrite.')),
+        );
+      }
+      _selectedSlug = slug;
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Save failed: $e')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  List<String> _splitLines(String raw) => raw
+      .split('\n')
+      .map((s) => s.trim())
+      .where((s) => s.isNotEmpty)
+      .toList();
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 28),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [AppColors.navy950, AppColors.navy900],
+              ),
+            ),
+            child: ContentContainer(
+              maxWidth: 1020,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'WEB ADMIN EDITOR',
+                          style: AppTextStyles.eyebrow(color: AppColors.gold300),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Manage Daily Ayat Entries',
+                          style: AppTextStyles.display(30, color: Colors.white),
+                        ),
+                      ],
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: widget.controller.signOutAdmin,
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.onNavySoft,
+                    ),
+                    child: const Text('Sign out'),
+                  ),
+                  const SizedBox(width: 8),
+                  OutlinedButton(
+                    onPressed: widget.onExitAdmin,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.gold300,
+                      side: const BorderSide(color: Color(0x66F2D599)),
+                    ),
+                    child: const Text('Reader view'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 30),
+            child: ContentContainer(
+              maxWidth: 1020,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Dashboard progress & counts
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      _AdminStatChip(
+                        label: 'Total entries',
+                        value: '${widget.controller.seededOrLiveCount} / 6,236',
+                      ),
+                      _AdminStatChip(
+                        label: 'Published',
+                        value: '${widget.controller.publishedCount}',
+                      ),
+                      _AdminStatChip(
+                        label: 'Approved drafts',
+                        value: '${widget.controller.approvedDraftCount}',
+                      ),
+                      _AdminStatChip(
+                        label: 'Drafts',
+                        value: '${widget.controller.draftCount}',
+                      ),
+                      _AdminStatChip(
+                        label: 'Tafsirs verified',
+                        value:
+                            '${widget.controller.totalVerifiedTafsirs} (${widget.controller.totalPendingTafsirs} pending)',
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: _adminSearch,
+                          onChanged: (_) => setState(() {}),
+                          decoration: const InputDecoration(
+                            labelText: 'Search entries by surah, ayat, or topic',
+                            prefixIcon: Icon(Icons.search_rounded),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      FilledButton.icon(
+                        onPressed: _loadBlank,
+                        icon: const Icon(Icons.add_rounded, size: 18),
+                        label: const Text('New ayat entry'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: widget.controller.entries
+                        .where((e) {
+                          final q = _adminSearch.text.trim().toLowerCase();
+                          return q.isEmpty || e.searchText.contains(q);
+                        })
+                        .map(
+                          (e) => ChoiceChip(
+                            label: Text('${e.shortRef} ${e.surahName} (${e.status})'),
+                            selected: _selectedSlug == e.slug,
+                            onSelected: (_) => _loadEntry(e),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                  const SizedBox(height: 22),
+                  Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _EditorCard(
+                          title: 'Entry Metadata & Facebook Companion',
+                          children: [
+                            Wrap(
+                              spacing: 12,
+                              runSpacing: 12,
+                              children: [
+                                _field(_surahNum, 'Surah #', required: true, width: 110),
+                                _field(_ayahNum, 'Ayah #', required: true, width: 110),
+                                _field(_surahName, 'Surah name', required: true, width: 220),
+                                _field(_surahArabic, 'Surah Arabic name', width: 200),
+                                _field(_topic, 'Primary topic', required: true, width: 220),
+                                _field(_topicsCsv, 'Topic tags (comma-separated)', required: true, width: 320),
+                                _field(_keywordsCsv, 'Keywords (comma-separated)', width: 320),
+                                _field(_publishedDate, 'Date (YYYY-MM-DD)', required: true, width: 180),
+                                _field(_pubOrder, 'Publication order #', width: 160),
+                                _field(_revOrder, 'Revelation rank (optional)', width: 190),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            Row(
+                              children: [
+                                DropdownButton<String>(
+                                  value: _status,
+                                  items: const [
+                                    DropdownMenuItem(value: 'draft', child: Text('Draft')),
+                                    DropdownMenuItem(value: 'approved-draft', child: Text('Approved Draft')),
+                                    DropdownMenuItem(value: 'published', child: Text('Published')),
+                                  ],
+                                  onChanged: (v) => setState(() => _status = v ?? 'draft'),
+                                ),
+                                const SizedBox(width: 18),
+                                Checkbox(
+                                  value: _isThematicOpening,
+                                  onChanged: (v) =>
+                                      setState(() => _isThematicOpening = v ?? false),
+                                ),
+                                const Text('Thematic opening entry'),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            _field(_statusLabel, 'Status label', required: true),
+                            const SizedBox(height: 10),
+                            _field(_metaDesc, 'SEO / Open Graph summary'),
+                            const SizedBox(height: 10),
+                            _field(_fbPostUrl, 'Facebook post URL'),
+                            const SizedBox(height: 12),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: _field(_photoUrl, 'Companion photo URL (Appwrite Storage)'),
+                                ),
+                                const SizedBox(width: 12),
+                                OutlinedButton.icon(
+                                  onPressed: _uploadingPhoto ? null : _pickAndUploadPhoto,
+                                  icon: const Icon(Icons.upload_rounded, size: 17),
+                                  label: Text(
+                                    _uploadingPhoto ? 'Uploading...' : 'Upload photo',
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            _field(_photoAlt, 'Photo alt text'),
+                          ],
+                        ),
+                        _EditorCard(
+                          title: 'Step 1 — The Question',
+                          children: [
+                            _field(_qHeadline, 'Headline question', required: true),
+                            const SizedBox(height: 10),
+                            _field(_qHook, 'Gentle opening hook', maxLines: 3, required: true),
+                          ],
+                        ),
+                        _EditorCard(
+                          title: 'Step 2 — The Ayat',
+                          children: [
+                            _field(_arabic, 'Arabic text (RTL)', maxLines: 2, required: true, rtl: true),
+                            const SizedBox(height: 10),
+                            _field(_translit, 'Transliteration (optional)'),
+                            const SizedBox(height: 10),
+                            _field(_translation, 'Simple English translation', maxLines: 2, required: true),
+                            const SizedBox(height: 10),
+                            _field(_translationSrc, 'Translation source note', required: true),
+                            const SizedBox(height: 10),
+                            _field(_readingNote, 'Optional reading note', maxLines: 2),
+                          ],
+                        ),
+                        _EditorCard(
+                          title: 'Step 3 — The Context',
+                          children: [
+                            _field(_ctxPeriod, 'Period / location', required: true),
+                            const SizedBox(height: 10),
+                            _field(_ctxSummary, 'Context summary', maxLines: 3, required: true),
+                            const SizedBox(height: 10),
+                            _field(_ctxReason, 'Reason for revelation (mark uncertain when unconfirmed)', maxLines: 3, required: true),
+                          ],
+                        ),
+                        _EditorCard(
+                          title: 'Step 4 — Five Tafsirs (with Citations)',
+                          children: _tafsirs
+                              .map(
+                                (tf) => Container(
+                                  margin: const EdgeInsets.only(bottom: 14),
+                                  padding: const EdgeInsets.all(14),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.paper,
+                                    borderRadius: BorderRadius.circular(10),
+                                    border: Border.all(color: AppColors.border),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Text(
+                                              tf.name,
+                                              style: AppTextStyles.display(
+                                                21,
+                                                color: AppColors.navy900,
+                                              ),
+                                            ),
+                                          ),
+                                          DropdownButton<String>(
+                                            value: tf.status,
+                                            items: const [
+                                              DropdownMenuItem(value: 'verified', child: Text('Verified')),
+                                              DropdownMenuItem(value: 'pending', child: Text('Research pending')),
+                                            ],
+                                            onChanged: (v) => setState(
+                                              () => tf.status = v ?? 'pending',
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 8),
+                                      _field(tf.summary, 'Faithful summary', maxLines: 3),
+                                      const SizedBox(height: 8),
+                                      _field(tf.quotedPhrase, 'Short quoted phrase (optional)'),
+                                      const SizedBox(height: 8),
+                                      _field(tf.citation, 'Citation'),
+                                      const SizedBox(height: 8),
+                                      _field(tf.sourceUrl, 'Verified source URL'),
+                                    ],
+                                  ),
+                                ),
+                              )
+                              .toList(),
+                        ),
+                        _EditorCard(
+                          title: 'Step 5 — Where They Agree and Differ',
+                          children: [
+                            _field(_agreeLines, 'Points of agreement (one per line)', maxLines: 3, required: true),
+                            const SizedBox(height: 10),
+                            _field(_differLines, 'Differences in focus (one per line)', maxLines: 3, required: true),
+                            const SizedBox(height: 10),
+                            _field(_compareNote, 'Research transparency note', maxLines: 2),
+                          ],
+                        ),
+                        _EditorCard(
+                          title: 'Step 6 — What This Means For You & Lessons (3–5 bullets)',
+                          children: [
+                            _field(_reflectionLines, 'Reflection paragraphs (blank line between paragraphs)', maxLines: 5, required: true),
+                            const SizedBox(height: 14),
+                            Text(
+                              'Lessons from this Ayat (3 to 5 bullets from researched tafsirs only)',
+                              style: AppTextStyles.body(
+                                13.5,
+                                color: AppColors.navy900,
+                                weight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            ...List.generate(
+                              _lessons.length,
+                              (i) => Padding(
+                                padding: const EdgeInsets.only(bottom: 10),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      flex: 3,
+                                      child: _field(_lessons[i].text, 'Lesson ${i + 1}'),
+                                    ),
+                                    const SizedBox(width: 10),
+                                    Expanded(
+                                      flex: 2,
+                                      child: _field(_lessons[i].sources, 'Source tafsir(s)'),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        _EditorCard(
+                          title: 'Step 7 — Think About It',
+                          children: [
+                            _field(_closingQ, 'Gentle closing question', maxLines: 2, required: true),
+                            const SizedBox(height: 10),
+                            _field(_closingInv, 'Quiet closing invitation', required: true),
+                          ],
+                        ),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: FilledButton.icon(
+                            onPressed: _saving ? null : _save,
+                            style: FilledButton.styleFrom(
+                              backgroundColor: AppColors.navy900,
+                              foregroundColor: AppColors.onNavy,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 28,
+                                vertical: 16,
+                              ),
+                              shape: const StadiumBorder(),
+                            ),
+                            icon: const Icon(Icons.save_outlined, size: 18),
+                            label: Text(_saving ? 'Saving...' : 'Save to Appwrite'),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  AdminOpsPanel(
+                    controller: widget.controller,
+                    activeEntry: _selectedSlug == null
+                        ? null
+                        : widget.controller.findBySlug(_selectedSlug!),
+                    onSelectEntry: _loadEntry,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SiteFooter(),
+        ],
+      ),
+    );
+  }
+
+  Widget _field(
+    TextEditingController controller,
+    String label, {
+    int maxLines = 1,
+    bool required = false,
+    bool rtl = false,
+    double? width,
+  }) {
+    final input = TextFormField(
+      controller: controller,
+      maxLines: maxLines,
+      textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+      style: rtl ? AppTextStyles.arabic(20, color: AppColors.navy950, height: 1.7) : null,
+      decoration: InputDecoration(labelText: label),
+      validator: required
+          ? (v) => (v == null || v.trim().isEmpty) ? 'Required' : null
+          : null,
+    );
+    if (width != null) {
+      return SizedBox(width: width, child: input);
+    }
+    return input;
+  }
+}
+
+class _EditorCard extends StatelessWidget {
+  const _EditorCard({required this.title, required this.children});
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 18),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            title,
+            style: AppTextStyles.display(24, color: AppColors.navy900),
+          ),
+          const SizedBox(height: 14),
+          ...children,
+        ],
+      ),
+    );
+  }
+}
+
+class _TafsirFields {
+  _TafsirFields({required this.name});
+
+  final String name;
+  String? id;
+  String status = 'pending';
+  final summary = TextEditingController();
+  final quotedPhrase = TextEditingController();
+  final citation = TextEditingController();
+  final sourceUrl = TextEditingController();
+
+  void reset() {
+    id = null;
+    status = 'pending';
+    summary.clear();
+    quotedPhrase.clear();
+    citation.clear();
+    sourceUrl.clear();
+  }
+
+  void load(TafsirCitation c) {
+    id = c.id;
+    status = c.status;
+    summary.text = c.summary;
+    quotedPhrase.text = c.quotedPhrase ?? '';
+    citation.text = c.citation;
+    sourceUrl.text = c.sourceUrl ?? '';
+  }
+
+  TafsirCitation toCitation() {
+    final (author, era) = switch (name) {
+      'Tafsir Ibn Kathir' => ("Isma'il ibn Kathir", '14th century CE'),
+      'Maariful Quran' => ('Mufti Muhammad Shafi Usmani', '20th century CE'),
+      'Tafsir al-Jalalayn' => (
+        'Jalal al-Din al-Mahalli & Jalal al-Din al-Suyuti',
+        '15th–16th century CE'
+      ),
+      "Tafsir as-Sa'di" => ("Abd ar-Rahman ibn Nasir as-Sa'di", '20th century CE'),
+      _ => ('Hafiz Salahuddin Yusuf', '20th century CE'),
+    };
+    return TafsirCitation(
+      id: id,
+      name: name,
+      author: author,
+      era: era,
+      status: status,
+      summary: summary.text.trim(),
+      quotedPhrase:
+          quotedPhrase.text.trim().isEmpty ? null : quotedPhrase.text.trim(),
+      citation: citation.text.trim(),
+      sourceUrl: sourceUrl.text.trim().isEmpty ? null : sourceUrl.text.trim(),
+    );
+  }
+
+  void dispose() {
+    summary.dispose();
+    quotedPhrase.dispose();
+    citation.dispose();
+    sourceUrl.dispose();
+  }
+}
+
+class _LessonFields {
+  final text = TextEditingController();
+  final sources = TextEditingController();
+
+  void reset() {
+    text.clear();
+    sources.clear();
+  }
+
+  void dispose() {
+    text.dispose();
+    sources.dispose();
+  }
+}
+
+class _AdminStatChip extends StatelessWidget {
+  const _AdminStatChip({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            label.toUpperCase(),
+            style: AppTextStyles.body(
+              10.5,
+              color: AppColors.inkMuted,
+              weight: FontWeight.w600,
+              letterSpacing: 0.8,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            value,
+            style: AppTextStyles.body(
+              14.5,
+              color: AppColors.navy900,
+              weight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

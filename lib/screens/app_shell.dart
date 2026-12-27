@@ -1,0 +1,445 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+import '../config/app_config.dart';
+import '../models/ayat_entry.dart';
+import '../state/app_controller.dart';
+import '../theme/app_theme.dart';
+import '../widgets/common_widgets.dart';
+import 'about_screen.dart';
+import 'admin/admin_gate_screen.dart';
+import 'archive_screen.dart';
+import 'ayat_detail_screen.dart';
+import 'explore_screen.dart';
+import 'home_screen.dart';
+import 'onboarding_screen.dart';
+
+enum AppTab { home, explore, archive, about }
+
+/// Adaptive shell: mobile-first Bottom NavigationBar on Android/iOS/narrow web,
+/// calm midnight-navy top bar on wider web screens. Admin UI is strictly web-only.
+class AppShell extends StatefulWidget {
+  const AppShell({
+    super.key,
+    required this.controller,
+    this.initialTab = AppTab.home,
+    this.initialAyatSlug,
+    this.initialShowAdmin = false,
+  });
+
+  final AppController controller;
+  final AppTab initialTab;
+  final String? initialAyatSlug;
+  final bool initialShowAdmin;
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  late AppTab _tab = widget.initialTab;
+  String? _activeAyatSlug;
+  bool _showAdmin = false;
+  bool _onboardingPrompted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _activeAyatSlug = widget.initialAyatSlug;
+    _showAdmin = kIsWeb && widget.initialShowAdmin;
+    widget.controller.addListener(_maybeShowOnboarding);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowOnboarding());
+  }
+
+  @override
+  void dispose() {
+    widget.controller.removeListener(_maybeShowOnboarding);
+    super.dispose();
+  }
+
+  void _maybeShowOnboarding() {
+    if (_onboardingPrompted ||
+        !mounted ||
+        widget.controller.isLoading ||
+        widget.controller.hasSeenOnboarding ||
+        _showAdmin ||
+        _activeAyatSlug != null) {
+      return;
+    }
+    _onboardingPrompted = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _openOnboardingDialog();
+    });
+  }
+
+  void _openOnboardingDialog() {
+    showDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      builder: (dialogCtx) => OnboardingSheet(
+        onComplete: () {
+          widget.controller.completeOnboarding();
+          Navigator.of(dialogCtx).pop();
+        },
+        onStartFirstQuestion: () {
+          final first = widget.controller.startEntry;
+          if (first != null) _openAyat(first);
+        },
+      ),
+    );
+  }
+
+  void _goTab(AppTab tab) {
+    setState(() {
+      _tab = tab;
+      _activeAyatSlug = null;
+      _showAdmin = false;
+    });
+  }
+
+  void _openAyat(AyatEntry entry) {
+    setState(() {
+      _activeAyatSlug = entry.slug;
+      _showAdmin = false;
+    });
+  }
+
+  void _openAdmin() {
+    if (!kIsWeb) return;
+    setState(() {
+      _showAdmin = true;
+      _activeAyatSlug = null;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: widget.controller,
+      builder: (context, _) {
+        final width = MediaQuery.sizeOf(context).width;
+        final isWide = width >= 760;
+
+        final activeEntry = _activeAyatSlug == null
+            ? null
+            : widget.controller.findBySlug(_activeAyatSlug!);
+
+        Widget body;
+        if (_showAdmin && kIsWeb) {
+          body = AdminGateScreen(
+            controller: widget.controller,
+            onExitAdmin: () => _goTab(AppTab.home),
+          );
+        } else if (activeEntry != null) {
+          body = AyatDetailScreen(
+            controller: widget.controller,
+            entry: activeEntry,
+            onSelectAyat: _openAyat,
+            onBackToArchive: () => _goTab(AppTab.archive),
+          );
+        } else {
+          body = switch (_tab) {
+            AppTab.home => HomeScreen(
+                controller: widget.controller,
+                onOpenAyat: _openAyat,
+                onGoArchive: () => _goTab(AppTab.archive),
+                onGoExplore: () => _goTab(AppTab.explore),
+              ),
+            AppTab.explore => ExploreScreen(
+                controller: widget.controller,
+                onOpenAyat: _openAyat,
+              ),
+            AppTab.archive => ArchiveScreen(
+                controller: widget.controller,
+                onOpenAyat: _openAyat,
+              ),
+            AppTab.about => AboutScreen(
+                onGoArchive: () => _goTab(AppTab.archive),
+                onOpenAdminWebOnly: kIsWeb ? _openAdmin : null,
+              ),
+          };
+        }
+
+        return Scaffold(
+          appBar: AppBar(
+            titleSpacing: 16,
+            title: InkWell(
+              onTap: () => _goTab(AppTab.home),
+              borderRadius: BorderRadius.circular(8),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const DawnLogoMark(size: 30),
+                    const SizedBox(width: 10),
+                    Text(
+                      AppConfig.appTitle,
+                      style: AppTextStyles.display(
+                        22,
+                        color: AppColors.onNavy,
+                        weight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              if (isWide) ...[
+                _TopNavButton(
+                  label: 'Home',
+                  active:
+                      !_showAdmin && activeEntry == null && _tab == AppTab.home,
+                  onTap: () => _goTab(AppTab.home),
+                ),
+                _TopNavButton(
+                  label: 'Explore',
+                  active: !_showAdmin &&
+                      activeEntry == null &&
+                      _tab == AppTab.explore,
+                  onTap: () => _goTab(AppTab.explore),
+                ),
+                _TopNavButton(
+                  label: 'Archive',
+                  active: !_showAdmin &&
+                      (activeEntry != null || _tab == AppTab.archive),
+                  onTap: () => _goTab(AppTab.archive),
+                ),
+                _TopNavButton(
+                  label: 'About',
+                  active:
+                      !_showAdmin && activeEntry == null && _tab == AppTab.about,
+                  onTap: () => _goTab(AppTab.about),
+                ),
+                if (kIsWeb) ...[
+                  const SizedBox(width: 4),
+                  _TopNavButton(
+                    label: 'Admin',
+                    active: _showAdmin,
+                    onTap: _openAdmin,
+                    subtle: true,
+                  ),
+                ],
+              ] else if (kIsWeb) ...[
+                IconButton(
+                  tooltip: 'Admin (web only)',
+                  onPressed: _openAdmin,
+                  icon: Icon(
+                    Icons.edit_note_rounded,
+                    color: _showAdmin
+                        ? AppColors.gold300
+                        : AppColors.onNavyMuted,
+                  ),
+                ),
+              ],
+              IconButton(
+                tooltip: 'Reading settings',
+                onPressed: () => _openReaderSettings(context),
+                icon: Icon(
+                  widget.controller.isDarkMode
+                      ? Icons.light_mode_outlined
+                      : Icons.tune_rounded,
+                  color: AppColors.onNavySoft,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 8),
+            ],
+          ),
+          body: SafeArea(top: false, child: body),
+          bottomNavigationBar: isWide
+              ? null
+              : NavigationBar(
+                  selectedIndex: _tab.index,
+                  onDestinationSelected: (index) =>
+                      _goTab(AppTab.values[index]),
+                  destinations: const [
+                    NavigationDestination(
+                      icon: Icon(Icons.nights_stay_outlined),
+                      selectedIcon: Icon(Icons.nights_stay_rounded),
+                      label: 'Home',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.explore_outlined),
+                      selectedIcon: Icon(Icons.explore_rounded),
+                      label: 'Explore',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.auto_stories_outlined),
+                      selectedIcon: Icon(Icons.auto_stories_rounded),
+                      label: 'Archive',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.info_outline_rounded),
+                      selectedIcon: Icon(Icons.info_rounded),
+                      label: 'About',
+                    ),
+                  ],
+                ),
+        );
+      },
+    );
+  }
+
+  void _openReaderSettings(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetCtx) {
+        return AnimatedBuilder(
+          animation: widget.controller,
+          builder: (ctx, _) {
+            final c = widget.controller;
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(22, 8, 22, 28),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'Reading Settings',
+                    style: AppTextStyles.display(
+                      26,
+                      color: Theme.of(ctx).colorScheme.onSurface,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Night sky dark mode'),
+                    subtitle: const Text('Calm deep navy reading surface'),
+                    value: c.isDarkMode,
+                    onChanged: c.setDarkMode,
+                  ),
+                  const Divider(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Text size',
+                        style: TextStyle(fontWeight: FontWeight.w500),
+                      ),
+                      SegmentedButton<double>(
+                        segments: const [
+                          ButtonSegment(value: 0.95, label: Text('S')),
+                          ButtonSegment(value: 1.0, label: Text('M')),
+                          ButtonSegment(value: 1.15, label: Text('L')),
+                        ],
+                        selected: {
+                          c.fontScale <= 0.97
+                              ? 0.95
+                              : c.fontScale >= 1.1
+                                  ? 1.15
+                                  : 1.0,
+                        },
+                        onSelectionChanged: (sel) => c.setFontScale(sel.first),
+                      ),
+                    ],
+                  ),
+                  const Divider(height: 20),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Daily in-app ayat reminder'),
+                    subtitle: Text(
+                      c.dailyReminderEnabled
+                          ? 'Topic: ${c.dailyReminderTopic} (${c.dailyReminderTime})'
+                          : 'Remind me gently inside the app each day',
+                    ),
+                    value: c.dailyReminderEnabled,
+                    onChanged: (v) => c.setDailyReminder(enabled: v),
+                  ),
+                  if (c.dailyReminderEnabled) ...[
+                    DropdownButtonFormField<String>(
+                      initialValue: c.dailyReminderTopic,
+                      decoration: const InputDecoration(
+                        labelText: 'Reminder focus topic',
+                      ),
+                      items: [
+                        'Any topic',
+                        ...c.topics,
+                      ]
+                          .toSet()
+                          .map((t) => DropdownMenuItem(value: t, child: Text(t)))
+                          .toList(),
+                      onChanged: (val) {
+                        if (val != null) {
+                          c.setDailyReminder(enabled: true, topic: val);
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                  const SizedBox(height: 4),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Offline cache: ${c.offlineCachedCount} saved · Sync: ${c.isUsingAppwrite ? (c.isReaderSignedIn ? 'Connected' : 'Optional') : 'Local device'}',
+                          style: AppTextStyles.body(12, color: AppColors.inkMuted),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.of(sheetCtx).pop();
+                          _openOnboardingDialog();
+                        },
+                        child: const Text('Welcome guide'),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+class _TopNavButton extends StatelessWidget {
+  const _TopNavButton({
+    required this.label,
+    required this.active,
+    required this.onTap,
+    this.subtle = false,
+  });
+
+  final String label;
+  final bool active;
+  final VoidCallback onTap;
+  final bool subtle;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = active
+        ? AppColors.gold300
+        : subtle
+            ? AppColors.onNavyMuted
+            : AppColors.onNavySoft;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+      child: TextButton(
+        onPressed: onTap,
+        style: TextButton.styleFrom(
+          foregroundColor: fg,
+          backgroundColor:
+              active ? const Color(0x24E0B366) : Colors.transparent,
+          shape: const StadiumBorder(),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        ),
+        child: Text(
+          label,
+          style: AppTextStyles.body(
+            13.5,
+            color: fg,
+            weight: active ? FontWeight.w600 : FontWeight.w500,
+          ),
+        ),
+      ),
+    );
+  }
+}

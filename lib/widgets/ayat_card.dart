@@ -1,0 +1,174 @@
+import 'package:flutter/material.dart';
+
+import '../models/ayat_entry.dart';
+import '../theme/app_theme.dart';
+import 'common_widgets.dart';
+
+class AyatCard extends StatelessWidget {
+  const AyatCard({
+    super.key,
+    required this.entry,
+    required this.onOpen,
+    required this.isBookmarked,
+    required this.isRead,
+    required this.onToggleBookmark,
+  });
+
+  final AyatEntry entry;
+  final VoidCallback onOpen;
+  final bool isBookmarked;
+  final bool isRead;
+  final VoidCallback onToggleBookmark;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: onOpen,
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          padding: const EdgeInsets.all(22),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppColors.border),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x0D091322),
+                blurRadius: 20,
+                offset: Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          entry.displayOrderLabel.toUpperCase(),
+                          style: AppTextStyles.body(
+                            11,
+                            color: AppColors.inkMuted,
+                            weight: FontWeight.w600,
+                            letterSpacing: 0.9,
+                            height: 1.2,
+                          ),
+                        ),
+                        StatusBadge(
+                          label: entry.isPublished
+                              ? 'Published'
+                              : entry.isApprovedDraft
+                                  ? 'Approved · 28 Dec'
+                                  : 'Draft',
+                          tone: entry.isPublished
+                              ? BadgeTone.verified
+                              : BadgeTone.draft,
+                        ),
+                        if (isRead)
+                          const StatusBadge(
+                            label: 'Read',
+                            tone: BadgeTone.gold,
+                          ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: isBookmarked ? 'Remove bookmark' : 'Bookmark ayat',
+                    onPressed: onToggleBookmark,
+                    visualDensity: VisualDensity.compact,
+                    icon: Icon(
+                      isBookmarked
+                          ? Icons.bookmark_rounded
+                          : Icons.bookmark_border_rounded,
+                      color: isBookmarked
+                          ? AppColors.gold600
+                          : AppColors.inkMuted,
+                      size: 21,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                entry.step1Question.headline,
+                style: AppTextStyles.display(
+                  24,
+                  color: AppColors.navy900,
+                  height: 1.18,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Directionality(
+                textDirection: TextDirection.rtl,
+                child: Text(
+                  entry.step2Ayat.arabic,
+                  textAlign: TextAlign.right,
+                  style: AppTextStyles.arabic(
+                    22,
+                    color: AppColors.navy950,
+                    height: 1.9,
+                  ),
+                ),
+              ),
+              const Divider(height: 22, color: AppColors.border),
+              Text(
+                '“${entry.step2Ayat.translation}”',
+                style: AppTextStyles.body(
+                  14.5,
+                  color: AppColors.inkSoft,
+                  style: FontStyle.italic,
+                  height: 1.55,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      '${entry.surahName} ${entry.shortRef} · ${entry.topic}',
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.body(
+                        12.5,
+                        color: AppColors.inkMuted,
+                        weight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '7 steps',
+                        style: AppTextStyles.body(
+                          13,
+                          color: AppColors.navy800,
+                          weight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(width: 3),
+                      const Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 16,
+                        color: AppColors.gold600,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

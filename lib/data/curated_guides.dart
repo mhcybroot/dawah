@@ -1,0 +1,184 @@
+import '../models/reader_extras.dart';
+
+/// Curated, non-sectarian, simple-English reference material for curious
+/// non-Muslims. Contains no invented hadith or tafsir claims.
+abstract final class CuratedGuides {
+  static const List<({int number, String question, String? slug, String status})>
+      beginnerPath = [
+    (
+      number: 1,
+      question: 'Why are we here at all?',
+      slug: '51-56',
+      status: 'Published · Quran 51:56',
+    ),
+    (
+      number: 2,
+      question: 'Could everything really come from nothing—or from ourselves?',
+      slug: '52-35',
+      status: 'Approved · 28 Dec 2026 · Quran 52:35',
+    ),
+    (
+      number: 3,
+      question: 'Who is the Creator behind all of this?',
+      slug: null,
+      status: 'Upcoming thematic opening #3',
+    ),
+    (
+      number: 4,
+      question: 'If God is merciful, why is life hard?',
+      slug: null,
+      status: 'Upcoming thematic opening #4',
+    ),
+    (
+      number: 5,
+      question: 'What does Islam say about Jesus and earlier prophets?',
+      slug: null,
+      status: 'Upcoming thematic opening #5',
+    ),
+    (
+      number: 6,
+      question: 'What happens after we die?',
+      slug: null,
+      status: 'Upcoming thematic opening #6',
+    ),
+    (
+      number: 7,
+      question: 'How do you actually read the Quran without feeling lost?',
+      slug: null,
+      status: 'Upcoming thematic opening #7 (before Al-Alaq 96:1)',
+    ),
+  ];
+
+  static const List<GuidedJourney> journeys = [
+    GuidedJourney(
+      id: 'purpose-of-life',
+      title: 'Purpose of Life',
+      subtitle: 'Why do humans exist?',
+      description:
+          'Starts with Quran 51:56 and explores what "worship" means in everyday human life—knowing, loving, and staying anchored to your Creator.',
+      ayatSlugs: ['51-56', '52-35'],
+      statusNote: '2 opening ayat ready · grows as daily entries publish',
+    ),
+    GuidedJourney(
+      id: 'who-is-god',
+      title: 'Who is God?',
+      subtitle: 'Creator, Sustainer, One',
+      description:
+          'Looks at how the Quran introduces Allah—not as a distant tribal deity or a human-like figure, but as the self-sufficient Creator of everything.',
+      ayatSlugs: ['52-35', '51-56'],
+      statusNote: '2 opening ayat ready · expanding with Al-Alaq & Al-Ikhlas',
+    ),
+    GuidedJourney(
+      id: 'jesus-in-islam',
+      title: 'Jesus in Islam',
+      subtitle: 'Respect, love & clarity',
+      description:
+          'Muslims deeply honor Jesus (Isa) as a righteous messenger of God. Dedicated ayat entries for Surah Maryam and Al-Imran will appear here as the revelation sequence reaches them.',
+      ayatSlugs: [],
+      statusNote: 'Scheduled in the daily revelation journey (entries pending)',
+    ),
+    GuidedJourney(
+      id: 'life-after-death',
+      title: 'Life After Death',
+      subtitle: 'Accountability & hope',
+      description:
+          'Explores why the Quran links justice, mercy, and life beyond this world—answering whether our choices truly matter.',
+      ayatSlugs: ['51-56'],
+      statusNote: '1 foundational ayat linked · more entries scheduled',
+    ),
+  ];
+
+  static const List<SurahIntro> surahIntros = [
+    SurahIntro(
+      surahNumber: 51,
+      name: 'Adh-Dhariyat',
+      arabicName: 'الذاريات',
+      meaning: 'The Winnowing Winds',
+      period: 'Meccan (majority scholarly view)',
+      summary:
+          'Opens with quiet natural imagery—winds, clouds, ships—and moves to human purpose, stories of earlier prophets, and a reminder that God needs nothing from us while providing everything we need.',
+    ),
+    SurahIntro(
+      surahNumber: 52,
+      name: 'At-Tur',
+      arabicName: 'الطور',
+      meaning: 'The Mount',
+      period: 'Meccan (majority scholarly view)',
+      summary:
+          'Addresses skeptics in Makkah with calm, direct questions about existence, creation, and revelation—inviting listeners to pause and think honestly rather than dismiss the message out of habit.',
+    ),
+  ];
+
+  static const List<GlossaryTerm> glossary = [
+    GlossaryTerm(
+      term: 'Ayat (Ayah)',
+      arabic: 'آية',
+      meaning:
+          'Literally "a sign" or "evidence." Used for each individual verse of the Quran—because every verse is meant as a sign to reflect on.',
+    ),
+    GlossaryTerm(
+      term: 'Surah',
+      arabic: 'سورة',
+      meaning:
+          'A chapter of the Quran. There are 114 surahs of varying lengths, containing 6,236 ayat in total.',
+    ),
+    GlossaryTerm(
+      term: 'Tafsir',
+      arabic: 'تفسير',
+      meaning:
+          'Scholarly explanation and commentary on the Quran, grounded in Arabic language, historical context, and authentic narrations.',
+    ),
+    GlossaryTerm(
+      term: 'Ibadah',
+      arabic: 'عبادة',
+      meaning:
+          'Often translated "worship," it means far more than ritual prayer—it covers conscious devotion, gratitude, honesty, and orienting your life toward God.',
+    ),
+    GlossaryTerm(
+      term: 'Fitrah',
+      arabic: 'فطرة',
+      meaning:
+          'The natural, inborn human inclination to recognize goodness, truth, and the Creator.',
+    ),
+    GlossaryTerm(
+      term: 'Sabab al-Nuzul',
+      arabic: 'سبب النزول',
+      meaning:
+          'The historical occasion or question that prompted a specific Quranic verse to be revealed. When no single incident is confirmed, we mark it uncertain.',
+    ),
+    GlossaryTerm(
+      term: 'Revelation Order',
+      arabic: 'ترتيب النزول',
+      meaning:
+          'The historical sequence in which verses were revealed over 23 years—starting with "Read!" (Al-Alaq 96:1)—rather than the printed book order.',
+    ),
+  ];
+
+  static const List<CommonFaq> faqs = [
+    CommonFaq(
+      question: 'Do I have to be Muslim or want to convert to read this?',
+      answer:
+          'Not at all. This project is written for curious minds of any background—or no religious background. Read at your own pace, ask questions, and take what makes sense to you. No pressure.',
+    ),
+    CommonFaq(
+      question: 'Why start with 7 thematic posts before Al-Alaq 96:1?',
+      answer:
+          'Going verse by verse in revelation order takes 17 years (6,236 days). The 7 opening posts answer the biggest universal questions first—like "Why are we here?" and "Who created you?"—before the daily chronological journey begins.',
+    ),
+    CommonFaq(
+      question: 'Why do some tafsir slots say "Research pending"?',
+      answer:
+          'We never invent, guess, or paraphrase a scholar from memory. If we have not yet verified a commentary directly from a real source we can cite and link, we leave that slot honestly marked "Research pending."',
+    ),
+    CommonFaq(
+      question: 'Why is there no portrait or artwork of Allah or the prophets?',
+      answer:
+          'In Islam, God is beyond physical form or comparison, and prophets are honored without visual depiction. Our visual design uses only quiet night-sky and dawn horizon geometry.',
+    ),
+    CommonFaq(
+      question: 'How can I ask a question or report a mistake?',
+      answer:
+          'You can use the Ask a Question form in the Explore tab, the Report Error button on any page, or email dawah@mhr.bd directly.',
+    ),
+  ];
+}

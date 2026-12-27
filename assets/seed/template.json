@@ -1,0 +1,119 @@
+{
+  "slug": "96-1",
+  "surahNumber": 96,
+  "surahName": "Al-Alaq",
+  "surahArabicName": "العلق",
+  "ayahNumber": 1,
+  "reference": "Quran 96:1 (Surah Al-Alaq)",
+  "topic": "Knowledge & Revelation",
+  "topics": ["Knowledge & Revelation"],
+  "keywords": ["read", "iqra", "first revelation", "creation"],
+  "status": "draft",
+  "statusLabel": "Template — Not Published",
+  "publishedDate": "2027-01-01",
+  "isPinned": false,
+  "isThematicOpening": false,
+  "publicationOrder": 8,
+  "revelationOrder": 1,
+  "revelationOrderNote": "Set revelationOrder once daily revelation sequence begins at Al-Alaq 96:1, or null for thematic opening entries.",
+  "facebook": {
+    "postUrl": null,
+    "photo": null,
+    "photoAlt": "Short accessible description of the Facebook companion image"
+  },
+  "metaDescription": "Concise 1-2 sentence summary (max 180 chars).",
+  "step1Question": {
+    "headline": "A universal human question?",
+    "hook": "1-3 gentle sentences inviting any curious reader into this ayat."
+  },
+  "step2Ayat": {
+    "arabic": "اكتب النص العربي للآية هنا",
+    "transliteration": "Optional transliteration or null",
+    "translation": "Simple English translation.",
+    "translationSource": "Translation source consulted",
+    "reference": "Quran 96:1 (Surah Al-Alaq)",
+    "readingNote": "Optional note on a key Arabic word."
+  },
+  "step3Context": {
+    "period": "Meccan or Medinan period",
+    "periodCertainty": "established",
+    "summary": "Brief context of the surah and nearby verses.",
+    "reasonForRevelation": "Reliable reason for revelation, or clearly mark uncertain.",
+    "reasonCertainty": "uncertain",
+    "sources": [{ "label": "Context source", "url": "https://example.com" }]
+  },
+  "step4Tafsirs": [
+    {
+      "name": "Tafsir Ibn Kathir",
+      "author": "Isma'il ibn Kathir",
+      "era": "14th century CE",
+      "status": "pending",
+      "summary": "Research pending — verify from a real source before changing status.",
+      "quotedPhrase": null,
+      "citation": "Tafsir Ibn Kathir, [Surah S:A] (Research pending)",
+      "sourceUrl": null,
+      "sourceNote": ""
+    },
+    {
+      "name": "Maariful Quran",
+      "author": "Mufti Muhammad Shafi Usmani",
+      "era": "20th century CE",
+      "status": "pending",
+      "summary": "Research pending — verify from a real source before changing status.",
+      "quotedPhrase": null,
+      "citation": "Maariful Quran, [Surah S:A] (Research pending)",
+      "sourceUrl": null,
+      "sourceNote": ""
+    },
+    {
+      "name": "Tafsir al-Jalalayn",
+      "author": "Jalal al-Din al-Mahalli & Jalal al-Din al-Suyuti",
+      "era": "15th–16th century CE",
+      "status": "pending",
+      "summary": "Research pending — verify from a real source before changing status.",
+      "quotedPhrase": null,
+      "citation": "Tafsir al-Jalalayn, [Surah S:A] (Research pending)",
+      "sourceUrl": null,
+      "sourceNote": ""
+    },
+    {
+      "name": "Tafsir as-Sa'di",
+      "author": "Abd ar-Rahman ibn Nasir as-Sa'di",
+      "era": "20th century CE",
+      "status": "pending",
+      "summary": "Research pending — verify from a real source before changing status.",
+      "quotedPhrase": null,
+      "citation": "Tafsir as-Sa'di, [Surah S:A] (Research pending)",
+      "sourceUrl": null,
+      "sourceNote": ""
+    },
+    {
+      "name": "Tafsir Ahsanul Bayan",
+      "author": "Hafiz Salahuddin Yusuf",
+      "era": "20th century CE",
+      "status": "pending",
+      "summary": "Research pending — verify from a real source before changing status.",
+      "quotedPhrase": null,
+      "citation": "Tafsir Ahsanul Bayan, [Surah S:A] (Research pending)",
+      "sourceUrl": null,
+      "sourceNote": ""
+    }
+  ],
+  "step5Comparison": {
+    "agree": ["Shared core point across verified tafsirs."],
+    "differ": ["Genuine difference in focus or nuance."],
+    "note": "Honest note if any tafsir slot is still pending."
+  },
+  "step6Reflection": {
+    "paragraphs": ["Gentle reflection in simple English for a non-Muslim reader."]
+  },
+  "lessons": [
+    { "text": "Short lesson 1 drawn strictly from verified tafsir(s).", "sourceTafsirs": "Tafsir name" },
+    { "text": "Short lesson 2 drawn strictly from verified tafsir(s).", "sourceTafsirs": "Tafsir name" },
+    { "text": "Short lesson 3 drawn strictly from verified tafsir(s).", "sourceTafsirs": "Tafsir name" }
+  ],
+  "step7ClosingQuestion": {
+    "question": "One gentle closing question?",
+    "invitation": "Take a quiet moment with it—no pressure."
+  }
+}
