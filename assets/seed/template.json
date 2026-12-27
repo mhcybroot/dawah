@@ -9,7 +9,7 @@
   "topics": ["Knowledge & Revelation"],
   "keywords": ["read", "iqra", "first revelation", "creation"],
   "status": "draft",
-  "statusLabel": "Template — Not Published",
+  "statusLabel": "Template, Not Published",
   "publishedDate": "2027-01-01",
   "isPinned": false,
   "isThematicOpening": false,
@@ -48,7 +48,7 @@
       "author": "Isma'il ibn Kathir",
       "era": "14th century CE",
       "status": "pending",
-      "summary": "Research pending — verify from a real source before changing status.",
+      "summary": "Research pending, verify from a real source before changing status.",
       "quotedPhrase": null,
       "citation": "Tafsir Ibn Kathir, [Surah S:A] (Research pending)",
       "sourceUrl": null,
@@ -59,7 +59,7 @@
       "author": "Mufti Muhammad Shafi Usmani",
       "era": "20th century CE",
       "status": "pending",
-      "summary": "Research pending — verify from a real source before changing status.",
+      "summary": "Research pending, verify from a real source before changing status.",
       "quotedPhrase": null,
       "citation": "Maariful Quran, [Surah S:A] (Research pending)",
       "sourceUrl": null,
@@ -70,7 +70,7 @@
       "author": "Jalal al-Din al-Mahalli & Jalal al-Din al-Suyuti",
       "era": "15th–16th century CE",
       "status": "pending",
-      "summary": "Research pending — verify from a real source before changing status.",
+      "summary": "Research pending, verify from a real source before changing status.",
       "quotedPhrase": null,
       "citation": "Tafsir al-Jalalayn, [Surah S:A] (Research pending)",
       "sourceUrl": null,
@@ -81,7 +81,7 @@
       "author": "Abd ar-Rahman ibn Nasir as-Sa'di",
       "era": "20th century CE",
       "status": "pending",
-      "summary": "Research pending — verify from a real source before changing status.",
+      "summary": "Research pending, verify from a real source before changing status.",
       "quotedPhrase": null,
       "citation": "Tafsir as-Sa'di, [Surah S:A] (Research pending)",
       "sourceUrl": null,
@@ -92,7 +92,7 @@
       "author": "Hafiz Salahuddin Yusuf",
       "era": "20th century CE",
       "status": "pending",
-      "summary": "Research pending — verify from a real source before changing status.",
+      "summary": "Research pending, verify from a real source before changing status.",
       "quotedPhrase": null,
       "citation": "Tafsir Ahsanul Bayan, [Surah S:A] (Research pending)",
       "sourceUrl": null,
@@ -114,6 +114,6 @@
   ],
   "step7ClosingQuestion": {
     "question": "One gentle closing question?",
-    "invitation": "Take a quiet moment with it—no pressure."
+    "invitation": "Take a quiet moment with it, no pressure."
   }
 }
