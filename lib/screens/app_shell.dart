@@ -165,7 +165,10 @@ class _AppShellState extends State<AppShell> {
         return Scaffold(
           appBar: AppBar(
             titleSpacing: 16,
-            title: InkWell(
+            title: Semantics(
+              button: true,
+              label: 'Why Are We Here, go to home page',
+              child: InkWell(
               onTap: () => _goTab(AppTab.home),
               borderRadius: BorderRadius.circular(8),
               child: Padding(
@@ -185,6 +188,7 @@ class _AppShellState extends State<AppShell> {
                     ),
                   ],
                 ),
+              ),
               ),
             ),
             actions: [
@@ -278,21 +282,25 @@ class _AppShellState extends State<AppShell> {
                       icon: Icon(Icons.nights_stay_outlined),
                       selectedIcon: Icon(Icons.nights_stay_rounded),
                       label: 'Home',
+                      tooltip: 'Home page',
                     ),
                     NavigationDestination(
                       icon: Icon(Icons.explore_outlined),
                       selectedIcon: Icon(Icons.explore_rounded),
                       label: 'Explore',
+                      tooltip: 'Find answers to big questions',
                     ),
                     NavigationDestination(
                       icon: Icon(Icons.auto_stories_outlined),
                       selectedIcon: Icon(Icons.auto_stories_rounded),
                       label: 'Archive',
+                      tooltip: 'See all ayat in one place',
                     ),
                     NavigationDestination(
                       icon: Icon(Icons.info_outline_rounded),
                       selectedIcon: Icon(Icons.info_rounded),
                       label: 'About',
+                      tooltip: 'About this page and our promise',
                     ),
                   ],
                 ),
@@ -605,7 +613,11 @@ class _TopNavButton extends StatelessWidget {
             : AppColors.onNavySoft;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
-      child: TextButton(
+      child: Semantics(
+        button: true,
+        selected: active,
+        label: active ? '$label, this page is open' : label,
+        child: TextButton(
         onPressed: onTap,
         style: TextButton.styleFrom(
           foregroundColor: fg,
@@ -621,6 +633,7 @@ class _TopNavButton extends StatelessWidget {
             color: fg,
             weight: active ? FontWeight.w600 : FontWeight.w500,
           ),
+        ),
         ),
       ),
     );
