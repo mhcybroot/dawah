@@ -171,17 +171,17 @@ class StepSectionHeading extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.baseline,
       textBaseline: TextBaseline.alphabetic,
       children: [
-        SizedBox(
-          width: 34,
-          child: Text(
-            '0$number',
-            style: AppTextStyles.display(
-              22,
-              color: AppColors.adaptiveGold(context),
-              weight: FontWeight.w600,
-            ),
+        // No fixed width, so the step number is never cut off
+        // at the biggest reading size.
+        Text(
+          '0$number',
+          style: AppTextStyles.display(
+            22,
+            color: AppColors.adaptiveGold(context),
+            weight: FontWeight.w600,
           ),
         ),
+        const SizedBox(width: 12),
         Expanded(
           child: Text(
             title,
@@ -264,7 +264,8 @@ class _FooterLink extends StatelessWidget {
           children: [
             Icon(icon, size: 16, color: AppColors.gold300),
             const SizedBox(width: 7),
-            Text(
+            Flexible(
+              child: Text(
               label,
               style: AppTextStyles.body(
                 14,
@@ -274,6 +275,7 @@ class _FooterLink extends StatelessWidget {
               ).copyWith(
                 decoration: TextDecoration.underline,
                 decorationColor: const Color(0x55F2D599),
+              ),
               ),
             ),
           ],
