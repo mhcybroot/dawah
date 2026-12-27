@@ -264,6 +264,7 @@ class _AppShellState extends State<AppShell> {
               Tooltip(
                 message: 'Settings',
                 child: TextButton.icon(
+                key: const Key('home-settings-button'),
                 onPressed: () => _openReaderSettings(context),
                 icon: Icon(
                   widget.controller.isDarkMode

@@ -53,6 +53,21 @@
       if (loading) loading.remove();
     });
   </script>
-  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // Old builds registered a service worker that can keep serving an old
+    // app after a new image is deployed. Remove it so readers always get
+    // the current build, for example the Language rows in Settings.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (r) { r.unregister(); });
+      });
+      if (window.caches) {
+        caches.keys().then(function (keys) {
+          keys.forEach(function (k) { caches.delete(k); });
+        });
+      }
+    }
+  </script>
+  <script src="flutter_bootstrap.js?v=language-settings-1" async></script>
 </body>
 </html>
