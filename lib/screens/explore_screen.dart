@@ -17,6 +17,7 @@ import '../widgets/report_error_dialog.dart';
 /// - Guided Topic Journeys (Who is God, Jesus in Islam, Life After Death, Purpose of Life)
 /// - Simple-English Glossary
 /// - Common Q&A
+/// - Courses, live classes, certificates, teacher dashboard structure
 /// - Ask a Question form (dawah@mhr.bd + local/Appwrite inbox)
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({
@@ -1280,6 +1281,116 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     ),
                   ],
                 ),
+              ),
+            ),
+          ),
+          // 5. Courses and classes structure. Content stays research
+          // pending until each lesson and rule is verified.
+          Container(
+            color: AppColors.paperWarm,
+            padding: const EdgeInsets.symmetric(vertical: 38),
+            child: ContentContainer(
+              maxWidth: 960,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('LEARN STEP BY STEP', style: AppTextStyles.eyebrow()),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Courses and live classes',
+                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Simple learning paths are being prepared. Nothing here is final until its sources are checked.',
+                    style: AppTextStyles.body(14, color: AppColors.inkSoft),
+                  ),
+                  const SizedBox(height: 18),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final cardWidth = constraints.maxWidth >= 720
+                          ? (constraints.maxWidth - 14) / 2
+                          : constraints.maxWidth;
+                      const icons = [
+                        Icons.school_outlined,
+                        Icons.live_tv_outlined,
+                        Icons.workspace_premium_outlined,
+                        Icons.dashboard_outlined,
+                      ];
+                      return Wrap(
+                        spacing: 14,
+                        runSpacing: 14,
+                        children: [
+                          for (final entry
+                              in CuratedGuides.learningPrograms.asMap().entries)
+                            SizedBox(
+                              width: cardWidth,
+                              child: Container(
+                                padding: const EdgeInsets.all(18),
+                                decoration: BoxDecoration(
+                                  color: AppColors.surface,
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(color: AppColors.border),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          icons[entry.key],
+                                          size: 26,
+                                          color: AppColors.gold600,
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          child: Text(
+                                            entry.value.title,
+                                            style: AppTextStyles.body(
+                                              17,
+                                              color: AppColors.navy900,
+                                              weight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 10),
+                                    Text(
+                                      entry.value.summary,
+                                      style: AppTextStyles.body(
+                                        14,
+                                        color: AppColors.inkSoft,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 12),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.paperWarm,
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Text(
+                                        entry.value.statusNote,
+                                        style: AppTextStyles.body(
+                                          12,
+                                          color: AppColors.inkMuted,
+                                          weight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
+                ],
               ),
             ),
           ),

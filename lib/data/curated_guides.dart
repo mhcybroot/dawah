@@ -349,6 +349,35 @@ abstract final class CuratedGuides {
     ),
   ];
 
+  /// Learning structure only. Lesson text, class dates, certificate rules,
+  /// and teacher tools stay research pending until verified and approved.
+  static const List<LearningProgramItem> learningPrograms = [
+    LearningProgramItem(
+      title: 'Beginner course',
+      summary:
+          'A gentle path through the 7 opening questions, one small lesson at a time.',
+      statusNote: 'Course structure ready · Lesson research pending',
+    ),
+    LearningProgramItem(
+      title: 'Live classes',
+      summary:
+          'A place for class times, simple joining steps, and questions after class.',
+      statusNote: 'No class scheduled yet · Schedule research pending',
+    ),
+    LearningProgramItem(
+      title: 'Certificates',
+      summary:
+          'A simple record when a learner finishes a verified course.',
+      statusNote: 'Certificate rules research pending',
+    ),
+    LearningProgramItem(
+      title: 'Teacher dashboard',
+      summary:
+          'A web-only place for teachers to see lessons, learner questions, and progress.',
+      statusNote: 'Teacher tools research pending · Admin web only',
+    ),
+  ];
+
   static const List<StarterGuideItem> newMuslimStarterGuide = [
     StarterGuideItem(
       title: 'Shahada meaning',
@@ -369,6 +398,18 @@ abstract final class CuratedGuides {
       statusNote: 'Detailed etiquette: Research pending',
     ),
   ];
+}
+
+class LearningProgramItem {
+  const LearningProgramItem({
+    required this.title,
+    required this.summary,
+    required this.statusNote,
+  });
+
+  final String title;
+  final String summary;
+  final String statusNote;
 }
 
 class StarterGuideItem {
