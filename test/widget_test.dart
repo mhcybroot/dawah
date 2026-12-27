@@ -5,6 +5,7 @@ import 'package:why_are_we_here/main.dart';
 import 'package:why_are_we_here/repositories/ayat_repository.dart';
 import 'package:why_are_we_here/repositories/reader_state_repository.dart';
 import 'package:why_are_we_here/state/app_controller.dart';
+import 'package:why_are_we_here/screens/admin/admin_editor_screen.dart';
 import 'package:why_are_we_here/screens/admin/admin_gate_screen.dart';
 import 'package:why_are_we_here/theme/app_theme.dart';
 
@@ -264,5 +265,41 @@ void main() {
     expect(errors, isEmpty);
     expect(tester.takeException(), isNull);
     expect(find.textContaining('admin'), findsWidgets);
+  });
+
+  testWidgets('Admin editor holds at the biggest text size', (tester) async {
+    tester.view.physicalSize = const Size(800, 1000);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+      tester.platformDispatcher.clearTextScaleFactorTestValue();
+    });
+    final controller = AppController();
+    await tester.runAsync(() => controller.initialize());
+    final errors = <FlutterErrorDetails>[];
+    final oldOnError = FlutterError.onError;
+    FlutterError.onError = errors.add;
+    addTearDown(() => FlutterError.onError = oldOnError);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildAppTheme(),
+        home: Scaffold(
+          body: AdminEditorScreen(controller: controller, onExitAdmin: () {}),
+        ),
+      ),
+    );
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+    FlutterError.onError = oldOnError;
+    for (final details in errors) {
+      debugPrint('EDITOR OVERFLOW WHERE: ${details.context}');
+      debugPrint(details.toString());
+    }
+    expect(errors, isEmpty);
+    expect(tester.takeException(), isNull);
+    expect(find.textContaining('Find an ayat'), findsWidgets);
   });
 }
