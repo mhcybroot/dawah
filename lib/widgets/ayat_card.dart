@@ -25,7 +25,13 @@ class AyatCard extends StatelessWidget {
     return Material(
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(14),
-      child: InkWell(
+      child: Semantics(
+        button: true,
+        explicitChildNodes: true,
+        label:
+            'Read ${entry.surahName} ${entry.shortRef} in 7 easy steps. '
+            '${entry.step1Question.headline}',
+        child: InkWell(
         onTap: onOpen,
         borderRadius: BorderRadius.circular(14),
         child: Container(
@@ -181,6 +187,7 @@ class AyatCard extends StatelessWidget {
                 ],
               ),
             ],
+          ),
           ),
         ),
       ),
