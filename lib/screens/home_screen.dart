@@ -228,11 +228,12 @@ class HomeScreen extends StatelessWidget {
                         ),
                         TextButton.icon(
                           onPressed: onGoArchive,
-                          icon: const Text('All entries'),
-                          label: const Icon(
+                          iconAlignment: IconAlignment.end,
+                          icon: const Icon(
                             Icons.arrow_forward_rounded,
                             size: 16,
                           ),
+                          label: const Text('All entries'),
                         ),
                       ],
                     ),
@@ -378,12 +379,10 @@ class _HeroBanner extends StatelessWidget {
                           shape: const StadiumBorder(),
                         ),
                         icon: const Icon(Icons.menu_book_rounded, size: 18),
-                        label: const Flexible(
-                          child: Text(
-                            'Start reading',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(fontWeight: FontWeight.w600),
-                          ),
+                        label: const Text(
+                          'Start reading',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ),
                       OutlinedButton(
@@ -555,9 +554,8 @@ class _FeaturedAyatCard extends StatelessWidget {
                 shape: const StadiumBorder(),
               ),
               icon: const Icon(Icons.auto_stories_outlined, size: 18),
-              label: const Flexible(
-                child: Text('Read all 7 steps', textAlign: TextAlign.center),
-              ),
+              label: const Text('Read all 7 steps',
+                  textAlign: TextAlign.center),
             ),
           ),
         ],
@@ -699,7 +697,7 @@ class _ProgressPanel extends StatelessWidget {
               shape: const StadiumBorder(),
             ),
             icon: const Icon(Icons.auto_awesome_outlined, size: 17),
-            label: const Flexible(child: Text('View galaxy')),
+            label: const Text('View galaxy'),
           ),
           const SizedBox(height: 12),
           Text(
@@ -880,7 +878,7 @@ class _EmptyAyatNotice extends StatelessWidget {
           FilledButton.icon(
             onPressed: onBrowseArchive,
             icon: const Icon(Icons.archive_outlined),
-            label: const Flexible(child: Text('Open the archive')),
+            label: const Text('Open the archive'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
           ),
         ],
