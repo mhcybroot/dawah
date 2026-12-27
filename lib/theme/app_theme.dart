@@ -146,6 +146,31 @@ abstract final class AppTextStyles {
   }
 }
 
+/// Keyboard focus must be easy to see on every button, in plain sight,
+/// so a reader who cannot use a mouse always knows where they are.
+ButtonStyle _focusRingStyle(Color ring, {Color? restingSide}) {
+  return ButtonStyle(
+    side: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.focused)) {
+        return BorderSide(color: ring, width: 2.5);
+      }
+      if (restingSide != null) {
+        return BorderSide(color: restingSide, width: 1.2);
+      }
+      return null;
+    }),
+    overlayColor: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.focused)) {
+        return ring.withValues(alpha: 0.16);
+      }
+      if (states.contains(WidgetState.hovered)) {
+        return ring.withValues(alpha: 0.08);
+      }
+      return null;
+    }),
+  );
+}
+
 ThemeData buildAppTheme() {
   final colorScheme = const ColorScheme.light(
     primary: AppColors.navy900,
@@ -162,6 +187,23 @@ ThemeData buildAppTheme() {
     useMaterial3: true,
     colorScheme: colorScheme,
     scaffoldBackgroundColor: AppColors.paper,
+    focusColor: AppColors.gold600.withValues(alpha: 0.22),
+    filledButtonTheme: FilledButtonThemeData(
+      style: _focusRingStyle(AppColors.gold600),
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: _focusRingStyle(AppColors.gold600),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: _focusRingStyle(AppColors.gold600,
+          restingSide: AppColors.borderStrong),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: _focusRingStyle(AppColors.gold600),
+    ),
+    iconButtonTheme: IconButtonThemeData(
+      style: _focusRingStyle(AppColors.gold600),
+    ),
     fontFamily: AppTextStyles.bodyFont,
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.navy950,
@@ -239,6 +281,23 @@ ThemeData buildAppDarkTheme() {
     useMaterial3: true,
     colorScheme: darkColorScheme,
     scaffoldBackgroundColor: darkBg,
+    focusColor: AppColors.gold300.withValues(alpha: 0.26),
+    filledButtonTheme: FilledButtonThemeData(
+      style: _focusRingStyle(AppColors.gold300),
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: _focusRingStyle(AppColors.gold300),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: _focusRingStyle(AppColors.gold300,
+          restingSide: AppColors.onNavyBorder),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: _focusRingStyle(AppColors.gold300),
+    ),
+    iconButtonTheme: IconButtonThemeData(
+      style: _focusRingStyle(AppColors.gold300),
+    ),
     fontFamily: AppTextStyles.bodyFont,
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.navy950,

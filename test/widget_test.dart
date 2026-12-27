@@ -5,6 +5,7 @@ import 'package:why_are_we_here/main.dart';
 import 'package:why_are_we_here/repositories/ayat_repository.dart';
 import 'package:why_are_we_here/repositories/reader_state_repository.dart';
 import 'package:why_are_we_here/state/app_controller.dart';
+import 'package:why_are_we_here/theme/app_theme.dart';
 
 void main() {
   // Bounded waiting only. pumpAndSettle can hang for minutes when a
@@ -160,5 +161,27 @@ void main() {
     expect(find.text('The Question'), findsOneWidget);
     expect(find.text('Arabic + English'), findsOneWidget);
     expect(find.text('Word by Word'), findsOneWidget);
+  });
+
+  test('Keyboard focus ring is clear on buttons, light and dark', () {
+    for (final theme in [buildAppTheme(), buildAppDarkTheme()]) {
+      final styles = [
+        theme.filledButtonTheme.style,
+        theme.elevatedButtonTheme.style,
+        theme.outlinedButtonTheme.style,
+        theme.textButtonTheme.style,
+        theme.iconButtonTheme.style,
+      ];
+      for (final style in styles) {
+        final focused =
+            style?.side?.resolve({WidgetState.focused});
+        expect(focused, isNotNull);
+        expect(focused!.width, greaterThanOrEqualTo(2.5));
+      }
+      // Outlined buttons keep a resting outline when not focused.
+      final resting =
+          theme.outlinedButtonTheme.style?.side?.resolve({});
+      expect(resting, isNotNull);
+    }
   });
 }
