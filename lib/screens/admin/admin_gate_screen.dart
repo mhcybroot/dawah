@@ -229,6 +229,8 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                     TextField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      autofillHints: const [AutofillHints.email],
                       decoration: const InputDecoration(
                         labelText: 'Admin email',
                         hintText: 'name@example.com',
@@ -239,6 +241,8 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                     TextField(
                       controller: _passwordController,
                       obscureText: true,
+                      textInputAction: TextInputAction.done,
+                      autofillHints: const [AutofillHints.password],
                       onSubmitted: (_) => _signIn(),
                       decoration: const InputDecoration(
                         labelText: 'Password',

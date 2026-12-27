@@ -507,6 +507,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                       Expanded(
                         child: TextField(
                           controller: _adminSearch,
+                          textInputAction: TextInputAction.search,
                           onChanged: (_) => setState(() {}),
                           decoration: const InputDecoration(
                             labelText: 'Find an ayat',
