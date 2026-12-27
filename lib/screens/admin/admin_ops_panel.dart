@@ -88,7 +88,7 @@ class AdminOpsPanel extends StatelessWidget {
                 .map(
                   (e) => ListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: Text('${e.shortRef} ${e.surahName} — ${e.topic}'),
+                    title: Text('${e.shortRef} ${e.surahName}, ${e.topic}'),
                     subtitle: Text(
                       'Date: ${e.publishedDate} · Status: ${e.statusLabel} · Tafsirs: ${e.verifiedTafsirCount}/5'
                       '${e.dawahAngle.isNotEmpty ? ' · Angle: ${e.dawahAngle}' : ''}',
