@@ -105,7 +105,7 @@ class AboutScreen extends StatelessWidget {
                         ),
                         (
                           '0 skipped',
-                          'Following chronological order of revelation from Al-Alaq 96:1 after 7 thematic opening posts.'
+                          'Following the order in which it was revealed, from Al-Alaq 96:1, after 7 opening questions.'
                         ),
                         (
                           '5 tafsirs',
@@ -220,7 +220,7 @@ class AboutScreen extends StatelessWidget {
                             vertical: 16,
                           ),
                         ),
-                        label: const Text('Read the ayat archive'),
+                        label: const Text('See all ayat'),
                       ),
                       OutlinedButton.icon(
                         onPressed: () => openExternalUrl(
@@ -246,7 +246,7 @@ class AboutScreen extends StatelessWidget {
                             color: AppColors.inkMuted,
                           ),
                           label: Text(
-                            'Editor portal (web only)',
+                            'Editor page (web only)',
                             style: AppTextStyles.body(
                               13,
                               color: AppColors.inkMuted,
