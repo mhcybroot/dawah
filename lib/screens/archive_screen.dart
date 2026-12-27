@@ -391,7 +391,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                             _onlyBookmarked
                                 ? 'No saved ayat yet'
                                 : _selectedCollection != null
-                                    ? 'This collection is empty'
+                                    ? 'This list is empty'
                                     : 'Nothing found',
                             textAlign: TextAlign.center,
                             style: AppTextStyles.display(
@@ -402,9 +402,9 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                           const SizedBox(height: 8),
                           Text(
                             _onlyBookmarked
-                                ? 'Tap Save on any ayat and it will wait for you here.'
+                                ? 'Tap Save for later on any ayat. It will wait for you here.'
                                 : _selectedCollection != null
-                                    ? 'Save an ayat into this collection and it will appear here.'
+                                    ? 'Save an ayat into this list. It will show here.'
                                     : query.isNotEmpty
                                         ? 'No ayat matches "${_searchController.text.trim()}". Check the spelling, or try a surah name or number like 52:35.'
                                         : 'No ayat under this topic yet. New ayat arrive one day at a time.',
