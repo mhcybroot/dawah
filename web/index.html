@@ -12,9 +12,13 @@
   <link rel="canonical" href="https://dawah.mhr.bd/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Why Are We Here?">
-  <meta property="og:title" content="Why Are We Here? — Discover Islam, one question at a time">
+  <meta property="og:title" content="Why Are We Here? Discover Islam, one question at a time">
   <meta property="og:description" content="For curious minds. No pressure. One ayat of the Quran in 7 gentle steps with 5 researched tafsirs and clear citations.">
   <meta property="og:url" content="https://dawah.mhr.bd/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Why Are We Here? Discover Islam, one question at a time">
+  <meta name="twitter:description" content="For curious minds. No pressure. One ayat of the Quran in 7 gentle steps, with clear sources.">
 
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -26,10 +30,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <title>Why Are We Here? — Discover Islam, one question at a time</title>
+  <title>Why Are We Here? Discover Islam, one question at a time</title>
   <link rel="manifest" href="manifest.json">
 </head>
 <body style="background-color:#08111E;margin:0;">
+  <div id="loading" role="status" aria-live="polite" style="color:#F5EFE3;font-family:Georgia,serif;text-align:center;padding:18vh 24px;">
+    <p style="font-size:28px;margin:0 0 10px;">Why Are We Here?</p>
+    <p style="font-size:16px;margin:0;">Please wait a moment. We are opening one question for you.</p>
+  </div>
+  <noscript>
+    <div style="color:#F5EFE3;font-family:Georgia,serif;text-align:center;padding:24px;">
+      <p>This page needs JavaScript to open.</p>
+      <p>You can still read our posts on Facebook:
+        <a style="color:#E0B366;" href="https://www.facebook.com/WhyAreWeHereQuestions">Why Are We Here?</a>
+      </p>
+      <p>Or write to dawah@mhr.bd</p>
+    </div>
+  </noscript>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loading = document.getElementById('loading');
+      if (loading) loading.remove();
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
