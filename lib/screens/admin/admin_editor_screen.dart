@@ -594,9 +594,9 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                       onChanged: (v) => setState(
                                           () => _isThematicOpening = v ?? false),
                                     ),
-                                    const ConstrainedBox(
-                                      constraints:
-                                          BoxConstraints(maxWidth: 320),
+                                    ConstrainedBox(
+                                      constraints: const BoxConstraints(
+                                          maxWidth: 320),
                                       child: Text(
                                           'Opening question ayat (first 7 days)'),
                                     ),
