@@ -151,13 +151,13 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                               color: AppColors.inkMuted,
                             ),
                             suffixIcon: _searchController.text.isNotEmpty
-                                ? IconButton(
-                                    tooltip: 'Clear search',
-                                    icon: const Icon(Icons.close_rounded),
+                                ? TextButton.icon(
                                     onPressed: () {
                                       _searchController.clear();
                                       setState(() {});
                                     },
+                                    icon: const Icon(Icons.close_rounded, size: 16),
+                                    label: const Text('Clear'),
                                   )
                                 : null,
                           ),

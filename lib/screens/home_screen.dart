@@ -639,7 +639,7 @@ class _ProgressPanel extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             'Data source: ${controller.repository.sourceLabel}',
-            style: AppTextStyles.body(11.5, color: AppColors.onNavyMuted),
+            style: AppTextStyles.body(12.5, color: AppColors.onNavyMuted),
           ),
         ],
       ),
