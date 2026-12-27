@@ -380,8 +380,13 @@ class AyatEntry {
   final String dawahAngle;
   final String dawahFormat;
 
-  bool get isPublished => status == 'published';
-  bool get isApprovedDraft => status == 'approved-draft';
+  String get normalizedStatus =>
+      status.trim().toLowerCase().replaceAll('_', '-').replaceAll(' ', '-');
+  bool get isPublished =>
+      normalizedStatus == 'published' ||
+      (facebook.postUrl != null && facebook.postUrl!.trim().isNotEmpty);
+  bool get isApprovedDraft =>
+      normalizedStatus == 'approved-draft' || normalizedStatus == 'approved';
   String get shortRef => '$surahNumber:$ayahNumber';
 
   String get displayOrderLabel {
