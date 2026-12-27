@@ -24,6 +24,7 @@ class ReaderPrefsSnapshot {
     required this.localErrorReports,
     required this.localAuditLogs,
     this.gratitudeEntries = const [],
+    this.languageCode = 'en',
   });
 
   final bool hasSeenOnboarding;
@@ -43,6 +44,7 @@ class ReaderPrefsSnapshot {
   final List<ErrorReportSubmission> localErrorReports;
   final List<AuditLogEntry> localAuditLogs;
   final List<String> gratitudeEntries;
+  final String languageCode;
 }
 
 /// Persists onboarding flag, bookmarks & collections, personal notes,
@@ -66,6 +68,7 @@ class ReaderStateRepository {
   static const String _questionsKey = 'dawah_questions_inbox_v1';
   static const String _errorReportsKey = 'dawah_error_reports_v1';
   static const String _auditLogsKey = 'dawah_audit_logs_v1';
+  static const String _languageKey = 'dawah_language_code_v1';
 
   Future<ReaderPrefsSnapshot> load() async {
     final prefs = await SharedPreferences.getInstance();
@@ -149,6 +152,7 @@ class ReaderStateRepository {
       localErrorReports: localErrorReports,
       localAuditLogs: localAuditLogs,
       gratitudeEntries: prefs.getStringList(_gratitudeKey) ?? const [],
+      languageCode: prefs.getString(_languageKey) ?? 'en',
     );
   }
 
@@ -195,8 +199,10 @@ class ReaderStateRepository {
     required bool dailyReminderEnabled,
     required String dailyReminderTime,
     required String dailyReminderTopic,
+    required String languageCode,
   }) async {
     final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_languageKey, languageCode);
     await prefs.setBool(_darkModeKey, isDarkMode);
     await prefs.setDouble(_fontScaleKey, fontScale);
     await prefs.setBool(_reminderEnabledKey, dailyReminderEnabled);

@@ -4,6 +4,7 @@ import 'package:appwrite/models.dart' as models;
 import 'package:flutter/foundation.dart';
 
 import '../config/app_config.dart';
+import '../l10n/app_strings.dart';
 import '../models/ayat_entry.dart';
 import '../models/reader_extras.dart';
 import '../repositories/ayat_repository.dart';
@@ -54,6 +55,7 @@ class AppController extends ChangeNotifier {
   bool dailyReminderEnabled = false;
   String dailyReminderTime = '08:00';
   String dailyReminderTopic = 'Any topic';
+  String languageCode = 'en';
   final Map<String, AyatEntry> _offlineCache = {};
 
   // Reader feedback & Admin operational logs
@@ -143,6 +145,9 @@ class AppController extends ChangeNotifier {
       dailyReminderEnabled = snap.dailyReminderEnabled;
       dailyReminderTime = snap.dailyReminderTime;
       dailyReminderTopic = snap.dailyReminderTopic;
+      languageCode =
+          AppStrings.isSupported(snap.languageCode) ? snap.languageCode : 'en';
+      AppStrings.setLocale(languageCode);
       questionsInbox = snap.localQuestions;
       errorReports = snap.localErrorReports;
       auditLogs = snap.localAuditLogs;
@@ -282,6 +287,13 @@ class AppController extends ChangeNotifier {
     await _savePrefs();
   }
 
+  Future<void> setLanguage(String code) async {
+    languageCode = AppStrings.isSupported(code) ? code : 'en';
+    AppStrings.setLocale(languageCode);
+    notifyListeners();
+    await _savePrefs();
+  }
+
   Future<void> setDailyReminder({
     required bool enabled,
     String? time,
@@ -368,6 +380,7 @@ class AppController extends ChangeNotifier {
       dailyReminderEnabled: dailyReminderEnabled,
       dailyReminderTime: dailyReminderTime,
       dailyReminderTopic: dailyReminderTopic,
+      languageCode: languageCode,
     );
   }
 

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../config/app_config.dart';
+import '../l10n/app_strings.dart';
 import '../models/ayat_entry.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
@@ -303,13 +304,15 @@ class _AppShellState extends State<AppShell> {
   void _openReaderSettings(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       showDragHandle: true,
       builder: (sheetCtx) {
         return AnimatedBuilder(
           animation: widget.controller,
           builder: (ctx, _) {
             final c = widget.controller;
-            return Padding(
+            return SingleChildScrollView(
+              child: Padding(
               padding: const EdgeInsets.fromLTRB(22, 8, 22, 28),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -355,6 +358,51 @@ class _AppShellState extends State<AppShell> {
                       ),
                     ],
                   ),
+                  const Divider(height: 20),
+                  Row(
+                    children: [
+                      const Icon(Icons.language_rounded, size: 20),
+                      const SizedBox(width: 8),
+                      Text(
+                        AppStrings.t('settings_language'),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    AppStrings.t('settings_language_note'),
+                    style: AppTextStyles.body(12.5, color: AppColors.inkMuted),
+                  ),
+                  const SizedBox(height: 8),
+                  for (final language in AppStrings.supportedLanguages)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      minTileHeight: 56,
+                      leading: Icon(
+                        c.languageCode == language.code
+                            ? Icons.check_circle_rounded
+                            : Icons.radio_button_unchecked_rounded,
+                        color: c.languageCode == language.code
+                            ? AppColors.gold600
+                            : AppColors.inkMuted,
+                      ),
+                      title: Text(
+                        language.nativeName,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      subtitle: Text(
+                        '${language.englishName} · ${language.statusLabel}'
+                        '${language.isReady ? '' : ', English for now'}',
+                      ),
+                      onTap: () => c.setLanguage(language.code),
+                    ),
                   const Divider(height: 20),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
@@ -408,6 +456,7 @@ class _AppShellState extends State<AppShell> {
                     ],
                   ),
                 ],
+              ),
               ),
             );
           },

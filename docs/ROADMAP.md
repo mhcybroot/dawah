@@ -33,7 +33,7 @@ Allah or any prophet, no business details.
 - [x] Audio recitation, transliteration, word by word, root explorer
 - [x] Revelation timeline and map, surah introductions
 - [x] New Muslim starter guide, shahada, prayer, mosque etiquette
-- [ ] Translations, Bangla, Urdu, Hindi, Spanish
+- [x] Translations structure, Bangla, Urdu, Hindi, Spanish picker, content research pending
 - [ ] Widget, notifications, offline packs, PWA, deep links
 - [ ] Courses, live classes, certificates, teacher dashboard
 - [ ] Street dawah kit, pamphlets, QR campaigns
