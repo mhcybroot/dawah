@@ -615,7 +615,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                           ],
                         ),
                         _EditorCard(
-                          title: 'Step 1 — The Question',
+                          title: 'Step 1: The Question',
                           children: [
                             _field(_qHeadline, 'Headline question', required: true),
                             const SizedBox(height: 10),
@@ -623,7 +623,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                           ],
                         ),
                         _EditorCard(
-                          title: 'Step 2 — The Ayat',
+                          title: 'Step 2: The Ayat',
                           children: [
                             _field(_arabic, 'Arabic text (RTL)', maxLines: 2, required: true, rtl: true),
                             const SizedBox(height: 10),
@@ -637,7 +637,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                           ],
                         ),
                         _EditorCard(
-                          title: 'Step 3 — The Context',
+                          title: 'Step 3: The Context',
                           children: [
                             _field(_ctxPeriod, 'Period / location', required: true),
                             const SizedBox(height: 10),
@@ -647,7 +647,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                           ],
                         ),
                         _EditorCard(
-                          title: 'Step 4 — Five Tafsirs (with Citations)',
+                          title: 'Step 4: Five Tafsirs (with Citations)',
                           children: _tafsirs
                               .map(
                                 (tf) => Container(
@@ -699,7 +699,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                               .toList(),
                         ),
                         _EditorCard(
-                          title: 'Step 5 — Where They Agree and Differ',
+                          title: 'Step 5: Where They Agree and Differ',
                           children: [
                             _field(_agreeLines, 'Points of agreement (one per line)', maxLines: 3, required: true),
                             const SizedBox(height: 10),
@@ -709,7 +709,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                           ],
                         ),
                         _EditorCard(
-                          title: 'Step 6 — What This Means For You & Lessons (3–5 bullets)',
+                          title: 'Step 6: What This Means For You & Lessons (3–5 bullets)',
                           children: [
                             _field(_reflectionLines, 'Reflection paragraphs (blank line between paragraphs)', maxLines: 5, required: true),
                             const SizedBox(height: 14),
@@ -744,7 +744,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                           ],
                         ),
                         _EditorCard(
-                          title: 'Step 7 — Think About It',
+                          title: 'Step 7: Think About It',
                           children: [
                             _field(_closingQ, 'Gentle closing question', maxLines: 2, required: true),
                             const SizedBox(height: 10),
