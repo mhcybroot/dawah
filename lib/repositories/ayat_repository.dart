@@ -79,6 +79,7 @@ class AppwriteAyatRepository implements AyatRepository {
   AppwriteAyatRepository(this._service);
 
   final AppwriteService _service;
+  final SeedAyatRepository _seed = SeedAyatRepository();
 
   @override
   String get sourceLabel => 'Appwrite';
@@ -86,8 +87,26 @@ class AppwriteAyatRepository implements AyatRepository {
   @override
   bool get isRemote => true;
 
+  /// Appwrite is the source when rows exist. Until the collections are
+  /// seeded, or if Appwrite cannot be reached, fall back to the bundled
+  /// seed entries (51:56 published, 52:35 approved draft) so the reader
+  /// never shows 0 published on an empty backend.
   @override
   Future<List<AyatEntry>> fetchEntries({bool includeDrafts = false}) async {
+    try {
+      final entries = await _fetchEntriesFromAppwrite(
+        includeDrafts: includeDrafts,
+      );
+      if (entries.isNotEmpty) return entries;
+    } catch (_) {
+      // Fall through to seed below.
+    }
+    return _seed.fetchEntries(includeDrafts: includeDrafts);
+  }
+
+  Future<List<AyatEntry>> _fetchEntriesFromAppwrite({
+    bool includeDrafts = false,
+  }) async {
     final ayatDocs = await _service.databases.listDocuments(
       databaseId: AppConfig.appwriteDatabaseId,
       collectionId: AppConfig.appwriteAyatCollectionId,
@@ -133,15 +152,21 @@ class AppwriteAyatRepository implements AyatRepository {
 
   @override
   Future<List<String>> fetchTopics() async {
-    final docs = await _service.databases.listDocuments(
-      databaseId: AppConfig.appwriteDatabaseId,
-      collectionId: AppConfig.appwriteTopicsCollectionId,
-      queries: [Query.orderAsc('name'), Query.limit(100)],
-    );
-    return docs.documents
-        .map((d) => (d.data['name'] ?? '').toString().trim())
-        .where((name) => name.isNotEmpty)
-        .toList();
+    try {
+      final docs = await _service.databases.listDocuments(
+        databaseId: AppConfig.appwriteDatabaseId,
+        collectionId: AppConfig.appwriteTopicsCollectionId,
+        queries: [Query.orderAsc('name'), Query.limit(100)],
+      );
+      final topics = docs.documents
+          .map((d) => (d.data['name'] ?? '').toString().trim())
+          .where((name) => name.isNotEmpty)
+          .toList();
+      if (topics.isNotEmpty) return topics;
+    } catch (_) {
+      // Fall through to seed topics below.
+    }
+    return _seed.fetchTopics();
   }
 
   @override
