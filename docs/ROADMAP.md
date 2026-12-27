@@ -70,6 +70,10 @@ are thought of, added here, and built the same way.
       widget test at double text size on a small phone
 - [x] Every change is checked by flutter analyze and flutter test in
       GitHub Actions, stale runs cancelled
-- [ ] Large text pass on explore, archive, about and admin screens
-- [ ] Keyboard focus is clearly visible on every button and link,
-      checked by hand on live web
+- [x] Large text pass on home, ayat, explore, archive and about
+      screens, no cut off words at double text size on a small phone,
+      covered by widget tests, Check code green 27 Dec 2026 night
+- [ ] Large text pass on admin screens, web only
+- [x] Keyboard focus ring is clear on every button, light and dark,
+      covered by a test
+- [ ] Keyboard focus checked by hand on live web after Dokploy redeploy
