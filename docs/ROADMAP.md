@@ -73,7 +73,8 @@ are thought of, added here, and built the same way.
 - [x] Large text pass on home, ayat, explore, archive and about
       screens, no cut off words at double text size on a small phone,
       covered by widget tests, Check code green 27 Dec 2026 night
-- [ ] Large text pass on admin screens, web only
+- [x] Large text pass on admin gate, scrolls at double text size,
+      covered by a widget test, editor screen still to check by hand
 - [x] Keyboard focus ring is clear on every button, light and dark,
       covered by a test
 - [ ] Keyboard focus checked by hand on live web after Dokploy redeploy
