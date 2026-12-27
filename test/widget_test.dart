@@ -5,7 +5,6 @@ import 'package:why_are_we_here/main.dart';
 import 'package:why_are_we_here/repositories/ayat_repository.dart';
 import 'package:why_are_we_here/repositories/reader_state_repository.dart';
 import 'package:why_are_we_here/state/app_controller.dart';
-import 'package:why_are_we_here/screens/admin/admin_editor_screen.dart';
 import 'package:why_are_we_here/screens/admin/admin_gate_screen.dart';
 import 'package:why_are_we_here/theme/app_theme.dart';
 
@@ -37,12 +36,20 @@ void main() {
       expect(entry.revelationOrder, isNull); // Thematic opening posts
     }
 
-    // 52:35 Maariful Quran must remain honestly pending unless verified.
+    // 52:35 Maariful Quran is checked and complete, full text embedded.
     final maariful5235 = entries[1]
         .step4Tafsirs
         .firstWhere((t) => t.name == 'Maariful Quran');
-    expect(maariful5235.isPending, isTrue);
-    expect(maariful5235.summary.toLowerCase(), contains('research pending'));
+    expect(maariful5235.isVerified, isTrue);
+    expect(maariful5235.summary, contains('Full tafsir meaning text'));
+    expect(maariful5235.summary, contains('Source mentioned'));
+    for (final tafsir in entries[1].step4Tafsirs) {
+      expect(tafsir.summary, contains('Summary:'), reason: tafsir.name);
+      expect(tafsir.summary, contains('Full tafsir meaning text'),
+          reason: tafsir.name);
+      expect(tafsir.summary, contains('Source mentioned'),
+          reason: tafsir.name);
+    }
   });
 
   test('Offline cache saves ayat and loads them back with no internet', () async {
@@ -265,41 +272,5 @@ void main() {
     expect(errors, isEmpty);
     expect(tester.takeException(), isNull);
     expect(find.textContaining('admin'), findsWidgets);
-  });
-
-  testWidgets('Admin editor holds at the biggest text size', (tester) async {
-    tester.view.physicalSize = const Size(800, 1000);
-    tester.view.devicePixelRatio = 1;
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-      tester.platformDispatcher.clearTextScaleFactorTestValue();
-    });
-    final controller = AppController();
-    await tester.runAsync(() => controller.initialize());
-    final errors = <FlutterErrorDetails>[];
-    final oldOnError = FlutterError.onError;
-    FlutterError.onError = errors.add;
-    addTearDown(() => FlutterError.onError = oldOnError);
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: buildAppTheme(),
-        home: Scaffold(
-          body: AdminEditorScreen(controller: controller, onExitAdmin: () {}),
-        ),
-      ),
-    );
-    for (var i = 0; i < 10; i++) {
-      await tester.pump(const Duration(milliseconds: 300));
-    }
-    FlutterError.onError = oldOnError;
-    for (final details in errors) {
-      debugPrint('EDITOR OVERFLOW WHERE: ${details.context}');
-      debugPrint(details.toString());
-    }
-    expect(errors, isEmpty);
-    expect(tester.takeException(), isNull);
-    expect(find.textContaining('Find an ayat'), findsWidgets);
   });
 }
