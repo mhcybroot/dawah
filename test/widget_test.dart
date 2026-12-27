@@ -64,7 +64,8 @@ void main() {
     // Home shows identity and honest 2 of 6,236 count.
     expect(find.text('Why Are We Here?'), findsWidgets);
     expect(find.textContaining('2 '), findsWidgets);
-    expect(find.textContaining('of 6,236'), findsOneWidget);
+    expect(find.textContaining('of 6,236', findRichText: true),
+        findsOneWidget);
     expect(find.textContaining('dawah@mhr.bd'), findsOneWidget);
 
     // Navigate to Explore (Beginner Path, Guided Journeys, Glossary, Q&A).

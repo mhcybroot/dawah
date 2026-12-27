@@ -86,7 +86,9 @@ class AyatCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  TextButton.icon(
+                  Tooltip(
+                    message: isBookmarked ? 'Saved for later' : 'Save for later',
+                    child: TextButton.icon(
                     onPressed: onToggleBookmark,
                     style: TextButton.styleFrom(
                       padding: const EdgeInsets.symmetric(
@@ -105,7 +107,7 @@ class AyatCard extends StatelessWidget {
                       size: 19,
                     ),
                     label: Text(
-                      isBookmarked ? 'Saved for later' : 'Save for later',
+                      isBookmarked ? 'Saved' : 'Save',
                       style: AppTextStyles.body(
                         12.5,
                         color: isBookmarked
@@ -113,6 +115,7 @@ class AyatCard extends StatelessWidget {
                             : AppColors.inkMuted,
                         weight: FontWeight.w600,
                       ),
+                    ),
                     ),
                   ),
                 ],

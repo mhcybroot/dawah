@@ -120,7 +120,7 @@ class _AppShellState extends State<AppShell> {
       animation: widget.controller,
       builder: (context, _) {
         final width = MediaQuery.sizeOf(context).width;
-        final isWide = width >= 760;
+        final isWide = width >= 900;
         // At the biggest reading size the top bar keeps the logo and
         // icon buttons only, so no word is cut off. Every button keeps
         // a plain tooltip and screen reader label.
