@@ -100,7 +100,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
           children: [
             _AdminHeader(
               title: 'Editor Portal (Web Only)',
-              subtitle: 'Appwrite connection pending',
+              subtitle: 'Sign in to edit, web only',
               onExit: widget.onExitAdmin,
             ),
             Padding(
@@ -131,7 +131,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        'This build is running safely from local seed entries (51:56 and 52:35). No credentials or API keys are stored in the repository. To enable Appwrite Auth, database publishing, and Storage photo uploads, rebuild with these placeholders set in Appwrite Sites or locally:',
+                        'This build is running safely from local seed entries (51:56 and 52:35). No credentials or API keys are stored in the repository. To enable Appwrite Auth, database publishing, and Storage photo uploads, rebuild the Docker image with these values set, or set them locally:',
                         style: AppTextStyles.body(15, color: AppColors.inkSoft),
                       ),
                       const SizedBox(height: 16),
