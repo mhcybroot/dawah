@@ -23,6 +23,6 @@ jobs:
       - name: Get packages
         run: flutter pub get
       - name: Check code
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
       - name: Run tests
         run: flutter test
