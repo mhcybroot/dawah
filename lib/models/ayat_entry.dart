@@ -661,6 +661,8 @@ class AyatEntry {
   }
 
   /// Flat document map matching `appwrite/collections.json` -> `ayat_entries`.
+  /// Local-only fields (audio, related refs, dawah angle) stay out: Appwrite
+  /// rejects unknown attributes, which broke admin save.
   Map<String, dynamic> toAppwriteDocument() => {
     'slug': slug,
     'surahNumber': surahNumber,
@@ -706,14 +708,6 @@ class AyatEntry {
     'lessonsJson': jsonEncode(lessons.map((l) => l.toJson()).toList()),
     'closingQuestion': step7ClosingQuestion.question,
     'closingInvitation': step7ClosingQuestion.invitation,
-    'audioRecitationUrl': audioRecitationUrl,
-    'audioReciter': audioReciter,
-    'relatedAyatRefs': relatedAyatRefs,
-    'relatedHadithsJson': jsonEncode(
-      relatedHadiths.map((h) => h.toJson()).toList(),
-    ),
-    'dawahAngle': dawahAngle,
-    'dawahFormat': dawahFormat,
   };
 
   Map<String, dynamic> toJson() => {
