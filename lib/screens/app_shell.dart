@@ -471,11 +471,10 @@ class _AppShellState extends State<AppShell> {
                       decoration: const InputDecoration(
                         labelText: 'Choose a topic for the reminder',
                       ),
-                      items: [
+                      items: {
                         'Any topic',
                         ...c.topics,
-                      ]
-                          .toSet()
+                      }
                           .map((t) => DropdownMenuItem(value: t, child: Text(t)))
                           .toList(),
                       onChanged: (val) {
