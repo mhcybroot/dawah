@@ -23,6 +23,7 @@ class ReaderPrefsSnapshot {
     required this.localQuestions,
     required this.localErrorReports,
     required this.localAuditLogs,
+    this.gratitudeEntries = const [],
   });
 
   final bool hasSeenOnboarding;
@@ -41,12 +42,14 @@ class ReaderPrefsSnapshot {
   final List<QuestionSubmission> localQuestions;
   final List<ErrorReportSubmission> localErrorReports;
   final List<AuditLogEntry> localAuditLogs;
+  final List<String> gratitudeEntries;
 }
 
 /// Persists onboarding flag, bookmarks & collections, personal notes,
 /// reading progress, streak, theme/font preferences, daily reminder topic,
 /// offline cache, and local fallback inbox/reports/audit logs.
 class ReaderStateRepository {
+  static const String _gratitudeKey = 'dawah_gratitude_journal_v1';
   static const String _onboardingKey = 'dawah_onboarding_seen_v1';
   static const String _bookmarksKey = 'dawah_bookmarked_slugs_v1';
   static const String _collectionsKey = 'dawah_bookmark_collections_v1';
@@ -145,7 +148,13 @@ class ReaderStateRepository {
       localQuestions: localQuestions,
       localErrorReports: localErrorReports,
       localAuditLogs: localAuditLogs,
+      gratitudeEntries: prefs.getStringList(_gratitudeKey) ?? const [],
     );
+  }
+
+  Future<void> saveGratitudeEntries(List<String> items) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_gratitudeKey, items);
   }
 
   Future<void> saveOnboardingSeen(bool seen) async {
