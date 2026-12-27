@@ -17,13 +17,20 @@ Future<void> showReportErrorDialog(
     context: context,
     builder: (dialogCtx) {
       return AlertDialog(
-        title: const Text('Report an error or broken link'),
+        title: const Text('Tell us about a mistake'),
         content: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 420),
-          child: Column(
+          child: SingleChildScrollView(
+            child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Text(
+                'Thank you for helping us. Write what looks wrong. '
+                'We will check it with the sources.',
+                style: AppTextStyles.body(13.5, color: AppColors.inkSoft),
+              ),
+              const SizedBox(height: 8),
               Text(
                 'Page: $pageOrSlug',
                 style: AppTextStyles.body(12.5, color: AppColors.inkMuted),
@@ -33,8 +40,9 @@ Future<void> showReportErrorDialog(
                 controller: descCtrl,
                 maxLines: 3,
                 decoration: const InputDecoration(
-                  labelText: 'What looks wrong or unclear?',
-                  hintText: 'Typo, broken citation link, or translation note...',
+                  labelText: 'What looks wrong?',
+                  hintText: 'For example, a wrong word or a link that does not open',
+                  helperText: 'Please write this part. It helps us fix it.',
                 ),
               ),
               const SizedBox(height: 10),
@@ -42,16 +50,18 @@ Future<void> showReportErrorDialog(
                 controller: emailCtrl,
                 keyboardType: TextInputType.emailAddress,
                 decoration: const InputDecoration(
-                  labelText: 'Your email (optional)',
+                  labelText: 'Your email, only if you want a reply',
+                  helperText: 'You may leave this empty.',
                 ),
               ),
             ],
+            ),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogCtx).pop(),
-            child: const Text('Cancel'),
+            child: const Text('Close'),
           ),
           TextButton(
             onPressed: () {
@@ -63,11 +73,18 @@ Future<void> showReportErrorDialog(
                 'mailto:${AppConfig.contactEmail}?subject=Error%20Report&body=$body',
               );
             },
-            child: const Text('Email dawah@mhr.bd'),
+            child: const Text('Send by email'),
           ),
           FilledButton(
             onPressed: () async {
-              if (descCtrl.text.trim().isEmpty) return;
+              if (descCtrl.text.trim().isEmpty) {
+                ScaffoldMessenger.of(dialogCtx).showSnackBar(
+                  const SnackBar(
+                    content: Text('Please write what looks wrong first.'),
+                  ),
+                );
+                return;
+              }
               await controller.submitErrorReport(
                 pageOrSlug: pageOrSlug,
                 description: descCtrl.text,
@@ -77,12 +94,12 @@ Future<void> showReportErrorDialog(
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('Thank you — report saved for review.'),
+                    content: Text('Thank you. We saved your message and will check it.'),
                   ),
                 );
               }
             },
-            child: const Text('Submit report'),
+            child: const Text('Send'),
           ),
         ],
       );
