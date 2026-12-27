@@ -197,7 +197,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 16),
                   LayoutBuilder(
                     builder: (context, constraints) {
-                      final cols = constraints.maxWidth >= 680 ? 4 : 2;
+                      final cols = constraints.maxWidth >= 680 ? 4 : constraints.maxWidth >= 420 ? 2 : 1;
                       const spacing = 12.0;
                       final w = (constraints.maxWidth - spacing * (cols - 1)) / cols;
                       IconData iconFor(String id) => switch (id) {
