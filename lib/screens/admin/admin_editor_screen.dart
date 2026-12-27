@@ -428,9 +428,13 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
             ),
             child: ContentContainer(
               maxWidth: 1020,
-              child: Row(
+              child: Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Expanded(
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 420),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -453,7 +457,6 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                     ),
                     child: const Text('Sign out of admin'),
                   ),
-                  const SizedBox(width: 8),
                   OutlinedButton(
                     onPressed: widget.onExitAdmin,
                     style: OutlinedButton.styleFrom(
@@ -569,7 +572,10 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                               ],
                             ),
                             const SizedBox(height: 12),
-                            Row(
+                            Wrap(
+                              spacing: 12,
+                              runSpacing: 8,
+                              crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
                                 DropdownButton<String>(
                                   value: _status,
@@ -580,13 +586,22 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                   ],
                                   onChanged: (v) => setState(() => _status = v ?? 'draft'),
                                 ),
-                                const SizedBox(width: 18),
-                                Checkbox(
-                                  value: _isThematicOpening,
-                                  onChanged: (v) =>
-                                      setState(() => _isThematicOpening = v ?? false),
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Checkbox(
+                                      value: _isThematicOpening,
+                                      onChanged: (v) => setState(
+                                          () => _isThematicOpening = v ?? false),
+                                    ),
+                                    const ConstrainedBox(
+                                      constraints:
+                                          BoxConstraints(maxWidth: 320),
+                                      child: Text(
+                                          'Opening question ayat (first 7 days)'),
+                                    ),
+                                  ],
                                 ),
-                                const Text('Opening question ayat (first 7 days)'),
                               ],
                             ),
                             const SizedBox(height: 10),
