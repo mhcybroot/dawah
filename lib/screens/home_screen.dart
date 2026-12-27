@@ -372,7 +372,7 @@ class _HeroBanner extends StatelessWidget {
                           backgroundColor: AppColors.gold400,
                           foregroundColor: AppColors.navy950,
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 24,
+                            horizontal: 20,
                             vertical: 15,
                           ),
                           shape: const StadiumBorder(),
@@ -391,7 +391,7 @@ class _HeroBanner extends StatelessWidget {
                           side: const BorderSide(color: Color(0x66F2D599)),
                           backgroundColor: const Color(0x14FFFFFF),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 24,
+                            horizontal: 20,
                             vertical: 15,
                           ),
                           shape: const StadiumBorder(),
