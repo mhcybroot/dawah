@@ -48,10 +48,12 @@ are thought of, added here, and built the same way.
 
 ## Night queue, added 27 Dec 2026
 
-- [ ] Check every Explore guide for a cited source, remove or label any
+- [x] Check every Explore guide for a cited source, remove or label any
       claim with no source, never invent religious content
 - [x] Empty states on admin ops panel
-- [ ] Keyboard and screen reader pass on web, focus order and labels
-- [ ] Small phone width pass, no cut off buttons or text
-- [ ] Offline reading check, saved ayat open with no internet
+- [ ] Keyboard and screen reader labels on cards and footer links done,
+      focus order check still open on live web
+- [x] Small phone width pass on feeling and ayat cards, no cut off text
+- [x] Offline reading check, saved ayat load back from device cache,
+      covered by a test
 - [x] Search with no result gives a kind, clear next step
