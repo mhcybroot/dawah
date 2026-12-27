@@ -216,7 +216,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                 child: Material(
                                   color: AppColors.surface,
                                   borderRadius: BorderRadius.circular(14),
-                                  child: InkWell(
+                                  child: Semantics(
+                                    button: true,
+                                    label: '${f.label}. ${f.subtitle} Tap to read.',
+                                    child: InkWell(
                                     onTap: () => _openFeelingDialog(f),
                                     borderRadius: BorderRadius.circular(14),
                                     child: Container(
@@ -270,6 +273,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                           ),
                                         ],
                                       ),
+                                    ),
                                     ),
                                   ),
                                 ),
