@@ -38,11 +38,16 @@ class SeedAyatRepository implements AyatRepository {
 
     final entries = <AyatEntry>[];
     for (final path in paths) {
-      final raw = await rootBundle.loadString(path);
-      final json = jsonDecode(raw) as Map<String, dynamic>;
-      final entry = AyatEntry.fromJson(json);
-      if (includeDrafts || entry.status != 'draft') {
-        entries.add(entry);
+      try {
+        final raw = await rootBundle.loadString(path);
+        final json = jsonDecode(raw) as Map<String, dynamic>;
+        final entry = AyatEntry.fromJson(json);
+        if (includeDrafts || entry.status != 'draft') {
+          entries.add(entry);
+        }
+      } catch (_) {
+        // One bad seed file must never hide the other published ayat.
+        continue;
       }
     }
     return sortEntries(entries);
