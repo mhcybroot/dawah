@@ -1,0 +1,45 @@
+# Why Are We Here? Roadmap
+
+One ayat a day, in revelation order, no ayat skipped, 6,236 ayat over about
+17 years. Facebook post stays small. App and web carry the full detail in
+7 steps, 5 tafsirs with citations, lessons listed.
+
+Rules for every step: Flutter and Appwrite only, app first, web on Dokploy,
+admin web only, main is production, each step on a feature branch, pull
+request to main, merge only after analyze and web build pass, commit and
+push after every step. UI rich and easy, a class 5 student understands
+every screen, world class quality, never messy, never cheap. Every
+religious claim cited, nothing invented, gentle tone, no depiction of
+Allah or any prophet, no business details.
+
+## Done
+
+- [x] Core Flutter app and web, seed 51:56 and 52:35, 7 step detail
+- [x] Archive, search, topic filters, progress, bookmarks, streak, notes
+- [x] Explore, beginner path, journeys, glossary, questions, ask form
+- [x] Web only admin, 7 step editor, caption generator, scheduling queue
+- [x] Dokploy Dockerfile and nginx
+
+## Next
+
+- [ ] Dokploy live on dawah.mhr.bd
+- [ ] Appwrite database, collections, bucket, admin user, seed sync
+- [ ] Deep UI audit, every screen, class 5 clarity
+- [ ] Feeling finder, anxious, lonely, grateful, searching
+- [ ] Galaxy progress, 6,236 stars lighting up
+- [ ] Misconceptions library with citations
+- [ ] Names of Allah journey, dua collection, hadith of the day
+- [ ] Quiz and reflection, gratitude journal, reading together
+- [ ] Audio recitation, transliteration, word by word, root explorer
+- [ ] Revelation timeline and map, surah introductions
+- [ ] New Muslim starter guide, shahada, prayer, mosque etiquette
+- [ ] Translations, Bangla, Urdu, Hindi, Spanish
+- [ ] Widget, notifications, offline packs, PWA, deep links
+- [ ] Courses, live classes, certificates, teacher dashboard
+- [ ] Street dawah kit, pamphlets, QR campaigns
+- [ ] Social calendar, reel scripts, podcast, newsletter
+- [ ] Accessibility, sign language, braille, audio navigation
+- [ ] Admin research checklist, scholar review, analytics, backup
+
+Work continues step by step until this list is done, then new features
+are thought of, added here, and built the same way.
