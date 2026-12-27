@@ -126,7 +126,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 foregroundColor: AppColors.onNavy,
               ),
               icon: const Icon(Icons.auto_stories_outlined, size: 17),
-              label: const Text('Read all 7 steps'),
+              label: const Flexible(child: Text('Read all 7 steps')),
             ),
         ],
       ),
@@ -366,7 +366,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                         Icons.auto_stories_outlined,
                                         size: 17,
                                       ),
-                                      label: const Text('Read all 7 steps'),
+                                      label: const Flexible(child: Text('Read all 7 steps')),
                                     )
                                   else
                                     const StatusBadge(
@@ -496,19 +496,24 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
+                              Expanded(
+                                child: Text(
                                 d.title,
                                 style: AppTextStyles.body(
                                   15,
                                   color: AppColors.navy900,
                                   weight: FontWeight.w600,
                                 ),
+                                ),
                               ),
-                              const StatusBadge(
-                                label: 'Research pending',
-                                tone: BadgeTone.pending,
+                              const SizedBox(width: 10),
+                              const Flexible(
+                                child: StatusBadge(
+                                  label: 'Research pending',
+                                  tone: BadgeTone.pending,
+                                ),
                               ),
                             ],
                           ),
@@ -571,7 +576,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             Icons.auto_stories_outlined,
                             size: 17,
                           ),
-                          label: const Text('Read Quran 52:35'),
+                          label: const Flexible(child: Text('Read Quran 52:35')),
                         ),
                       ],
                     ),
@@ -651,7 +656,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                       : Icons.radio_button_unchecked_rounded,
                                   size: 18,
                                 ),
-                                label: Text(opt.value),
+                                label: Flexible(child: Text(opt.value)),
                               ),
                             );
                           }),
@@ -700,7 +705,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               foregroundColor: AppColors.onNavy,
                             ),
                             icon: const Icon(Icons.favorite_border_rounded, size: 17),
-                            label: const Text('Save gratitude'),
+                            label: const Flexible(child: Text('Save gratitude')),
                           ),
                         ),
                         if (widget.controller.gratitudeEntries.isNotEmpty) ...[
@@ -729,11 +734,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       color: AppColors.navy900,
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: Wrap(
-                      alignment: WrapAlignment.spaceBetween,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 12,
-                      runSpacing: 10,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -755,6 +757,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             ),
                           ],
                         ),
+                        const SizedBox(height: 12),
                         FilledButton.icon(
                           onPressed: () async {
                             await Clipboard.setData(
@@ -777,7 +780,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             shape: const StadiumBorder(),
                           ),
                           icon: const Icon(Icons.group_add_outlined, size: 18),
-                          label: const Text('Copy invite link'),
+                          label: const Flexible(child: Text('Copy invite link')),
                         ),
                       ],
                     ),
@@ -853,19 +856,23 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             ),
                           ),
                           if (entry != null)
-                            FilledButton(
+                            Flexible(
+                              child: FilledButton(
                               onPressed: () => widget.onOpenAyat(entry),
                               style: FilledButton.styleFrom(
                                 backgroundColor: AppColors.navy900,
                                 foregroundColor: AppColors.onNavy,
                                 shape: const StadiumBorder(),
                               ),
-                              child: const Text('Read now'),
+                                child: const Text('Read now'),
+                              ),
                             )
                           else
-                            const StatusBadge(
-                              label: 'Coming soon',
-                              tone: BadgeTone.pending,
+                            const Flexible(
+                              child: StatusBadge(
+                                label: 'Coming soon',
+                                tone: BadgeTone.pending,
+                              ),
                             ),
                         ],
                       ),
@@ -1176,10 +1183,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             pageOrSlug: 'explore',
                           ),
                           icon: const Icon(Icons.flag_outlined, size: 17),
-                          label: const Text('Report an error'),
+                          label: const Flexible(child: Text('Report an error')),
                         ),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
                           children: [
                             OutlinedButton(
                               onPressed: () {
@@ -1193,7 +1201,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               },
                               child: const Text('Email directly'),
                             ),
-                            const SizedBox(width: 8),
                             FilledButton(
                               onPressed: _submitQuestion,
                               style: FilledButton.styleFrom(
@@ -1318,7 +1325,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           'mailto:${AppConfig.contactEmail}?subject=New%20Muslim%20Mentor%20Request',
                         ),
                         icon: const Icon(Icons.mail_outline),
-                        label: const Text('Request a friendly mentor (dawah@mhr.bd)'),
+                        label: const Flexible(child: Text('Request a friendly mentor (dawah@mhr.bd)')),
                         style: FilledButton.styleFrom(
                           backgroundColor: AppColors.navy900,
                           foregroundColor: AppColors.onNavy,
