@@ -883,6 +883,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     'Explore by big life topic',
                     style: AppTextStyles.display(30, color: AppColors.navy900),
                   ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Each topic opens ayat pages. Every ayat page shows its sources in full.',
+                    style: AppTextStyles.body(13, color: AppColors.inkMuted),
+                  ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
                     builder: (context, constraints) {
@@ -987,6 +992,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   Text(
                     'Key words in plain English',
                     style: AppTextStyles.display(30, color: AppColors.navy900),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Simple word meanings only. A checked source for each word is still being added, so please read the ayat pages for full sources.',
+                    style: AppTextStyles.body(13, color: AppColors.inkMuted),
                   ),
                   const SizedBox(height: 16),
                   ...CuratedGuides.glossary.map(
