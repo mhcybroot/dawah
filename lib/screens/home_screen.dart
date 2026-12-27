@@ -182,7 +182,7 @@ class HomeScreen extends StatelessWidget {
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 680),
                     child: Text(
-                      'The short Facebook post opens the door. Here you get the full detail for every ayat, one day at a time, skipping none of the 6,236 verses. After ${AppConfig.openingPostsCount} thematic opening posts, we begin the chronological order of revelation at ${AppConfig.firstRevelationRef}.',
+                      'The short Facebook post opens the door. Here you get the full detail for every ayat, one day at a time, skipping none of the 6,236 verses. After ${AppConfig.openingPostsCount} opening questions, we begin in the order it was revealed, at ${AppConfig.firstRevelationRef}.',
                       style: AppTextStyles.body(15.5, color: AppColors.inkSoft),
                     ),
                   ),
@@ -398,7 +398,7 @@ class _HeroBanner extends StatelessWidget {
                           shape: const StadiumBorder(),
                         ),
                         child: const Text(
-                          'Browse archive',
+                          'See all ayat',
                           textAlign: TextAlign.center,
                           style: TextStyle(fontWeight: FontWeight.w600),
                         ),
@@ -697,7 +697,7 @@ class _ProgressPanel extends StatelessWidget {
               shape: const StadiumBorder(),
             ),
             icon: const Icon(Icons.auto_awesome_outlined, size: 17),
-            label: const Text('View galaxy'),
+            label: const Text('See the stars'),
           ),
           const SizedBox(height: 12),
           Text(
@@ -872,13 +872,13 @@ class _EmptyAyatNotice extends StatelessWidget {
           const SizedBox(height: 14),
           Text('No ayat is ready yet', style: AppTextStyles.display(24, color: AppColors.navy900)),
           const SizedBox(height: 8),
-          Text('The first ayat is being prepared with its sources. Please check the archive, or come back soon.',
+          Text('The first ayat is being prepared with its sources. Please see all ayat, or come back soon.',
               style: AppTextStyles.body(15.5, color: AppColors.inkSoft)),
           const SizedBox(height: 18),
           FilledButton.icon(
             onPressed: onBrowseArchive,
             icon: const Icon(Icons.archive_outlined),
-            label: const Text('Open the archive'),
+            label: const Text('See all ayat'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
           ),
         ],
