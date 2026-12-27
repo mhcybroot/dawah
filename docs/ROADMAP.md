@@ -32,7 +32,7 @@ Allah or any prophet, no business details.
 - [x] Quiz and reflection, gratitude journal, reading together
 - [x] Audio recitation, transliteration, word by word, root explorer
 - [x] Revelation timeline and map, surah introductions
-- [ ] New Muslim starter guide, shahada, prayer, mosque etiquette
+- [x] New Muslim starter guide, shahada, prayer, mosque etiquette
 - [ ] Translations, Bangla, Urdu, Hindi, Spanish
 - [ ] Widget, notifications, offline packs, PWA, deep links
 - [ ] Courses, live classes, certificates, teacher dashboard

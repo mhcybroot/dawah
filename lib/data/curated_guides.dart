@@ -348,4 +348,37 @@ abstract final class CuratedGuides {
           'You can use the Ask a Question form in the Explore tab, the Report Error button on any page, or email dawah@mhr.bd directly.',
     ),
   ];
+
+  static const List<StarterGuideItem> newMuslimStarterGuide = [
+    StarterGuideItem(
+      title: 'Shahada meaning',
+      summary:
+          'The Shahada is a simple, honest promise from the heart: there is only One God, and Muhammad (peace be upon him) is His final messenger.',
+      statusNote: 'Detailed rulings: Research pending',
+    ),
+    StarterGuideItem(
+      title: 'First prayer steps overview',
+      summary:
+          'Muslims pause five times a day to thank God and ask for guidance. Start gently by learning one short chapter and standing calmly.',
+      statusNote: 'Step-by-step guide: Research pending',
+    ),
+    StarterGuideItem(
+      title: 'Mosque visit etiquette',
+      summary:
+          'Wear clean, modest clothes, take off your shoes at the entrance rack, keep your phone on silent, and feel free to ask a greeter for help.',
+      statusNote: 'Detailed etiquette: Research pending',
+    ),
+  ];
+}
+
+class StarterGuideItem {
+  const StarterGuideItem({
+    required this.title,
+    required this.summary,
+    required this.statusNote,
+  });
+
+  final String title;
+  final String summary;
+  final String statusNote;
 }
