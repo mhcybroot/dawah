@@ -770,9 +770,9 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   spacing: 12,
                   runSpacing: 8,
                   children: [
-                    const ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: 300),
-                      child: StepSectionHeading(
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 300),
+                      child: const StepSectionHeading(
                         number: 4,
                         title: 'Five Tafsirs',
                       ),
