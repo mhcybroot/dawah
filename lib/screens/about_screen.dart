@@ -58,7 +58,7 @@ class AboutScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'No ayat skipped. No pressure. Simple English for curious minds around the world.',
+                    'One ayat (one verse of the Qur\'an) every day. None skipped. No pressure. Simple English for curious minds everywhere.',
                     style: AppTextStyles.body(15.5, color: AppColors.onNavySoft),
                   ),
                 ],
@@ -75,12 +75,12 @@ class AboutScreen extends StatelessWidget {
                   Text('WHY THIS EXISTS', style: AppTextStyles.eyebrow()),
                   const SizedBox(height: 8),
                   Text(
-                    'Slow, honest reading instead of quick debates',
+                    'Read slowly. Think freely. No debate, no pressure',
                     style: AppTextStyles.display(30, color: AppColors.navy900),
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    'Social media posts have room for a single question and a glimpse of meaning. This companion app and site hold the full research behind every post—written in calm, plain English for non-Muslims and anyone curious about Islam.',
+                    'Each Facebook post asks one simple question. This app and site show the full research behind that post, in calm, plain English, for non-Muslims and anyone curious about Islam.',
                     style: AppTextStyles.body(15.5, color: AppColors.inkSoft),
                   ),
                   const SizedBox(height: 12),
@@ -88,6 +88,12 @@ class AboutScreen extends StatelessWidget {
                     'There is no sectarian arguing, no politics, no belittling, and no depiction of Allah or any prophet anywhere. Every question is offered gently, with room to think at your own pace.',
                     style: AppTextStyles.body(15.5, color: AppColors.inkSoft),
                   ),
+                  const SizedBox(height: 30),
+                  Text('NEW HERE? START IN 3 EASY STEPS', style: AppTextStyles.eyebrow()),
+                  const SizedBox(height: 12),
+                  const _EasyStep(number: '1', title: 'Read one question', text: 'Open today\'s ayat and read the simple question first.'),
+                  const _EasyStep(number: '2', title: 'See what it means', text: 'Read the ayat, then the five explanations and the lessons.'),
+                  const _EasyStep(number: '3', title: 'Think in your own time', text: 'Answer the last question for yourself. No one will push you.'),
                   const SizedBox(height: 30),
                   LayoutBuilder(
                     builder: (context, constraints) {
@@ -154,12 +160,12 @@ class AboutScreen extends StatelessWidget {
                   Text('OUR METHOD', style: AppTextStyles.eyebrow()),
                   const SizedBox(height: 8),
                   Text(
-                    'Five commentaries researched per ayat',
+                    'Five explanation books checked for every ayat',
                     style: AppTextStyles.display(30, color: AppColors.navy900),
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Whenever a commentary cannot yet be verified directly from a real source with a link, we mark that slot honestly as "Research pending." We never invent a tafsir summary or quote.',
+                    'A tafsir is a book that explains the Qur\'an. We read five of them for each ayat and link every source. If we cannot check one yet, we write "Research pending" honestly. We never make up a quote.',
                     style: AppTextStyles.body(15, color: AppColors.inkSoft),
                   ),
                   const SizedBox(height: 20),
@@ -202,18 +208,19 @@ class AboutScreen extends StatelessWidget {
                     spacing: 12,
                     runSpacing: 12,
                     children: [
-                      FilledButton(
+                      FilledButton.icon(
                         onPressed: onGoArchive,
+                        icon: const Icon(Icons.menu_book_rounded, size: 19),
                         style: FilledButton.styleFrom(
                           backgroundColor: AppColors.navy900,
                           foregroundColor: AppColors.onNavy,
                           shape: const StadiumBorder(),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 22,
-                            vertical: 14,
+                            horizontal: 24,
+                            vertical: 16,
                           ),
                         ),
-                        child: const Text('Explore the archive'),
+                        label: const Text('Read the ayat archive'),
                       ),
                       OutlinedButton.icon(
                         onPressed: () => openExternalUrl(
@@ -223,12 +230,12 @@ class AboutScreen extends StatelessWidget {
                         style: OutlinedButton.styleFrom(
                           shape: const StadiumBorder(),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 14,
+                            horizontal: 22,
+                            vertical: 16,
                           ),
                         ),
                         icon: const Icon(Icons.mail_outline_rounded, size: 17),
-                        label: const Text(AppConfig.contactEmail),
+                        label: const Text('Email us: ${AppConfig.contactEmail}'),
                       ),
                       if (kIsWeb && onOpenAdminWebOnly != null)
                         TextButton.icon(
@@ -286,6 +293,47 @@ class _JourneyStatCard extends StatelessWidget {
           Text(
             text,
             style: AppTextStyles.body(14, color: AppColors.inkSoft),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EasyStep extends StatelessWidget {
+  const _EasyStep({required this.number, required this.title, required this.text});
+  final String number;
+  final String title;
+  final String text;
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CircleAvatar(
+            radius: 20,
+            backgroundColor: AppColors.navy900,
+            child: Text(number, style: AppTextStyles.body(16, color: AppColors.onNavy)),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: AppTextStyles.display(20, color: AppColors.navy900)),
+                const SizedBox(height: 4),
+                Text(text, style: AppTextStyles.body(14.5, color: AppColors.inkSoft)),
+              ],
+            ),
           ),
         ],
       ),
