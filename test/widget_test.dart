@@ -96,4 +96,36 @@ void main() {
     expect(find.text('A 17-year journey, one ayat a day'), findsOneWidget);
     expect(find.text('17 years'), findsOneWidget);
   });
+
+  testWidgets('Home and ayat page hold together at the biggest text size',
+      (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+      tester.platformDispatcher.clearTextScaleFactorTestValue();
+    });
+
+    final controller = AppController();
+    await controller.initialize();
+    await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
+    await tester.pumpAndSettle();
+
+    // No overflow error, and the first clear action is still there.
+    expect(tester.takeException(), isNull);
+    expect(find.text('Start reading'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Start reading'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start reading'));
+    await tester.pumpAndSettle();
+
+    // Ayat page at large text: step words and reading choices visible.
+    expect(tester.takeException(), isNull);
+    expect(find.text('The Question'), findsOneWidget);
+    expect(find.text('Arabic + English'), findsOneWidget);
+    expect(find.text('Word by Word'), findsOneWidget);
+  });
 }
