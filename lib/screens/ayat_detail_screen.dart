@@ -1423,32 +1423,25 @@ class _TafsirCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      tafsir.name,
+              Text(
+                tafsir.name,
                       style: AppTextStyles.display(
                         24,
                         color: AppColors.adaptiveHeading(context),
                       ),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '${tafsir.author} · ${tafsir.era}',
-                      style: AppTextStyles.body(
-                        12.5,
-                        color: AppColors.adaptiveInkMuted(context),
-                      ),
-                    ),
-                  ],
+              const SizedBox(height: 2),
+              Text(
+                '${tafsir.author} · ${tafsir.era}',
+                style: AppTextStyles.body(
+                  12.5,
+                  color: AppColors.adaptiveInkMuted(context),
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(height: 8),
               StatusBadge(
                 label: isPending ? 'Research pending' : 'Verified source',
                 tone: isPending ? BadgeTone.pending : BadgeTone.verified,

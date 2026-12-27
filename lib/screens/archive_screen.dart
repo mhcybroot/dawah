@@ -637,7 +637,7 @@ class _TopicChip extends StatelessWidget {
             ),
             const SizedBox(width: 5),
           ],
-          Text(label),
+          Flexible(child: Text(label)),
         ],
       ),
       selected: selected,
