@@ -111,7 +111,14 @@ class AppwriteAyatRepository implements AyatRepository {
     } catch (_) {
       // Fall through to seed below.
     }
-    return _seed.fetchEntries(includeDrafts: includeDrafts);
+    final seed = await _seed.fetchEntries(includeDrafts: includeDrafts);
+    if (seed.isNotEmpty) return seed;
+    // Last guard: approved seed entries must show even if a status filter
+    // above ever excludes them.
+    final allSeed = await _seed.fetchEntries(includeDrafts: true);
+    return allSeed
+        .where((e) => includeDrafts || e.isPublished || e.isApprovedDraft)
+        .toList();
   }
 
   Future<List<AyatEntry>> _fetchEntriesFromAppwrite({

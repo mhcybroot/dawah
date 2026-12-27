@@ -167,6 +167,11 @@ class AppController extends ChangeNotifier {
       entries = await repository.fetchEntries(
         includeDrafts: kIsWeb && isAdminSignedIn,
       );
+      if (entries.isEmpty) {
+        entries = await SeedAyatRepository().fetchEntries(
+          includeDrafts: true,
+        );
+      }
       topics = _deriveTopics(entries, await repository.fetchTopics());
       await _syncOfflineCacheForReadAndBookmarked();
     } catch (e) {
@@ -201,6 +206,11 @@ class AppController extends ChangeNotifier {
     notifyListeners();
     try {
       entries = await repository.fetchEntries(includeDrafts: includeDrafts);
+      if (entries.isEmpty) {
+        entries = await SeedAyatRepository().fetchEntries(
+          includeDrafts: true,
+        );
+      }
       topics = _deriveTopics(entries, await repository.fetchTopics());
       isOfflineFallback = false;
       await _syncOfflineCacheForReadAndBookmarked();
