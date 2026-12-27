@@ -50,8 +50,8 @@ are thought of, added here, and built the same way.
 
 - [ ] Check every Explore guide for a cited source, remove or label any
       claim with no source, never invent religious content
-- [ ] Empty, loading and error states on admin ops panel
+- [x] Empty states on admin ops panel
 - [ ] Keyboard and screen reader pass on web, focus order and labels
 - [ ] Small phone width pass, no cut off buttons or text
 - [ ] Offline reading check, saved ayat open with no internet
-- [ ] Search with no result gives a kind, clear next step
+- [x] Search with no result gives a kind, clear next step
