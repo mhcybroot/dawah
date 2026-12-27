@@ -141,9 +141,7 @@ void main() {
     // No overflow error, and the first clear action is still there.
     for (final details in errors) {
       debugPrint('OVERFLOW WHERE: ${details.context}');
-      for (final node in details.diagnostics) {
-        debugPrint(node.toStringDeep());
-      }
+      debugPrint('${details.exception}');
     }
     expect(errors, isEmpty);
     expect(tester.takeException(), isNull);
@@ -183,5 +181,50 @@ void main() {
           theme.outlinedButtonTheme.style?.side?.resolve({});
       expect(resting, isNotNull);
     }
+  });
+
+  testWidgets('Explore, Archive and About hold at the biggest text size',
+      (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+      tester.platformDispatcher.clearTextScaleFactorTestValue();
+    });
+
+    final controller = AppController();
+    await tester.runAsync(() => controller.initialize());
+    final errors = <FlutterErrorDetails>[];
+    final oldOnError = FlutterError.onError;
+    FlutterError.onError = errors.add;
+    addTearDown(() => FlutterError.onError = oldOnError);
+    await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+    errors.clear();
+
+    Future<void> openAndCheck(String label, String heading) async {
+      await tester.tap(find.text(label).last);
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      for (final details in errors) {
+        debugPrint('OVERFLOW $label WHERE: ${details.context}');
+        debugPrint('${details.exception}');
+      }
+      expect(errors, isEmpty, reason: '$label overflowed at large text');
+      expect(tester.takeException(), isNull);
+      expect(find.textContaining(heading), findsWidgets,
+          reason: '$label heading missing at large text');
+      errors.clear();
+    }
+
+    await openAndCheck('Explore', 'opening questions');
+    await openAndCheck('Archive', 'Showing 2 of 2');
+    await openAndCheck('About', '17-year journey');
+    FlutterError.onError = oldOnError;
   });
 }
