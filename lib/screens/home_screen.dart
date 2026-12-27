@@ -76,10 +76,18 @@ class HomeScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 44),
             child: ContentContainer(
               child: controller.isLoading
-                  ? const Center(
+                  ? Center(
                       child: Padding(
-                        padding: EdgeInsets.all(40),
-                        child: CircularProgressIndicator(),
+                        padding: const EdgeInsets.all(40),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const CircularProgressIndicator(),
+                            const SizedBox(height: 16),
+                            Text('Loading today\'s ayat, please wait.',
+                                style: AppTextStyles.body(15, color: AppColors.inkSoft)),
+                          ],
+                        ),
                       ),
                     )
                   : controller.errorMessage != null
@@ -87,7 +95,9 @@ class HomeScreen extends StatelessWidget {
                           message: controller.errorMessage!,
                           onRetry: controller.initialize,
                         )
-                      : isWide
+                      : featured == null
+                          ? _EmptyAyatNotice(onBrowseArchive: onGoArchive)
+                          : isWide
                           ? Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -799,6 +809,41 @@ class _ErrorNotice extends StatelessWidget {
           Text(message, style: AppTextStyles.body(14, color: AppColors.ink)),
           const SizedBox(height: 12),
           OutlinedButton(onPressed: onRetry, child: const Text('Try again')),
+        ],
+      ),
+    );
+  }
+}
+
+
+class _EmptyAyatNotice extends StatelessWidget {
+  const _EmptyAyatNotice({required this.onBrowseArchive});
+  final VoidCallback onBrowseArchive;
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: AppColors.paperWarm,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.borderStrong),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.menu_book_outlined, size: 36, color: AppColors.gold700),
+          const SizedBox(height: 14),
+          Text('No ayat is ready yet', style: AppTextStyles.display(24, color: AppColors.navy900)),
+          const SizedBox(height: 8),
+          Text('The first ayat is being prepared with its sources. Please check the archive, or come back soon.',
+              style: AppTextStyles.body(15.5, color: AppColors.inkSoft)),
+          const SizedBox(height: 18),
+          FilledButton.icon(
+            onPressed: onBrowseArchive,
+            icon: const Icon(Icons.archive_outlined),
+            label: const Text('Open the archive'),
+            style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
+          ),
         ],
       ),
     );
