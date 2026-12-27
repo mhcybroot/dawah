@@ -37,7 +37,7 @@ Allah or any prophet, no business details.
 - [x] Widget, notifications, offline packs, PWA, deep links structure, native widget and push pending
 - [x] Courses, live classes, certificates, teacher dashboard structure, content research pending
 - [x] Street dawah kit, pamphlets, QR campaigns structure, content research pending
-- [ ] Social calendar, reel scripts, podcast, newsletter
+- [x] Social calendar, reel scripts, podcast, newsletter structure, content research pending
 - [ ] Accessibility, sign language, braille, audio navigation
 - [ ] Admin research checklist, scholar review, analytics, backup
 
