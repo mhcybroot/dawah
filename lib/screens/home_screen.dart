@@ -696,7 +696,7 @@ class _ProgressPanel extends StatelessWidget {
               shape: const StadiumBorder(),
             ),
             icon: const Icon(Icons.auto_awesome_outlined, size: 17),
-            label: const Text('View 6,236-star galaxy'),
+            label: const Text('View galaxy'),
           ),
           const SizedBox(height: 12),
           Text(
