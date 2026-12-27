@@ -39,7 +39,7 @@ Allah or any prophet, no business details.
 - [x] Street dawah kit, pamphlets, QR campaigns structure, content research pending
 - [x] Social calendar, reel scripts, podcast, newsletter structure, content research pending
 - [x] Accessibility, sign language, braille, audio navigation structure, content research pending
-- [ ] Admin research checklist, scholar review, analytics, backup
+- [x] Admin research checklist, scholar review, analytics, backup structure, web admin only
 
 Work continues step by step until this list is done, then new features
 are thought of, added here, and built the same way.

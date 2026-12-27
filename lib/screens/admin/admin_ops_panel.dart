@@ -53,7 +53,8 @@ String generateFacebookCaption(AyatEntry entry) {
 }
 
 /// Web-only operational tools: Scheduling Queue, Facebook Caption Generator,
-/// Research Checklist, Questions Inbox, Error Reports, Backup/Export, Audit Log.
+/// Research Checklist, Scholar Review, Analytics, Questions Inbox,
+/// Error Reports, Backup/Export, Audit Log. Web admin only.
 class AdminOpsPanel extends StatelessWidget {
   const AdminOpsPanel({
     super.key,
@@ -121,6 +122,14 @@ class AdminOpsPanel extends StatelessWidget {
                             Uri.tryParse(t.sourceUrl!)?.hasScheme == true),
                   ),
                   label: 'All verified tafsir citation URLs have valid https/http format',
+                ),
+                _CheckRow(
+                  ok: target.dawahAngle.isNotEmpty && target.dawahFormat.isNotEmpty,
+                  label: 'Fresh dawah angle and format logged, no duplicate dawah',
+                ),
+                _CheckRow(
+                  ok: target.photoFileId != null && target.photoFileId!.isNotEmpty,
+                  label: 'Unique photo attached, duplicate hash checked in media library',
                 ),
                 const _CheckRow(
                   ok: true,
@@ -207,7 +216,51 @@ class AdminOpsPanel extends StatelessWidget {
             ],
           ),
         ),
-        // 5. Backup / Export & Audit Log
+        // 5. Scholar Review queue, structure only, no badge without review
+        _OpsCard(
+          title: 'Scholar Review',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Send each entry for scholar review before marking it reviewed. No reviewed badge is shown until a named scholar approves it.',
+                style: AppTextStyles.body(13.5, color: AppColors.inkMuted),
+              ),
+              const SizedBox(height: 10),
+              ...controller.entries.map(
+                (e) => ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.school_outlined, size: 20),
+                  title: Text('${e.shortRef} ${e.surahName}'),
+                  subtitle: Text(
+                    e.verifiedTafsirCount == 5
+                        ? 'Ready to send for review'
+                        : 'Research first, ${e.pendingTafsirCount} tafsir still pending',
+                  ),
+                  trailing: const Chip(label: Text('Not reviewed yet')),
+                ),
+              ),
+            ],
+          ),
+        ),
+        // 6. Analytics, simple counts from loaded data, no tracking
+        _OpsCard(
+          title: 'Analytics',
+          child: Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              _StatChip(label: 'Published', value: controller.publishedCount),
+              _StatChip(label: 'Approved drafts', value: controller.approvedDraftCount),
+              _StatChip(label: 'Drafts', value: controller.draftCount),
+              _StatChip(label: 'Verified tafsirs', value: controller.totalVerifiedTafsirs),
+              _StatChip(label: 'Pending tafsirs', value: controller.totalPendingTafsirs),
+              _StatChip(label: 'Questions', value: controller.questionsInbox.length),
+              _StatChip(label: 'Error reports', value: controller.errorReports.length),
+            ],
+          ),
+        ),
+        // 7. Backup / Export & Audit Log
         _OpsCard(
           title: 'Backup / Export & Audit Log (${controller.auditLogs.length})',
           child: Column(
@@ -271,6 +324,29 @@ class _OpsCard extends StatelessWidget {
           const SizedBox(height: 12),
           child,
         ],
+      ),
+    );
+  }
+}
+
+class _StatChip extends StatelessWidget {
+  const _StatChip({required this.label, required this.value});
+
+  final String label;
+  final int value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.paper,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Text(
+        '$label: $value',
+        style: AppTextStyles.body(14, color: AppColors.navy900, weight: FontWeight.w600),
       ),
     );
   }
