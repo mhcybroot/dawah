@@ -54,7 +54,9 @@ void main() {
 
   testWidgets('Home, Explore, Archive, Ayat 7-step detail, and About render cleanly', (tester) async {
     final controller = AppController();
-    await controller.initialize();
+    // Real asset loading must run outside the fake test clock,
+    // otherwise this wait never finishes.
+    await tester.runAsync(() => controller.initialize());
 
     await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
     await settle(tester);
@@ -117,7 +119,9 @@ void main() {
     });
 
     final controller = AppController();
-    await controller.initialize();
+    // Real asset loading must run outside the fake test clock,
+    // otherwise this wait never finishes.
+    await tester.runAsync(() => controller.initialize());
     await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
     // Bounded pumps, never pumpAndSettle, so a loading spinner or a
     // slow network answer can never hang this test.
