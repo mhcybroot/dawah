@@ -6,6 +6,7 @@ import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/ayat_card.dart';
 import '../widgets/common_widgets.dart';
+import 'galaxy_progress_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
@@ -636,7 +637,22 @@ class _ProgressPanel extends StatelessWidget {
             'Catch-up plan: ${(controller.seededOrLiveCount - controller.readCount).clamp(0, 6236)} unread available · 1 ayat/day = ${AppConfig.journeyYears} years.',
             style: AppTextStyles.body(12, color: AppColors.onNavySoft),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => GalaxyProgressScreen(controller: controller),
+              ),
+            ),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.gold300,
+              side: const BorderSide(color: AppColors.onNavyBorder),
+              shape: const StadiumBorder(),
+            ),
+            icon: const Icon(Icons.auto_awesome_outlined, size: 17),
+            label: const Text('View 6,236-star galaxy'),
+          ),
+          const SizedBox(height: 12),
           Text(
             'Data source: ${controller.repository.sourceLabel}',
             style: AppTextStyles.body(12.5, color: AppColors.onNavyMuted),
