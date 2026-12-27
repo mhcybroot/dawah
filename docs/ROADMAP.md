@@ -30,7 +30,7 @@ Allah or any prophet, no business details.
 - [x] Misconceptions library with citations
 - [x] Names of Allah journey, dua collection, hadith of the day
 - [x] Quiz and reflection, gratitude journal, reading together
-- [ ] Audio recitation, transliteration, word by word, root explorer
+- [x] Audio recitation, transliteration, word by word, root explorer
 - [ ] Revelation timeline and map, surah introductions
 - [ ] New Muslim starter guide, shahada, prayer, mosque etiquette
 - [ ] Translations, Bangla, Urdu, Hindi, Spanish
