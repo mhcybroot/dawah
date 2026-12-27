@@ -86,7 +86,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
               const SizedBox(height: 18),
               FilledButton(
                 onPressed: widget.onExitAdmin,
-                child: const Text('Return to reader'),
+                child: const Text('Back to reader page'),
               ),
             ],
           ),
@@ -197,7 +197,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
           _AdminHeader(
             title: 'Editor Sign In',
             subtitle:
-                'Web-only admin workspace protected by Appwrite Auth (requires "${AppConfig.appwriteAdminLabel}" role label)',
+                'Only the admin can open this page. Sign in below.',
             onExit: widget.onExitAdmin,
           ),
           Padding(
@@ -220,7 +220,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Use your Appwrite admin account email and password.',
+                      'Type your admin email and password, then tap Sign in. Readers do not need this page.',
                       style: AppTextStyles.body(14, color: AppColors.inkMuted),
                     ),
                     const SizedBox(height: 20),
@@ -229,6 +229,8 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                       keyboardType: TextInputType.emailAddress,
                       decoration: const InputDecoration(
                         labelText: 'Admin email',
+                        hintText: 'name@example.com',
+                        prefixIcon: Icon(Icons.mail_outline_rounded),
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -238,6 +240,8 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                       onSubmitted: (_) => _signIn(),
                       decoration: const InputDecoration(
                         labelText: 'Password',
+                        helperText: 'Only you should know this password.',
+                        prefixIcon: Icon(Icons.lock_outline_rounded),
                       ),
                     ),
                     if (_authError != null) ...[
@@ -337,7 +341,7 @@ class _AdminHeader extends StatelessWidget {
               onPressed: onExit,
               style: TextButton.styleFrom(foregroundColor: AppColors.gold300),
               icon: const Icon(Icons.close_rounded, size: 18),
-              label: const Text('Exit'),
+              label: const Text('Back to reader'),
             ),
           ],
         ),
