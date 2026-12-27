@@ -66,9 +66,14 @@ class WhyAreWeHereApp extends StatelessWidget {
           onGenerateRoute: _onGenerateRoute,
           builder: (context, child) {
             final mq = MediaQuery.of(context);
+            // Keep the reader's system large-text setting and apply the
+            // in-app choice on top of it. Replacing it would silently
+            // ignore a phone set to the biggest reading size.
+            final systemScale = mq.textScaler.scale(1);
             return MediaQuery(
               data: mq.copyWith(
-                textScaler: TextScaler.linear(controller.fontScale),
+                textScaler:
+                    TextScaler.linear(systemScale * controller.fontScale),
               ),
               child: child ?? const SizedBox.shrink(),
             );
