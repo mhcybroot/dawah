@@ -12,6 +12,17 @@ One Flutter codebase powering the **Android & iOS reader app** first, plus the *
 
 ---
 
+## Git Branch & PR Workflow
+
+`main` is production (Dokploy deploys `main` only). **Never commit feature work directly to `main`.**
+
+1. Pull latest `main` before starting each step: `git checkout main && git pull origin main`
+2. Create a short feature branch: `git checkout -b feat/<name>` (or `fix/<name>`, `docs/<name>`)
+3. Make changes, then run checks: `flutter analyze --no-fatal-infos && flutter build web --release`
+4. Commit and push the feature branch, open a Pull Request to `main`, and merge only after checks pass.
+
+---
+
 ## Tech Stack
 
 - **App & Web Frontend:** Flutter (Dart) — single codebase targeting Android, iOS, and Web
