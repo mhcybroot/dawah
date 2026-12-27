@@ -56,7 +56,7 @@ class WhyAreWeHereApp extends StatelessWidget {
       animation: controller,
       builder: (context, _) {
         return MaterialApp(
-          title: '${AppConfig.appTitle} — ${AppConfig.tagline}',
+          title: '${AppConfig.appTitle}: ${AppConfig.tagline}',
           debugShowCheckedModeBanner: false,
           theme: buildAppTheme(),
           darkTheme: buildAppDarkTheme(),
