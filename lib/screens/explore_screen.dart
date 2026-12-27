@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../config/app_config.dart';
 import '../data/curated_guides.dart';
@@ -34,12 +35,15 @@ class ExploreScreen extends StatefulWidget {
 class _ExploreScreenState extends State<ExploreScreen> {
   final _questionCtrl = TextEditingController();
   final _emailCtrl = TextEditingController();
+  final _gratitudeCtrl = TextEditingController();
+  final Map<int, int> _quizAnswers = {};
   bool _submitted = false;
 
   @override
   void dispose() {
     _questionCtrl.dispose();
     _emailCtrl.dispose();
+    _gratitudeCtrl.dispose();
     super.dispose();
   }
 
@@ -532,6 +536,212 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             size: 17,
                           ),
                           label: const Text('Read Quran 52:35'),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  // Quiz & Reflection (from seeded ayat only)
+                  Text('QUIZ & REFLECTION', style: AppTextStyles.eyebrow()),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Check what you read (51:56 & 52:35)',
+                    style: AppTextStyles.display(28, color: AppColors.navy900),
+                  ),
+                  const SizedBox(height: 12),
+                  ...[
+                    (
+                      q: '1. In Quran 51:56, why did God create jinn and mankind?',
+                      options: [
+                        'To worship Him alone (not because He needs us)',
+                        'Because God needed help from His creation',
+                      ],
+                      correct: 0,
+                    ),
+                    (
+                      q: '2. In Quran 52:35, what two impossible options does the verse ask about?',
+                      options: [
+                        'Created by nothing, or creators of themselves',
+                        'Living forever, or never sleeping',
+                      ],
+                      correct: 0,
+                    ),
+                  ].asMap().entries.map((entry) {
+                    final idx = entry.key;
+                    final item = entry.value;
+                    final picked = _quizAnswers[idx];
+                    return Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item.q,
+                            style: AppTextStyles.body(
+                              14.5,
+                              color: AppColors.navy900,
+                              weight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          ...item.options.asMap().entries.map((opt) {
+                            final selected = picked == opt.key;
+                            final isRight = opt.key == item.correct;
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 6),
+                              child: OutlinedButton.icon(
+                                onPressed: () =>
+                                    setState(() => _quizAnswers[idx] = opt.key),
+                                style: OutlinedButton.styleFrom(
+                                  alignment: Alignment.centerLeft,
+                                  backgroundColor: selected
+                                      ? (isRight
+                                          ? AppColors.verifiedBg
+                                          : AppColors.pendingBg)
+                                      : null,
+                                ),
+                                icon: Icon(
+                                  selected
+                                      ? (isRight
+                                          ? Icons.check_circle_outline_rounded
+                                          : Icons.info_outline_rounded)
+                                      : Icons.radio_button_unchecked_rounded,
+                                  size: 18,
+                                ),
+                                label: Text(opt.value),
+                              ),
+                            );
+                          }),
+                        ],
+                      ),
+                    );
+                  }),
+                  const SizedBox(height: 20),
+                  // Gratitude Journal (local save)
+                  Text('GRATITUDE JOURNAL', style: AppTextStyles.eyebrow()),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Write one quiet thank-you today',
+                    style: AppTextStyles.display(28, color: AppColors.navy900),
+                  ),
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        TextField(
+                          controller: _gratitudeCtrl,
+                          maxLines: 2,
+                          decoration: const InputDecoration(
+                            labelText: 'What are you grateful for today?',
+                            hintText: 'Saved privately on this device...',
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: FilledButton.icon(
+                            onPressed: () async {
+                              await widget.controller
+                                  .addGratitudeEntry(_gratitudeCtrl.text);
+                              _gratitudeCtrl.clear();
+                            },
+                            style: FilledButton.styleFrom(
+                              backgroundColor: AppColors.navy900,
+                              foregroundColor: AppColors.onNavy,
+                            ),
+                            icon: const Icon(Icons.favorite_border_rounded, size: 17),
+                            label: const Text('Save gratitude'),
+                          ),
+                        ),
+                        if (widget.controller.gratitudeEntries.isNotEmpty) ...[
+                          const Divider(height: 22),
+                          ...widget.controller.gratitudeEntries.take(5).map(
+                            (g) => Padding(
+                              padding: const EdgeInsets.only(bottom: 6),
+                              child: Text(
+                                '• $g',
+                                style: AppTextStyles.body(
+                                  13.5,
+                                  color: AppColors.inkSoft,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  // Reading Together invite card
+                  Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: AppColors.navy900,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 12,
+                      runSpacing: 10,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'READING TOGETHER',
+                              style: AppTextStyles.eyebrow(
+                                color: AppColors.gold300,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Invite a friend to read one ayat a day with you',
+                              style: AppTextStyles.body(
+                                14.5,
+                                color: Colors.white,
+                                weight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        FilledButton.icon(
+                          onPressed: () async {
+                            await Clipboard.setData(
+                              const ClipboardData(
+                                text:
+                                    'Let\'s read "Why Are We Here?" together — one question and one ayat a day, no pressure: ${AppConfig.canonicalBase}',
+                              ),
+                            );
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('Reading Together invite copied!'),
+                                ),
+                              );
+                            }
+                          },
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppColors.gold400,
+                            foregroundColor: AppColors.navy950,
+                            shape: const StadiumBorder(),
+                          ),
+                          icon: const Icon(Icons.group_add_outlined, size: 18),
+                          label: const Text('Copy invite link'),
                         ),
                       ],
                     ),

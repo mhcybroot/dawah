@@ -60,6 +60,7 @@ class AppController extends ChangeNotifier {
   List<QuestionSubmission> questionsInbox = [];
   List<ErrorReportSubmission> errorReports = [];
   List<AuditLogEntry> auditLogs = [];
+  List<String> gratitudeEntries = [];
 
   // Optional reader sync & web-only admin user
   models.User? currentUser;
@@ -145,6 +146,7 @@ class AppController extends ChangeNotifier {
       questionsInbox = snap.localQuestions;
       errorReports = snap.localErrorReports;
       auditLogs = snap.localAuditLogs;
+      gratitudeEntries = snap.gratitudeEntries;
       for (final cached in snap.cachedEntries) {
         _offlineCache[cached.slug] = cached;
       }
@@ -307,6 +309,15 @@ class AppController extends ChangeNotifier {
     questionsInbox = [item, ...questionsInbox];
     notifyListeners();
     await _readerStateRepo.saveQuestions(questionsInbox);
+  }
+
+  Future<void> addGratitudeEntry(String text) async {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return;
+    final date = _todayIso();
+    gratitudeEntries = ['$date · $trimmed', ...gratitudeEntries];
+    notifyListeners();
+    await _readerStateRepo.saveGratitudeEntries(gratitudeEntries);
   }
 
   Future<void> submitErrorReport({
