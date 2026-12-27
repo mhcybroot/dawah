@@ -419,7 +419,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                           OutlinedButton.icon(
                             onPressed: _clearFilters,
                             icon: const Icon(Icons.restart_alt_rounded),
-                            label: const Flexible(child: Text('Show all ayat')),
+                            label: const Text('Show all ayat'),
                             style: OutlinedButton.styleFrom(
                               minimumSize: const Size(180, 48),
                             ),

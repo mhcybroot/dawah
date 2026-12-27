@@ -126,7 +126,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 foregroundColor: AppColors.onNavy,
               ),
               icon: const Icon(Icons.auto_stories_outlined, size: 17),
-              label: const Flexible(child: Text('Read all 7 steps')),
+              label: const Text('Read all 7 steps'),
             ),
         ],
       ),
@@ -366,7 +366,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                         Icons.auto_stories_outlined,
                                         size: 17,
                                       ),
-                                      label: const Flexible(child: Text('Read all 7 steps')),
+                                      label: const Text('Read all 7 steps'),
                                     )
                                   else
                                     const StatusBadge(
@@ -576,7 +576,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             Icons.auto_stories_outlined,
                             size: 17,
                           ),
-                          label: const Flexible(child: Text('Read Quran 52:35')),
+                          label: const Text('Read Quran 52:35'),
                         ),
                       ],
                     ),
@@ -656,7 +656,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                       : Icons.radio_button_unchecked_rounded,
                                   size: 18,
                                 ),
-                                label: Flexible(child: Text(opt.value)),
+                                label: Text(opt.value),
                               ),
                             );
                           }),
@@ -705,7 +705,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               foregroundColor: AppColors.onNavy,
                             ),
                             icon: const Icon(Icons.favorite_border_rounded, size: 17),
-                            label: const Flexible(child: Text('Save gratitude')),
+                            label: const Text('Save gratitude'),
                           ),
                         ),
                         if (widget.controller.gratitudeEntries.isNotEmpty) ...[
@@ -780,7 +780,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             shape: const StadiumBorder(),
                           ),
                           icon: const Icon(Icons.group_add_outlined, size: 18),
-                          label: const Flexible(child: Text('Copy invite link')),
+                          label: const Text('Copy invite link'),
                         ),
                       ],
                     ),
@@ -1022,33 +1022,26 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: AppColors.border),
                       ),
-                      child: Row(
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  g.term,
+                          Text(
+                            g.term,
                                   style: AppTextStyles.body(
                                     15,
                                     color: AppColors.navy900,
                                     weight: FontWeight.w600,
                                   ),
                                 ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  g.meaning,
-                                  style: AppTextStyles.body(
-                                    14,
-                                    color: AppColors.inkSoft,
-                                  ),
-                                ),
-                              ],
+                          const SizedBox(height: 4),
+                          Text(
+                            g.meaning,
+                            style: AppTextStyles.body(
+                              14,
+                              color: AppColors.inkSoft,
                             ),
                           ),
-                          const SizedBox(width: 14),
+                          const SizedBox(height: 6),
                           Directionality(
                             textDirection: TextDirection.rtl,
                             child: Text(
@@ -1183,7 +1176,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             pageOrSlug: 'explore',
                           ),
                           icon: const Icon(Icons.flag_outlined, size: 17),
-                          label: const Flexible(child: Text('Report an error')),
+                          label: const Text('Report an error'),
                         ),
                         Wrap(
                           spacing: 8,
@@ -1325,7 +1318,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           'mailto:${AppConfig.contactEmail}?subject=New%20Muslim%20Mentor%20Request',
                         ),
                         icon: const Icon(Icons.mail_outline),
-                        label: const Flexible(child: Text('Request a friendly mentor (dawah@mhr.bd)')),
+                        label: const Text('Request a friendly mentor (dawah@mhr.bd)'),
                         style: FilledButton.styleFrom(
                           backgroundColor: AppColors.navy900,
                           foregroundColor: AppColors.onNavy,
