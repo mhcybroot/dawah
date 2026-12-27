@@ -48,6 +48,37 @@ abstract final class CuratedGuides {
     ),
   ];
 
+  static const List<MisconceptionItem> misconceptions = [
+    MisconceptionItem(
+      question: 'Does Islam force people to believe?',
+      answer:
+          'No. The Quran states clearly that there is no compulsion in religion—faith is only meaningful when chosen freely with an open heart.',
+      reference: 'Quran 2:256 (Al-Baqarah)',
+      ayatSlug: null,
+    ),
+    MisconceptionItem(
+      question: 'Who is Jesus in Islam?',
+      answer:
+          'Muslims love and honor Jesus (Isa) as a righteous messenger of God, born miraculously, who called people to worship God alone.',
+      reference: 'Quran 4:171 (An-Nisa)',
+      ayatSlug: null,
+    ),
+    MisconceptionItem(
+      question: 'What is the purpose of life?',
+      answer:
+          'The Quran explains that humans and jinn were created to know, love, and worship the One Creator—not because God needs us, but for our own meaning.',
+      reference: 'Quran 51:56 (Adh-Dhariyat)',
+      ayatSlug: '51-56',
+    ),
+    MisconceptionItem(
+      question: 'Who created you?',
+      answer:
+          'Rather than lecturing, the Quran asks whether we came from nothing or created ourselves—inviting honest reflection on our Creator.',
+      reference: 'Quran 52:35 (At-Tur)',
+      ayatSlug: '52-35',
+    ),
+  ];
+
   static const List<({int number, String question, String? slug, String status})>
       beginnerPath = [
     (
