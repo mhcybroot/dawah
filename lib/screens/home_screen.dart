@@ -354,6 +354,7 @@ class _HeroBanner extends StatelessWidget {
                         icon: const Icon(Icons.menu_book_rounded, size: 18),
                         label: const Text(
                           'Start reading',
+                          textAlign: TextAlign.center,
                           style: TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ),
@@ -371,6 +372,7 @@ class _HeroBanner extends StatelessWidget {
                         ),
                         child: const Text(
                           'Browse archive',
+                          textAlign: TextAlign.center,
                           style: TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ),
@@ -525,7 +527,8 @@ class _FeaturedAyatCard extends StatelessWidget {
                 shape: const StadiumBorder(),
               ),
               icon: const Icon(Icons.auto_stories_outlined, size: 18),
-              label: const Text('Read all 7 steps'),
+              label: const Text('Read all 7 steps',
+                  textAlign: TextAlign.center),
             ),
           ),
         ],
@@ -620,27 +623,34 @@ class _ProgressPanel extends StatelessWidget {
           const SizedBox(height: 18),
           const Divider(color: Color(0x26FFFFFF), height: 1),
           const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: _MiniStat(
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final largeText =
+                  MediaQuery.textScalerOf(context).scale(1) > 1.3;
+              final stats = [
+                _MiniStat(
                   label: 'Your reading',
                   value: '${controller.readCount} read',
                 ),
-              ),
-              Expanded(
-                child: _MiniStat(
+                _MiniStat(
                   label: 'Streak',
-                  value: '${controller.streakDays} ${controller.streakDays == 1 ? 'day' : 'days'}',
+                  value:
+                      '${controller.streakDays} ${controller.streakDays == 1 ? 'day' : 'days'}',
                 ),
-              ),
-              Expanded(
-                child: _MiniStat(
+                _MiniStat(
                   label: 'Saved',
                   value: '${controller.bookmarkCount} saved',
                 ),
-              ),
-            ],
+              ];
+              if (largeText || constraints.maxWidth < 360) {
+                return Wrap(spacing: 24, runSpacing: 12, children: stats);
+              }
+              return Row(
+                children: [
+                  for (final stat in stats) Expanded(child: stat),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 14),
           Text(
