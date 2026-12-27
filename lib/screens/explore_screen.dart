@@ -174,7 +174,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
             ),
           ),
-          // 0. Feeling Finder — Anxious, Lonely, Grateful, Searching
+          // 0. Feeling Finder, Anxious, Lonely, Grateful, Searching
           Container(
             color: AppColors.paperWarm,
             padding: const EdgeInsets.symmetric(vertical: 34),
@@ -763,7 +763,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             await Clipboard.setData(
                               const ClipboardData(
                                 text:
-                                    'Let\'s read "Why Are We Here?" together — one question and one ayat a day, no pressure: ${AppConfig.canonicalBase}',
+                                    'Let\'s read "Why Are We Here?" together, one question and one ayat a day, no pressure: ${AppConfig.canonicalBase}',
                               ),
                             );
                             if (context.mounted) {
@@ -789,7 +789,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
             ),
           ),
-          // 1. Beginner Path — 7 Thematic Opening Questions
+          // 1. Beginner Path, 7 Thematic Opening Questions
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 38),
             child: ContentContainer(
