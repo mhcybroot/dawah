@@ -254,6 +254,102 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
             ),
           ),
+          // 0.5 Misconceptions Library
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 34),
+            child: ContentContainer(
+              maxWidth: 960,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('MISCONCEPTIONS LIBRARY', style: AppTextStyles.eyebrow()),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Honest answers with Quran references',
+                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                  ),
+                  const SizedBox(height: 16),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final cols = constraints.maxWidth >= 680 ? 2 : 1;
+                      const spacing = 14.0;
+                      final w = (constraints.maxWidth - spacing * (cols - 1)) / cols;
+                      return Wrap(
+                        spacing: spacing,
+                        runSpacing: spacing,
+                        children: CuratedGuides.misconceptions.map((m) {
+                          final entry = m.ayatSlug == null
+                              ? null
+                              : widget.controller.findBySlug(m.ayatSlug!);
+                          return SizedBox(
+                            width: w,
+                            child: Container(
+                              padding: const EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                color: AppColors.surface,
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(color: AppColors.border),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    m.reference.toUpperCase(),
+                                    style: AppTextStyles.body(
+                                      12,
+                                      color: AppColors.gold600,
+                                      weight: FontWeight.w600,
+                                      letterSpacing: 0.7,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    m.question,
+                                    style: AppTextStyles.display(
+                                      24,
+                                      color: AppColors.navy900,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    m.answer,
+                                    style: AppTextStyles.body(
+                                      14,
+                                      color: AppColors.inkSoft,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 14),
+                                  if (entry != null)
+                                    FilledButton.icon(
+                                      onPressed: () => widget.onOpenAyat(entry),
+                                      style: FilledButton.styleFrom(
+                                        backgroundColor: AppColors.navy900,
+                                        foregroundColor: AppColors.onNavy,
+                                        shape: const StadiumBorder(),
+                                      ),
+                                      icon: const Icon(
+                                        Icons.auto_stories_outlined,
+                                        size: 17,
+                                      ),
+                                      label: const Text('Read all 7 steps'),
+                                    )
+                                  else
+                                    const StatusBadge(
+                                      label: 'Coming in sequence',
+                                      tone: BadgeTone.pending,
+                                    ),
+                                ],
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
           // 1. Beginner Path — 7 Thematic Opening Questions
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 38),

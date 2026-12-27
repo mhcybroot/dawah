@@ -18,6 +18,20 @@ class FeelingGuide {
   final String ayatQuote;
 }
 
+class MisconceptionItem {
+  const MisconceptionItem({
+    required this.question,
+    required this.answer,
+    required this.reference,
+    this.ayatSlug,
+  });
+
+  final String question;
+  final String answer;
+  final String reference;
+  final String? ayatSlug;
+}
+
 class RelatedHadith {
   const RelatedHadith({
     required this.text,
