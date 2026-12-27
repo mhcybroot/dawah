@@ -1119,7 +1119,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       runSpacing: 10,
                       children: [
                         Text(
-                          'This entry also has a short companion post on Facebook.',
+                          'This ayat also has a short post on Facebook.',
                           style: AppTextStyles.body(
                             14,
                             color: AppColors.inkSoft,
