@@ -48,12 +48,12 @@
   "step3Context": {
     "period": "Meccan period (revealed in Makkah before the migration to Madinah)",
     "periodCertainty": "majority-view",
-    "summary": "Surah Adh-Dhariyat is widely classified by scholars as a Meccan surah, addressing core questions of faith, creation, and accountability. In the verses right before 51:56 (51:52–55), the Quran comforts the Prophet Muhammad after people dismissed his message, reminding him to keep speaking gently because reminders help hearts that are open. Right after 51:56 (51:57–58), God clarifies that He asks no food or provision from His creatures, rather, He is the One who sustains everyone.",
-    "reasonForRevelation": "No single specific incident (sabab al-nuzul) is confirmed for verse 51:56 on its own; scholars read it as part of the closing passage (51:52–60) reassuring the Messenger and stating humanity's fundamental purpose. Exact chronological placement within the Meccan period is uncertain.",
+    "summary": "Surah Adh-Dhariyat is widely classified by scholars as a Meccan surah, addressing core questions of faith, creation, and accountability. In the verses right before 51:56 (51:52-55), the Quran comforts the Prophet Muhammad after people dismissed his message, reminding him to keep speaking gently because reminders help hearts that are open. Right after 51:56 (51:57-58), God clarifies that He asks no food or provision from His creatures, rather, He is the One who sustains everyone.",
+    "reasonForRevelation": "No single specific incident (sabab al-nuzul) is confirmed for verse 51:56 on its own; scholars read it as part of the closing passage (51:52-60) reassuring the Messenger and stating humanity's fundamental purpose. Exact chronological placement within the Meccan period is uncertain.",
     "reasonCertainty": "uncertain",
     "sources": [
       {
-        "label": "Ibn Kathir context for 51:52–60 (Quran.com)",
+        "label": "Ibn Kathir context for 51:52-60 (Quran.com)",
         "url": "https://quran.com/adh-dhariyat/56/tafsirs/en-tafisr-ibn-kathir"
       },
       {
@@ -68,9 +68,9 @@
       "author": "Isma'il ibn Kathir",
       "era": "14th century CE",
       "status": "verified",
-      "summary": "Ibn Kathir explains that Allah created jinn and humans to command them to worship Him alone without partners, not because He needs them in any way. Connecting this verse directly to 51:57–58, he stresses that God is completely self-sufficient while every creature depends on Him as Creator and Provider. He also notes Ibn Abbas's reading that worship happens willingly (through faith) or unwillingly (in submission to reality), and cites a narrated saying (hadith qudsi, graded hasan gharib by at-Tirmidhi) about freeing the heart for devotion bringing inner richness rather than endless distraction.",
+      "summary": "Ibn Kathir explains that Allah created jinn and humans to command them to worship Him alone without partners, not because He needs them in any way. Connecting this verse directly to 51:57-58, he stresses that God is completely self-sufficient while every creature depends on Him as Creator and Provider. He also notes Ibn Abbas's reading that worship happens willingly (through faith) or unwillingly (in submission to reality), and cites a narrated saying (hadith qudsi, graded hasan gharib by at-Tirmidhi) about freeing the heart for devotion bringing inner richness rather than endless distraction.",
       "quotedPhrase": "\"not that I need them\"",
-      "citation": "Tafsir Ibn Kathir (Abridged), Surah Adh-Dhariyat 51:52–60",
+      "citation": "Tafsir Ibn Kathir (Abridged), Surah Adh-Dhariyat 51:52-60",
       "sourceUrl": "https://quran.com/adh-dhariyat/56/tafsirs/en-tafisr-ibn-kathir",
       "sourceNote": "Also cross-checked on quranx.com/Tafsirs/51.56."
     },
@@ -88,7 +88,7 @@
     {
       "name": "Tafsir al-Jalalayn",
       "author": "Jalal al-Din al-Mahalli & Jalal al-Din al-Suyuti",
-      "era": "15th–16th century CE",
+      "era": "15th-16th century CE",
       "status": "verified",
       "summary": "In its characteristically brief style, al-Jalalayn focuses on the logic of language. The fact that some people do not worship God does not contradict the verse, because a stated purpose remains valid even if someone does not fulfill it, just as someone can truthfully say they sharpened a pencil in order to write with it, even if they never end up writing with it.",
       "quotedPhrase": "\"I sharpened this pencil in order to write with it\"",
@@ -127,7 +127,7 @@
     ],
     "differ": [
       "How they explain why some people do not worship: Tafsir al-Jalalayn uses a simple linguistic analogy (sharpening a pencil to write); Ahsanul Bayan distinguishes God's legislative will from His compelling will; Maariful Quran lays out three scholarly angles, including free will and innate fitrah.",
-      "Focus of meaning: Ibn Kathir anchors the verse in God's total self-sufficiency (51:57–58) and inner peace vs. distraction; as-Sa'di highlights the inward heart dimensions of worship (knowing and loving God); Maariful Quran explicitly addresses how worship fits alongside ordinary everyday life."
+      "Focus of meaning: Ibn Kathir anchors the verse in God's total self-sufficiency (51:57-58) and inner peace vs. distraction; as-Sa'di highlights the inward heart dimensions of worship (knowing and loving God); Maariful Quran explicitly addresses how worship fits alongside ordinary everyday life."
     ],
     "note": "All five tafsir slots are verified from real linked sources. For Tafsir as-Sa'di, the link currently points to a cited English excerpt translated from the Arabic original; for Ahsanul Bayan, it points to the Bangla edition."
   },
