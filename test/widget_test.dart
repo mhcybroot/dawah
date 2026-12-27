@@ -28,6 +28,8 @@ void main() {
     expect(entries.length, 2);
     expect(entries[0].slug, '51-56');
     expect(entries[1].slug, '52-35');
+    expect(entries.where((e) => e.isPublished).length, 1);
+    expect(entries.where((e) => e.isApprovedDraft).length, 1);
 
     // Both entries must carry 5 tafsirs and 3-5 grounded lessons.
     for (final entry in entries) {
@@ -272,5 +274,18 @@ void main() {
     expect(errors, isEmpty);
     expect(tester.takeException(), isNull);
     expect(find.textContaining('admin'), findsWidgets);
+  });
+
+  testWidgets('Reading Settings shows language picker', (tester) async {
+    final controller = AppController();
+    await tester.runAsync(() => controller.initialize());
+    await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
+    await settle(tester);
+    await tester.tap(find.text('Settings').first);
+    await settle(tester);
+    await tester.scrollUntilVisible(find.text('Language'), 300);
+    await settle(tester);
+    expect(find.text('Language'), findsOneWidget);
+    expect(find.text('English'), findsWidgets);
   });
 }
