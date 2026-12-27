@@ -1,0 +1,28 @@
+name: Check code
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    container: ghcr.io/cirruslabs/flutter:stable
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Get packages
+        run: flutter pub get
+      - name: Check code
+        run: flutter analyze
+      - name: Run tests
+        run: flutter test
