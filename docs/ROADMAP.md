@@ -65,5 +65,11 @@ are thought of, added here, and built the same way.
 - [x] Web page shows kind loading words, and clear help if JavaScript is off
 - [ ] Dokploy redeploy after each night batch, then check dawah.mhr.bd
       still shows 1 published ayat
-- [ ] Large text pass on home and ayat detail, no cut off words at the
-      biggest reading size
+- [x] Large text pass on home and ayat detail, no cut off words at the
+      biggest reading size, system large text respected, covered by a
+      widget test at double text size on a small phone
+- [x] Every change is checked by flutter analyze and flutter test in
+      GitHub Actions, stale runs cancelled
+- [ ] Large text pass on explore, archive, about and admin screens
+- [ ] Keyboard focus is clearly visible on every button and link,
+      checked by hand on live web
