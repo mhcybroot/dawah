@@ -126,8 +126,7 @@ class HomeScreen extends StatelessWidget {
                           ? Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                if (featured != null)
-                                  Expanded(
+                                Expanded(
                                     flex: 14,
                                     child: _FeaturedAyatCard(
                                       entry: featured,
@@ -148,8 +147,7 @@ class HomeScreen extends StatelessWidget {
                           : Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                if (featured != null)
-                                  _FeaturedAyatCard(
+                                _FeaturedAyatCard(
                                     entry: featured,
                                     isBookmarked: controller.bookmarkedSlugs
                                         .contains(featured.slug),
