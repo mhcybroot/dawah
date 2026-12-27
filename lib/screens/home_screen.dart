@@ -430,8 +430,7 @@ class _FeaturedAyatCard extends StatelessWidget {
                   ],
                 ),
               ),
-              IconButton(
-                tooltip: isBookmarked ? 'Remove bookmark' : 'Bookmark ayat',
+              TextButton.icon(
                 onPressed: onToggleBookmark,
                 icon: Icon(
                   isBookmarked
@@ -439,6 +438,15 @@ class _FeaturedAyatCard extends StatelessWidget {
                       : Icons.bookmark_border_rounded,
                   color:
                       isBookmarked ? AppColors.gold600 : AppColors.inkMuted,
+                  size: 19,
+                ),
+                label: Text(
+                  isBookmarked ? 'Saved' : 'Save',
+                  style: AppTextStyles.body(
+                    13,
+                    color: isBookmarked ? AppColors.gold700 : AppColors.inkMuted,
+                    weight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],

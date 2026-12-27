@@ -163,99 +163,108 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    runSpacing: 8,
                     children: [
                       TextButton.icon(
                         onPressed: widget.onBackToArchive,
                         style: TextButton.styleFrom(
                           foregroundColor: AppColors.onNavySoft,
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
+                            horizontal: 10,
+                            vertical: 8,
                           ),
                         ),
                         icon: const Icon(Icons.arrow_back_rounded, size: 17),
                         label: const Text('Archive'),
                       ),
-                      const Spacer(),
-                      IconButton(
-                        tooltip: 'Report an error',
-                        onPressed: () => showReportErrorDialog(
-                          context,
-                          controller: controller,
-                          pageOrSlug: 'ayat/${entry.slug}',
-                        ),
-                        icon: const Icon(
-                          Icons.flag_outlined,
-                          color: AppColors.onNavySoft,
-                          size: 20,
-                        ),
-                      ),
-                      IconButton(
-                        tooltip: 'Download / copy printable summary',
-                        onPressed: () => _copyPrintableSummary(entry),
-                        icon: const Icon(
-                          Icons.print_outlined,
-                          color: AppColors.onNavySoft,
-                          size: 20,
-                        ),
-                      ),
-                      IconButton(
-                        tooltip: 'Share ayat card & link',
-                        onPressed: () => shareAyatCard(context, entry),
-                        icon: const Icon(
-                          Icons.share_outlined,
-                          color: AppColors.onNavySoft,
-                          size: 20,
-                        ),
-                      ),
-                      IconButton(
-                        tooltip:
-                            isBookmarked ? 'Remove bookmark' : 'Save bookmark',
-                        onPressed: () => controller.toggleBookmark(entry.slug),
-                        icon: Icon(
-                          isBookmarked
-                              ? Icons.bookmark_rounded
-                              : Icons.bookmark_border_rounded,
-                          color: isBookmarked
-                              ? AppColors.gold300
-                              : AppColors.onNavySoft,
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                      OutlinedButton.icon(
-                        onPressed: () => controller.toggleRead(entry.slug),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: isRead
-                              ? AppColors.navy950
-                              : AppColors.onNavy,
-                          backgroundColor: isRead
-                              ? AppColors.gold300
-                              : Colors.transparent,
-                          side: BorderSide(
-                            color: isRead
-                                ? AppColors.gold300
-                                : const Color(0x55F2D599),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          TextButton.icon(
+                            onPressed: () => showReportErrorDialog(
+                              context,
+                              controller: controller,
+                              pageOrSlug: 'ayat/${entry.slug}',
+                            ),
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppColors.onNavySoft,
+                            ),
+                            icon: const Icon(Icons.flag_outlined, size: 17),
+                            label: const Text('Report'),
                           ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 8,
+                          TextButton.icon(
+                            onPressed: () => _copyPrintableSummary(entry),
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppColors.onNavySoft,
+                            ),
+                            icon: const Icon(Icons.print_outlined, size: 17),
+                            label: const Text('Print'),
                           ),
-                          shape: const StadiumBorder(),
-                        ),
-                        icon: Icon(
-                          isRead
-                              ? Icons.check_circle_rounded
-                              : Icons.check_circle_outline_rounded,
-                          size: 16,
-                        ),
-                        label: Text(
-                          isRead ? 'Read' : 'Mark read',
-                          style: const TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
+                          TextButton.icon(
+                            onPressed: () => shareAyatCard(context, entry),
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppColors.onNavySoft,
+                            ),
+                            icon: const Icon(Icons.share_outlined, size: 17),
+                            label: const Text('Share'),
                           ),
-                        ),
+                          TextButton.icon(
+                            onPressed: () =>
+                                controller.toggleBookmark(entry.slug),
+                            style: TextButton.styleFrom(
+                              foregroundColor: isBookmarked
+                                  ? AppColors.gold300
+                                  : AppColors.onNavySoft,
+                            ),
+                            icon: Icon(
+                              isBookmarked
+                                  ? Icons.bookmark_rounded
+                                  : Icons.bookmark_border_rounded,
+                              size: 18,
+                            ),
+                            label: Text(isBookmarked ? 'Saved' : 'Save'),
+                          ),
+                          OutlinedButton.icon(
+                            onPressed: () => controller.toggleRead(entry.slug),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: isRead
+                                  ? AppColors.navy950
+                                  : AppColors.onNavy,
+                              backgroundColor: isRead
+                                  ? AppColors.gold300
+                                  : Colors.transparent,
+                              side: BorderSide(
+                                color: isRead
+                                    ? AppColors.gold300
+                                    : const Color(0x55F2D599),
+                              ),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 10,
+                              ),
+                              shape: const StadiumBorder(),
+                            ),
+                            icon: Icon(
+                              isRead
+                                  ? Icons.check_circle_rounded
+                                  : Icons.check_circle_outline_rounded,
+                              size: 16,
+                            ),
+                            label: Text(
+                              isRead ? 'Read' : 'Mark read',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),

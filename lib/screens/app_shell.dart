@@ -223,26 +223,43 @@ class _AppShellState extends State<AppShell> {
                   ),
                 ],
               ] else if (kIsWeb) ...[
-                IconButton(
-                  tooltip: 'Admin (web only)',
+                TextButton.icon(
                   onPressed: _openAdmin,
                   icon: Icon(
                     Icons.edit_note_rounded,
+                    size: 18,
                     color: _showAdmin
                         ? AppColors.gold300
                         : AppColors.onNavyMuted,
                   ),
+                  label: Text(
+                    'Admin',
+                    style: AppTextStyles.body(
+                      13,
+                      color: _showAdmin
+                          ? AppColors.gold300
+                          : AppColors.onNavyMuted,
+                      weight: FontWeight.w500,
+                    ),
+                  ),
                 ),
               ],
-              IconButton(
-                tooltip: 'Reading settings',
+              TextButton.icon(
                 onPressed: () => _openReaderSettings(context),
                 icon: Icon(
                   widget.controller.isDarkMode
                       ? Icons.light_mode_outlined
                       : Icons.tune_rounded,
                   color: AppColors.onNavySoft,
-                  size: 20,
+                  size: 18,
+                ),
+                label: Text(
+                  'Settings',
+                  style: AppTextStyles.body(
+                    13,
+                    color: AppColors.onNavySoft,
+                    weight: FontWeight.w500,
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
