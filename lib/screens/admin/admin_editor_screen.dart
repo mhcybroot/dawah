@@ -725,7 +725,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                           ],
                         ),
                         _EditorCard(
-                          title: 'Step 6: What This Means For You & Lessons (3–5 bullets)',
+                          title: 'Step 6: What This Means For You & Lessons (3-5 bullets)',
                           children: [
                             _field(_reflectionLines, 'Reflection paragraphs (blank line between paragraphs)', maxLines: 5, required: true),
                             const SizedBox(height: 14),
@@ -896,7 +896,7 @@ class _TafsirFields {
       'Maariful Quran' => ('Mufti Muhammad Shafi Usmani', '20th century CE'),
       'Tafsir al-Jalalayn' => (
         'Jalal al-Din al-Mahalli & Jalal al-Din al-Suyuti',
-        '15th–16th century CE'
+        '15th-16th century CE'
       ),
       "Tafsir as-Sa'di" => ("Abd ar-Rahman ibn Nasir as-Sa'di", '20th century CE'),
       _ => ('Hafiz Salahuddin Yusuf', '20th century CE'),
