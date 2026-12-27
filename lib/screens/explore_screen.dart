@@ -350,6 +350,196 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
             ),
           ),
+          // 0.75 Names of Allah, Dua Collection, Hadith of the Day
+          Container(
+            color: AppColors.paperWarm,
+            padding: const EdgeInsets.symmetric(vertical: 34),
+            child: ContentContainer(
+              maxWidth: 960,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('NAMES OF ALLAH', style: AppTextStyles.eyebrow()),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Getting to know the Creator',
+                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                  ),
+                  const SizedBox(height: 16),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final cols = constraints.maxWidth >= 680 ? 2 : 1;
+                      const spacing = 12.0;
+                      final w = (constraints.maxWidth - spacing * (cols - 1)) / cols;
+                      return Wrap(
+                        spacing: spacing,
+                        runSpacing: spacing,
+                        children: CuratedGuides.namesOfAllah.map((n) {
+                          return SizedBox(
+                            width: w,
+                            child: Container(
+                              padding: const EdgeInsets.all(18),
+                              decoration: BoxDecoration(
+                                color: AppColors.surface,
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(color: AppColors.border),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        n.name,
+                                        style: AppTextStyles.display(
+                                          23,
+                                          color: AppColors.navy900,
+                                        ),
+                                      ),
+                                      Directionality(
+                                        textDirection: TextDirection.rtl,
+                                        child: Text(
+                                          n.arabic,
+                                          style: AppTextStyles.arabic(
+                                            22,
+                                            color: AppColors.gold600,
+                                            height: 1.4,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    n.meaning,
+                                    style: AppTextStyles.body(
+                                      14,
+                                      color: AppColors.inkSoft,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  StatusBadge(
+                                    label: n.source,
+                                    tone: n.pending
+                                        ? BadgeTone.pending
+                                        : BadgeTone.verified,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 30),
+                  Text('DUA COLLECTION', style: AppTextStyles.eyebrow()),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Simple prayers (Research pending)',
+                    style: AppTextStyles.display(28, color: AppColors.navy900),
+                  ),
+                  const SizedBox(height: 12),
+                  ...CuratedGuides.duas.map(
+                    (d) => Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                d.title,
+                                style: AppTextStyles.body(
+                                  15,
+                                  color: AppColors.navy900,
+                                  weight: FontWeight.w600,
+                                ),
+                              ),
+                              const StatusBadge(
+                                label: 'Research pending',
+                                tone: BadgeTone.pending,
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            d.note,
+                            style: AppTextStyles.body(
+                              13.5,
+                              color: AppColors.inkMuted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Text('HADITH OF THE DAY', style: AppTextStyles.eyebrow()),
+                  const SizedBox(height: 6),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: AppColors.navy900,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          CuratedGuides.hadithOfTheDay.text,
+                          style: AppTextStyles.display(
+                            21,
+                            color: Colors.white,
+                            style: FontStyle.italic,
+                            height: 1.35,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          CuratedGuides.hadithOfTheDay.source,
+                          style: AppTextStyles.body(
+                            12.5,
+                            color: AppColors.gold300,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        FilledButton.icon(
+                          onPressed: () {
+                            final entry = widget.controller.findBySlug(
+                              CuratedGuides.hadithOfTheDay.ayatSlug,
+                            );
+                            if (entry != null) widget.onOpenAyat(entry);
+                          },
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppColors.gold400,
+                            foregroundColor: AppColors.navy950,
+                            shape: const StadiumBorder(),
+                          ),
+                          icon: const Icon(
+                            Icons.auto_stories_outlined,
+                            size: 17,
+                          ),
+                          label: const Text('Read Quran 52:35'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
           // 1. Beginner Path — 7 Thematic Opening Questions
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 38),

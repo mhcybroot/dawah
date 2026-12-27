@@ -28,7 +28,7 @@ Allah or any prophet, no business details.
 - [x] Feeling finder, anxious, lonely, grateful, searching
 - [x] Galaxy progress, 6,236 stars lighting up
 - [x] Misconceptions library with citations
-- [ ] Names of Allah journey, dua collection, hadith of the day
+- [x] Names of Allah journey, dua collection, hadith of the day
 - [ ] Quiz and reflection, gratitude journal, reading together
 - [ ] Audio recitation, transliteration, word by word, root explorer
 - [ ] Revelation timeline and map, surah introductions
