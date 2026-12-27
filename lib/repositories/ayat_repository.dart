@@ -97,7 +97,17 @@ class AppwriteAyatRepository implements AyatRepository {
       final entries = await _fetchEntriesFromAppwrite(
         includeDrafts: includeDrafts,
       );
-      if (entries.isNotEmpty) return entries;
+      if (entries.isNotEmpty) {
+        // Merge bundled seed entries Appwrite does not have yet, so the
+        // published 51:56 and approved draft 52:35 always count.
+        final seed = await _seed.fetchEntries(includeDrafts: includeDrafts);
+        final slugs = entries.map((e) => e.slug).toSet();
+        final merged = [
+          ...entries,
+          ...seed.where((e) => !slugs.contains(e.slug)),
+        ];
+        return sortEntries(merged);
+      }
     } catch (_) {
       // Fall through to seed below.
     }
