@@ -462,6 +462,63 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                             ],
                           ),
                         ),
+                        const SizedBox(height: 16),
+                        ...CuratedGuides.earlyRevelationSequence.map(
+                          (item) => Container(
+                            margin: const EdgeInsets.only(bottom: 10),
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: AppColors.surface,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: AppColors.border),
+                            ),
+                            child: Row(
+                              children: [
+                                CircleAvatar(
+                                  radius: 16,
+                                  backgroundColor: AppColors.navy900,
+                                  child: Text(
+                                    '${item.order}',
+                                    style: AppTextStyles.body(
+                                      13,
+                                      color: AppColors.gold300,
+                                      weight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 14),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        '${item.name} · ${item.surahRef} · ${item.period}',
+                                        style: AppTextStyles.body(
+                                          14,
+                                          color: AppColors.navy900,
+                                          weight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        item.note,
+                                        style: AppTextStyles.body(
+                                          13,
+                                          color: AppColors.inkMuted,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const StatusBadge(
+                                  label: 'Research pending',
+                                  tone: BadgeTone.pending,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ],
                     )
                   else

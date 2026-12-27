@@ -237,6 +237,45 @@ abstract final class CuratedGuides {
     ),
   ];
 
+  static const List<({int order, String surahRef, String name, String period, String note})>
+      earlyRevelationSequence = [
+    (
+      order: 1,
+      surahRef: 'Surah 96 (96:1)',
+      name: 'Al-Alaq',
+      period: 'Makkah (Early Meccan)',
+      note: 'First revelation ("Read!"). Full surah introduction: Research pending.',
+    ),
+    (
+      order: 2,
+      surahRef: 'Surah 68',
+      name: 'Al-Qalam',
+      period: 'Makkah (Early Meccan)',
+      note: 'Full surah introduction & daily ayat: Research pending.',
+    ),
+    (
+      order: 3,
+      surahRef: 'Surah 73',
+      name: 'Al-Muzzammil',
+      period: 'Makkah (Early Meccan)',
+      note: 'Full surah introduction & daily ayat: Research pending.',
+    ),
+    (
+      order: 4,
+      surahRef: 'Surah 74',
+      name: 'Al-Muddaththir',
+      period: 'Makkah (Early Meccan)',
+      note: 'Full surah introduction & daily ayat: Research pending.',
+    ),
+    (
+      order: 5,
+      surahRef: 'Surah 1',
+      name: 'Al-Fatiha',
+      period: 'Makkah (Early Meccan)',
+      note: 'Full surah introduction & daily ayat: Research pending.',
+    ),
+  ];
+
   static const List<GlossaryTerm> glossary = [
     GlossaryTerm(
       term: 'Ayat (Ayah)',
