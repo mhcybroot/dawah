@@ -125,21 +125,25 @@ void main() {
     // Real asset loading must run outside the fake test clock,
     // otherwise this wait never finishes.
     await tester.runAsync(() => controller.initialize());
+    final errors = <FlutterErrorDetails>[];
+    final oldOnError = FlutterError.onError;
+    FlutterError.onError = errors.add;
+    addTearDown(() => FlutterError.onError = oldOnError);
     await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
     // Bounded pumps, never pumpAndSettle, so a loading spinner or a
     // slow network answer can never hang this test.
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 300));
     }
+    FlutterError.onError = oldOnError;
 
     // No overflow error, and the first clear action is still there.
-    final homeError = tester.takeException();
-    if (homeError is FlutterError) {
-      for (final node in homeError.diagnostics) {
-        debugPrint(node.toStringDeep());
-      }
+    for (final details in errors) {
+      debugPrint('OVERFLOW WHERE: ${details.context}');
+      debugPrint(details.toStringDeep());
     }
-    expect(homeError, isNull);
+    expect(errors, isEmpty);
+    expect(tester.takeException(), isNull);
     expect(find.text('Start reading'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Start reading'));
