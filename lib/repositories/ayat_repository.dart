@@ -135,15 +135,26 @@ class AppwriteAyatRepository implements AyatRepository {
           // without an admin re-save. A row that already carries
           // the full meaning is never overwritten.
           if (seedEntry != null) {
+            String normName(String n) => n
+                .toLowerCase()
+                .replaceFirst(RegExp(r'^tafsir\s+'), '')
+                .replaceAll(RegExp(r'[^a-z]'), '');
             final seedTafsirs = {
-              for (final t in seedEntry.step4Tafsirs) t.name: t,
+              for (final t in seedEntry.step4Tafsirs) normName(t.name): t,
             };
             var filled = false;
             final tafsirs = result.step4Tafsirs.map((t) {
-              final seedTafsir = seedTafsirs[t.name];
-              if (t.summary.contains('Full tafsir meaning') ||
-                  seedTafsir == null ||
-                  !seedTafsir.summary.contains('Full tafsir meaning')) {
+              final seedTafsir = seedTafsirs[normName(t.name)];
+              if (t.hasFullMeaning) {
+                // Full meaning already shown. Repair a stale stored
+                // kind so the label can never say summary only.
+                if (t.textKind == 'summary') {
+                  filled = true;
+                  return t.copyWith(textKind: 'faithful');
+                }
+                return t;
+              }
+              if (seedTafsir == null || !seedTafsir.hasFullMeaning) {
                 return t;
               }
               filled = true;
