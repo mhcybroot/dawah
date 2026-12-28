@@ -43,6 +43,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   bool _submitted = false;
   bool _showAllNames = false;
   bool _showMoreSections = false;
+  final _scrollController = ScrollController();
   final _feelingsKey = GlobalKey();
   final _duasKey = GlobalKey();
   final _answersKey = GlobalKey();
@@ -63,11 +64,19 @@ class _ExploreScreenState extends State<ExploreScreen> {
     }
   }
 
+  void _showFewer() {
+    setState(() => _showMoreSections = false);
+    // Land back at the duas, just above where Show all sits, so
+    // folding the long stack never strands the reader mid page.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _jumpTo(_duasKey));
+  }
+
   @override
   void dispose() {
     _questionCtrl.dispose();
     _emailCtrl.dispose();
     _gratitudeCtrl.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -159,8 +168,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
+    return Stack(
+      children: [
+        SingleChildScrollView(
+          controller: _scrollController,
+          child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
@@ -1767,7 +1779,7 @@ Text(
               child: Center(
                 child: OutlinedButton.icon(
                   key: const Key('explore-show-fewer'),
-                  onPressed: () => setState(() => _showMoreSections = false),
+                  onPressed: _showFewer,
                   icon: const Icon(Icons.expand_less_rounded, size: 20),
                   label: Text(AppStrings.t('show_fewer')),
                 ),
@@ -1776,8 +1788,38 @@ Text(
           ),
           ],
           const SiteFooter(),
-        ],
-      ),
+          ],
+          ),
+        ),
+        // Sticky fold control. Once the long stack is open, Show
+        // fewer stays pinned at the top of the screen instead of
+        // sitting screens below the expanded sections.
+        if (_showMoreSections)
+          Positioned(
+            top: 12,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: FilledButton.icon(
+                key: const Key('explore-show-fewer-top'),
+                onPressed: _showFewer,
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.pine900,
+                  foregroundColor: AppColors.onPine,
+                  elevation: 6,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(999),
+                    side: const BorderSide(color: AppColors.sage400),
+                  ),
+                ),
+                icon: const Icon(Icons.expand_less_rounded, size: 20),
+                label: Text(AppStrings.t('show_fewer')),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
