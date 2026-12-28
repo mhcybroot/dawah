@@ -226,18 +226,35 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                       style: AppTextStyles.body(14, color: AppColors.inkMuted),
                     ),
                     const SizedBox(height: 20),
+                    Text(
+                      'Admin email',
+                      style: AppTextStyles.body(
+                        13.5,
+                        color: AppColors.pine900,
+                        weight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
                     TextField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
                       autofillHints: const [AutofillHints.email],
                       decoration: const InputDecoration(
-                        labelText: 'Admin email',
                         hintText: 'name@example.com',
                         prefixIcon: Icon(Icons.mail_outline_rounded),
                       ),
                     ),
                     const SizedBox(height: 14),
+                    Text(
+                      'Password',
+                      style: AppTextStyles.body(
+                        13.5,
+                        color: AppColors.pine900,
+                        weight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
                     TextField(
                       controller: _passwordController,
                       obscureText: true,
@@ -245,7 +262,6 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                       autofillHints: const [AutofillHints.password],
                       onSubmitted: (_) => _signIn(),
                       decoration: const InputDecoration(
-                        labelText: 'Password',
                         helperText: 'Only you should know this password.',
                         prefixIcon: Icon(Icons.lock_outline_rounded),
                       ),
@@ -275,7 +291,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                               height: 18,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: Colors.white,
+                                color: AppColors.onPine,
                               ),
                             )
                           : const Text('Sign in'),
@@ -333,7 +349,7 @@ class _AdminHeader extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     title,
-                    style: AppTextStyles.display(34, color: Colors.white),
+                    style: AppTextStyles.display(34, color: AppColors.onPine),
                   ),
                   const SizedBox(height: 4),
                   Text(
