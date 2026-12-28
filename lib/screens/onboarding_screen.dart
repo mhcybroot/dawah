@@ -47,10 +47,10 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
   Widget build(BuildContext context) {
     final page = _pages[_step];
     return Dialog(
-      backgroundColor: AppColors.navy950,
+      backgroundColor: AppColors.pine950,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: AppColors.onNavyBorder),
+        side: const BorderSide(color: AppColors.onPineBorder),
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 460),
@@ -67,7 +67,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                   TextButton.icon(
                     onPressed: widget.onComplete,
                     style: TextButton.styleFrom(
-                      foregroundColor: AppColors.onNavyMuted,
+                      foregroundColor: AppColors.onPineMuted,
                       minimumSize: const Size(48, 48),
                     ),
                     icon: const Icon(Icons.close, size: 18),
@@ -78,7 +78,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
               const SizedBox(height: 18),
               Text(
                 page.eyebrow,
-                style: AppTextStyles.eyebrow(color: AppColors.gold300),
+                style: AppTextStyles.eyebrow(color: AppColors.sage300),
               ),
               const SizedBox(height: 8),
               Text(
@@ -88,7 +88,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
               const SizedBox(height: 12),
               Text(
                 page.body,
-                style: AppTextStyles.body(14.5, color: AppColors.onNavySoft),
+                style: AppTextStyles.body(14.5, color: AppColors.onPineSoft),
               ),
               const SizedBox(height: 22),
               Row(
@@ -102,7 +102,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                         height: 7,
                         decoration: BoxDecoration(
                           color: i == _step
-                              ? AppColors.gold400
+                              ? AppColors.sage400
                               : Colors.white.withValues(alpha: 0.22),
                           borderRadius: BorderRadius.circular(999),
                         ),
@@ -114,7 +114,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                     'Step ${_step + 1} of ${_pages.length}',
                     style: AppTextStyles.body(
                       12.5,
-                      color: AppColors.onNavyMuted,
+                      color: AppColors.onPineMuted,
                     ),
                   ),
                 ],
@@ -129,7 +129,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                     TextButton.icon(
                       onPressed: () => setState(() => _step -= 1),
                       style: TextButton.styleFrom(
-                        foregroundColor: AppColors.onNavySoft,
+                        foregroundColor: AppColors.onPineSoft,
                         minimumSize: const Size(48, 48),
                       ),
                       icon: const Icon(Icons.arrow_back, size: 18),
@@ -139,8 +139,8 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                     FilledButton.icon(
                       onPressed: () => setState(() => _step += 1),
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.gold400,
-                        foregroundColor: AppColors.navy950,
+                        backgroundColor: AppColors.sage400,
+                        foregroundColor: AppColors.pine950,
                         minimumSize: const Size(48, 48),
                         shape: const StadiumBorder(),
                       ),
@@ -154,8 +154,8 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                         widget.onStartFirstQuestion();
                       },
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.gold400,
-                        foregroundColor: AppColors.navy950,
+                        backgroundColor: AppColors.sage400,
+                        foregroundColor: AppColors.pine950,
                         minimumSize: const Size(48, 48),
                         shape: const StadiumBorder(),
                       ),
@@ -168,7 +168,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
               Text(
                 AppConfig.subtitle,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.body(12.5, color: AppColors.onNavyMuted),
+                style: AppTextStyles.body(12.5, color: AppColors.onPineMuted),
               ),
             ],
           ),
