@@ -150,6 +150,8 @@ void main() {
     final explore =
         File('lib/screens/explore_screen.dart').readAsStringSync();
     expect(explore, contains("Key('explore-show-fewer')"));
+    expect(explore, contains("Key('explore-show-fewer-top')"));
+    expect(explore, contains('Positioned('));
     expect(explore, contains("Key('explore-show-more')"));
   });
   test('ayat headline is not repeated in step 1', () {
