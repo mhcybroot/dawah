@@ -277,7 +277,7 @@ Text(
                               vertical: 6,
                             ),
                             title: Text(
-                              'Surah ${s.surahNumber}: ${s.name} '
+                              '${AppStrings.t('surah_word')} ${s.surahNumber}: ${s.name} '
                               '(${s.arabicName}), "${s.meaning}"',
                               style: AppTextStyles.body(
                                 14.5,

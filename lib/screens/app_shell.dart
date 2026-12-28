@@ -351,7 +351,7 @@ AppStrings.t('reading_settings_body'),
                       subtitle: Text(
                         language.isReady
                             ? AppStrings.t('ready')
-                            : 'Translation research pending, English for now',
+                            : AppStrings.t('research_pending'),
                       ),
                       onTap: () => c.setLanguage(language.code),
                     ),
@@ -443,8 +443,8 @@ AppStrings.t('reading_settings_body'),
                     title: Text(AppStrings.t('daily_reminder_title')),
                     subtitle: Text(
                       c.dailyReminderEnabled
-                          ? 'Topic: ${c.dailyReminderTopic} (${c.dailyReminderTime})'
-                          : 'One reminder each day, inside this app',
+                          ? AppStrings.t('settings_reminder_topic', {'topic': c.dailyReminderTopic == 'Any topic' ? AppStrings.t('any_topic') : AppStrings.topicLabel(c.dailyReminderTopic), 'time': c.dailyReminderTime})
+                          : AppStrings.t('settings_reminder_body'),
                     ),
                     value: c.dailyReminderEnabled,
                     onChanged: (v) => c.setDailyReminder(enabled: v),
@@ -452,14 +452,12 @@ AppStrings.t('reading_settings_body'),
                   if (c.dailyReminderEnabled) ...[
                     DropdownButtonFormField<String>(
                       initialValue: c.dailyReminderTopic,
-                      decoration: const InputDecoration(
-                        labelText: 'Choose a topic for the reminder',
-                      ),
+                      decoration: InputDecoration(labelText: AppStrings.t('settings_choose_topic')),
                       items: {
                         'Any topic',
                         ...c.topics,
                       }
-                          .map((t) => DropdownMenuItem(value: t, child: Text(t)))
+                          .map((t) => DropdownMenuItem(value: t, child: Text(t == 'Any topic' ? AppStrings.t('any_topic') : AppStrings.topicLabel(t))))
                           .toList(),
                       onChanged: (val) {
                         if (val != null) {
@@ -475,7 +473,7 @@ AppStrings.t('reading_settings_body'),
                       Icon(Icons.accessibility_new_rounded, size: 20),
                       SizedBox(width: 8),
                       Text(
-                        'Help for reading and listening',
+                        AppStrings.t('settings_help_title'),
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -485,11 +483,7 @@ AppStrings.t('reading_settings_body'),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Choose what helps you. Big text, dark mode, '
-                    'audio recitation and screen reader labels work '
-                    'now. Sign language videos and braille files are '
-                    'not ready yet, your choice is saved on this '
-                    'device and will turn on when they are.',
+                    AppStrings.t('settings_help_body'),
                     style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(ctx), height: 1.5),
                   ),
                   SwitchListTile(
@@ -530,7 +524,7 @@ AppStrings.t('reading_settings_body'),
                       Icon(Icons.download_done_rounded, size: 20),
                       SizedBox(width: 8),
                       Text(
-                        'Offline reading',
+                        AppStrings.t('offline_title'),
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -540,10 +534,7 @@ AppStrings.t('reading_settings_body'),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '${c.offlineCachedCount} ayat saved on this device. '
-                    'Saved ayat open without internet. '
-                    'On the web, use your browser menu, Add to Home screen, '
-                    'to install this app.',
+                    AppStrings.t('offline_body', {'count': c.offlineCachedCount}),
                     style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(ctx), height: 1.5),
                   ),
                   const SizedBox(height: 8),
@@ -557,11 +548,7 @@ AppStrings.t('reading_settings_body'),
                             await c.saveAllOffline();
                             if (sheetCtx.mounted) {
                               ScaffoldMessenger.of(sheetCtx).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Saved. You can read offline now.',
-                                  ),
-                                ),
+                                SnackBar(content: Text(AppStrings.t('offline_saved'))),
                               );
                             }
                           },
@@ -574,7 +561,7 @@ AppStrings.t('reading_settings_body'),
                     children: [
                       Expanded(
                         child: Text(
-                          'Your reading is saved: ${c.isUsingAppwrite ? (c.isReaderSignedIn ? 'online account' : 'this device, account is optional') : 'this device'}',
+                          c.isUsingAppwrite ? (c.isReaderSignedIn ? AppStrings.t('reading_saved_account') : AppStrings.t('reading_saved_optional')) : AppStrings.t('reading_saved_device'),
                           style: AppTextStyles.body(14, color: AppColors.adaptiveInkMuted(ctx)),
                         ),
                       ),
@@ -619,7 +606,7 @@ class _TopNavButton extends StatelessWidget {
       child: Semantics(
         button: true,
         selected: active,
-        label: active ? '$label, this page is open' : label,
+        label: active ? AppStrings.t('nav_this_page', {'label': label}) : label,
         child: TextButton(
         onPressed: onTap,
         style: TextButton.styleFrom(

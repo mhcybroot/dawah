@@ -30,7 +30,7 @@ class AyatCard extends StatelessWidget {
         button: true,
         explicitChildNodes: true,
         label:
-            'Read ${entry.surahName} ${entry.shortRef} in 7 easy steps. '
+            '${AppStrings.t('card_read_semantics', {'surah': entry.surahName, 'ref': entry.shortRef})} '
             '${entry.step1Question.headline}',
         child: InkWell(
         onTap: onOpen,
@@ -53,7 +53,7 @@ class AyatCard extends StatelessWidget {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
-                          entry.displayOrderLabel,
+                          entry.localizedOrderLabel,
                           style: AppTextStyles.body(
                             12.5,
                             color: AppColors.adaptiveInkSoft(context),
@@ -71,7 +71,7 @@ class AyatCard extends StatelessWidget {
                     ),
                   ),
                   Tooltip(
-                    message: isBookmarked ? 'Saved for later' : 'Save for later',
+                    message: isBookmarked ? AppStrings.t('saved_later') : AppStrings.t('save_later'),
                     child: TextButton.icon(
                     onPressed: onToggleBookmark,
                     style: TextButton.styleFrom(
@@ -91,7 +91,7 @@ class AyatCard extends StatelessWidget {
                       size: 19,
                     ),
                     label: Text(
-                      isBookmarked ? 'Saved' : 'Save',
+                      isBookmarked ? AppStrings.t('saved') : AppStrings.t('save'),
                       style: AppTextStyles.body(
                         12.5,
                         color: isBookmarked
@@ -128,7 +128,7 @@ class AyatCard extends StatelessWidget {
               ),
               Divider(height: 18, color: AppColors.adaptiveBorder(context)),
               Text(
-                '“${entry.step2Ayat.translation}”',
+                '“${AppStrings.ayatTranslation(entry.slug)?.text ?? entry.step2Ayat.translation}”',
                 style: AppTextStyles.body(
                   14.5,
                   color: AppColors.adaptiveInkSoft(context),
@@ -144,7 +144,7 @@ class AyatCard extends StatelessWidget {
                 runSpacing: 8,
                 children: [
                   Text(
-                    '${entry.surahName} ${entry.shortRef} · ${entry.topic}',
+                    '${AppStrings.t('surah_word')} ${entry.surahName} ${entry.shortRef} · ${AppStrings.topicLabel(entry.topic)}',
                     style: AppTextStyles.body(
                       13.5,
                       color: AppColors.adaptiveInk(context),
@@ -157,7 +157,7 @@ class AyatCard extends StatelessWidget {
                     spacing: 3,
                     children: [
                       Text(
-                        'Read in 7 easy steps',
+                        AppStrings.t('card_read_steps'),
                         style: AppTextStyles.body(
                           13,
                           color: AppColors.adaptiveHeading(context),
