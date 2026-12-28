@@ -1566,29 +1566,17 @@ class _TafsirCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isPending = tafsir.isPending;
-    // Alternate a quiet card with a plain ruled passage, so five long
-    // summaries do not read as five identical boxes.
-    final plain = true;
+    // Editorial ruled passage, never a box.
     return Container(
-      padding: plain
-          ? const EdgeInsets.fromLTRB(20, 6, 4, 6)
-          : const EdgeInsets.all(22),
-      decoration: plain
-          ? BoxDecoration(
-              border: Border(
-                left: BorderSide(
-                  color: AppColors.adaptiveAccent(context),
-                  width: 2.5,
-                ),
-              ),
-            )
-          : BoxDecoration(
-              color: isPending
-                  ? AppColors.adaptiveWarm(context)
-                  : AppColors.adaptiveSurface(context),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AppColors.adaptiveBorder(context)),
-            ),
+      padding: const EdgeInsets.fromLTRB(20, 6, 4, 6),
+      decoration: BoxDecoration(
+        border: Border(
+          left: BorderSide(
+            color: AppColors.adaptiveAccent(context),
+            width: 2.5,
+          ),
+        ),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
