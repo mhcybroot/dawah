@@ -102,9 +102,7 @@ abstract final class AppTextStyles {
     arabicFont,
     'Noto Nastaliq Urdu',
     'Noto Sans Devanagari',
-    'Noto Serif Devanagari',
     'Noto Sans Bengali',
-    'Noto Serif Bengali',
   ];
 
   static TextStyle display(
