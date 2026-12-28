@@ -185,7 +185,7 @@ abstract final class AppStrings {
     'core_summary_citation': 'Core Summary & Citation',
     'pending': 'Pending',
     'source_checked': 'Source checked',
-    'full_tafsir_label': 'Full tafsir meaning in English',
+    'full_tafsir_label': 'Full tafsir',
     'source_label': 'Source: {source}',
     'open_source': 'Open source',
     'research_pending': 'Research pending',
