@@ -700,6 +700,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           ),
                         ],
                       ),
+                        ],
+                      ),
                       const SizedBox(height: 6),
                       Row(
                         children: [
@@ -718,7 +720,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                   ? 0
                                   : (_audioPosition.inMilliseconds /
                                           _audioDuration.inMilliseconds)
-                                      .clamp(0.0, 1.0),
+                                      .clamp(0.0, 1.0).toDouble(),
                               onChanged: _audioDuration == Duration.zero
                                   ? null
                                   : (value) {
