@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../l10n/app_strings.dart';
+import '../l10n/curated_strings.dart';
 import 'package:flutter/services.dart';
 
 import '../config/app_config.dart';
@@ -82,7 +83,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     showDialog<void>(
       context: context,
       builder: (dialogCtx) => AlertDialog(
-        title: Text(feeling.label),
+        title: Text(CuratedStrings.t('feeling.${feeling.id}.label', feeling.label)),
         content: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 460),
           child: Column(
@@ -90,7 +91,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                feeling.reflection,
+                CuratedStrings.t('feeling.${feeling.id}.reflection', feeling.reflection),
                 style: AppTextStyles.body(15, color: AppColors.adaptiveInkSoft(context)),
               ),
               const SizedBox(height: 16),
@@ -114,7 +115,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '“${feeling.ayatQuote}”',
+                      '“${AppStrings.ayatTranslation(feeling.ayatSlug)?.text ?? feeling.ayatQuote}”',
                       style: AppTextStyles.display(
                         20,
                         color: AppColors.onPine,
@@ -253,7 +254,7 @@ Text(
                                   borderRadius: BorderRadius.circular(14),
                                   child: Semantics(
                                     button: true,
-                                    label: '${f.label}. ${f.subtitle} Tap to read.',
+                                    label: '${CuratedStrings.t('feeling.${f.id}.label', f.label)}. ${CuratedStrings.t('feeling.${f.id}.subtitle', f.subtitle)}',
                                     child: InkWell(
                                     onTap: () => _openFeelingDialog(f),
                                     borderRadius: BorderRadius.circular(14),
@@ -274,7 +275,7 @@ Text(
                                           ),
                                           const SizedBox(height: 10),
                                           Text(
-                                            f.label,
+                                            CuratedStrings.t('feeling.${f.id}.label', f.label),
                                             style: AppTextStyles.display(
                                               24,
                                               color: AppColors.adaptiveHeading(context),
@@ -282,7 +283,7 @@ Text(
                                           ),
                                           const SizedBox(height: 4),
                                           Text(
-                                            f.subtitle,
+                                            CuratedStrings.t('feeling.${f.id}.subtitle', f.subtitle),
                                             style: AppTextStyles.body(
                                               13,
                                               color: AppColors.adaptiveInkMuted(context),
@@ -354,7 +355,7 @@ Text(
                       return Wrap(
                         spacing: spacing,
                         runSpacing: spacing,
-                        children: CuratedGuides.duas.map((d) {
+                        children: CuratedGuides.duas.asMap().entries.map((de) { final d = de.value; final di = de.key;
                           final lines = d.note.split('\n');
                           return SizedBox(
                             width: w,
@@ -368,7 +369,7 @@ Text(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(d.title, style: AppTextStyles.display(23, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600)),
+                                  Text(CuratedStrings.t('dua.$di.title', d.title), style: AppTextStyles.display(23, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600)),
                                   const SizedBox(height: 14),
                                   Align(
                                     alignment: Alignment.centerRight,
@@ -382,9 +383,9 @@ Text(
                                   const SizedBox(height: 12),
                                   Text(lines[1], key: Key('dua-transliteration'), style: AppTextStyles.body(15.5, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600, style: FontStyle.italic, height: 1.55)),
                                   const SizedBox(height: 8),
-                                  Text(lines[2], style: AppTextStyles.body(15.5, color: AppColors.adaptiveInk(context))),
+                                  Text(CuratedStrings.t('dua.$di.meaning', lines[2]), style: AppTextStyles.body(15.5, color: AppColors.adaptiveInk(context))),
                                   const SizedBox(height: 14),
-                                  Text(lines[3], style: AppTextStyles.body(14, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700)),
+                                  Text(CuratedStrings.t('dua.$di.source', lines[3]), style: AppTextStyles.body(14, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700)),
                                   if (d.pending) ...[
                                     const SizedBox(height: 10),
                                     StatusBadge(label: AppStrings.t('research_pending'), tone: BadgeTone.pending),
@@ -423,7 +424,7 @@ Text(
                       return Wrap(
                         spacing: spacing,
                         runSpacing: spacing,
-                        children: CuratedGuides.misconceptions.map((m) {
+                        children: CuratedGuides.misconceptions.asMap().entries.map((me) { final m = me.value; final mi = me.key;
                           final entry = m.ayatSlug == null
                               ? null
                               : widget.controller.findBySlug(m.ayatSlug!);
@@ -450,7 +451,7 @@ Text(
                                   ),
                                   const SizedBox(height: 6),
                                   Text(
-                                    m.question,
+                                    CuratedStrings.t('misc.$mi.q', m.question),
                                     style: AppTextStyles.display(
                                       24,
                                       color: AppColors.adaptiveHeading(context),
@@ -458,7 +459,7 @@ Text(
                                   ),
                                   const SizedBox(height: 8),
                                   Text(
-                                    m.answer,
+                                    CuratedStrings.t('misc.$mi.a', m.answer),
                                     style: AppTextStyles.body(
                                       14,
                                       color: AppColors.adaptiveInkSoft(context),
@@ -568,7 +569,7 @@ Text(
                                   ),
                                   const SizedBox(height: 8),
                                   Text(
-                                    n.meaning,
+                                    CuratedStrings.t('name.${n.name}', n.meaning),
                                     style: AppTextStyles.body(
                                       15,
                                       color: AppColors.adaptiveInkSoft(context),
@@ -611,7 +612,7 @@ Text(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          CuratedGuides.hadithOfTheDay.text,
+                          CuratedStrings.t('hadith.text', CuratedGuides.hadithOfTheDay.text),
                           style: AppTextStyles.display(
                             21,
                             color: AppColors.onPine,
@@ -621,7 +622,7 @@ Text(
                         ),
                         const SizedBox(height: 10),
                         Text(
-                          CuratedGuides.hadithOfTheDay.source,
+                          CuratedStrings.t('hadith.source', CuratedGuides.hadithOfTheDay.source),
                           style: AppTextStyles.body(
                             14,
                             color: AppColors.onPineSoft,
@@ -921,7 +922,7 @@ Text(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  step.question,
+                                  CuratedStrings.t('beginner.${step.number}.question', step.question),
                                   style: AppTextStyles.body(
                                     15,
                                     color: AppColors.adaptiveHeading(context),
@@ -929,7 +930,7 @@ Text(
                                   ),
                                 ),
                                 Text(
-                                  step.status,
+                                  CuratedStrings.t('beginner.${step.number}.status', step.status),
                                   style: AppTextStyles.body(
                                     12.5,
                                     color: AppColors.adaptiveInkMuted(context),
@@ -1009,7 +1010,7 @@ Text(
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        j.subtitle.toUpperCase(),
+                                        CuratedStrings.t('journey.${j.id}.subtitle', j.subtitle).toUpperCase(),
                                         style: AppTextStyles.body(
                                           11,
                                           color: AppColors.adaptiveAccent(context),
@@ -1019,7 +1020,7 @@ Text(
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
-                                        j.title,
+                                        CuratedStrings.t('journey.${j.id}.title', j.title),
                                         style: AppTextStyles.display(
                                           25,
                                           color: AppColors.adaptiveHeading(context),
@@ -1027,7 +1028,7 @@ Text(
                                       ),
                                       const SizedBox(height: 8),
                                       Text(
-                                        j.description,
+                                        CuratedStrings.t('journey.${j.id}.description', j.description),
                                         style: AppTextStyles.body(
                                           14,
                                           color: AppColors.adaptiveInkSoft(context),
@@ -1035,7 +1036,7 @@ Text(
                                       ),
                                       const SizedBox(height: 12),
                                       Text(
-                                        j.statusNote,
+                                        CuratedStrings.t('journey.${j.id}.status', j.statusNote),
                                         style: AppTextStyles.body(
                                           12,
                                           color: AppColors.adaptiveInkMuted(context),
@@ -1093,8 +1094,8 @@ Text(
                     style: AppTextStyles.body(13, color: AppColors.adaptiveInkMuted(context)),
                   ),
                   const SizedBox(height: 16),
-                  ...CuratedGuides.glossary.map(
-                    (g) => Container(
+                  ...CuratedGuides.glossary.asMap().entries.map(
+                    (ge) => Container(
                       margin: const EdgeInsets.only(bottom: 10),
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
@@ -1106,7 +1107,7 @@ Text(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            g.term,
+                            ge.value.term,
                                   style: AppTextStyles.body(
                                     15,
                                     color: AppColors.adaptiveHeading(context),
@@ -1115,7 +1116,7 @@ Text(
                                 ),
                           const SizedBox(height: 4),
                           Text(
-                            g.meaning,
+                            CuratedStrings.t('glossary.${ge.key}.meaning', ge.value.meaning),
                             style: AppTextStyles.body(
                               14,
                               color: AppColors.adaptiveInkSoft(context),
@@ -1125,7 +1126,7 @@ Text(
                           Directionality(
                             textDirection: TextDirection.rtl,
                             child: Text(
-                              g.arabic,
+                              ge.value.arabic,
                               style: AppTextStyles.arabic(
                                 22,
                                 color: AppColors.adaptiveHeading(context),
@@ -1148,8 +1149,8 @@ Text(
                     style: AppTextStyles.body(14, color: AppColors.adaptiveInkMuted(context)),
                   ),
                   const SizedBox(height: 12),
-                  ...CuratedGuides.faqs.map(
-                    (f) => Card(
+                  ...CuratedGuides.faqs.asMap().entries.map(
+                    (fe) => Card(
                       elevation: 0,
                       margin: const EdgeInsets.only(bottom: 10),
                       shape: RoundedRectangleBorder(
@@ -1158,7 +1159,7 @@ Text(
                       ),
                       child: ExpansionTile(
                         title: Text(
-                          f.question,
+                          CuratedStrings.t('faq.${fe.key}.q', fe.value.question),
                           style: AppTextStyles.body(
                             14.5,
                             color: AppColors.adaptiveHeading(context),
@@ -1169,7 +1170,7 @@ Text(
                             const EdgeInsets.fromLTRB(16, 0, 16, 16),
                         children: [
                           Text(
-                            f.answer,
+                            CuratedStrings.t('faq.${fe.key}.a', fe.value.answer),
                             style: AppTextStyles.body(
                               14,
                               color: AppColors.adaptiveInkSoft(context),
@@ -1329,8 +1330,8 @@ Text(
                           ),
                     ),
                     const SizedBox(height: 14),
-                    ...CuratedGuides.newMuslimStarterGuide.map(
-                      (item) => Padding(
+                    ...CuratedGuides.newMuslimStarterGuide.asMap().entries.map(
+                      (ge2) => Padding(
                         padding: const EdgeInsets.only(bottom: 12),
                         child: Container(
                           width: double.infinity,
@@ -1346,7 +1347,7 @@ Text(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                item.title,
+                                CuratedStrings.t('guide.${ge2.key}.title', ge2.value.title),
                                 style: Theme.of(context)
                                     .textTheme
                                     .titleMedium
@@ -1356,7 +1357,7 @@ Text(
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                item.summary,
+                                CuratedStrings.t('guide.${ge2.key}.summary', ge2.value.summary),
                                 style: Theme.of(context).textTheme.bodyMedium,
                               ),
                               const SizedBox(height: 8),
@@ -1372,7 +1373,7 @@ Text(
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(
-                                  item.statusNote,
+                                  CuratedStrings.t('guide.${ge2.key}.status', ge2.value.statusNote),
                                   style: Theme.of(context)
                                       .textTheme
                                       .labelSmall
@@ -1474,7 +1475,7 @@ Text(
                                         const SizedBox(width: 10),
                                         Expanded(
                                           child: Text(
-                                            entry.value.title,
+                                            CuratedStrings.t('course.${entry.key}.title', entry.value.title),
                                             style: AppTextStyles.body(
                                               17,
                                               color: AppColors.adaptiveHeading(context),
@@ -1486,7 +1487,7 @@ Text(
                                     ),
                                     const SizedBox(height: 10),
                                     Text(
-                                      entry.value.summary,
+                                      CuratedStrings.t('course.${entry.key}.summary', entry.value.summary),
                                       style: AppTextStyles.body(
                                         14,
                                         color: AppColors.adaptiveInkSoft(context),
@@ -1503,7 +1504,7 @@ Text(
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
-                                        entry.value.statusNote,
+                                        CuratedStrings.t('course.${entry.key}.status', entry.value.statusNote),
                                         style: AppTextStyles.body(
                                           12,
                                           color: AppColors.adaptiveInkMuted(context),
@@ -1581,7 +1582,7 @@ Text(
                                         const SizedBox(width: 10),
                                         Expanded(
                                           child: Text(
-                                            entry.value.title,
+                                            CuratedStrings.t('kit.${entry.key}.title', entry.value.title),
                                             style: AppTextStyles.body(
                                               17,
                                               color: AppColors.adaptiveHeading(context),
@@ -1593,7 +1594,7 @@ Text(
                                     ),
                                     const SizedBox(height: 10),
                                     Text(
-                                      entry.value.summary,
+                                      CuratedStrings.t('kit.${entry.key}.summary', entry.value.summary),
                                       style: AppTextStyles.body(
                                         14,
                                         color: AppColors.adaptiveInkSoft(context),
@@ -1610,7 +1611,7 @@ Text(
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
-                                        entry.value.statusNote,
+                                        CuratedStrings.t('kit.${entry.key}.status', entry.value.statusNote),
                                         style: AppTextStyles.body(
                                           12,
                                           color: AppColors.adaptiveInkMuted(context),
@@ -1688,7 +1689,7 @@ Text(
                                         const SizedBox(width: 10),
                                         Expanded(
                                           child: Text(
-                                            entry.value.title,
+                                            CuratedStrings.t('social.${entry.key}.title', entry.value.title),
                                             style: AppTextStyles.body(
                                               17,
                                               color: AppColors.adaptiveHeading(context),
@@ -1700,7 +1701,7 @@ Text(
                                     ),
                                     const SizedBox(height: 10),
                                     Text(
-                                      entry.value.summary,
+                                      CuratedStrings.t('social.${entry.key}.summary', entry.value.summary),
                                       style: AppTextStyles.body(
                                         14,
                                         color: AppColors.adaptiveInkSoft(context),
@@ -1717,7 +1718,7 @@ Text(
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
-                                        entry.value.statusNote,
+                                        CuratedStrings.t('social.${entry.key}.status', entry.value.statusNote),
                                         style: AppTextStyles.body(
                                           12,
                                           color: AppColors.adaptiveInkMuted(context),
