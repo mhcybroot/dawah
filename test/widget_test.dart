@@ -660,6 +660,8 @@ void main() {
       tester.view.resetPhysicalSize();
       tester.view.resetDevicePixelRatio();
     });
+    final semantics = tester.ensureSemantics();
+    addTearDown(semantics.dispose);
     final controller = AppController();
     await tester.runAsync(() => controller.initialize());
     await tester.pumpWidget(
