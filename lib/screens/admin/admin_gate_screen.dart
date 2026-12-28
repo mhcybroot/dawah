@@ -68,7 +68,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
     // Hard guard: admin UI must never render on mobile/native builds.
     if (!kIsWeb) {
       return SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 32),
+        padding: const EdgeInsets.symmetric(vertical: 24),
         child: ContentContainer(
           maxWidth: 520,
           child: Column(
@@ -202,7 +202,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
             onExit: widget.onExitAdmin,
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 32),
+            padding: const EdgeInsets.symmetric(vertical: 24),
             child: ContentContainer(
               maxWidth: 460,
               child: Container(
@@ -215,11 +215,6 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      'Welcome back',
-                      style: AppTextStyles.display(28, color: AppColors.pine900),
-                    ),
-                    const SizedBox(height: 20),
                     Text(
                       'Admin email',
                       style: AppTextStyles.body(
@@ -295,7 +290,6 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
               ),
             ),
           ),
-          const SiteFooter(),
         ],
       ),
     );
