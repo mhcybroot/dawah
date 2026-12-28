@@ -387,15 +387,18 @@ class _HeroBanner extends StatelessWidget {
                   Expanded(flex: 3, child: words),
                   const SizedBox(width: 36),
                   SizedBox(
-                    width: 356,
+                    width: 380,
                     child: Stack(
                       alignment: Alignment.topCenter,
                       children: [
-                        const DawnArchMotif(height: 356),
+                        const DawnArchMotif(height: 380),
                         if (entry != null)
                           Padding(
-                            padding: const EdgeInsets.fromLTRB(58, 74, 58, 0),
-                            child: Column(
+                            padding: const EdgeInsets.fromLTRB(46, 62, 46, 0),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                              decoration: BoxDecoration(color: AppColors.pine950.withValues(alpha: 0.62), borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.onPineBorder)),
+                              child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Directionality(
@@ -403,15 +406,16 @@ class _HeroBanner extends StatelessWidget {
                                   child: Text(
                                     entry!.step2Ayat.arabic,
                                     textAlign: TextAlign.center,
-                                    style: AppTextStyles.arabic(27, color: AppColors.onPine, height: 1.8),
+                                    style: AppTextStyles.arabic(30, color: AppColors.onPine, weight: FontWeight.w700, height: 1.9),
                                   ),
                                 ),
                                 const SizedBox(height: 10),
                                 Text(
                                   '${entry!.surahName} ${entry!.shortRef}',
-                                  style: AppTextStyles.body(13, color: AppColors.sage300, weight: FontWeight.w600),
+                                  style: AppTextStyles.body(13.5, color: AppColors.onPineSoft, weight: FontWeight.w600),
                                 ),
                               ],
+                              ),
                             ),
                           ),
                       ],
@@ -585,7 +589,7 @@ class _ProgressPanel extends StatelessWidget {
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(color: AppColors.pine900,borderRadius: BorderRadius.circular(20),border: Border.all(color: AppColors.onPineBorder)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start,children: [
-        const DawnArchMotif(height: 96),
+        Container(width: 44, height: 3, decoration: BoxDecoration(color: AppColors.sage300, borderRadius: BorderRadius.circular(2))),
         const SizedBox(height: 18),
         Text('One ayat each day',style: AppTextStyles.display(32,color: AppColors.onPine,weight: FontWeight.w600,height: 1.12)),
         const SizedBox(height: 10),
