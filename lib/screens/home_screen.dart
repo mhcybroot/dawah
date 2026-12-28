@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_strings.dart';
 
 import '../config/app_config.dart';
 import '../models/ayat_entry.dart';
@@ -332,7 +333,7 @@ class _HeroBanner extends StatelessWidget {
               ),
               icon: const Icon(Icons.menu_book_rounded, size: 18),
               label: const Text(
-                'Start reading',
+                AppStrings.t('cta_start_reading'),
                 textAlign: TextAlign.center,
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
