@@ -1702,13 +1702,15 @@ class _TafsirCard extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
+                      Flexible(
+                        child: Text(
                         'Open source',
                         style: AppTextStyles.body(
                           12.5,
                           color: AppColors.adaptiveAccent(context),
                           weight: FontWeight.w600,
                         ).copyWith(decoration: TextDecoration.underline),
+                        ),
                       ),
                       const SizedBox(width: 4),
                       Icon(
