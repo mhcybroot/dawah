@@ -118,9 +118,9 @@ class _AppShellState extends State<AppShell> {
         final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
         final compactBar = largeText && !isWide;
 
-        final activeEntry = _activeAyatSlug == null
-            ? null
-            : widget.controller.findBySlug(_activeAyatSlug!);
+        final slug = _activeAyatSlug;
+        final activeEntry =
+            slug == null ? null : widget.controller.findBySlug(slug);
 
         Widget body;
         if (_showAdmin && kIsWeb) {
@@ -571,21 +571,15 @@ class _TopNavButton extends StatelessWidget {
     required this.label,
     required this.active,
     required this.onTap,
-    this.subtle = false,
   });
 
   final String label;
   final bool active;
   final VoidCallback onTap;
-  final bool subtle;
 
   @override
   Widget build(BuildContext context) {
-    final fg = active
-        ? AppColors.sage300
-        : subtle
-            ? AppColors.onPineMuted
-            : AppColors.onPineSoft;
+    final fg = active ? AppColors.sage300 : AppColors.onPineSoft;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
       child: Semantics(
