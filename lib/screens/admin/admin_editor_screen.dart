@@ -1144,7 +1144,7 @@ class _EditorCardState extends State<_EditorCard> {
                     ),
                   ),
                   Text(_open ? 'Hide' : 'Show',
-                      style: AppTextStyles.body(12.5,
+                      style: AppTextStyles.body(13.5,
                           color: AppColors.sage700, weight: FontWeight.w600)),
                   const SizedBox(width: 4),
                   Icon(_open ? Icons.expand_less_rounded : Icons.expand_more_rounded,
@@ -1197,7 +1197,7 @@ class _AdminSummaryStrip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(label,
-              style: AppTextStyles.body(12.5,
+              style: AppTextStyles.body(13.5,
                   color: AppColors.pine800,
                   weight: FontWeight.w700,
                   letterSpacing: 0.1)),
