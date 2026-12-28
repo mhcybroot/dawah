@@ -178,7 +178,7 @@ Text(
                             t.$2,
                             style: AppTextStyles.body(
                               13,
-                              color: AppColors.inkMuted,
+                              color: AppColors.inkSoft,
                             ),
                           ),
                         ],
@@ -261,11 +261,9 @@ class _EasyStep extends StatelessWidget {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: AppColors.border)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
