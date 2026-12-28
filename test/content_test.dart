@@ -106,4 +106,23 @@ test('opening entries carry bundled photos with alt text', () async {
     expect(short.isSummaryOnly, isTrue);
   });
 
+
+  test('both opening entries carry full tafsir meaning in site', () async {
+    for (final slug in ['51-56', '52-35']) {
+      final raw = await rootBundle.loadString('assets/seed/$slug.json');
+      final entry = jsonDecode(raw) as Map<String, dynamic>;
+      final tafsirs = entry['step4Tafsirs'] as List<dynamic>;
+      expect(tafsirs.length, 5, reason: slug);
+      for (final rawTafsir in tafsirs) {
+        final t = rawTafsir as Map<String, dynamic>;
+        expect(t['textKind'], 'faithful', reason: '$slug ${t['name']}');
+        expect(t['summary'], contains('Summary:'), reason: slug);
+        expect(t['summary'], contains('Full tafsir meaning:'),
+            reason: '$slug ${t['name']}');
+        expect(t['summary'], contains('Source mentioned:'),
+            reason: '$slug ${t['name']}');
+        expect(t['summary'], isNot(contains('.pdf')), reason: slug);
+      }
+    }
+  });
 }
