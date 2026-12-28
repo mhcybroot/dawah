@@ -473,7 +473,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
         Container(
           key: const Key('admin-sticky-search'),
           width: double.infinity,
-          decoration: const BoxDecoration(color: AppColors.ivory, border: Border(bottom: BorderSide(color: AppColors.borderStrong))),
+          decoration: BoxDecoration(color: AppColors.adaptiveWarm(context), border: Border(bottom: BorderSide(color: AppColors.adaptiveBorder(context)))),
           padding: EdgeInsets.fromLTRB(MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 8, MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 2),
           child: ContentContainer(
             maxWidth: 1020,
@@ -499,7 +499,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                               if (!narrow) ...[
                                 Text(
                                   'Find an ayat',
-                                  style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600),
+                                  style: AppTextStyles.body(13.5, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                                 ),
                                 const SizedBox(height: 6),
                               ],
@@ -509,7 +509,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                 onChanged: (_) => setState(() {}),
                                 decoration: InputDecoration(
                                   filled: true,
-                                  fillColor: AppColors.surface,
+                                  fillColor: AppColors.adaptiveSurface(context),
                                   isDense: narrow,
                                   hintText: narrow ? 'Surah, 52:35, or topic' : 'Type a surah name, number like 52:35, or topic',
                                   prefixIcon: const Icon(Icons.search_rounded),
@@ -557,7 +557,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
         Container(
           key: const Key('admin-step-tabs'),
           width: double.infinity,
-          decoration: const BoxDecoration(color: AppColors.ivory, border: Border(bottom: BorderSide(color: AppColors.borderStrong))),
+          decoration: BoxDecoration(color: AppColors.adaptiveWarm(context), border: Border(bottom: BorderSide(color: AppColors.adaptiveBorder(context)))),
           padding: EdgeInsets.fromLTRB(MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 6, MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 6),
           child: ContentContainer(
             maxWidth: 1020,
@@ -581,15 +581,15 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                           child: OutlinedButton(
                             onPressed: () => _goToStep(i),
                             style: OutlinedButton.styleFrom(
-                              backgroundColor: _adminStep == i ? AppColors.pine900 : AppColors.surface,
-                              foregroundColor: _adminStep == i ? AppColors.onPine : AppColors.pine900,
-                              side: BorderSide(color: _adminStep == i ? AppColors.pine900 : AppColors.borderStrong),
+                              backgroundColor: _adminStep == i ? AppColors.pine900 : AppColors.adaptiveSurface(context),
+                              foregroundColor: _adminStep == i ? AppColors.onPine : AppColors.adaptiveHeading(context),
+                              side: BorderSide(color: _adminStep == i ? AppColors.pine900 : AppColors.adaptiveBorder(context)),
                               padding: const EdgeInsets.symmetric(horizontal: 4),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                             ),
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
-                              child: Text(_stepLabels[i], maxLines: 1, style: AppTextStyles.body(13.5, color: _adminStep == i ? AppColors.onPine : AppColors.pine900, weight: FontWeight.w700, height: 1.2)),
+                              child: Text(_stepLabels[i], maxLines: 1, style: AppTextStyles.body(13.5, color: _adminStep == i ? AppColors.onPine : AppColors.adaptiveHeading(context), weight: FontWeight.w700, height: 1.2)),
                             ),
                           ),
                         ),
@@ -967,9 +967,9 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                   ),
                   if (_adminStep == 8) ...[
                     const SizedBox(height: 4),
-                    Text('Tools', style: AppTextStyles.display(28, color: AppColors.pine900)),
+                    Text('Tools', style: AppTextStyles.display(28, color: AppColors.adaptiveHeading(context))),
                     const SizedBox(height: 4),
-                    Text('Checks, caption, queue and inbox. Nothing here changes the 7 steps.', style: AppTextStyles.body(14.5, color: AppColors.inkSoft, height: 1.45)),
+                    Text('Checks, caption, queue and inbox. Nothing here changes the 7 steps.', style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(context), height: 1.45)),
                     const SizedBox(height: 14),
                     const Divider(height: 1, color: AppColors.borderStrong),
                     const SizedBox(height: 18),
@@ -993,9 +993,9 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
         Container(
           key: const Key('admin-save-bar'),
           width: double.infinity,
-          decoration: const BoxDecoration(
-            color: AppColors.surface,
-            border: Border(top: BorderSide(color: AppColors.borderStrong)),
+          decoration: BoxDecoration(
+            color: AppColors.adaptiveSurface(context),
+            border: Border(top: BorderSide(color: AppColors.adaptiveBorder(context))),
             boxShadow: [BoxShadow(color: Color(0x1A06231A), blurRadius: 18, offset: Offset(0, -6))],
           ),
           padding: EdgeInsets.fromLTRB(MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 8, MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 8 + MediaQuery.paddingOf(context).bottom),
@@ -1014,7 +1014,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                       : MediaQuery.sizeOf(context).width < 600 ? 'Ayat $_selectedSlug' : 'Editing ayat $_selectedSlug',
                   style: AppTextStyles.body(
                     14,
-                    color: AppColors.ink,
+                    color: AppColors.adaptiveInk(context),
                     weight: FontWeight.w600,
                   ),
                 ),
@@ -1064,7 +1064,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           required ? '$label *' : label,
           style: AppTextStyles.body(
             13.5,
-            color: AppColors.pine900,
+            color: AppColors.adaptiveHeading(context),
             weight: FontWeight.w600,
             height: 1.35,
           ),
@@ -1075,7 +1075,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           maxLines: maxLines,
           textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
           style: rtl
-              ? AppTextStyles.arabic(20, color: AppColors.pine950, height: 1.7)
+              ? AppTextStyles.arabic(20, color: AppColors.adaptiveHeading(context), height: 1.7)
               : null,
           decoration: const InputDecoration(isDense: true),
           validator: required
@@ -1220,11 +1220,11 @@ class _AdminSummaryStrip extends StatelessWidget {
         children: [
           Text(label,
               style: AppTextStyles.body(13.5,
-                  color: AppColors.pine800,
+                  color: AppColors.adaptiveAccent(context),
                   weight: FontWeight.w700,
                   letterSpacing: 0.1)),
           const SizedBox(height: 2),
-          Text(value, style: AppTextStyles.display(20, color: AppColors.pine900, weight: FontWeight.w600)),
+          Text(value, style: AppTextStyles.display(20, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600)),
         ],
       );
     }
@@ -1232,9 +1232,9 @@ class _AdminSummaryStrip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.adaptiveSurface(context),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.borderStrong),
+        border: Border.all(color: AppColors.adaptiveBorder(context)),
       ),
       child: Wrap(
         spacing: 28,
