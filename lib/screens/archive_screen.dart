@@ -80,7 +80,7 @@ Text(
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Search by surah, number or word.'
+                    'Search by surah, number or word.',
                     style:
                         AppTextStyles.body(15, color: AppColors.onPineSoft),
                   ),
