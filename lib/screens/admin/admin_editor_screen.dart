@@ -609,7 +609,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                       ),
                                     ),
                                     SizedBox(width: 220, child: DropdownButtonFormField<String>(
-                                      initialValue: _status,
+                                      value: _status,
                                       decoration: const InputDecoration(),
                                   items: const [
                                     DropdownMenuItem(value: 'draft', child: Text('Draft')),
