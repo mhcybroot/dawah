@@ -25,7 +25,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/images/dawn-night-sky.jpg
     - assets/seed/index.json
     - assets/seed/51-56.json
     - assets/seed/52-35.json
