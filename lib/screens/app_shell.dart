@@ -457,10 +457,11 @@ class _AppShellState extends State<AppShell> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Choose what helps you. Sign language videos, '
-                    'braille files and full audio navigation are '
-                    'research pending. Your choices are saved on '
-                    'this device and will turn on when ready.',
+                    'Choose what helps you. Big text, dark mode, '
+                    'audio recitation and screen reader labels work '
+                    'now. Sign language videos and braille files are '
+                    'not ready yet, your choice is saved on this '
+                    'device and will turn on when they are.',
                     style: AppTextStyles.body(12.5, color: AppColors.inkMuted),
                   ),
                   SwitchListTile(
@@ -475,7 +476,7 @@ class _AppShellState extends State<AppShell> {
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.sign_language_rounded),
                     title: const Text('Sign language'),
-                    subtitle: const Text('Videos research pending'),
+                    subtitle: const Text('Not ready yet, choice saved for when videos come'),
                     value: c.signLanguage,
                     onChanged: (v) => c.setAccessibility(signLanguage: v),
                   ),
@@ -483,7 +484,7 @@ class _AppShellState extends State<AppShell> {
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.blind_rounded),
                     title: const Text('Braille export'),
-                    subtitle: const Text('Braille files research pending'),
+                    subtitle: const Text('Not ready yet, choice saved for when files come'),
                     value: c.brailleExport,
                     onChanged: (v) => c.setAccessibility(brailleExport: v),
                   ),
@@ -491,7 +492,7 @@ class _AppShellState extends State<AppShell> {
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.headphones_rounded),
                     title: const Text('Audio navigation'),
-                    subtitle: const Text('Listen and move by voice, research pending'),
+                    subtitle: const Text('Audio recitation works now on every ayat page'),
                     value: c.audioNavigation,
                     onChanged: (v) => c.setAccessibility(audioNavigation: v),
                   ),
