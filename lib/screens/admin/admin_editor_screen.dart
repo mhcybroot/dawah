@@ -604,7 +604,11 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           child: SingleChildScrollView(
             key: const Key('admin-scroll'),
             controller: _scrollController,
-            padding: const EdgeInsets.only(bottom: 96),
+            // Top scroll padding keeps the first form content clear
+            // of the sticky search and step tabs. The save bar sits
+            // below the scroll viewport, so a small bottom padding
+            // is enough and no blank tail is left under the form.
+            padding: const EdgeInsets.fromLTRB(0, 24, 0, 24),
             child: Column(
               children: [
           Container(
@@ -661,7 +665,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(0, 24, 0, 72),
+            padding: const EdgeInsets.fromLTRB(0, 24, 0, 24),
             child: ContentContainer(
               maxWidth: 1020,
               child: Column(
@@ -1079,7 +1083,9 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           style: rtl
               ? AppTextStyles.arabic(20, color: AppColors.adaptiveHeading(context), height: 1.7)
               : null,
-          scrollPadding: const EdgeInsets.only(bottom: 160),
+          // Focused fields scroll clear of the sticky search and
+          // tabs above and the save bar below.
+          scrollPadding: const EdgeInsets.fromLTRB(0, 96, 0, 160),
           decoration: const InputDecoration(isDense: true),
           validator: required
               ? (v) => (v == null || v.trim().isEmpty) ? 'Required' : null
