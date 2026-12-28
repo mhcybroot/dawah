@@ -985,6 +985,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
               ),
             ),
           ),
+                const SizedBox(height: 120),
                 const SiteFooter(),
               ],
             ),
@@ -1077,6 +1078,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           style: rtl
               ? AppTextStyles.arabic(20, color: AppColors.adaptiveHeading(context), height: 1.7)
               : null,
+          scrollPadding: const EdgeInsets.only(bottom: 160),
           decoration: const InputDecoration(isDense: true),
           validator: required
               ? (v) => (v == null || v.trim().isEmpty) ? 'Required' : null
