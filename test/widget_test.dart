@@ -102,6 +102,11 @@ void main() {
     // Show fewer is pinned at the top once expanded, not buried
     // screens below the long stack.
     expect(find.byKey(const Key('explore-show-fewer-top')), findsOneWidget);
+    // Reserved strip above the scroll area, never a floating overlay
+    // covering card text.
+    expect(find.byKey(const Key('explore-show-fewer-bar')), findsOneWidget);
+    expect(tester.getRect(find.byKey(const Key('explore-show-fewer-bar'))).bottom,
+        lessThan(tester.getRect(find.byKey(const Key('explore-duas-section'))).top + 400));
     // Duas are a visible named section near the top of Explore,
     // with both cited duas, not buried under another heading.
     expect(find.byKey(const Key('explore-duas-section')), findsOneWidget);
