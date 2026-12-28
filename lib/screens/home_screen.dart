@@ -56,7 +56,7 @@ class HomeScreen extends StatelessWidget {
                           MediaQuery.textScalerOf(context).scale(1) > 1.3;
                       final message = Text(
                         'Daily reminder (${controller.dailyReminderTime}): "${featured.step1Question.headline}" is ready to read today.',
-                        style: AppTextStyles.body(13.5, color: AppColors.ink),
+                        style: AppTextStyles.body(13.5, color: AppColors.adaptiveInk(context)),
                       );
                       final button = TextButton(
                         onPressed: () => onOpenAyat(featured),
@@ -69,9 +69,9 @@ class HomeScreen extends StatelessWidget {
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Icon(
+                                Icon(
                                     Icons.notifications_active_outlined,
-                                    color: AppColors.sage700,
+                                    color: AppColors.adaptiveAccent(context),
                                     size: 20),
                                 const SizedBox(width: 12),
                                 Expanded(child: message),
@@ -83,8 +83,8 @@ class HomeScreen extends StatelessWidget {
                       }
                       return Row(
                         children: [
-                          const Icon(Icons.notifications_active_outlined,
-                              color: AppColors.sage700, size: 20),
+                          Icon(Icons.notifications_active_outlined,
+                              color: AppColors.adaptiveAccent(context), size: 20),
                           const SizedBox(width: 12),
                           Expanded(child: message),
                           button,
@@ -104,15 +104,15 @@ class HomeScreen extends StatelessWidget {
                       label: "Loading today's ayat",
                       child: Container(
                         padding: const EdgeInsets.all(28),
-                        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
+                        decoration: BoxDecoration(color: AppColors.adaptiveSurface(context), borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.adaptiveBorder(context))),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           const DawnArchMotif(height: 72),
                           const SizedBox(height: 20),
                           for (final w in [0.42, 0.86, 0.68]) ...[
-                            FractionallySizedBox(widthFactor: w, child: Container(height: 14, decoration: BoxDecoration(color: AppColors.ivoryWarm, borderRadius: BorderRadius.circular(7)))),
+                            FractionallySizedBox(widthFactor: w, child: Container(height: 14, decoration: BoxDecoration(color: AppColors.adaptiveWarm(context), borderRadius: BorderRadius.circular(7)))),
                             const SizedBox(height: 12),
                           ],
-                          Text("Loading today's ayat, please wait.", style: AppTextStyles.body(14.5, color: AppColors.inkSoft, weight: FontWeight.w600)),
+                          Text("Loading today's ayat, please wait.", style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(context), weight: FontWeight.w600)),
                         ]),
                       ),
                     )
@@ -157,7 +157,7 @@ class HomeScreen extends StatelessWidget {
           ),
           // How the journey works (order of revelation)
           Container(
-            color: AppColors.ivoryWarm,
+            color: AppColors.adaptiveWarm(context),
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: ContentContainer(
               child: Column(
@@ -167,7 +167,7 @@ class HomeScreen extends StatelessWidget {
                     'In order of revelation, not book serial',
                     style: AppTextStyles.display(
                       isWide ? 36 : 29,
-                      color: AppColors.pine900,
+                      color: AppColors.adaptiveHeading(context),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -175,7 +175,7 @@ class HomeScreen extends StatelessWidget {
                     constraints: const BoxConstraints(maxWidth: 680),
                     child: Text(
                       'The short Facebook post opens the door. Here you get the full detail for every ayat, one day at a time, skipping none of the 6,236 verses. After ${AppConfig.openingPostsCount} opening questions, we begin in the order it was revealed, at ${AppConfig.firstRevelationRef}.',
-                      style: AppTextStyles.body(15.5, color: AppColors.inkSoft),
+                      style: AppTextStyles.body(15.5, color: AppColors.adaptiveInkSoft(context)),
                     ),
                   ),
                   const SizedBox(height: 28),
@@ -207,7 +207,7 @@ Text(
                                 'Begin with the big questions',
                                 style: AppTextStyles.display(
                                   isWide ? 34 : 27,
-                                  color: AppColors.pine900,
+                                  color: AppColors.adaptiveHeading(context),
                                 ),
                               ),
                             ],
@@ -236,13 +236,13 @@ Text(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(entry.step1Question.headline, style: AppTextStyles.display(22, color: AppColors.pine900, height: 1.25)),
+                                    Text(entry.step1Question.headline, style: AppTextStyles.display(22, color: AppColors.adaptiveHeading(context), height: 1.25)),
                                     const SizedBox(height: 4),
-                                    Text('${entry.surahName} ${entry.shortRef} · ${entry.topic}', style: AppTextStyles.body(14, color: AppColors.inkSoft, weight: FontWeight.w600)),
+                                    Text('${entry.surahName} ${entry.shortRef} · ${entry.topic}', style: AppTextStyles.body(14, color: AppColors.adaptiveInkSoft(context), weight: FontWeight.w600)),
                                   ],
                                 ),
                               ),
-                              const Icon(Icons.arrow_forward_rounded, color: AppColors.sage600),
+                              Icon(Icons.arrow_forward_rounded, color: AppColors.adaptiveAccent(context)),
                             ],
                           ),
                         ),
@@ -480,9 +480,9 @@ class _FeaturedAyatCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(26),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.adaptiveSurface(context),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.adaptiveBorder(context)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x1006231A),
@@ -506,7 +506,9 @@ class _FeaturedAyatCard extends StatelessWidget {
                       entry.isPublished
                           ? "Today's ayat"
                           : 'Next ayat',
-                      style: AppTextStyles.eyebrow(),
+                      style: AppTextStyles.eyebrow(
+                        color: AppColors.adaptiveAccent(context),
+                      ),
                     ),
                   ],
                 ),
@@ -518,14 +520,14 @@ class _FeaturedAyatCard extends StatelessWidget {
                       ? Icons.bookmark_rounded
                       : Icons.bookmark_border_rounded,
                   color:
-                      isBookmarked ? AppColors.sage600 : AppColors.inkMuted,
+                      isBookmarked ? AppColors.adaptiveAccent(context) : AppColors.adaptiveInkMuted(context),
                   size: 19,
                 ),
                 label: Text(
                   isBookmarked ? 'Saved' : 'Save',
                   style: AppTextStyles.body(
                     13,
-                    color: isBookmarked ? AppColors.sage700 : AppColors.inkMuted,
+                    color: isBookmarked ? AppColors.adaptiveAccent(context) : AppColors.adaptiveInkMuted(context),
                     weight: FontWeight.w600,
                   ),
                 ),
@@ -537,16 +539,16 @@ class _FeaturedAyatCard extends StatelessWidget {
             entry.step1Question.headline,
             style: AppTextStyles.display(
               32,
-              color: AppColors.pine900,
+              color: AppColors.adaptiveHeading(context),
               height: 1.15,
             ),
           ),
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.symmetric(vertical: 16),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               border: Border.symmetric(
-                horizontal: BorderSide(color: AppColors.border),
+                horizontal: BorderSide(color: AppColors.adaptiveBorder(context)),
               ),
             ),
             child: Directionality(
@@ -575,12 +577,12 @@ class _FeaturedAyatCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             entry.reference,
-            style: AppTextStyles.body(13.5, color: AppColors.inkSoft, weight: FontWeight.w600),
+            style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkSoft(context), weight: FontWeight.w600),
           ),
           const SizedBox(height: 14),
           Text(
             entry.step1Question.hook,
-            style: AppTextStyles.body(15, color: AppColors.inkSoft),
+            style: AppTextStyles.body(15, color: AppColors.adaptiveInkSoft(context)),
           ),
           const SizedBox(height: 22),
           Align(
@@ -653,7 +655,7 @@ class _SevenStepsOverview extends StatelessWidget {
                           s.$1,
                           style: AppTextStyles.display(
                             22,
-                            color: AppColors.sage600,
+                            color: AppColors.adaptiveAccent(context),
                             weight: FontWeight.w600,
                           ),
                         ),
@@ -662,7 +664,7 @@ class _SevenStepsOverview extends StatelessWidget {
                           s.$2,
                           style: AppTextStyles.body(
                             14.5,
-                            color: AppColors.pine900,
+                            color: AppColors.adaptiveHeading(context),
                             weight: FontWeight.w600,
                           ),
                         ),
@@ -671,7 +673,7 @@ class _SevenStepsOverview extends StatelessWidget {
                           s.$3,
                           style: AppTextStyles.body(
                             13,
-                            color: AppColors.inkMuted,
+                            color: AppColors.adaptiveInkMuted(context),
                             height: 1.45,
                           ),
                         ),
@@ -704,7 +706,7 @@ class _ErrorNotice extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Text(message, style: AppTextStyles.body(14, color: AppColors.ink)),
+          Text(message, style: AppTextStyles.body(14, color: AppColors.adaptiveInk(context))),
           const SizedBox(height: 12),
           OutlinedButton(onPressed: onRetry, child: const Text('Try again')),
         ],
@@ -722,19 +724,19 @@ class _EmptyAyatNotice extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.ivoryWarm,
+        color: AppColors.adaptiveWarm(context),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.borderStrong),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.menu_book_outlined, size: 36, color: AppColors.sage700),
+          Icon(Icons.menu_book_outlined, size: 36, color: AppColors.adaptiveAccent(context)),
           const SizedBox(height: 14),
-          Text('No ayat is ready yet', style: AppTextStyles.display(24, color: AppColors.pine900)),
+          Text('No ayat is ready yet', style: AppTextStyles.display(24, color: AppColors.adaptiveHeading(context))),
           const SizedBox(height: 8),
           Text('The first ayat is being prepared with its sources. Please see all ayat, or come back soon.',
-              style: AppTextStyles.body(15.5, color: AppColors.inkSoft)),
+              style: AppTextStyles.body(15.5, color: AppColors.adaptiveInkSoft(context))),
           const SizedBox(height: 18),
           FilledButton.icon(
             onPressed: onBrowseArchive,
