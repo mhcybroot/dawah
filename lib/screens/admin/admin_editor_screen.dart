@@ -724,7 +724,6 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                                 onSelectionChanged: (v) =>
                                                     setState(() => tf.status = v.first),
                                               ),
-                                              ),
                                             ],
                                           ),
                                         ],
