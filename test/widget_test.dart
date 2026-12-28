@@ -78,7 +78,7 @@ void main() {
     expect(find.text('Why Are We Here?'), findsWidgets);
     expect(find.textContaining('In order of revelation', findRichText: true),
         findsOneWidget);
-    expect(find.textContaining('no ayat is skipped'), findsOneWidget);
+    expect(find.textContaining('skipping none'), findsOneWidget);
     expect(find.textContaining('dawah@mhr.bd'), findsOneWidget);
     // Public top bar carries no Admin entry and no Settings word,
     // settings is one small icon button with a tooltip.
