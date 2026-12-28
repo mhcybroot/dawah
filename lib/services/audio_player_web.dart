@@ -45,6 +45,17 @@ class AyatAudioPlayer {
     return true;
   }
 
+  void preload(String url) {
+    if (_audio != null && _url == url) return;
+    _audio?.pause();
+    _url = url;
+    _audio = html.AudioElement(url)..preload = 'metadata';
+    _audio!.onEnded.listen((_) { _report(); onEnded?.call(); });
+    _audio!.onTimeUpdate.listen((_) => _report());
+    _audio!.onLoadedMetadata.listen((_) => _report());
+    _audio!.onDurationChange.listen((_) => _report());
+  }
+
   void setSpeed(double speed) {
     if (_audio != null) _audio!.playbackRate = speed;
   }
