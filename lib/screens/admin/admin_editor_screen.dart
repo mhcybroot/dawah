@@ -850,6 +850,12 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                     ),
                   ),
                   if (_adminStep == 8) const SizedBox(height: 28),
+                  if (_adminStep == 8)
+                    Text('Tools', style: AppTextStyles.display(26)),
+                  if (_adminStep == 8) const SizedBox(height: 6),
+                  if (_adminStep == 8)
+                    Text('Checks, caption, queue and inbox. Not a step, nothing here changes the 7 steps above.', style: AppTextStyles.body(14, color: AppColors.inkSoft)),
+                  if (_adminStep == 8) const SizedBox(height: 16),
                   if (_adminStep == 8) AdminOpsPanel(
                     controller: widget.controller,
                     activeEntry: _selectedSlug == null
@@ -862,7 +868,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
             ),
           ),
                 const SiteFooter(),
-                const SizedBox(height: 120),
+                const SizedBox(height: 180),
               ],
             ),
           ),
@@ -888,7 +894,7 @@ SingleChildScrollView(
   ]),
 ),
 const SizedBox(height: 6),
-Text('Step ${_adminStep + 1} of ${_stepLabels.length}: ${_stepLabels[_adminStep]}. One part at a time.', style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600)),
+Text('You are in: ${_stepLabels[_adminStep]}. Details and Tools sit outside the 7 steps.', style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600)),
 const SizedBox(height: 14),
           ])),
         ),
