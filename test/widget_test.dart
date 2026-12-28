@@ -5,6 +5,7 @@ import 'package:why_are_we_here/main.dart';
 import 'package:why_are_we_here/repositories/ayat_repository.dart';
 import 'package:why_are_we_here/repositories/reader_state_repository.dart';
 import 'package:why_are_we_here/state/app_controller.dart';
+import 'package:why_are_we_here/screens/admin/admin_editor_screen.dart';
 import 'package:why_are_we_here/screens/admin/admin_gate_screen.dart';
 import 'package:why_are_we_here/screens/app_shell.dart';
 import 'package:why_are_we_here/theme/app_theme.dart';
@@ -355,5 +356,45 @@ void main() {
     expect(theme.inputDecorationTheme.fillColor, AppColors.surface);
     expect(theme.checkboxTheme.shape, isNotNull);
     expect(theme.sliderTheme.thumbShape, isNotNull);
+  });
+
+  testWidgets('Admin tabs Back Next preserve the entry being edited', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    final controller = AppController();
+    await tester.runAsync(() => controller.initialize());
+    await tester.pumpWidget(MaterialApp(
+      theme: buildAppTheme(),
+      home: Scaffold(body: AdminEditorScreen(controller: controller, onExitAdmin: () {})),
+    ));
+    await settle(tester);
+    final chip = find.textContaining('51:56');
+    expect(chip, findsWidgets);
+    await tester.ensureVisible(chip.first);
+    await tester.tap(chip.first);
+    await settle(tester);
+    expect(find.text('Editing ayat 51-56'), findsOneWidget);
+    // Next from the first part must not switch to a new empty ayat.
+    await tester.tap(find.text('Next part'));
+    await settle(tester);
+    expect(find.text('Editing ayat 51-56'), findsOneWidget);
+    expect(find.text('New ayat, not saved yet'), findsNothing);
+    // Jump by tab, then Back, fields still hold 51:56 values.
+    await tester.tap(find.text('2 Ayat'));
+    await settle(tester);
+    expect(find.text('Editing ayat 51-56'), findsOneWidget);
+    await tester.tap(find.text('Back'));
+    await settle(tester);
+    await tester.tap(find.text('Details'));
+    await settle(tester);
+    expect(find.text('Editing ayat 51-56'), findsOneWidget);
+    final fieldTexts = tester
+        .widgetList<TextFormField>(find.byType(TextFormField))
+        .map((f) => f.controller?.text ?? '')
+        .toList();
+    expect(fieldTexts, contains('51'));
+    expect(fieldTexts, contains('56'));
+    expect(find.byKey(const Key('admin-step-tabs')), findsOneWidget);
   });
 }
