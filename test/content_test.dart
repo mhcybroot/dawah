@@ -10,7 +10,7 @@ void main() {
   });
   test('names of Allah cited from Quran 59', () {
     final ready = CuratedGuides.namesOfAllah.where((n) => !n.pending).toList();
-    expect(ready.length, 60);
+    expect(ready.length, 99);
     expect(ready.every((n) => n.source.contains('Quran')), isTrue);
     expect(ready.map((n) => n.name), containsAll(<String>['Ar-Rahman', 'Al-Malik', 'Al-Mutakabbir', 'Al-Bari', 'Al-Musawwir', 'Al-Hakim']));
     // Ayat al-Kursi names and the four names of Al-Hadid, each cited.
@@ -40,12 +40,15 @@ void main() {
     expect(ready.map((n) => n.name), containsAll(<String>["Ar-Ra'uf", 'Malik al-Mulk', 'Dhul-Jalali wal-Ikram', 'Al-Jami', 'Al-Ghaniyy', 'Al-Hamid', 'Al-Mubdi', "Al-Mu'id", 'Al-Muhyi', 'Al-Mumit']));
     expect(ready.singleWhere((n) => n.name == 'Al-Jami').source, 'Quran 3:9');
     expect(ready.where((n) => n.source == 'Quran 85:13').length, 2);
-    // No duplicate names, and the pending remainder stays honest.
+    // Final 39 names, each cited to the Quran.
+    expect(ready.map((n) => n.name), containsAll(<String>['Al-Qabid', 'Al-Basit', 'Al-Khafid', 'Ar-Rafi', "Al-Mu'izz", 'Al-Mudhill', 'Al-Hakam', 'Al-Adl', 'Al-Muqit', 'Al-Hasib', 'Al-Jalil', 'Al-Mujib', 'Al-Wasi', "Al-Ba'ith", 'Ash-Shahid', 'Al-Qawiyy', 'Al-Waliyy', 'Al-Muhsi', 'Al-Qadir', 'Al-Muqtadir', 'Al-Wali', "Al-Muta'ali", 'Al-Barr', 'At-Tawwab', 'Al-Muntaqim', 'Al-Afuww', 'Al-Muqsit', 'Al-Mughni', 'Ad-Darr', "An-Nafi'", 'An-Nur', 'Al-Hadi', "Al-Badi'", 'Al-Baqi', 'Al-Warith', "Al-Musta'an", 'Al-Ghalib', 'Al-Qahir', 'Al-Fatir']));
+    expect(ready.singleWhere((n) => n.name == 'Al-Qabid').source, 'Quran 2:245');
+    expect(ready.singleWhere((n) => n.name == 'An-Nur').source, 'Quran 24:35');
+    expect(ready.singleWhere((n) => n.name == 'Al-Fatir').source, 'Quran 35:1');
+    expect(ready.singleWhere((n) => n.name == 'Al-Khaliq').source, 'Quran 59:24');
+    // No duplicate names, and no pending remainder is left.
     expect(ready.map((n) => n.name).toSet().length, ready.length);
-    expect(
-      CuratedGuides.namesOfAllah.singleWhere((n) => n.pending).name,
-      'Remaining 39 Names',
-    );
+    expect(CuratedGuides.namesOfAllah.where((n) => n.pending), isEmpty);
   });
   test('early surah intros present', () {
     final nums = CuratedGuides.surahIntros.map((s) => s.surahNumber).toSet();
