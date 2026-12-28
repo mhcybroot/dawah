@@ -249,7 +249,7 @@ ThemeData buildAppTheme() {
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: AppColors.pine950,
-      indicatorColor: const Color(0x2AA9CBB4),
+      indicatorColor: AppColors.sage300,
       surfaceTintColor: Colors.transparent,
       height: 68,
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
@@ -257,14 +257,14 @@ ThemeData buildAppTheme() {
         return AppTextStyles.body(
           11.5,
           color: selected ? AppColors.sage300 : AppColors.onPineMuted,
-          weight: selected ? FontWeight.w600 : FontWeight.w500,
+          weight: selected ? FontWeight.w700 : FontWeight.w500,
           height: 1.2,
         );
       }),
       iconTheme: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return IconThemeData(
-          color: selected ? AppColors.sage300 : AppColors.onPineMuted,
+          color: selected ? AppColors.pine950 : AppColors.onPineMuted,
           size: 23,
         );
       }),
@@ -424,7 +424,7 @@ ThemeData buildAppDarkTheme() {
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: AppColors.pine950,
-      indicatorColor: const Color(0x2AA9CBB4),
+      indicatorColor: AppColors.sage300,
       surfaceTintColor: Colors.transparent,
       height: 68,
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
@@ -432,14 +432,14 @@ ThemeData buildAppDarkTheme() {
         return AppTextStyles.body(
           11.5,
           color: selected ? AppColors.sage300 : AppColors.onPineMuted,
-          weight: selected ? FontWeight.w600 : FontWeight.w500,
+          weight: selected ? FontWeight.w700 : FontWeight.w500,
           height: 1.2,
         );
       }),
       iconTheme: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return IconThemeData(
-          color: selected ? AppColors.sage300 : AppColors.onPineMuted,
+          color: selected ? AppColors.pine950 : AppColors.onPineMuted,
           size: 23,
         );
       }),
