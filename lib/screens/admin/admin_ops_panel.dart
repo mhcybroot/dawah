@@ -298,7 +298,7 @@ class AdminOpsPanel extends StatelessWidget {
                 ...controller.auditLogs.take(8).map(
                   (log) => Text(
                     '• ${log.timestamp.substring(0, 16)} · ${log.actor} · ${log.action} (${log.targetSlug})',
-                    style: AppTextStyles.body(12.5, color: AppColors.inkMuted),
+                    style: AppTextStyles.body(13.5, color: AppColors.inkMuted),
                   ),
                 ),
               ],

@@ -570,13 +570,13 @@ Text(
                                   Text(
                                     n.meaning,
                                     style: AppTextStyles.body(
-                                      14.5,
+                                      15,
                                       color: AppColors.adaptiveInkSoft(context),
                                       height: 1.55,
                                     ),
                                   ),
                                   const SizedBox(height: 10),
-                                  Text('Source: ${n.source}', style: AppTextStyles.body(14.5, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700, height: 1.4)),
+                                  Text('Source: ${n.source}', style: AppTextStyles.body(15, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700, height: 1.4)),
                                 ],
                               ),
                             ),
