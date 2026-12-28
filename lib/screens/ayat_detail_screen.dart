@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../models/ayat_entry.dart';
+import '../services/audio_player.dart';
 import '../services/link_helper.dart';
+import '../services/quran_audio.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common_widgets.dart';
@@ -36,6 +38,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
   bool _compareView = false;
   int _ayatViewTab = 0; // 0: Arabic+English, 1: Transliteration, 2: Word by Word
   double _audioSpeed = 1.0;
+  final AyatAudioPlayer _player = AyatAudioPlayer();
+  bool _playing = false;
 
   @override
   void initState() {
@@ -57,6 +61,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
   @override
   void dispose() {
     _scrollController.dispose();
+    _player.dispose();
     _noteCtrl.dispose();
     super.dispose();
   }
@@ -626,9 +631,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           const SizedBox(width: 10),
                           Flexible(
                             child: Text(
-                            entry.audioRecitationUrl != null
-                                ? 'Audio (${entry.audioReciter ?? 'Verified reciter'})'
-                                : 'Audio recitation: verified link pending',
+                            'Listen to this ayat, recited by Mishary Rashid Alafasy',
                             style: AppTextStyles.body(
                               13.5,
                               color: AppColors.adaptiveInkSoft(context),
@@ -645,18 +648,43 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             ChoiceChip(
                               label: Text('${speed}x'),
                               selected: _audioSpeed == speed,
-                              onSelected: (_) =>
-                                  setState(() => _audioSpeed = speed),
+                              onSelected: (_) {
+                                setState(() => _audioSpeed = speed);
+                                _player.setSpeed(speed);
+                              },
                             ),
-                          if (entry.audioRecitationUrl != null)
-                            FilledButton.icon(
-                              onPressed: () => openExternalUrl(
-                                context,
-                                entry.audioRecitationUrl!,
-                              ),
-                              icon: const Icon(Icons.play_arrow_rounded, size: 18),
-                              label: const Text('Play'),
+                          FilledButton.icon(
+                            key: const Key('ayat-audio-play'),
+                            onPressed: () async {
+                              final url = entry.audioRecitationUrl ??
+                                  ayatAudioUrl(
+                                    entry.surahNumber,
+                                    entry.ayahNumber,
+                                  );
+                              _player.onEnded = () {
+                                if (mounted) {
+                                  setState(() => _playing = false);
+                                }
+                              };
+                              final ok = await _player.toggle(
+                                url,
+                                _audioSpeed,
+                              );
+                              if (!mounted) return;
+                              if (ok) {
+                                setState(() => _playing = _player.playing);
+                              } else {
+                                await openExternalUrl(context, url);
+                              }
+                            },
+                            icon: Icon(
+                              _playing
+                                  ? Icons.pause_rounded
+                                  : Icons.play_arrow_rounded,
+                              size: 18,
                             ),
+                            label: Text(_playing ? 'Pause' : 'Play'),
+                          ),
                         ],
                       ),
                     ],
@@ -804,54 +832,117 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 ),
                 const SizedBox(height: 20),
                 if (_compareView)
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: DataTable(
-                      headingRowColor: WidgetStateProperty.all(AppColors.paperWarm),
-                      columns: const [
-                        DataColumn(label: Text('Tafsir')),
-                        DataColumn(label: Text('Status')),
-                        DataColumn(label: Text('Core Summary & Citation')),
-                      ],
-                      rows: entry.step4Tafsirs
-                          .map(
-                            (t) => DataRow(
-                              cells: [
-                                DataCell(
+                  Column(
+                    key: const Key('tafsir-compare-table'),
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 12,
+                        ),
+                        color: AppColors.paperWarm,
+                        child: const Row(
+                          children: [
+                            SizedBox(
+                              width: 150,
+                              child: Text(
+                                'Tafsir',
+                                style: TextStyle(fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                            SizedBox(
+                              width: 110,
+                              child: Text(
+                                'Status',
+                                style: TextStyle(fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                            Expanded(
+                              child: Text(
+                                'Core Summary & Citation',
+                                style: TextStyle(fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      for (final t in entry.step4Tafsirs)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 14,
+                          ),
+                          decoration: BoxDecoration(
+                            border: Border(
+                              bottom: BorderSide(
+                                color: AppColors.adaptiveBorder(context),
+                              ),
+                            ),
+                          ),
+                          child: LayoutBuilder(
+                            builder: (context, constraints) {
+                              final summary = Text(
+                                '${t.summary}\nSource: ${t.citation}',
+                                style: AppTextStyles.body(
+                                  14.5,
+                                  height: 1.55,
+                                  color: AppColors.adaptiveInkSoft(context),
+                                ),
+                              );
+                              final badge = StatusBadge(
+                                label: t.isPending ? 'Pending' : 'Verified',
+                                tone: t.isPending
+                                    ? BadgeTone.pending
+                                    : BadgeTone.verified,
+                              );
+                              if (constraints.maxWidth < 560) {
+                                return Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                  children: [
+                                    Wrap(
+                                      spacing: 10,
+                                      runSpacing: 6,
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
+                                      children: [
+                                        Text(
+                                          t.name,
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 15,
+                                          ),
+                                        ),
+                                        badge,
+                                      ],
+                                    ),
+                                    const SizedBox(height: 8),
+                                    summary,
+                                  ],
+                                );
+                              }
+                              return Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
                                   SizedBox(
-                                    width: 140,
+                                    width: 150,
                                     child: Text(
                                       t.name,
                                       style: const TextStyle(
-                                        fontWeight: FontWeight.w600,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 15,
                                       ),
                                     ),
                                   ),
-                                ),
-                                DataCell(
-                                  StatusBadge(
-                                    label: t.isPending ? 'Pending' : 'Verified',
-                                    tone: t.isPending
-                                        ? BadgeTone.pending
-                                        : BadgeTone.verified,
-                                  ),
-                                ),
-                                DataCell(
-                                  SizedBox(
-                                    width: 440,
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 8,
-                                      ),
-                                      child: Text('${t.summary}\nSource: ${t.citation}'),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          )
-                          .toList(),
-                    ),
+                                  SizedBox(width: 110, child: badge),
+                                  Expanded(child: summary),
+                                ],
+                              );
+                            },
+                          ),
+                        ),
+                    ],
                   )
                 else
                   ...entry.step4Tafsirs.map(
