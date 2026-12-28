@@ -155,7 +155,8 @@ void main() {
   test('ayat headline is not repeated in step 1', () {
     final detail =
         File('lib/screens/ayat_detail_screen.dart').readAsStringSync();
-    final uses = "entry.${'$'}{entry.slug}.headline".allMatches(detail).length;
-    expect(uses, 1, reason: 'headline only in the hero');
+    // Hero plus share text. Step 1 must not repeat it a third time.
+    final uses = r'entry.${entry.slug}.headline'.allMatches(detail).length;
+    expect(uses, 2, reason: 'headline in hero and share text only');
   });
 }
