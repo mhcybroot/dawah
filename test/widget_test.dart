@@ -490,6 +490,13 @@ void main() {
         contains('Noto Sans Devanagari'));
     expect(hindiLabel.style?.fontFamilyFallback,
         contains('Noto Sans Bengali'));
+    // Each native name is set in its own script face first.
+    expect(hindiLabel.style?.fontFamily, 'Noto Sans Devanagari');
+    final banglaLabel = tester.widget<Text>(find.text('বাংলা (Bangla)'));
+    expect(banglaLabel.style?.fontFamily, 'Noto Sans Bengali');
+    final urduLabel = tester.widget<Text>(find.text('اردو (Urdu)'));
+    expect(urduLabel.style?.fontFamily, 'Noto Nastaliq Urdu');
+    expect(urduLabel.style?.height, greaterThanOrEqualTo(1.9));
     expect(find.byKey(const Key('language-option-hi')), findsOneWidget);
     expect(find.textContaining('Spanish'), findsWidgets);
     expect(
