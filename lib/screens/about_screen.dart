@@ -68,12 +68,12 @@ Text(
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    'Each Facebook post asks one simple question. This app and site show the full research behind that post, in calm, plain English, for non-Muslims and anyone curious about Islam.',
+                    'Each Facebook post asks one simple question. This app and site show the full research behind that post, in plain English, for non-Muslims and anyone curious about Islam.',
                     style: AppTextStyles.body(16, color: AppColors.ink, height: 1.65),
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'There is no sectarian arguing, no politics, no belittling, and no depiction of Allah or any prophet anywhere. Every question is offered gently, with room to think at your own pace.',
+                    'There is no sectarian arguing, no politics, no belittling, and no depiction of Allah or any prophet anywhere. Read at your own pace.',
                     style: AppTextStyles.body(16, color: AppColors.ink, height: 1.65),
                   ),
                   const SizedBox(height: 30),
