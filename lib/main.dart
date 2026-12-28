@@ -37,6 +37,10 @@ Future<void> _preloadFonts() async {
       'assets/fonts/HindSiliguri-Regular.ttf',
       'assets/fonts/HindSiliguri-Bold.ttf',
     ],
+    'Noto Sans Bengali': [
+      'assets/fonts/NotoSansBengali-Regular.ttf',
+      'assets/fonts/NotoSansBengali-Bold.ttf',
+    ],
     'Noto Sans Devanagari': [
       'assets/fonts/NotoSansDevanagari-Regular.ttf',
       'assets/fonts/NotoSansDevanagari-Bold.ttf',
