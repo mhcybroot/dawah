@@ -66,7 +66,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
               border: Border(bottom: BorderSide(color: Color(0x33A9CBB4))),
             ),
             child: ContentContainer(
-              maxWidth: 840,
+              maxWidth: 760,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -91,7 +91,7 @@ Text(
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: ContentContainer(
-              maxWidth: 840,
+              maxWidth: 760,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -141,15 +141,15 @@ Text(
                   ),
                   const SizedBox(height: 20),
                   if (controller.isLoading && controller.entries.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.all(36),
-                      child: Column(
-                        children: [
-                          CircularProgressIndicator(color: AppColors.sage600),
-                          SizedBox(height: 16),
-                          Text('Loading ayat, please wait'),
+                    Semantics(
+                      label: 'Loading ayat',
+                      child: Column(children: [
+                        for (int i = 0; i < 2; i++) ...[
+                          Container(height: 118, decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border))),
+                          const SizedBox(height: 14),
                         ],
-                      ),
+                        Text('Loading ayat, please wait', style: AppTextStyles.body(14.5, color: AppColors.inkSoft, weight: FontWeight.w600)),
+                      ]),
                     )
                   else if (filtered.isEmpty)
                     Container(

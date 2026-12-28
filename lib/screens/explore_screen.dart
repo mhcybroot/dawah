@@ -162,7 +162,7 @@ Text(
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'Pick how you feel, follow 7 opening questions, learn key words in plain English, or ask your own question. Tap any card to begin.',
+                    'Start where you are. One question at a time.',
                     style: AppTextStyles.body(15, color: AppColors.onPineSoft),
                   ),
                 ],
@@ -185,7 +185,7 @@ Text(
                   const SizedBox(height: 8),
                   Text(
                     'Tap a feeling. We will show one ayat for it.',
-                    style: AppTextStyles.body(14, color: AppColors.inkMuted),
+                    style: AppTextStyles.body(14.5, color: AppColors.inkSoft),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -224,10 +224,10 @@ Text(
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          Icon(
-                                            iconFor(f.id),
-                                            size: 24,
-                                            color: AppColors.sage600,
+                                          Container(
+                                            width: 44, height: 44,
+                                            decoration: const BoxDecoration(color: AppColors.sageTint, shape: BoxShape.circle),
+                                            child: Icon(iconFor(f.id), size: 22, color: AppColors.sage700),
                                           ),
                                           const SizedBox(height: 10),
                                           Text(
