@@ -84,7 +84,7 @@ abstract final class AppTextStyles {
   }) {
     return TextStyle(
       fontFamily: displayFont,
-      fontFamilyFallback: const ['Georgia', 'Noto Serif', 'serif'],
+      fontFamilyFallback: const [arabicFont, 'Georgia', 'Noto Serif', 'serif'],
       fontSize: size,
       color: color,
       fontWeight: weight,
@@ -104,7 +104,7 @@ abstract final class AppTextStyles {
   }) {
     return TextStyle(
       fontFamily: bodyFont,
-      fontFamilyFallback: const ['Roboto', 'Segoe UI', 'Helvetica Neue', 'sans-serif'],
+      fontFamilyFallback: const [arabicFont, 'Roboto', 'Segoe UI', 'Helvetica Neue', 'sans-serif'],
       fontSize: size,
       color: color,
       fontWeight: weight,

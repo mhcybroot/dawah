@@ -35,5 +35,11 @@ void main() {
     expect(html, contains('NotoNaskhArabic-Regular.ttf'));
     expect(html, contains('NotoNaskhArabic-Bold.ttf'));
     expect(html, contains('rel="preload"'));
+    // Mixed Arabic inside English text must fall back to the Arabic
+    // font, never tofu boxes.
+    final theme = File('lib/theme/app_theme.dart').readAsStringSync();
+    expect('arabicFont,'.allMatches(theme).length, greaterThanOrEqualTo(2));
+    final admin = File('lib/screens/admin/admin_editor_screen.dart').readAsStringSync();
+    expect(admin, contains("'Surah Arabic name', width: 200, rtl: true"));
   });
 }
