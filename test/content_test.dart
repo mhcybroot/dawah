@@ -8,6 +8,12 @@ void main() {
     expect(CuratedGuides.duas[0].note, contains('Sahih Muslim 2721'));
     expect(CuratedGuides.duas[1].note, contains('Sahih al-Bukhari 6369'));
   });
+  test('names of Allah cited from Quran 59', () {
+    final ready = CuratedGuides.namesOfAllah.where((n) => !n.pending).toList();
+    expect(ready.length, 13);
+    expect(ready.every((n) => n.source.contains('Quran')), isTrue);
+    expect(ready.map((n) => n.name), containsAll(<String>['Ar-Rahman', 'Al-Malik', 'Al-Mutakabbir']));
+  });
   test('early surah intros present', () {
     final nums = CuratedGuides.surahIntros.map((s) => s.surahNumber).toSet();
     expect(nums, containsAll(<int>[96, 68, 73, 74, 1, 51, 52]));
