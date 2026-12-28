@@ -143,11 +143,8 @@ class AyatCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 12,
-                runSpacing: 8,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     '${entry.surahName} ${entry.shortRef} · ${entry.topic}',
@@ -158,8 +155,10 @@ class AyatCard extends StatelessWidget {
                       height: 1.4,
                     ),
                   ),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
+                  const SizedBox(height: 8),
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 3,
                     children: [
                       Text(
                         'Read in 7 easy steps',
@@ -169,7 +168,6 @@ class AyatCard extends StatelessWidget {
                           weight: FontWeight.w700,
                         ),
                       ),
-                      const SizedBox(width: 3),
                       const Icon(
                         Icons.arrow_forward_rounded,
                         size: 16,
