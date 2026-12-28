@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../l10n/app_strings.dart';
+import '../l10n/curated_strings.dart';
 
 import '../config/app_config.dart';
 import '../models/ayat_entry.dart';
@@ -58,7 +59,7 @@ class HomeScreen extends StatelessWidget {
                       final message = Text(
                         AppStrings.t('daily_reminder', {
                           'time': controller.dailyReminderTime,
-                          'headline': featured.step1Question.headline,
+                          'headline': CuratedStrings.t('entry.${featured.slug}.headline', featured.step1Question.headline),
                         }),
                         style: AppTextStyles.body(13.5, color: AppColors.adaptiveInk(context)),
                       );
@@ -243,9 +244,9 @@ Text(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(entry.step1Question.headline, style: AppTextStyles.display(22, color: AppColors.adaptiveHeading(context), height: 1.25)),
+                                    Text(CuratedStrings.t('entry.${entry.slug}.headline', entry.step1Question.headline), style: AppTextStyles.display(22, color: AppColors.adaptiveHeading(context), height: 1.25)),
                                     const SizedBox(height: 4),
-                                    Text('${entry.surahName} ${entry.shortRef} · ${entry.topic}', style: AppTextStyles.body(14, color: AppColors.adaptiveInkSoft(context), weight: FontWeight.w600)),
+                                    Text('${entry.surahName} ${entry.shortRef} · ${AppStrings.topicLabel(entry.topic)}', style: AppTextStyles.body(14, color: AppColors.adaptiveInkSoft(context), weight: FontWeight.w600)),
                                   ],
                                 ),
                               ),
@@ -543,7 +544,7 @@ class _FeaturedAyatCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            entry.step1Question.headline,
+            CuratedStrings.t('entry.${entry.slug}.headline', entry.step1Question.headline),
             style: AppTextStyles.display(
               32,
               color: AppColors.adaptiveHeading(context),
