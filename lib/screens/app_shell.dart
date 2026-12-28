@@ -18,7 +18,7 @@ import 'onboarding_screen.dart';
 enum AppTab { home, explore, archive, about }
 
 /// Adaptive shell: mobile-first Bottom NavigationBar on Android/iOS/narrow web,
-/// calm midnight-navy top bar on wider web screens. Admin UI is strictly web-only.
+/// calm deep green top bar on wider web screens. Admin UI is strictly web-only.
 class AppShell extends StatefulWidget {
   const AppShell({
     super.key,
@@ -38,16 +38,16 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> {
-  late AppTab _tab = widget.initialTab;
-  String? _activeAyatSlug;
-  bool _showAdmin = false;
+  // This shell is one named route. Moving to another page pushes a new
+  // named route, so the browser URL and back button stay truthful.
+  late final AppTab _tab = widget.initialTab;
+  late final String? _activeAyatSlug = widget.initialAyatSlug;
+  late final bool _showAdmin = kIsWeb && widget.initialShowAdmin;
   bool _onboardingPrompted = false;
 
   @override
   void initState() {
     super.initState();
-    _activeAyatSlug = widget.initialAyatSlug;
-    _showAdmin = kIsWeb && widget.initialShowAdmin;
     widget.controller.addListener(_maybeShowOnboarding);
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowOnboarding());
   }
@@ -91,28 +91,19 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
-  void _goTab(AppTab tab) {
-    setState(() {
-      _tab = tab;
-      _activeAyatSlug = null;
-      _showAdmin = false;
-    });
+  void _navigate(String route) {
+    if (ModalRoute.of(context)?.settings.name == route) return;
+    Navigator.of(context).pushNamed(route);
   }
 
-  void _openAyat(AyatEntry entry) {
-    setState(() {
-      _activeAyatSlug = entry.slug;
-      _showAdmin = false;
-    });
-  }
+  void _goTab(AppTab tab) => _navigate(switch (tab) {
+        AppTab.home => '/',
+        AppTab.explore => '/explore',
+        AppTab.archive => '/archive',
+        AppTab.about => '/about',
+      });
 
-  void _openAdmin() {
-    if (!kIsWeb) return;
-    setState(() {
-      _showAdmin = true;
-      _activeAyatSlug = null;
-    });
-  }
+  void _openAyat(AyatEntry entry) => _navigate('/ayat/${entry.slug}');
 
   @override
   Widget build(BuildContext context) {
@@ -162,7 +153,6 @@ class _AppShellState extends State<AppShell> {
               ),
             AppTab.about => AboutScreen(
                 onGoArchive: () => _goTab(AppTab.archive),
-                onOpenAdminWebOnly: kIsWeb ? _openAdmin : null,
               ),
           };
         }
@@ -188,7 +178,7 @@ class _AppShellState extends State<AppShell> {
                         AppConfig.appTitle,
                         style: AppTextStyles.display(
                           22,
-                          color: AppColors.onNavy,
+                          color: AppColors.onPine,
                           weight: FontWeight.w600,
                         ),
                       ),
@@ -225,64 +215,17 @@ class _AppShellState extends State<AppShell> {
                       !_showAdmin && activeEntry == null && _tab == AppTab.about,
                   onTap: () => _goTab(AppTab.about),
                 ),
-                if (kIsWeb) ...[
-                  const SizedBox(width: 4),
-                  _TopNavButton(
-                    label: 'Admin',
-                    active: _showAdmin,
-                    onTap: _openAdmin,
-                    subtle: true,
-                  ),
-                ],
-              ] else if (kIsWeb) ...[
-                Tooltip(
-                  message: 'Admin',
-                  child: TextButton.icon(
-                  onPressed: _openAdmin,
-                  icon: Icon(
-                    Icons.edit_note_rounded,
-                    size: 18,
-                    color: _showAdmin
-                        ? AppColors.gold300
-                        : AppColors.onNavyMuted,
-                  ),
-                  label: compactBar
-                      ? const SizedBox.shrink()
-                      : Text(
-                          'Admin',
-                          style: AppTextStyles.body(
-                            13,
-                            color: _showAdmin
-                                ? AppColors.gold300
-                                : AppColors.onNavyMuted,
-                            weight: FontWeight.w500,
-                          ),
-                        ),
-                  ),
-                ),
               ],
-              Tooltip(
-                message: 'Settings',
-                child: TextButton.icon(
+              IconButton(
                 key: const Key('home-settings-button'),
+                tooltip: 'Settings',
                 onPressed: () => _openReaderSettings(context),
                 icon: Icon(
                   widget.controller.isDarkMode
                       ? Icons.light_mode_outlined
                       : Icons.tune_rounded,
-                  color: AppColors.onNavySoft,
-                  size: 18,
-                ),
-                label: compactBar
-                    ? const SizedBox.shrink()
-                    : Text(
-                        'Settings',
-                        style: AppTextStyles.body(
-                          13,
-                          color: AppColors.onNavySoft,
-                          weight: FontWeight.w500,
-                        ),
-                      ),
+                  color: AppColors.onPineSoft,
+                  size: 20,
                 ),
               ),
               const SizedBox(width: 8),
@@ -390,7 +333,7 @@ class _AppShellState extends State<AppShell> {
                             ? Icons.check_circle_rounded
                             : Icons.radio_button_unchecked_rounded,
                         color: c.languageCode == language.code
-                            ? AppColors.gold600
+                            ? AppColors.sage600
                             : AppColors.inkMuted,
                       ),
                       title: Text(
@@ -639,10 +582,10 @@ class _TopNavButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fg = active
-        ? AppColors.gold300
+        ? AppColors.sage300
         : subtle
-            ? AppColors.onNavyMuted
-            : AppColors.onNavySoft;
+            ? AppColors.onPineMuted
+            : AppColors.onPineSoft;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
       child: Semantics(
@@ -654,7 +597,7 @@ class _TopNavButton extends StatelessWidget {
         style: TextButton.styleFrom(
           foregroundColor: fg,
           backgroundColor:
-              active ? const Color(0x24E0B366) : Colors.transparent,
+              active ? const Color(0x24A9CBB4) : Colors.transparent,
           shape: const StadiumBorder(),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         ),
