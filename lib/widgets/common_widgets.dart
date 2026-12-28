@@ -207,14 +207,7 @@ class StatusBadge extends StatelessWidget {
       BadgeTone.draft => AppColors.draftInk,
       BadgeTone.accent => AppColors.sage700,
     };
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(width: 7, height: 7, decoration: BoxDecoration(color: fg, shape: BoxShape.circle)),
-        const SizedBox(width: 6),
-        Text(label, style: AppTextStyles.body(12.5, color: fg, weight: FontWeight.w600, height: 1.25)),
-      ],
-    );
+    return Text('●  $label', style: AppTextStyles.body(12.5, color: fg, weight: FontWeight.w600, height: 1.25));
   }
 }
 
