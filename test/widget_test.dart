@@ -496,6 +496,12 @@ void main() {
     // Sticky stack stays compact so the form keeps the screen.
     final stickyHeight = tester.getSize(find.byKey(const Key('admin-sticky-search'))).height + tester.getSize(find.byKey(const Key('admin-step-tabs'))).height + tester.getSize(find.byKey(const Key('admin-save-bar'))).height;
     expect(stickyHeight, lessThan(230));
+    // Every step tab is fully on screen at 555, none cut at the edge.
+    for (final label in ['Details', '1 Question', '5 Compare', '7 Think', 'Tools']) {
+      final rect = tester.getRect(find.text(label));
+      expect(rect.left, greaterThanOrEqualTo(0), reason: label);
+      expect(rect.right, lessThanOrEqualTo(555), reason: label);
+    }
     expect(tester.takeException(), isNull);
     // Scroll the form: search and tabs must not move away.
     final before = tester.getTopLeft(find.byKey(const Key('admin-sticky-search')));
