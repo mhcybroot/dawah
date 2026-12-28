@@ -418,6 +418,7 @@ void main() {
     await settle(tester);
     final tafsirHeight = tester.getSize(sections).height;
     expect(tafsirHeight, greaterThan(detailsHeight));
+    await tester.ensureVisible(find.text('Tools'));
     await tester.tap(find.text('Tools'));
     await settle(tester);
     expect(find.text('Tools'), findsWidgets);
@@ -426,6 +427,7 @@ void main() {
     final scroll = tester.state<ScrollableState>(find.byType(Scrollable).first);
     expect(scroll.position.pixels, 0);
     // Typed values survive the round trip through Tools.
+    await tester.ensureVisible(find.text('Details'));
     await tester.tap(find.text('Details'));
     await settle(tester);
     expect(tester.getSize(sections).height, detailsHeight);
