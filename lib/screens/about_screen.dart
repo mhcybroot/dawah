@@ -64,7 +64,7 @@ Text(
                 children: [
                   Text(
                     'Read slowly. Think freely. No debate, no pressure',
-                    style: AppTextStyles.display(30, color: AppColors.pine900),
+                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 14),
                   Text(
@@ -77,7 +77,7 @@ Text(
                     style: AppTextStyles.body(16, color: AppColors.ink, height: 1.65),
                   ),
                   const SizedBox(height: 30),
-                  Text('New here? Start in 3 easy steps', style: AppTextStyles.display(26,color: AppColors.pine900)),
+                  Text('New here? Start in 3 easy steps', style: AppTextStyles.display(26,color: AppColors.pine900, weight: FontWeight.w600)),
                   const SizedBox(height: 12),
                   const _EasyStep(number: '1', title: 'Read one question', text: 'Open today\'s ayat and read the simple question first.'),
                   const _EasyStep(number: '2', title: 'See what it means', text: 'Read the ayat, then the five explanations and the lessons.'),
@@ -147,7 +147,7 @@ Text(
                 children: [
                   Text(
                     'Five explanation books checked for every ayat',
-                    style: AppTextStyles.display(30, color: AppColors.pine900),
+                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 12),
                   Text(
@@ -177,8 +177,9 @@ Text(
                           Text(
                             t.$2,
                             style: AppTextStyles.body(
-                              13,
+                              13.5,
                               color: AppColors.inkSoft,
+                              weight: FontWeight.w500,
                             ),
                           ),
                         ],
@@ -238,7 +239,7 @@ class _JourneyStatCard extends StatelessWidget {
         children: [
           Text(
             stat,
-            style: AppTextStyles.display(30, color: AppColors.pine900),
+            style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
           ),
           const SizedBox(height: 6),
           Text(
@@ -271,14 +272,14 @@ class _EasyStep extends StatelessWidget {
           CircleAvatar(
             radius: 20,
             backgroundColor: AppColors.pine900,
-            child: Text(number, style: AppTextStyles.body(16, color: AppColors.onPine)),
+            child: Text(number, style: AppTextStyles.body(16, color: AppColors.onPine, weight: FontWeight.w700)),
           ),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: AppTextStyles.display(20, color: AppColors.pine900)),
+                Text(title, style: AppTextStyles.display(20, color: AppColors.pine900, weight: FontWeight.w600)),
                 const SizedBox(height: 4),
                 Text(text, style: AppTextStyles.body(15, color: AppColors.ink)),
               ],
