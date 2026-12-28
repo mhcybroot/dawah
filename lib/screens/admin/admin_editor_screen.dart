@@ -413,9 +413,14 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
+    // The save bar stays fixed under the scrolling form, so saving is
+    // always one tap away, however long the ayat entry is.
+    return Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 28),
@@ -445,7 +450,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                         const SizedBox(height: 4),
                         Text(
                           'Add or edit one ayat',
-                          style: AppTextStyles.display(30, color: Colors.white),
+                          style: AppTextStyles.display(30, color: AppColors.onPine),
                         ),
                       ],
                     ),
@@ -508,15 +513,29 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: TextField(
-                          controller: _adminSearch,
-                          textInputAction: TextInputAction.search,
-                          onChanged: (_) => setState(() {}),
-                          decoration: const InputDecoration(
-                            labelText: 'Find an ayat',
-                            hintText: 'Type a surah name, number like 52:35, or topic',
-                            prefixIcon: Icon(Icons.search_rounded),
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Find an ayat',
+                              style: AppTextStyles.body(
+                                13.5,
+                                color: AppColors.pine900,
+                                weight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            TextField(
+                              controller: _adminSearch,
+                              textInputAction: TextInputAction.search,
+                              onChanged: (_) => setState(() {}),
+                              decoration: const InputDecoration(
+                                hintText:
+                                    'Type a surah name, number like 52:35, or topic',
+                                prefixIcon: Icon(Icons.search_rounded),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -577,14 +596,30 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                               runSpacing: 8,
                               crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
-                                DropdownButton<String>(
-                                  value: _status,
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      'Status',
+                                      style: AppTextStyles.body(
+                                        13.5,
+                                        color: AppColors.pine900,
+                                        weight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    DropdownButton<String>(
+                                      value: _status,
                                   items: const [
                                     DropdownMenuItem(value: 'draft', child: Text('Draft')),
                                     DropdownMenuItem(value: 'approved-draft', child: Text('Approved Draft')),
                                     DropdownMenuItem(value: 'published', child: Text('Published')),
                                   ],
-                                  onChanged: (v) => setState(() => _status = v ?? 'draft'),
+                                      onChanged: (v) => setState(
+                                        () => _status = v ?? 'draft',
+                                      ),
+                                    ),
+                                  ],
                                 ),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
@@ -688,15 +723,31 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                               ),
                                             ),
                                           ),
-                                          DropdownButton<String>(
-                                            value: tf.status,
+                                          Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Text(
+                                                'Tafsir status',
+                                                style: AppTextStyles.body(
+                                                  13,
+                                                  color: AppColors.pine900,
+                                                  weight: FontWeight.w600,
+                                                ),
+                                              ),
+                                              DropdownButton<String>(
+                                                value: tf.status,
                                             items: const [
                                               DropdownMenuItem(value: 'verified', child: Text('Verified')),
                                               DropdownMenuItem(value: 'pending', child: Text('Research pending')),
                                             ],
-                                            onChanged: (v) => setState(
-                                              () => tf.status = v ?? 'pending',
-                                            ),
+                                                onChanged: (v) => setState(
+                                                  () => tf.status =
+                                                      v ?? 'pending',
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ],
                                       ),
@@ -767,23 +818,6 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             _field(_closingInv, 'Quiet closing invitation', required: true),
                           ],
                         ),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: FilledButton.icon(
-                            onPressed: _saving ? null : _save,
-                            style: FilledButton.styleFrom(
-                              backgroundColor: AppColors.pine900,
-                              foregroundColor: AppColors.onPine,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 28,
-                                vertical: 16,
-                              ),
-                              shape: const StadiumBorder(),
-                            ),
-                            icon: const Icon(Icons.save_outlined, size: 18),
-                            label: Text(_saving ? 'Saving, please wait...' : 'Save this ayat'),
-                          ),
-                        ),
                       ],
                     ),
                   ),
@@ -799,9 +833,59 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
               ),
             ),
           ),
-          const SiteFooter(),
-        ],
-      ),
+                const SiteFooter(),
+              ],
+            ),
+          ),
+        ),
+        Container(
+          key: const Key('admin-save-bar'),
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            color: AppColors.surface,
+            border: Border(top: BorderSide(color: AppColors.borderStrong)),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          child: ContentContainer(
+            maxWidth: 1020,
+            padding: EdgeInsets.zero,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 14,
+              runSpacing: 8,
+              children: [
+                Text(
+                  _selectedSlug == null
+                      ? 'New ayat, not saved yet'
+                      : 'Editing ayat $_selectedSlug',
+                  style: AppTextStyles.body(
+                    13.5,
+                    color: AppColors.inkSoft,
+                    weight: FontWeight.w600,
+                  ),
+                ),
+                FilledButton.icon(
+                  onPressed: _saving ? null : _save,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.pine900,
+                    foregroundColor: AppColors.onPine,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 28,
+                      vertical: 16,
+                    ),
+                    shape: const StadiumBorder(),
+                  ),
+                  icon: const Icon(Icons.save_outlined, size: 18),
+                  label: Text(
+                    _saving ? 'Saving, please wait...' : 'Save this ayat',
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -813,20 +897,43 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
     bool rtl = false,
     double? width,
   }) {
-    final input = TextFormField(
-      controller: controller,
-      maxLines: maxLines,
-      textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-      style: rtl ? AppTextStyles.arabic(20, color: AppColors.pine950, height: 1.7) : null,
-      decoration: InputDecoration(labelText: label),
-      validator: required
-          ? (v) => (v == null || v.trim().isEmpty) ? 'Required' : null
-          : null,
+    // The label always sits above the field, in plain sight, so it can
+    // never hide behind typed text or shrink into the border.
+    final field = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          required ? '$label *' : label,
+          style: AppTextStyles.body(
+            13.5,
+            color: AppColors.pine900,
+            weight: FontWeight.w600,
+            height: 1.35,
+          ),
+        ),
+        const SizedBox(height: 6),
+        TextFormField(
+          controller: controller,
+          maxLines: maxLines,
+          textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+          style: rtl
+              ? AppTextStyles.arabic(20, color: AppColors.pine950, height: 1.7)
+              : null,
+          decoration: InputDecoration(
+            hintText: label,
+            hintStyle: AppTextStyles.body(13.5, color: AppColors.inkMuted),
+          ),
+          validator: required
+              ? (v) => (v == null || v.trim().isEmpty) ? 'Required' : null
+              : null,
+        ),
+      ],
     );
     if (width != null) {
-      return SizedBox(width: width, child: input);
+      return SizedBox(width: width, child: field);
     }
-    return input;
+    return field;
   }
 }
 
