@@ -30,17 +30,17 @@ Allah or any prophet, no business details.
 - [x] Feeling finder, anxious, lonely, grateful, searching
 - [x] Galaxy progress, 6,236 stars lighting up
 - [x] Misconceptions library with citations
-- [x] Names of Allah journey, dua collection, hadith of the day
+- [x] Names of Allah journey, 13 names cited including Quran 59:22-23, dua collection, hadith of the day
 - [x] Quiz and reflection, gratitude journal, reading together
 - [x] Audio recitation, transliteration, word by word, root explorer
 - [x] Revelation timeline and map, surah introductions
 - [x] New Muslim starter guide, shahada, prayer, mosque etiquette
 - [x] Translations structure, Bangla, Urdu, Hindi, Spanish picker, content research pending
 - [x] Widget, notifications, offline packs, PWA, deep links structure, native widget and push pending
-- [x] Courses, live classes, certificates, teacher dashboard structure, content research pending
-- [x] Street dawah kit, pamphlets, QR campaigns structure, content research pending
-- [x] Social calendar, reel scripts, podcast, newsletter structure, content research pending
-- [x] Accessibility, sign language, braille, audio navigation structure, content research pending
+- [x] Courses, live classes, certificates, teacher dashboard, first lessons cited Quran 51:56 and 52:35, no class date promised until real
+- [x] Street dawah kit, pamphlet and poster text cited Quran 51:56, 52:35, 2:256, place codes only, no personal tracking
+- [x] Social calendar, reel script shape, podcast and newsletter outlines cited, source shown always
+- [x] Accessibility, big text, dark mode, audio recitation and screen reader labels work now, sign language and braille honestly not ready yet, choice saved
 - [x] Admin research checklist, scholar review, analytics, backup structure, web admin only
 
 Work continues step by step until this list is done, then new features
