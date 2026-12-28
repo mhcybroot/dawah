@@ -1609,7 +1609,6 @@ class _TafsirCard extends StatelessWidget {
                 runSpacing: 6,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  ),
                   if (isPending)
                     const StatusBadge(label: 'Research pending', tone: BadgeTone.pending),
                 ],
