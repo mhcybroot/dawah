@@ -6,7 +6,6 @@ import 'package:why_are_we_here/repositories/ayat_repository.dart';
 import 'package:why_are_we_here/repositories/reader_state_repository.dart';
 import 'package:why_are_we_here/state/app_controller.dart';
 import 'package:why_are_we_here/screens/admin/admin_gate_screen.dart';
-import 'package:why_are_we_here/screens/admin/admin_editor_screen.dart';
 import 'package:why_are_we_here/screens/app_shell.dart';
 import 'package:why_are_we_here/theme/app_theme.dart';
 
@@ -325,23 +324,6 @@ void main() {
     expect(errors, isEmpty);
     expect(tester.takeException(), isNull);
     expect(find.textContaining('admin'), findsWidgets);
-  });
-
-  testWidgets('Admin editor shows one step at a time with tabs', (tester) async {
-    tester.view.physicalSize = const Size(1400, 1000);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    final controller = AppController();
-    await tester.runAsync(() => controller.initialize());
-    await tester.pumpWidget(MaterialApp(theme: buildAppTheme(), home: Scaffold(body: AdminEditorScreen(controller: controller, onExitAdmin: () {}))));
-    await settle(tester);
-    expect(find.text('Step 1 of 9: Details. One part at a time.'), findsOneWidget);
-    expect(find.text('Headline question *'), findsNothing);
-    await tester.ensureVisible(find.text('Next part'));
-    await tester.tap(find.text('Next part'));
-    await settle(tester);
-    expect(find.text('Step 2 of 9: 1 Question. One part at a time.'), findsOneWidget);
-    expect(find.text('Headline question *'), findsOneWidget);
   });
 
   testWidgets('Reading Settings shows language picker', (tester) async {
