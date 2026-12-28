@@ -4,6 +4,7 @@ import 'config/app_config.dart';
 import 'l10n/app_strings.dart';
 import 'screens/app_shell.dart';
 import 'screens/galaxy_progress_screen.dart';
+import 'services/page_meta.dart';
 import 'services/url_strategy.dart';
 import 'state/app_controller.dart';
 import 'theme/app_theme.dart';
@@ -90,6 +91,7 @@ class WhyAreWeHereApp extends StatelessWidget {
           // tap inside the app pushes a named route that updates the URL.
           onGenerateRoute: _onGenerateRoute,
           builder: (context, child) {
+            updatePageMeta(lang: AppStrings.locale, rtl: AppStrings.isRtl);
             final mq = MediaQuery.of(context);
             // Keep the reader's system large-text setting and apply the
             // in-app choice on top of it. Replacing it would silently
