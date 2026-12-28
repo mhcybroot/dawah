@@ -45,6 +45,13 @@ class AyatCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if ((entry.facebook.photo ?? '').trim().isNotEmpty) ...[
+                EntryPhoto(
+                  photo: entry.facebook.photo!,
+                  alt: entry.facebook.photoAlt,
+                ),
+                const SizedBox(height: 16),
+              ],
               Row(
                 children: [
                   Expanded(
@@ -122,7 +129,7 @@ class AyatCard extends StatelessWidget {
                   textAlign: TextAlign.right,
                   style: AppTextStyles.arabic(
                     22,
-                    color: AppColors.pine950,
+                    color: AppColors.adaptiveHeading(context),
                     height: 1.9,
                   ),
                 ),
