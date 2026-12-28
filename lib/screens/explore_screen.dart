@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_strings.dart';
 import 'package:flutter/services.dart';
 
 import '../config/app_config.dart';
@@ -1259,7 +1260,7 @@ Text(
                             pageOrSlug: 'explore',
                           ),
                           icon: const Icon(Icons.flag_outlined, size: 17),
-                          label: const Text('Report an error'),
+                          label: Text(AppStrings.t('report_error')),
                         ),
                         Wrap(
                           spacing: 8,
