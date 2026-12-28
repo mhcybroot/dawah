@@ -99,6 +99,7 @@ class HomeScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: ContentContainer(
+              child: controller.isLoading
                   ? Semantics(
                       label: "Loading today's ayat",
                       child: Container(
@@ -115,6 +116,8 @@ class HomeScreen extends StatelessWidget {
                         ]),
                       ),
                     )
+                  : controller.errorMessage != null
+                      ? _ErrorNotice(
                           message: controller.errorMessage!,
                           onRetry: controller.initialize,
                         )
