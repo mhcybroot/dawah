@@ -237,7 +237,7 @@ class _AppShellState extends State<AppShell> {
           bottomNavigationBar: isWide
               ? null
               : NavigationBar(
-                  selectedIndex: _tab.index,
+                  selectedIndex: activeEntry != null ? AppTab.archive.index : _tab.index,
                   onDestinationSelected: (index) =>
                       _goTab(AppTab.values[index]),
                   destinations: [
@@ -440,7 +440,7 @@ AppStrings.t('reading_settings_body'),
                   const Divider(height: 20),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Daily reminder in this app'),
+                    title: Text(AppStrings.t('daily_reminder_title')),
                     subtitle: Text(
                       c.dailyReminderEnabled
                           ? 'Topic: ${c.dailyReminderTopic} (${c.dailyReminderTime})'
@@ -495,32 +495,32 @@ AppStrings.t('reading_settings_body'),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.motion_photos_off_rounded),
-                    title: const Text('Less movement on screen'),
-                    subtitle: const Text('Calm screen, less moving pictures'),
+                    title: Text(AppStrings.t('calm_motion')),
+                    subtitle: Text(AppStrings.t('calm_motion_body')),
                     value: c.reduceMotion,
                     onChanged: (v) => c.setAccessibility(reduceMotion: v),
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.sign_language_rounded),
-                    title: const Text('Sign language'),
-                    subtitle: const Text('Not ready yet, choice saved for when videos come'),
+                    title: Text(AppStrings.t('sign_language')),
+                    subtitle: Text(AppStrings.t('sign_language_body')),
                     value: c.signLanguage,
                     onChanged: (v) => c.setAccessibility(signLanguage: v),
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.blind_rounded),
-                    title: const Text('Braille export'),
-                    subtitle: const Text('Not ready yet, choice saved for when files come'),
+                    title: Text(AppStrings.t('braille')),
+                    subtitle: Text(AppStrings.t('braille_body')),
                     value: c.brailleExport,
                     onChanged: (v) => c.setAccessibility(brailleExport: v),
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.headphones_rounded),
-                    title: const Text('Audio navigation'),
-                    subtitle: const Text('Audio recitation works now on every ayat page'),
+                    title: Text(AppStrings.t('audio_nav')),
+                    subtitle: Text(AppStrings.t('audio_nav_body')),
                     value: c.audioNavigation,
                     onChanged: (v) => c.setAccessibility(audioNavigation: v),
                   ),
@@ -566,7 +566,7 @@ AppStrings.t('reading_settings_body'),
                             }
                           },
                     icon: const Icon(Icons.save_alt_rounded),
-                    label: const Text('Save ayat to read without internet'),
+                    label: Text(AppStrings.t('offline_save')),
                   ),
                   const SizedBox(height: 4),
                   Row(
@@ -583,7 +583,7 @@ AppStrings.t('reading_settings_body'),
                           Navigator.of(sheetCtx).pop();
                           _openOnboardingDialog();
                         },
-                        child: const Text('Open welcome guide'),
+                        child: Text(AppStrings.t('open_welcome')),
                       ),
                     ],
                   ),

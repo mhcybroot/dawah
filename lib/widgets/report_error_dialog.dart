@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_strings.dart';
 
 import '../config/app_config.dart';
 import '../state/app_controller.dart';
@@ -17,7 +18,7 @@ Future<void> showReportErrorDialog(
     context: context,
     builder: (dialogCtx) {
       return AlertDialog(
-        title: const Text('Tell us about a mistake'),
+        title: Text(AppStrings.t('report_title')),
         content: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 420),
           child: SingleChildScrollView(
@@ -65,7 +66,7 @@ Future<void> showReportErrorDialog(
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogCtx).pop(),
-            child: const Text('Close'),
+            child: Text(AppStrings.t('close')),
           ),
           TextButton(
             onPressed: () {
@@ -77,14 +78,14 @@ Future<void> showReportErrorDialog(
                 'mailto:${AppConfig.contactEmail}?subject=Error%20Report&body=$body',
               );
             },
-            child: const Text('Send by email'),
+            child: Text(AppStrings.t('send_email')),
           ),
           FilledButton(
             onPressed: () async {
               if (descCtrl.text.trim().isEmpty) {
                 ScaffoldMessenger.of(dialogCtx).showSnackBar(
                   const SnackBar(
-                    content: Text('Please write what looks wrong first.'),
+                    content: Text(AppStrings.t('report_write_first')),
                   ),
                 );
                 return;
@@ -98,12 +99,12 @@ Future<void> showReportErrorDialog(
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('Thank you. We saved your message and will check it.'),
+                    content: Text(AppStrings.t('report_thanks')),
                   ),
                 );
               }
             },
-            child: const Text('Send'),
+            child: Text(AppStrings.t('send')),
           ),
         ],
       );

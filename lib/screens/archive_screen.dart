@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/curated_guides.dart';
+import '../l10n/app_strings.dart';
 import '../models/ayat_entry.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
@@ -71,7 +72,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
 Text(
-                    'Every ayat, one step at a time',
+                    AppStrings.t('archive_title'),
                     style: AppTextStyles.display(
                       40,
                       color: AppColors.onPine,
@@ -80,7 +81,7 @@ Text(
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Search by surah, number or word.',
+                    AppStrings.t('archive_sub'),
                     style:
                         AppTextStyles.body(15, color: AppColors.onPineSoft),
                   ),
@@ -100,7 +101,7 @@ Text(
                     textInputAction: TextInputAction.search,
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
-                      labelText: 'Search ayat',
+                      labelText: AppStrings.t('search_ayat'),
                       hintText: '52:35, At-Tur, worship, creator',
                       prefixIcon: Icon(
                         Icons.search_rounded,
@@ -108,7 +109,7 @@ Text(
                       ),
                       suffixIcon: _searchController.text.isNotEmpty
                           ? IconButton(
-                              tooltip: 'Clear search',
+                              tooltip: AppStrings.t('clear_search'),
                               onPressed: () {
                                 _searchController.clear();
                                 setState(() {});
@@ -126,15 +127,15 @@ Text(
                     children: [
                       SegmentedButton<bool>(
                         segments: [
-                          const ButtonSegment(value: false, label: Text('All ayat')),
-                          ButtonSegment(value: true, label: Text(controller.isLoading && controller.entries.isEmpty ? 'Saved' : 'Saved (${controller.bookmarkCount})')),
+                          ButtonSegment(value: false, label: Text(AppStrings.t('all_ayat'))),
+                          ButtonSegment(value: true, label: Text(controller.isLoading && controller.entries.isEmpty ? AppStrings.t('saved') : '${AppStrings.t('saved')} (${controller.bookmarkCount})')),
                         ],
                         selected: {_onlySaved},
                         showSelectedIcon: false,
                         onSelectionChanged: (v) => setState(() => _onlySaved = v.first),
                       ),
                       Text(
-                        controller.isLoading && controller.entries.isEmpty ? 'Loading ayat' : filtered.length == 1 ? '1 ayat' : '${filtered.length} ayat',
+                        controller.isLoading && controller.entries.isEmpty ? AppStrings.t('loading_ayat_short') : filtered.length == 1 ? AppStrings.t('one_ayat_count') : AppStrings.t('ayat_count', {'count': filtered.length}),
                         style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkSoft(context), weight: FontWeight.w600),
                       ),
                     ],
@@ -142,13 +143,13 @@ Text(
                   const SizedBox(height: 20),
                   if (controller.isLoading && controller.entries.isEmpty)
                     Semantics(
-                      label: 'Loading ayat',
+                      label: AppStrings.t('loading_ayat_short'),
                       child: Column(children: [
                         for (int i = 0; i < 2; i++) ...[
                           Container(height: 118, decoration: BoxDecoration(color: AppColors.adaptiveSurface(context), borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.adaptiveBorder(context)))),
                           const SizedBox(height: 14),
                         ],
-                        Text('Loading ayat, please wait', style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(context), weight: FontWeight.w600)),
+                        Text(AppStrings.t('loading_wait'), style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(context), weight: FontWeight.w600)),
                       ]),
                     )
                   else if (filtered.isEmpty)
@@ -171,8 +172,8 @@ Text(
                           const SizedBox(height: 14),
                           Text(
                             _onlySaved
-                                ? 'No saved ayat yet'
-                                : 'Nothing found',
+                                ? AppStrings.t('no_saved_ayat')
+                                : AppStrings.t('nothing_found'),
                             textAlign: TextAlign.center,
                             style: AppTextStyles.display(
                               26,
@@ -182,10 +183,8 @@ Text(
                           const SizedBox(height: 8),
                           Text(
                             _onlySaved
-                                ? 'Tap Save on any ayat. It will wait for '
-                                    'you here.'
-                                : 'No ayat matches your search yet. Try a '
-                                    'surah name or a number like 52:35.',
+                                ? AppStrings.t('saved_empty_body')
+                                : AppStrings.t('search_empty_body'),
                             textAlign: TextAlign.center,
                             style: AppTextStyles.body(
                               14.5,
@@ -196,7 +195,7 @@ Text(
                           OutlinedButton.icon(
                             onPressed: _showAll,
                             icon: const Icon(Icons.restart_alt_rounded),
-                            label: const Text('Show all ayat'),
+                            label: Text(AppStrings.t('show_all_ayat')),
                             style: OutlinedButton.styleFrom(
                               minimumSize: const Size(180, 48),
                             ),
@@ -240,9 +239,9 @@ Text(
                     padding: const EdgeInsets.all(22),
                     decoration: BoxDecoration(color: AppColors.pine900, borderRadius: BorderRadius.circular(14)),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('How to read this archive', style: AppTextStyles.display(26, color: AppColors.onPine, weight: FontWeight.w600)),
+                      Text(AppStrings.t('archive_how_title'), style: AppTextStyles.display(26, color: AppColors.onPine, weight: FontWeight.w600)),
                       const SizedBox(height: 8),
-                      Text('Start with the opening questions. Then follow the ayat in the order they were revealed, one each day. No ayat is skipped.', style: AppTextStyles.body(15, color: AppColors.onPineSoft)),
+                      Text(AppStrings.t('archive_how_body'), style: AppTextStyles.body(15, color: AppColors.onPineSoft)),
                     ]),
                   ),
                   const SizedBox(height: 18),

@@ -1422,7 +1422,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             spacing: 8,
                             runSpacing: 8,
                             children: entry.relatedAyatRefs
-                                .map((r) => Chip(label: Text('Quran $r')))
+                                .map((r) => Chip(label: Text(AppStrings.t('quran_ref', {'ref': r}))))
                                 .toList(),
                           ),
                         ...entry.relatedHadiths.map(

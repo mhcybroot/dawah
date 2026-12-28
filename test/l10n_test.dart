@@ -59,6 +59,24 @@ void main() {
       contains('Noto Sans Devanagari'),
     );
   });
+  test('all pages headings body and Urdu punctuation', () {
+    const keys = [
+      'archive_title', 'archive_how_body', 'about_title', 'about_body_1',
+      'about_tafsir_title', 'about_tafsir_body', 'explore_answers_title',
+      'explore_feelings_body', 'report_title', 'sign_language_body',
+      'skip_now', 'you_read_this',
+    ];
+    for (final code in ['bn', 'ur', 'hi', 'es']) {
+      AppStrings.setLocale(code);
+      for (final key in keys) {
+        expect(AppStrings.t(key), isNot(key), reason: '$code $key');
+      }
+    }
+    AppStrings.setLocale('ur');
+    expect(AppStrings.ayatTranslation('51-56')!.text, endsWith('۔'));
+    expect(AppStrings.ayatTranslation('52-35')!.text, endsWith('؟'));
+    expect(AppStrings.t('ayat_count', {'count': 2}), contains('2'));
+  });
   test('unknown ayat falls back honestly to English entry', () {
     AppStrings.setLocale('bn');
     expect(AppStrings.ayatTranslation('96-1'), isNull);

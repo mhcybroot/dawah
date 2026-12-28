@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../l10n/app_strings.dart';
 
 import '../config/app_config.dart';
 import '../state/app_controller.dart';
@@ -61,7 +62,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('All 6,236 ayat'),
+        title: Text(AppStrings.t('all_6236')),
       ),
       body: SingleChildScrollView(
         child: Column(
