@@ -72,7 +72,7 @@ void main() {
       'Noto Serif Display',
       'Noto Sans',
       'Noto Naskh Arabic',
-      'Noto Sans Bengali',
+      'Hind Siliguri',
       'Noto Sans Devanagari',
       'Noto Nastaliq Urdu',
     ]) {
