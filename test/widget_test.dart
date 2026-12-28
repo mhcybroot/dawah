@@ -243,6 +243,8 @@ void main() {
     expect(ratio(AppColors.onPineMuted, AppColors.pine950), greaterThan(4.5));
     expect(ratio(AppColors.sage300, AppColors.pine950), greaterThan(4.5));
     expect(ratio(AppColors.pendingInk, AppColors.pendingBg), greaterThan(4.5));
+    // Card borders are non-text, they must clear 3 to 1 on ivory.
+    expect(ratio(AppColors.border, AppColors.ivory), greaterThan(3));
   });
 
   test('Keyboard focus ring is clear on buttons, light and dark', () {
