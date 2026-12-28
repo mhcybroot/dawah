@@ -42,4 +42,15 @@ void main() {
     final admin = File('lib/screens/admin/admin_editor_screen.dart').readAsStringSync();
     expect(admin, contains("'Surah Arabic name', width: 200, rtl: true"));
   });
+  test('tafsir card shows localized summary, never raw English', () {
+    final detail =
+        File('lib/screens/ayat_detail_screen.dart').readAsStringSync();
+    // The default card list must pass the localized summary in.
+    expect(detail, contains('summary: _localizedTafsir('));
+    // The card itself must not render the raw English summary, or
+    // Bangla, Urdu, Hindi and Spanish readers get English cards
+    // while the compare table shows their language.
+    expect(detail, isNot(contains('tafsir.summary,')));
+    expect(detail, contains("AppStrings.t('full_tafsir_label')"));
+  });
 }
