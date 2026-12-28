@@ -143,13 +143,11 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Read in 7 easy steps').first);
     await settle(tester);
-    // Photo row lower right is filled with the facts panel,
-    // stretched to the bottom of the info column.
-    expect(find.byKey(const Key('ayat-photo-facts')), findsOneWidget);
-    expect(
-        tester.getRect(find.byKey(const Key('ayat-photo-facts'))).bottom,
-        closeTo(
-            tester.getRect(find.byKey(const Key('ayat-photo-info'))).bottom, 2));
+    // The post photo sits at the end beside the Facebook link,
+    // not at the top, so its baked headline never makes the
+    // same words appear three times above the fold.
+    expect(find.byKey(const Key('ayat-photo-row')), findsOneWidget);
+    expect(find.byKey(const Key('ayat-photo-facts')), findsNothing);
     expect(find.text('The Question'), findsOneWidget);
     expect(find.text('The Ayat'), findsOneWidget);
     expect(find.text('The Context'), findsOneWidget);
