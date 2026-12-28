@@ -310,14 +310,30 @@ ThemeData buildAppTheme() {
       thumbColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.selected)
             ? AppColors.onPine
-            : AppColors.sage600,
+            : AppColors.surface,
+      ),
+      thumbIcon: WidgetStateProperty.resolveWith(
+        (states) => Icon(
+          states.contains(WidgetState.selected)
+              ? Icons.check_rounded
+              : Icons.close_rounded,
+          size: 16,
+          color: states.contains(WidgetState.selected)
+              ? AppColors.pine900
+              : AppColors.sage700,
+        ),
       ),
       trackColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.selected)
             ? AppColors.pine800
-            : AppColors.ivoryWarm,
+            : AppColors.sage300,
       ),
-      trackOutlineColor: const WidgetStatePropertyAll(AppColors.borderStrong),
+      trackOutlineColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? AppColors.pine950
+            : AppColors.sage700,
+      ),
+      trackOutlineWidth: const WidgetStatePropertyAll(1.6),
     ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: AppColors.pine900,
@@ -443,14 +459,30 @@ ThemeData buildAppDarkTheme() {
       thumbColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.selected)
             ? AppColors.pine950
-            : AppColors.onPineMuted,
+            : AppColors.onPine,
+      ),
+      thumbIcon: WidgetStateProperty.resolveWith(
+        (states) => Icon(
+          states.contains(WidgetState.selected)
+              ? Icons.check_rounded
+              : Icons.close_rounded,
+          size: 16,
+          color: states.contains(WidgetState.selected)
+              ? AppColors.sage300
+              : AppColors.pine900,
+        ),
       ),
       trackColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.selected)
             ? AppColors.sage300
-            : AppColors.pine800,
+            : AppColors.pine700,
       ),
-      trackOutlineColor: const WidgetStatePropertyAll(AppColors.sage400),
+      trackOutlineColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? AppColors.onPine
+            : AppColors.sage400,
+      ),
+      trackOutlineWidth: const WidgetStatePropertyAll(1.6),
     ),
     chipTheme: ChipThemeData(
       backgroundColor: darkSurface,
