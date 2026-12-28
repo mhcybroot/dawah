@@ -6,7 +6,11 @@
   "ayahNumber": 56,
   "reference": "Quran 51:56 (Surah Adh-Dhariyat)",
   "topic": "Purpose of Life",
-  "topics": ["Purpose of Life", "Worship & Meaning", "Free Will"],
+  "topics": [
+    "Purpose of Life",
+    "Worship & Meaning",
+    "Free Will"
+  ],
   "keywords": [
     "purpose",
     "meaning of life",
@@ -29,7 +33,7 @@
   "revelationOrderNote": "Thematic opening entry (pinned post). It is displayed in publication order ahead of the daily revelation-order sequence, which begins at Al-Alaq 96:1 after the 7 opening posts. No exact individual-ayat revelation rank is assigned here.",
   "facebook": {
     "postUrl": "https://www.facebook.com/WhyAreWeHereQuestions/posts/122094469851608936",
-    "photo": null,
+    "photo": "assets/images/ayat-51-56.png",
     "photoAlt": "Dawn over a calm horizon with quiet stars above, reflecting on the purpose of life"
   },
   "metaDescription": "Why are we here? Explore Quran 51:56 in 7 calm, clear steps with all five researched tafsirs, honest comparisons, citations, and key lessons.",
