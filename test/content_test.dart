@@ -10,9 +10,9 @@ void main() {
   });
   test('names of Allah cited from Quran 59', () {
     final ready = CuratedGuides.namesOfAllah.where((n) => !n.pending).toList();
-    expect(ready.length, 13);
+    expect(ready.length, 16);
     expect(ready.every((n) => n.source.contains('Quran')), isTrue);
-    expect(ready.map((n) => n.name), containsAll(<String>['Ar-Rahman', 'Al-Malik', 'Al-Mutakabbir']));
+    expect(ready.map((n) => n.name), containsAll(<String>['Ar-Rahman', 'Al-Malik', 'Al-Mutakabbir', 'Al-Bari', 'Al-Musawwir', 'Al-Hakim']));
   });
   test('early surah intros present', () {
     final nums = CuratedGuides.surahIntros.map((s) => s.surahNumber).toSet();
