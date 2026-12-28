@@ -560,7 +560,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           textAlign: TextAlign.center,
                           style: AppTextStyles.body(
                             12.5,
-                            color: AppColors.onPineMuted,
+                            color: AppColors.onPineSoft,
                           ),
                         ),
                       ],
@@ -939,12 +939,19 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                   ),
                                 ),
                               );
-                              final badge = StatusBadge(
-                                label: t.isPending ? 'Pending' : 'Verified',
-                                tone: t.isPending
-                                    ? BadgeTone.pending
-                                    : BadgeTone.verified,
-                              );
+                              final badge = t.isPending
+                                  ? const StatusBadge(
+                                      label: 'Pending',
+                                      tone: BadgeTone.pending,
+                                    )
+                                  : Text(
+                                      'Source checked',
+                                      style: AppTextStyles.body(
+                                        13,
+                                        color: AppColors.sage700,
+                                        weight: FontWeight.w700,
+                                      ),
+                                    );
                               if (constraints.maxWidth < 560) {
                                 return Column(
                                   crossAxisAlignment:
@@ -1671,8 +1678,9 @@ class _TafsirCard extends StatelessWidget {
               Text(
                 tafsir.citation,
                 style: AppTextStyles.body(
-                  13.5,
-                  color: AppColors.adaptiveInkSoft(context),
+                  14,
+                  color: AppColors.adaptiveInk(context),
+                  weight: FontWeight.w600,
                 ),
               ),
               if (tafsir.sourceUrl != null && tafsir.sourceUrl!.isNotEmpty)
@@ -1707,8 +1715,8 @@ class _TafsirCard extends StatelessWidget {
             Text(
               tafsir.sourceNote,
               style: AppTextStyles.body(
-                12,
-                color: AppColors.adaptiveInkMuted(context),
+                13,
+                color: AppColors.adaptiveInkSoft(context),
               ),
             ),
           ],
