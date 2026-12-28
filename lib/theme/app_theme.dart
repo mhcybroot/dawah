@@ -264,7 +264,7 @@ ThemeData buildAppTheme() {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
     ),
-    sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage600, inactiveTrackColor: AppColors.borderStrong, thumbColor: AppColors.pine900, trackHeight: 4, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 7), overlayShape: RoundSliderOverlayShape(overlayRadius: 14)),
+    sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage600, inactiveTrackColor: AppColors.borderStrong, thumbColor: AppColors.pine900, trackHeight: 3, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 6), overlayShape: RoundSliderOverlayShape(overlayRadius: 14)),
     dividerColor: AppColors.border,
     snackBarTheme: SnackBarThemeData(
       backgroundColor: AppColors.pine900,
