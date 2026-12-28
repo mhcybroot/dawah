@@ -187,6 +187,9 @@ ThemeData buildAppTheme() {
     useMaterial3: true,
     colorScheme: colorScheme,
     scaffoldBackgroundColor: AppColors.paper,
+    cardTheme: CardThemeData(elevation: 0, margin: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: BorderSide(color: AppColors.border))),
+    chipTheme: ChipThemeData(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)), padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6)),
+    dividerTheme: const DividerThemeData(space: 32, thickness: 1),
     focusColor: AppColors.gold600.withValues(alpha: 0.22),
     filledButtonTheme: FilledButtonThemeData(
       style: _focusRingStyle(AppColors.gold600),
@@ -216,7 +219,7 @@ ThemeData buildAppTheme() {
       backgroundColor: AppColors.navy950,
       indicatorColor: const Color(0x2AE0B366),
       surfaceTintColor: Colors.transparent,
-      height: 68,
+      height: 74,
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return AppTextStyles.body(
@@ -237,17 +240,17 @@ ThemeData buildAppTheme() {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: AppColors.paper,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: AppColors.borderStrong),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: AppColors.borderStrong),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: AppColors.gold600, width: 1.8),
       ),
       labelStyle: AppTextStyles.body(14, color: AppColors.inkSoft),
@@ -258,7 +261,7 @@ ThemeData buildAppTheme() {
       backgroundColor: AppColors.navy900,
       contentTextStyle: AppTextStyles.body(14, color: AppColors.onNavy),
       behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
   );
 }
@@ -281,6 +284,9 @@ ThemeData buildAppDarkTheme() {
     useMaterial3: true,
     colorScheme: darkColorScheme,
     scaffoldBackgroundColor: darkBg,
+    cardTheme: CardThemeData(elevation: 0, margin: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: BorderSide(color: AppColors.onNavyBorder))),
+    chipTheme: ChipThemeData(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)), padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6)),
+    dividerTheme: const DividerThemeData(space: 32, thickness: 1),
     focusColor: AppColors.gold300.withValues(alpha: 0.26),
     filledButtonTheme: FilledButtonThemeData(
       style: _focusRingStyle(AppColors.gold300),
@@ -310,7 +316,7 @@ ThemeData buildAppDarkTheme() {
       backgroundColor: AppColors.navy950,
       indicatorColor: const Color(0x2AE0B366),
       surfaceTintColor: Colors.transparent,
-      height: 68,
+      height: 74,
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return AppTextStyles.body(
@@ -331,17 +337,17 @@ ThemeData buildAppDarkTheme() {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: darkSurface,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: AppColors.onNavyBorder),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: AppColors.onNavyBorder),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: AppColors.gold400, width: 1.8),
       ),
       labelStyle: AppTextStyles.body(14, color: AppColors.onNavySoft),
@@ -352,7 +358,7 @@ ThemeData buildAppDarkTheme() {
       backgroundColor: AppColors.navy850,
       contentTextStyle: AppTextStyles.body(14, color: AppColors.onNavy),
       behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
   );
 }
