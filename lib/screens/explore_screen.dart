@@ -955,7 +955,7 @@ Text(
                               ),
                             )
                           else
-                            const Flexible(
+                            Flexible(
                               child: StatusBadge(
                                 label: AppStrings.t('coming_soon'),
                                 tone: BadgeTone.pending,
