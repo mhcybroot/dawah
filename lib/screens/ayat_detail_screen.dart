@@ -414,15 +414,10 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               children: [
                 StepSectionHeading(number: 1, title: AppStrings.t('step_1')),
                 const SizedBox(height: 18),
-                Text(
-                  CuratedStrings.t('entry.${entry.slug}.headline', entry.step1Question.headline),
-                  style: AppTextStyles.display(
-                    28,
-                    color: AppColors.adaptiveHeading(context),
-                    height: 1.24,
-                  ),
-                ),
-                const SizedBox(height: 12),
+                // The headline already stands in the hero above and
+                // in the post photo. Repeating it here made the same
+                // words appear three times before the hook.
+
                 Text(
                   CuratedStrings.entry(entry.slug, 'hook', entry.step1Question.hook),
                   style: AppTextStyles.body(
