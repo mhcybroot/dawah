@@ -139,6 +139,30 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
     super.dispose();
   }
 
+  // Step navigation only changes which part is shown. It must never
+  // load, clear, or replace the entry being edited.
+  void _goToStep(int step) {
+    setState(() => _adminStep = step.clamp(0, _stepLabels.length - 1));
+  }
+
+  Future<void> _confirmStartNew() async {
+    if (_selectedSlug != null) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Start a new ayat?'),
+          content: Text('You are editing ayat $_selectedSlug. Starting new clears this form. Save first if you need these changes.'),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep editing')),
+            FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Start new')),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return;
+    }
+    _loadBlank();
+  }
+
   void _loadBlank() {
     setState(() {
       _selectedSlug = null;
@@ -529,6 +553,8 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                               textInputAction: TextInputAction.search,
                               onChanged: (_) => setState(() {}),
                               decoration: const InputDecoration(
+                                filled: true,
+                                fillColor: Colors.white,
                                 hintText:
                                     'Type a surah name, number like 52:35, or topic',
                                 prefixIcon: Icon(Icons.search_rounded),
@@ -539,7 +565,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                       ),
                       const SizedBox(width: 12),
                       FilledButton.icon(
-                        onPressed: _loadBlank,
+                        onPressed: _confirmStartNew,
                         icon: const Icon(Icons.add_rounded, size: 18),
                         label: const Text('Start a new ayat'),
                       ),
@@ -565,28 +591,14 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                         .toList(),
                   ),
                   const SizedBox(height: 22),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(children: [
-                      for (var i = 0; i < _stepLabels.length; i++) Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text(_stepLabels[i]),
-                          selected: _adminStep == i,
-                          onSelected: (_) => setState(() => _adminStep = i),
-                        ),
-                      ),
-                    ]),
-                  ),
-                  const SizedBox(height: 6),
-                  Text('Step ${_adminStep + 1} of ${_stepLabels.length}: ${_stepLabels[_adminStep]}. One part at a time.', style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600)),
-                  const SizedBox(height: 14),
                   Form(
                     key: _formKey,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                    // IndexedStack keeps every part alive, so moving
+                    // between tabs can never drop typed field values.
+                    child: IndexedStack(
+                      index: _adminStep > 7 ? 7 : _adminStep,
                       children: [
-                        if (_adminStep == 0) _EditorCard(
+                        _EditorCard(
                           title: 'Ayat details and Facebook link',
                           children: [
                             Wrap(
@@ -625,7 +637,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                     ),
                                     SizedBox(width: 220, child: DropdownButtonFormField<String>(
                                       value: _status,
-                                      decoration: const InputDecoration(isDense: true, contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10)),
+                                      decoration: const InputDecoration(isDense: true, filled: true, fillColor: Colors.white, contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10)),
                                   items: const [
                                     DropdownMenuItem(value: 'draft', child: Text('Draft')),
                                     DropdownMenuItem(value: 'approved-draft', child: Text('Approved Draft')),
@@ -682,7 +694,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             _field(_photoAlt, 'Photo alt text'),
                           ],
                         ),
-                        if (_adminStep == 1) _EditorCard(
+                        _EditorCard(
                           title: 'Step 1: The Question',
                           children: [
                             _field(_qHeadline, 'Headline question', required: true),
@@ -690,7 +702,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             _field(_qHook, 'Opening hook', maxLines: 3, required: true),
                           ],
                         ),
-                        if (_adminStep == 2) _EditorCard(
+                        _EditorCard(
                           title: 'Step 2: The Ayat',
                           children: [
                             _field(_arabic, 'Arabic text (RTL)', maxLines: 2, required: true, rtl: true),
@@ -704,7 +716,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             _field(_readingNote, 'Optional reading note', maxLines: 2),
                           ],
                         ),
-                        if (_adminStep == 3) _EditorCard(
+                        _EditorCard(
                           title: 'Step 3: The Context',
                           children: [
                             _field(_ctxPeriod, 'Period / location', required: true),
@@ -714,7 +726,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             _field(_ctxReason, 'Reason for revelation (mark uncertain when unconfirmed)', maxLines: 3, required: true),
                           ],
                         ),
-                        if (_adminStep == 4) _EditorCard(
+                        _EditorCard(
                           title: 'Step 4: Five Tafsirs (with Citations)',
                           children: _tafsirs
                               .map(
@@ -780,7 +792,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                               )
                               .toList(),
                         ),
-                        if (_adminStep == 5) _EditorCard(
+                        _EditorCard(
                           title: 'Step 5: Where They Agree and Differ',
                           children: [
                             _field(_agreeLines, 'Points of agreement (one per line)', maxLines: 3, required: true),
@@ -790,7 +802,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             _field(_compareNote, 'Research transparency note', maxLines: 2),
                           ],
                         ),
-                        if (_adminStep == 6) _EditorCard(
+                        _EditorCard(
                           title: 'Step 6: What This Means For You & Lessons (3-5 bullets)',
                           children: [
                             _field(_reflectionLines, 'Reflection paragraphs (blank line between paragraphs)', maxLines: 5, required: true),
@@ -825,7 +837,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             ),
                           ],
                         ),
-                        if (_adminStep == 7) _EditorCard(
+                        _EditorCard(
                           title: 'Step 7: Think About It',
                           children: [
                             _field(_closingQ, 'Closing question', maxLines: 2, required: true),
@@ -853,6 +865,31 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
               ],
             ),
           ),
+        ),
+        // Sticky step tabs: always visible above the save bar.
+        Container(
+          key: const Key('admin-step-tabs'),
+          width: double.infinity,
+          decoration: const BoxDecoration(color: AppColors.ivory, border: Border(top: BorderSide(color: AppColors.borderStrong))),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+          child: ContentContainer(maxWidth: 1020, padding: EdgeInsets.zero, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+SingleChildScrollView(
+  scrollDirection: Axis.horizontal,
+  child: Row(children: [
+    for (var i = 0; i < _stepLabels.length; i++) Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: ChoiceChip(
+        label: Text(_stepLabels[i]),
+        selected: _adminStep == i,
+        onSelected: (_) => _goToStep(i),
+      ),
+    ),
+  ]),
+),
+const SizedBox(height: 6),
+Text('Step ${_adminStep + 1} of ${_stepLabels.length}: ${_stepLabels[_adminStep]}. One part at a time.', style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600)),
+const SizedBox(height: 14),
+          ])),
         ),
         Container(
           key: const Key('admin-save-bar'),
@@ -883,8 +920,8 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                   ),
                 ),
                 Wrap(spacing: 8, children: [
-                  OutlinedButton(onPressed: _adminStep == 0 ? null : () => setState(() => _adminStep--), child: const Text('Back')),
-                  OutlinedButton(onPressed: _adminStep >= _stepLabels.length - 1 ? null : () => setState(() => _adminStep++), child: const Text('Next part')),
+                  OutlinedButton(onPressed: _adminStep == 0 ? null : () => _goToStep(_adminStep - 1), child: const Text('Back')),
+                  OutlinedButton(onPressed: _adminStep >= _stepLabels.length - 1 ? null : () => _goToStep(_adminStep + 1), child: const Text('Next part')),
                 ]),
                 FilledButton.icon(
                   onPressed: _saving ? null : _save,
@@ -941,7 +978,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           style: rtl
               ? AppTextStyles.arabic(20, color: AppColors.pine950, height: 1.7)
               : null,
-          decoration: const InputDecoration(isDense: true, contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10)),
+          decoration: const InputDecoration(isDense: true, filled: true, fillColor: Colors.white, contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10)),
           validator: required
               ? (v) => (v == null || v.trim().isEmpty) ? 'Required' : null
               : null,
@@ -1060,11 +1097,11 @@ class _AdminSummaryStrip extends StatelessWidget {
         children: [
           Text(label,
               style: AppTextStyles.body(12,
-                  color: AppColors.onPineSoft,
+                  color: AppColors.inkMuted,
                   weight: FontWeight.w700,
                   letterSpacing: 0.1)),
           const SizedBox(height: 2),
-          Text(value, style: AppTextStyles.display(20, color: AppColors.onPine, weight: FontWeight.w600)),
+          Text(value, style: AppTextStyles.display(20, color: AppColors.pine900, weight: FontWeight.w600)),
         ],
       );
     }
@@ -1072,8 +1109,9 @@ class _AdminSummaryStrip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.pine900,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.borderStrong),
       ),
       child: Wrap(
         spacing: 28,
