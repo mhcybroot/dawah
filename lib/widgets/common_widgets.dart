@@ -136,8 +136,8 @@ class ContentContainer extends StatelessWidget {
   const ContentContainer({
     super.key,
     required this.child,
-    this.maxWidth = 1080,
-    this.padding = const EdgeInsets.symmetric(horizontal: 20),
+    this.maxWidth = 1120,
+    this.padding = const EdgeInsets.symmetric(horizontal: 24),
   });
 
   final Widget child;
@@ -176,7 +176,7 @@ class StepSectionHeading extends StatelessWidget {
         Text(
           '0$number',
           style: AppTextStyles.display(
-            22,
+            26,
             color: AppColors.adaptiveGold(context),
             weight: FontWeight.w600,
           ),
@@ -186,7 +186,7 @@ class StepSectionHeading extends StatelessWidget {
           child: Text(
             title,
             style: AppTextStyles.display(
-              30,
+              36,
               color: AppColors.adaptiveHeading(context),
               height: 1.15,
             ),
@@ -212,7 +212,7 @@ class SiteFooter extends StatelessWidget {
           top: BorderSide(color: Color(0x38E0B366)),
         ),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
       child: Wrap(
         alignment: WrapAlignment.center,
         crossAxisAlignment: WrapCrossAlignment.center,
