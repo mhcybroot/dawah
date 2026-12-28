@@ -276,6 +276,14 @@ abstract final class AppStrings {
     'show_all_names_count': 'Show all {count} names with sources',
     'show_fewer_names': 'Show fewer names',
     'source_named': 'Source: {source}',
+    'onboard1_title': 'For curious minds.\nNo pressure.',
+    'onboard1_body': 'You do not need to be Muslim. You do not need to know Arabic. Read one question at a time, in simple words. You can close this and come back any time.',
+    'onboard2_eyebrow': 'How each ayat works',
+    'onboard2_title': 'Seven easy steps,\nfive real sources.',
+    'onboard2_body': 'An ayat is one verse of the Quran. A tafsir is an explanation of that verse. Each ayat page shows: 1) a question, 2) the verse in Arabic and simple words, 3) its background, 4) five explanations with sources, 5) where they agree or differ, 6) lessons for daily life, and 7) one question to think about.',
+    'onboard3_eyebrow': 'The 17-year journey',
+    'onboard3_title': 'From 7 big questions\nto all 6,236 ayat.',
+    'onboard3_body': 'First, we ask 7 big questions. The first is "Why are we here?" (Quran 51:56). Then we read every ayat, one each day, in the order the verses were first revealed, starting with Al-Alaq 96:1. No ayat is skipped.',
   };
   static const Map<String, String> _bn = {
     'nav_home': 'হোম',
@@ -503,6 +511,14 @@ abstract final class AppStrings {
     'show_all_names_count': 'সূত্রসহ সব {count}টা নাম দেখুন',
     'show_fewer_names': 'কম নাম দেখুন',
     'source_named': 'সূত্র: {source}',
+    'onboard1_title': 'কৌতূহলী মনের জন্য।\nকোনো চাপ নয়।',
+    'onboard1_body': 'আপনাকে মুসলিম হতে হবে না। আরবি জানতে হবে না। সহজ কথায় একটা করে প্রশ্ন পড়ুন। এটা বন্ধ করে যেকোনো সময় ফিরতে পারেন।',
+    'onboard2_eyebrow': 'প্রতিটা আয়াত কীভাবে সাজানো',
+    'onboard2_title': 'সাত সহজ ধাপ,\nপাঁচটা আসল সূত্র।',
+    'onboard2_body': 'আয়াত হলো কুরআনের একটা বাক্য। তাফসির হলো সেই বাক্যের ব্যাখ্যা। প্রতিটা আয়াত পেজে আছে: ১) একটা প্রশ্ন, ২) আরবি আর সহজ কথায় আয়াত, ৩) পেছনের কথা, ৪) সূত্রসহ পাঁচটা ব্যাখ্যা, ৫) মিল আর ভিন্ন জোর, ৬) জীবনের শিক্ষা, ৭) ভাবার একটা প্রশ্ন।',
+    'onboard3_eyebrow': '১৭ বছরের যাত্রা',
+    'onboard3_title': '৭ বড় প্রশ্ন থেকে\nসব ৬,২৩৬ আয়াত।',
+    'onboard3_body': 'আগে ৭টা বড় প্রশ্ন করি। প্রথমটা, আমরা এখানে কেন? (কুরআন ৫১:৫৬)। তারপর প্রতিদিন একটা করে সব আয়াত পড়ি, নাজিলের ক্রমে, আল-আলাক ৯৬:১ থেকে। কোনো আয়াত বাদ নয়।',
   };
   static const Map<String, String> _ur = {
     'nav_home': 'ہوم',
@@ -730,6 +746,14 @@ abstract final class AppStrings {
     'show_all_names_count': 'حوالے کے ساتھ تمام {count} نام دیکھیں',
     'show_fewer_names': 'کم نام دیکھیں',
     'source_named': 'حوالہ: {source}',
+    'onboard1_title': 'متجسس ذہنوں کے لیے۔\nکوئی دباؤ نہیں۔',
+    'onboard1_body': 'آپ کو مسلمان ہونا ضروری نہیں۔ عربی جاننا ضروری نہیں۔ آسان الفاظ میں ایک سوال پڑھیں۔ اسے بند کر کے کسی وقت واپس آ سکتے ہیں۔',
+    'onboard2_eyebrow': 'ہر آیت کیسے سمجھائی جاتی ہے',
+    'onboard2_title': 'سات آسان قدم،\nپانچ اصل حوالے۔',
+    'onboard2_body': 'آیت قرآن کا ایک جملہ ہے۔ تفسیر اس جملے کی وضاحت ہے۔ ہر آیت کے صفحے پر ہے: 1) ایک سوال، 2) عربی اور آسان الفاظ میں آیت، 3) پس منظر، 4) حوالے کے ساتھ پانچ تفسیریں، 5) اتفاق اور فرق، 6) زندگی کے اسباق، 7) سوچنے کا ایک سوال۔',
+    'onboard3_eyebrow': '17 سال کا سفر',
+    'onboard3_title': '7 بڑے سوالوں سے\nتمام 6,236 آیات تک۔',
+    'onboard3_body': 'پہلے 7 بڑے سوال پوچھتے ہیں۔ پہلا، ہم یہاں کیوں ہیں؟ (قرآن 51:56)۔ پھر روز ایک کر کے تمام آیات پڑھتے ہیں، نزول کی ترتیب سے، العلق 96:1 سے۔ کوئی آیت نہیں چھوٹتی۔',
   };
   static const Map<String, String> _hi = {
     'nav_home': 'होम',
@@ -957,6 +981,14 @@ abstract final class AppStrings {
     'show_all_names_count': 'हवाले के साथ सभी {count} नाम देखें',
     'show_fewer_names': 'कम नाम देखें',
     'source_named': 'हवाला: {source}',
+    'onboard1_title': 'जिज्ञासु मन के लिए।\nकोई दबाव नहीं।',
+    'onboard1_body': 'आपको मुस्लिम होना ज़रूरी नहीं। अरबी जानना ज़रूरी नहीं। आसान शब्दों में एक सवाल पढ़ें। इसे बंद करके किसी समय वापस आ सकते हैं।',
+    'onboard2_eyebrow': 'हर आयत कैसे समझाई जाती है',
+    'onboard2_title': 'सात आसान कदम,\nपाँच असली हवाले।',
+    'onboard2_body': 'आयत क़ुरआन का एक वाक्य है। तफ़सीर उस वाक्य की व्याख्या है। हर आयत पेज पर है: 1) एक सवाल, 2) अरबी और आसान शब्दों में आयत, 3) पृष्ठभूमि, 4) हवाले के साथ पाँच तफ़सीरें, 5) सहमति और अंतर, 6) ज़िंदगी के सबक, 7) सोचने का एक सवाल।',
+    'onboard3_eyebrow': '17 साल की यात्रा',
+    'onboard3_title': '7 बड़े सवालों से\nसभी 6,236 आयतों तक।',
+    'onboard3_body': 'पहले 7 बड़े सवाल पूछते हैं। पहला, हम यहाँ क्यों हैं? (क़ुरआन 51:56)। फिर रोज़ एक करके सभी आयतें पढ़ते हैं, नाज़िल होने के क्रम से, अल-अलक़ 96:1 से। कोई आयत नहीं छूटती।',
   };
   static const Map<String, String> _es = {
     'nav_home': 'Inicio',
@@ -1184,5 +1216,13 @@ abstract final class AppStrings {
     'show_all_names_count': 'Ver los {count} nombres con fuentes',
     'show_fewer_names': 'Mostrar menos nombres',
     'source_named': 'Fuente: {source}',
+    'onboard1_title': 'Para mentes curiosas.\nSin presión.',
+    'onboard1_body': 'No necesitas ser musulmán. No necesitas saber árabe. Lee una pregunta cada vez, en palabras simples. Puedes cerrar y volver cuando quieras.',
+    'onboard2_eyebrow': 'Cómo funciona cada ayat',
+    'onboard2_title': 'Siete pasos fáciles,\ncinco fuentes reales.',
+    'onboard2_body': 'Un ayat es un versículo del Corán. Un tafsir es su explicación. Cada página muestra: 1) una pregunta, 2) el versículo en árabe y palabras simples, 3) su contexto, 4) cinco explicaciones con fuentes, 5) acuerdos y diferencias, 6) lecciones para la vida, y 7) una pregunta para pensar.',
+    'onboard3_eyebrow': 'El viaje de 17 años',
+    'onboard3_title': 'De 7 grandes preguntas\na los 6.236 ayat.',
+    'onboard3_body': 'Primero hacemos 7 grandes preguntas. La primera es "¿Por qué estamos aquí?" (Corán 51:56). Luego leemos cada ayat, uno cada día, en orden de revelación, desde Al-Alaq 96:1. Ninguno se salta.',
   };
 }
