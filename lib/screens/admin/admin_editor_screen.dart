@@ -668,10 +668,10 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                               .map(
                                 (tf) => Container(
                                   margin: const EdgeInsets.only(bottom: 14),
-                                  padding: const EdgeInsets.all(14),
+                                  padding: const EdgeInsets.all(28),
                                   decoration: BoxDecoration(
                                     color: AppColors.paper,
-                                    borderRadius: BorderRadius.circular(10),
+                                    borderRadius: BorderRadius.circular(24),
                                     border: Border.all(color: AppColors.border),
                                   ),
                                   child: Column(
@@ -840,10 +840,10 @@ class _EditorCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 18),
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(22),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
@@ -950,7 +950,7 @@ class _AdminStatChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(

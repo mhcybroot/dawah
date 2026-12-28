@@ -90,13 +90,13 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                     ),
                     const SizedBox(height: 20),
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(26),
                       child: Container(
                         height: 320,
                         decoration: BoxDecoration(
                           color: const Color(0xFF060D18),
                           border: Border.all(color: AppColors.onNavyBorder),
-                          borderRadius: BorderRadius.circular(18),
+                          borderRadius: BorderRadius.circular(26),
                         ),
                         child: Semantics(
                           label:
@@ -158,10 +158,10 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                     ),
                     const SizedBox(height: 14),
                     Container(
-                      padding: const EdgeInsets.all(14),
+                      padding: const EdgeInsets.all(28),
                       decoration: BoxDecoration(
                         color: AppColors.navy900,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(26),
                         border: Border.all(color: AppColors.onNavyBorder),
                       ),
                       child: Row(
