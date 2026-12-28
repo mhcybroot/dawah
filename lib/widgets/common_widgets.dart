@@ -176,7 +176,7 @@ class StepSectionHeading extends StatelessWidget {
         Text(
           '0$number',
           style: AppTextStyles.display(
-            26,
+            22,
             color: AppColors.adaptiveGold(context),
             weight: FontWeight.w600,
           ),
@@ -186,7 +186,7 @@ class StepSectionHeading extends StatelessWidget {
           child: Text(
             title,
             style: AppTextStyles.display(
-              36,
+              30,
               color: AppColors.adaptiveHeading(context),
               height: 1.15,
             ),
