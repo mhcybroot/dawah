@@ -417,6 +417,19 @@ void main() {
     final languageY = tester.getTopLeft(find.text('Language')).dy;
     final darkY = tester.getTopLeft(find.text('Dark mode')).dy;
     expect(languageY, lessThan(darkY));
+    // Plain words for the state, and a sun in the switch while light.
+    expect(find.textContaining('Light screen is on'), findsOneWidget);
+    expect(find.textContaining('On now'), findsNothing);
+    expect(find.textContaining('Off now'), findsNothing);
+    final darkSwitch = tester.widget<Switch>(
+      find.byKey(const Key('dark-mode-switch')),
+    );
+    expect(darkSwitch.thumbIcon!.resolve({})!.icon,
+        Icons.light_mode_rounded);
+    expect(
+      darkSwitch.thumbIcon!.resolve({WidgetState.selected})!.icon,
+      Icons.dark_mode_rounded,
+    );
   });
 
   test('admin inputs are white and controls match deep green', () {
