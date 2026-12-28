@@ -192,7 +192,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           // Entries currently available
-          if (controller.entries.isNotEmpty)
+          if (controller.entries.any((e) => e.slug != featured?.slug && e.slug != start?.slug))
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 20),
               child: ContentContainer(
