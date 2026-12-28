@@ -411,8 +411,12 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       // Balance the row. Photo left, and the right
                       // side carries the caption plus the ayat facts,
                       // so no empty beige half is left beside it.
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      // Stretch both sides to the photo height and
+                      // spread the facts top to bottom, so the
+                      // lower right never sits empty beside it.
+                      return IntrinsicHeight(
+                        child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           SizedBox(width: 260, child: photo),
                           const SizedBox(width: 24),
@@ -420,7 +424,11 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             child: Column(
                               key: const Key('ayat-photo-info'),
                               crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
                                 caption,
                                 const SizedBox(height: 16),
                                 Text(
@@ -452,10 +460,53 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                       ),
                                   ],
                                 ),
+                                  ],
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 16),
+                                  child: Container(
+                                    key: const Key('ayat-photo-facts'),
+                                    width: double.infinity,
+                                    padding: const EdgeInsets.all(16),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.pine900,
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                    child: Wrap(
+                                      spacing: 18,
+                                      runSpacing: 8,
+                                      children: [
+                                        Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Icon(Icons.verified_outlined, size: 18, color: AppColors.sage300),
+                                            const SizedBox(width: 8),
+                                            Text(
+                                              AppStrings.t('tafsirs_checked', {'count': entry.verifiedTafsirCount}),
+                                              style: AppTextStyles.body(14, color: AppColors.onPine, weight: FontWeight.w600),
+                                            ),
+                                          ],
+                                        ),
+                                        Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Icon(Icons.lightbulb_outline_rounded, size: 18, color: AppColors.sage300),
+                                            const SizedBox(width: 8),
+                                            Text(
+                                              '${AppStrings.t('lessons_title')} · ${entry.lessons.length}',
+                                              style: AppTextStyles.body(14, color: AppColors.onPine, weight: FontWeight.w600),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
                         ],
+                        ),
                       );
                     }
                     return Column(
