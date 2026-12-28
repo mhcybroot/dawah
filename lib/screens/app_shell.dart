@@ -115,8 +115,11 @@ class _AppShellState extends State<AppShell> {
         // At the biggest reading size the top bar keeps the logo and
         // icon buttons only, so no word is cut off. Every button keeps
         // a plain tooltip and screen reader label.
-        final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
-        final compactBar = largeText && !isWide;
+        final largeText = MediaQuery.textScalerOf(context).scale(1) >= 1.3;
+        // Small phones keep the logo mark only. The full wordmark plus
+        // the settings button cannot fit a 320 wide bar without
+        // overflowing, and the bottom bar already names every page.
+        final compactBar = !isWide && (largeText || width < 420);
 
         final slug = _activeAyatSlug;
         final activeEntry =
