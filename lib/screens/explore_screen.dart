@@ -480,7 +480,7 @@ Text(
                                       label: Text(AppStrings.t('read_ayat')),
                                     )
                                   else
-                                    const StatusBadge(
+                                    StatusBadge(
                                       label: AppStrings.t('coming_sequence'),
                                       tone: BadgeTone.pending,
                                     ),
