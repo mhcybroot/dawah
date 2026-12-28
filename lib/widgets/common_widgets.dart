@@ -135,6 +135,16 @@ class _DawnArchPainter extends CustomPainter {
           ..strokeCap = StrokeCap.round,
       );
     }
+    final inner = Path()
+      ..moveTo(w * 0.22, horizonY)
+      ..lineTo(w * 0.22, h * 0.34)
+      ..arcToPoint(Offset(w * 0.78, h * 0.34), radius: Radius.circular(w * 0.28))
+      ..lineTo(w * 0.78, horizonY)
+      ..close();
+    canvas.drawPath(inner, Paint()..color = AppColors.sage400.withValues(alpha: 0.10));
+    for (final o in [Offset(w*0.30,h*0.20),Offset(w*0.50,h*0.12),Offset(w*0.70,h*0.20),Offset(w*0.40,h*0.30),Offset(w*0.60,h*0.30)]) {
+      canvas.drawCircle(o, 2.4, Paint()..color = AppColors.sage300.withValues(alpha: 0.8));
+    }
     // Sun: a filled half disc sitting on the horizon, with short rays.
     final sunCenter = Offset(w * 0.5, horizonY);
     final sunR = w * 0.17;
@@ -191,28 +201,19 @@ class StatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (bg, fg) = switch (tone) {
-      BadgeTone.verified => (AppColors.verifiedBg, AppColors.verifiedInk),
-      BadgeTone.pending => (AppColors.pendingBg, AppColors.pendingInk),
-      BadgeTone.draft => (AppColors.draftBg, AppColors.draftInk),
-      BadgeTone.accent => (AppColors.sageTint, AppColors.sage700),
+    final fg = switch (tone) {
+      BadgeTone.verified => AppColors.verifiedInk,
+      BadgeTone.pending => AppColors.pendingInk,
+      BadgeTone.draft => AppColors.draftInk,
+      BadgeTone.accent => AppColors.sage700,
     };
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        label,
-        style: AppTextStyles.body(
-          11.5,
-          color: fg,
-          weight: FontWeight.w600,
-          height: 1.2,
-          letterSpacing: 0.2,
-        ),
-      ),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(width: 7, height: 7, decoration: BoxDecoration(color: fg, shape: BoxShape.circle)),
+        const SizedBox(width: 6),
+        Flexible(child: Text(label, style: AppTextStyles.body(12.5, color: fg, weight: FontWeight.w600, height: 1.25))),
+      ],
     );
   }
 }
@@ -418,13 +419,10 @@ class _FooterLink extends StatelessWidget {
       label: label,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(8),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: BoxDecoration(
-            border: Border.all(color: AppColors.onPineBorder),
-            borderRadius: BorderRadius.circular(999),
-          ),
+          
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
