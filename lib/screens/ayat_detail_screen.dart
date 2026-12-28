@@ -376,151 +376,6 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               ),
             ),
           ),
-          // Optional Facebook companion photo if attached
-          if (entry.facebook.photo != null &&
-              entry.facebook.photo!.trim().isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 28),
-              child: ContentContainer(
-                maxWidth: 820,
-                // Smaller photo at the side, below the headline.
-                // At 380 centred it dominated the top of the page
-                // and repeated the headline a third time at full
-                // size. Wide screens sit it beside its caption,
-                // narrow screens keep it left at 260.
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final caption = entry.facebook.photoAlt.trim().isEmpty
-                        ? const SizedBox.shrink()
-                        : Text(
-                            entry.facebook.photoAlt,
-                            style: AppTextStyles.body(
-                              13.5,
-                              color: AppColors.adaptiveInkSoft(context),
-                              height: 1.5,
-                            ),
-                          );
-                    final photo = EntryPhoto(
-                      photo: entry.facebook.photo!,
-                      alt: entry.facebook.photoAlt,
-                      borderRadius: 14,
-                      maxWidth: 260,
-                      alignment: Alignment.centerLeft,
-                    );
-                    if (constraints.maxWidth >= 720) {
-                      // Balance the row. Photo left, and the right
-                      // side carries the caption plus the ayat facts,
-                      // so no empty beige half is left beside it.
-                      // Stretch both sides to the photo height and
-                      // spread the facts top to bottom, so the
-                      // lower right never sits empty beside it.
-                      return IntrinsicHeight(
-                        child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          SizedBox(width: 260, child: photo),
-                          const SizedBox(width: 24),
-                          Expanded(
-                            child: Column(
-                              key: const Key('ayat-photo-info'),
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                caption,
-                                const SizedBox(height: 16),
-                                Text(
-                                  entry.reference,
-                                  style: AppTextStyles.display(
-                                    24,
-                                    color: AppColors.adaptiveHeading(context),
-                                    weight: FontWeight.w600,
-                                  ),
-                                ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  '${entry.topic} · ${entry.statusLabel}',
-                                  style: AppTextStyles.body(
-                                    14.5,
-                                    color: AppColors.adaptiveInkSoft(context),
-                                    height: 1.5,
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                Wrap(
-                                  spacing: 8,
-                                  runSpacing: 8,
-                                  children: [
-                                    for (final t in entry.topics.take(4))
-                                      Chip(
-                                        label: Text(t),
-                                        visualDensity: VisualDensity.compact,
-                                      ),
-                                  ],
-                                ),
-                                  ],
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 16),
-                                  child: Container(
-                                    key: const Key('ayat-photo-facts'),
-                                    width: double.infinity,
-                                    padding: const EdgeInsets.all(16),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.pine900,
-                                      borderRadius: BorderRadius.circular(14),
-                                    ),
-                                    child: Wrap(
-                                      spacing: 18,
-                                      runSpacing: 8,
-                                      children: [
-                                        Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            const Icon(Icons.verified_outlined, size: 18, color: AppColors.sage300),
-                                            const SizedBox(width: 8),
-                                            Text(
-                                              AppStrings.t('tafsirs_checked', {'count': entry.verifiedTafsirCount}),
-                                              style: AppTextStyles.body(14, color: AppColors.onPine, weight: FontWeight.w600),
-                                            ),
-                                          ],
-                                        ),
-                                        Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            const Icon(Icons.lightbulb_outline_rounded, size: 18, color: AppColors.sage300),
-                                            const SizedBox(width: 8),
-                                            Text(
-                                              '${AppStrings.t('lessons_title')} · ${entry.lessons.length}',
-                                              style: AppTextStyles.body(14, color: AppColors.onPine, weight: FontWeight.w600),
-                                            ),
-                                          ],
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                        ),
-                      );
-                    }
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        photo,
-                        const SizedBox(height: 10),
-                        caption,
-                      ],
-                    );
-                  },
-                ),
-              ),
-            ),
           // STEP 1, The Question
           _StepWrapper(
             key: _stepKeys[0],
@@ -1485,6 +1340,63 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     ],
                   ),
                 ),
+                // The post photo lives here at the end, beside the
+                // Facebook link. At the top its baked headline made
+                // the same words appear three times above the fold,
+                // logo, hero and photo. Here it is a companion, not
+                // a third headline.
+                if (entry.facebook.photo != null &&
+                    entry.facebook.photo!.trim().isNotEmpty) ...[
+                  const SizedBox(height: 22),
+                  Row(
+                    key: const Key('ayat-photo-row'),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 180,
+                        child: EntryPhoto(
+                          photo: entry.facebook.photo!,
+                          alt: entry.facebook.photoAlt,
+                          borderRadius: 14,
+                          maxWidth: 180,
+                          alignment: Alignment.centerLeft,
+                        ),
+                      ),
+                      const SizedBox(width: 18),
+                      Expanded(
+                        child: Column(
+                          key: const Key('ayat-photo-info'),
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              entry.reference,
+                              style: AppTextStyles.display(
+                                22,
+                                color: AppColors.adaptiveHeading(context),
+                                weight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            if (entry.facebook.photoAlt.trim().isNotEmpty)
+                              Text(
+                                entry.facebook.photoAlt,
+                                style: AppTextStyles.body(
+                                  13.5,
+                                  color: AppColors.adaptiveInkSoft(context),
+                                  height: 1.5,
+                                ),
+                              ),
+                            const SizedBox(height: 10),
+                            Text(
+                              AppStrings.t('tafsirs_checked', {'count': entry.verifiedTafsirCount}),
+                              style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkSoft(context), weight: FontWeight.w600),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
                 if (entry.facebook.postUrl != null) ...[
                   const SizedBox(height: 22),
                   Container(
