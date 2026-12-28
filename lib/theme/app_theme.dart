@@ -15,9 +15,9 @@ abstract final class AppColors {
   static const Color surface = Color(0xFFFFFDF6);
   static const Color ink = Color(0xFF14231C);
   static const Color inkSoft = Color(0xFF33473C);
-  static const Color inkMuted = Color(0xFF2F4639);
+  static const Color inkMuted = Color(0xFF243B2F);
   static const Color border = Color(0xFFDCD8C4);
-  static const Color borderStrong = Color(0xFF8FA382);
+  static const Color borderStrong = Color(0xFF6E8563);
 
   // Sage accents. sage600 on ivory is about 6.2:1 (WCAG AA);
   static const Color sage300 = Color(0xFFCDE3D2);
@@ -30,7 +30,7 @@ abstract final class AppColors {
   // Ivory and pale sage on deep green, all above 7:1 on pine950.
   static const Color onPine = Color(0xFFF7F3E8);
   static const Color onPineSoft = Color(0xFFDCE8D8);
-  static const Color onPineMuted = Color(0xFFB9CFBC);
+  static const Color onPineMuted = Color(0xFFCBDEC9);
   static const Color onPineBorder = Color(0x38CDE3D2);
 
   // Honest status tones
