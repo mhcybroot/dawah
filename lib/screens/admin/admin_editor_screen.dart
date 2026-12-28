@@ -719,7 +719,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                       'Status',
                                       style: AppTextStyles.body(
                                         13.5,
-                                        color: AppColors.pine900,
+                                        color: AppColors.adaptiveHeading(context),
                                         weight: FontWeight.w600,
                                       ),
                                     ),
@@ -857,7 +857,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                                 'Tafsir status',
                                                 style: AppTextStyles.body(
                                                   13,
-                                                  color: AppColors.pine900,
+                                                  color: AppColors.adaptiveHeading(context),
                                                   weight: FontWeight.w600,
                                                 ),
                                               ),
@@ -928,7 +928,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                               'Lessons from this Ayat (3 to 5 bullets from researched tafsirs only)',
                               style: AppTextStyles.body(
                                 13.5,
-                                color: AppColors.pine900,
+                                color: AppColors.adaptiveHeading(context),
                                 weight: FontWeight.w600,
                               ),
                             ),
@@ -1143,9 +1143,9 @@ class _EditorCardState extends State<_EditorCard> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.adaptiveSurface(context),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.adaptiveBorder(context)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1161,7 +1161,7 @@ class _EditorCardState extends State<_EditorCard> {
                     child: Text(
                       widget.title,
                       style: AppTextStyles.body(15.5,
-                          color: AppColors.pine900, weight: FontWeight.w700),
+                          color: AppColors.adaptiveHeading(context), weight: FontWeight.w700),
                     ),
                   ),
                   Text(_open ? 'Hide' : 'Show',
@@ -1176,7 +1176,7 @@ class _EditorCardState extends State<_EditorCard> {
             ),
           ),
           if (_open) ...[
-            const Divider(height: 1, color: AppColors.border),
+            Divider(height: 1, color: AppColors.adaptiveBorder(context)),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
               child: Column(
