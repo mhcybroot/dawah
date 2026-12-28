@@ -274,10 +274,14 @@ AppStrings.t('reading_settings_body'),
                       const SizedBox(width: 8),
                       Text(
                         AppStrings.t('settings_language'),
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          fontFamilyFallback: [AppTextStyles.arabicFont],
+                        // Full script fallback, not Arabic only: an
+                        // Arabic-only fallback left Devanagari and
+                        // Bengali words blank in this sheet.
+                        style: AppTextStyles.body(
+                          16,
+                          color: Theme.of(ctx).colorScheme.onSurface,
+                          weight: FontWeight.w600,
+                          height: 1.75,
                         ),
                       ),
                     ],
@@ -290,8 +294,17 @@ AppStrings.t('reading_settings_body'),
                   const SizedBox(height: 8),
                   for (final language in AppStrings.supportedLanguages)
                     ListTile(
-                      contentPadding: EdgeInsets.zero,
+                      key: Key('language-option-${language.code}'),
+                      contentPadding:
+                          const EdgeInsets.symmetric(horizontal: 10),
                       minTileHeight: 52,
+                      selected: c.languageCode == language.code,
+                      selectedTileColor: AppColors.isDark(ctx)
+                          ? AppColors.pine800
+                          : AppColors.verifiedBg,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                       leading: Icon(
                         c.languageCode == language.code
                             ? Icons.check_circle_rounded
@@ -304,10 +317,15 @@ AppStrings.t('reading_settings_body'),
                         language.code == 'en'
                             ? 'English'
                             : '${language.nativeName} (${language.englishName})',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          fontFamilyFallback: [AppTextStyles.arabicFont],
+                        // Script fallback for every native name:
+                        // हिन्दी needs Devanagari, বাংলা needs
+                        // Bengali, اردو needs Nastaliq. Arabic
+                        // alone rendered Hindi blank.
+                        style: AppTextStyles.body(
+                          16,
+                          color: Theme.of(ctx).colorScheme.onSurface,
+                          weight: FontWeight.w600,
+                          height: 1.75,
                         ),
                       ),
                       subtitle: Text(
@@ -573,22 +591,24 @@ class _TopNavButton extends StatelessWidget {
         label: active ? AppStrings.t('nav_this_page', {'label': label}) : label,
         child: ExcludeSemantics(
           child: TextButton(
-        onPressed: onTap,
-        style: TextButton.styleFrom(
-          foregroundColor: fg,
-          backgroundColor:
-              active ? AppColors.sage300 : Colors.transparent,
-          shape: const StadiumBorder(),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        ),
-        child: Text(
-          label,
-          style: AppTextStyles.body(
-            13.5,
-            color: fg,
-            weight: active ? FontWeight.w700 : FontWeight.w500,
+            onPressed: onTap,
+            style: TextButton.styleFrom(
+              foregroundColor: fg,
+              backgroundColor:
+                  active ? AppColors.sage300 : Colors.transparent,
+              shape: const StadiumBorder(),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            ),
+            child: Text(
+              label,
+              style: AppTextStyles.body(
+                13.5,
+                color: fg,
+                weight: active ? FontWeight.w700 : FontWeight.w500,
+              ),
+            ),
           ),
-        ),
         ),
       ),
     );
