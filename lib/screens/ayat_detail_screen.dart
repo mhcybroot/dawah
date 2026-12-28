@@ -113,7 +113,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
     await Clipboard.setData(ClipboardData(text: buf.toString()));
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(AppStrings.t('print_copied')),
         ),
       );
@@ -1509,7 +1509,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             );
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
+                                SnackBar(
                                   content: Text(AppStrings.t('personal_note_saved')),
                                 ),
                               );
