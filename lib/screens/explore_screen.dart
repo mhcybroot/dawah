@@ -293,7 +293,7 @@ Text(
                                             children: [
                                               Flexible(
                                                 child: Text(
-                                                'Tap to read',
+                                                AppStrings.t('tap_to_read'),
                                                 style: AppTextStyles.body(
                                                   13,
                                                   color: AppColors.adaptiveAccent(context),
@@ -387,7 +387,7 @@ Text(
                                   Text(lines[3], style: AppTextStyles.body(14, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700)),
                                   if (d.pending) ...[
                                     const SizedBox(height: 10),
-                                    const StatusBadge(label: 'Research pending', tone: BadgeTone.pending),
+                                    StatusBadge(label: AppStrings.t('research_pending'), tone: BadgeTone.pending),
                                   ],
                                 ],
                               ),
@@ -957,7 +957,7 @@ Text(
                           else
                             const Flexible(
                               child: StatusBadge(
-                                label: 'Coming soon',
+                                label: AppStrings.t('coming_soon'),
                                 tone: BadgeTone.pending,
                               ),
                             ),
