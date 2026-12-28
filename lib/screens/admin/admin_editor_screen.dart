@@ -495,7 +495,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'WEB ADMIN EDITOR',
+                          'Admin editor',
                           style: AppTextStyles.eyebrow(color: AppColors.sage300),
                         ),
                         const SizedBox(height: 4),
@@ -526,7 +526,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 30),
+            padding: const EdgeInsets.fromLTRB(0, 24, 0, 40),
             child: ContentContainer(
               maxWidth: 1020,
               child: Column(
@@ -563,7 +563,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                               onChanged: (_) => setState(() {}),
                               decoration: const InputDecoration(
                                 filled: true,
-                                fillColor: Colors.white,
+                                fillColor: AppColors.surface,
                                 hintText:
                                     'Type a surah name, number like 52:35, or topic',
                                 prefixIcon: Icon(Icons.search_rounded),
@@ -650,7 +650,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                     SizedBox(width: 260, child: DropdownButtonFormField<String>(
                                       isExpanded: true,
                                       value: _status,
-                                      decoration: const InputDecoration(isDense: true, filled: true, fillColor: Colors.white, contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12)),
+                                      decoration: const InputDecoration(isDense: true),
                                   items: const [
                                     DropdownMenuItem(value: 'draft', child: Text('Draft')),
                                     DropdownMenuItem(value: 'approved-draft', child: Text('Approved Draft')),
@@ -1003,7 +1003,7 @@ SingleChildScrollView(
           style: rtl
               ? AppTextStyles.arabic(20, color: AppColors.pine950, height: 1.7)
               : null,
-          decoration: const InputDecoration(isDense: true, filled: true, fillColor: Colors.white, contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12)),
+          decoration: const InputDecoration(isDense: true),
           validator: required
               ? (v) => (v == null || v.trim().isEmpty) ? 'Required' : null
               : null,
