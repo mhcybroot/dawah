@@ -4,7 +4,6 @@ import '../config/app_config.dart';
 import '../models/ayat_entry.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
-import '../widgets/ayat_card.dart';
 import '../widgets/common_widgets.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -33,6 +32,7 @@ class HomeScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _HeroBanner(
+            entry: start ?? featured,
             onStartReading: () {
               final target = start ?? featured;
               if (target != null) onOpenAyat(target);
@@ -97,7 +97,7 @@ class HomeScreen extends StatelessWidget {
             ),
           // Featured today's/latest ayat + honest 6,236 progress panel
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 34),
+            padding: const EdgeInsets.symmetric(vertical: 26),
             child: ContentContainer(
               child: controller.isLoading
                   ? Center(
@@ -163,7 +163,7 @@ class HomeScreen extends StatelessWidget {
           // How the journey works (order of revelation)
           Container(
             color: AppColors.ivoryWarm,
-            padding: const EdgeInsets.symmetric(vertical: 34),
+            padding: const EdgeInsets.symmetric(vertical: 26),
             child: ContentContainer(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,7 +192,7 @@ class HomeScreen extends StatelessWidget {
           // Entries currently available
           if (controller.entries.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 34),
+              padding: const EdgeInsets.symmetric(vertical: 26),
               child: ContentContainer(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -230,36 +230,28 @@ Text(
                       ],
                     ),
                     const SizedBox(height: 22),
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        final cols = constraints.maxWidth >= 700 ? 2 : 1;
-                        final spacing = 18.0;
-                        final itemWidth =
-                            (constraints.maxWidth - spacing * (cols - 1)) /
-                                cols;
-                        return Wrap(
-                          spacing: spacing,
-                          runSpacing: spacing,
-                          children: controller.entries
-                              .map(
-                                (entry) => SizedBox(
-                                  width: itemWidth,
-                                  child: AyatCard(
-                                    entry: entry,
-                                    isBookmarked: controller.bookmarkedSlugs
-                                        .contains(entry.slug),
-                                    isRead: controller.readSlugs
-                                        .contains(entry.slug),
-                                    onToggleBookmark: () =>
-                                        controller.toggleBookmark(entry.slug),
-                                    onOpen: () => onOpenAyat(entry),
-                                  ),
+                    for (final entry in controller.entries)
+                      InkWell(
+                        onTap: () => onOpenAyat(entry),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(entry.step1Question.headline, style: AppTextStyles.display(22, color: AppColors.pine900, height: 1.25)),
+                                    const SizedBox(height: 4),
+                                    Text('${entry.surahName} ${entry.shortRef} · ${entry.topic}', style: AppTextStyles.body(13.5, color: AppColors.ink, weight: FontWeight.w600)),
+                                  ],
                                 ),
-                              )
-                              .toList(),
-                        );
-                      },
-                    ),
+                              ),
+                              const Icon(Icons.arrow_forward_rounded, color: AppColors.sage600),
+                            ],
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -273,10 +265,12 @@ Text(
 
 class _HeroBanner extends StatelessWidget {
   const _HeroBanner({
+    required this.entry,
     required this.onStartReading,
     required this.onBrowseArchive,
   });
 
+  final AyatEntry? entry;
   final VoidCallback onStartReading;
   final VoidCallback onBrowseArchive;
 
@@ -391,7 +385,37 @@ class _HeroBanner extends StatelessWidget {
                 children: [
                   Expanded(flex: 3, child: words),
                   const SizedBox(width: 36),
-                  const DawnArchMotif(height: 330),
+                  SizedBox(
+                    width: 330,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        const DawnArchMotif(height: 330),
+                        if (entry != null)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 54),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Directionality(
+                                  textDirection: TextDirection.rtl,
+                                  child: Text(
+                                    entry!.step2Ayat.arabic,
+                                    textAlign: TextAlign.center,
+                                    style: AppTextStyles.arabic(30, color: AppColors.onPine, height: 1.9),
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  '${entry!.surahName} ${entry!.shortRef}',
+                                  style: AppTextStyles.body(13, color: AppColors.sage300, weight: FontWeight.w600),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
                 ],
               )
             : Column(
