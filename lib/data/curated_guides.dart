@@ -38,7 +38,7 @@ abstract final class CuratedGuides {
     FeelingGuide(
       id: 'searching',
       label: 'Searching',
-      subtitle: 'Looking for honest answers?',
+      subtitle: 'Looking for answers?',
       reflection:
           'Curiosity is a good place to start. Quran 52:35 does not force you, it simply puts one clear question on the table so you can think honestly about why anything exists at all.',
       ayatSlug: '52-35',
@@ -355,7 +355,7 @@ abstract final class CuratedGuides {
     LearningProgramItem(
       title: 'Beginner course',
       summary:
-          'A gentle path through the 7 opening questions, one small lesson at a time.',
+          'A path through the 7 opening questions, one small lesson at a time.',
       statusNote: 'Course structure ready · Lesson research pending',
     ),
     LearningProgramItem(
@@ -414,7 +414,7 @@ abstract final class CuratedGuides {
     SocialChannelItem(
       title: 'Social calendar',
       summary:
-          'One gentle post a day, planned ahead so no ayat is skipped or repeated.',
+          'One post a day, planned ahead so no ayat is skipped or repeated.',
       statusNote: 'Calendar content research pending',
     ),
     SocialChannelItem(
