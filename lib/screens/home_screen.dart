@@ -99,23 +99,22 @@ class HomeScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: ContentContainer(
-              child: controller.isLoading
-                  ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(40),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const CircularProgressIndicator(),
-                            const SizedBox(height: 16),
-                            Text('Loading today\'s ayat, please wait.',
-                                style: AppTextStyles.body(15, color: AppColors.inkSoft)),
+                  ? Semantics(
+                      label: "Loading today's ayat",
+                      child: Container(
+                        padding: const EdgeInsets.all(28),
+                        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          const DawnArchMotif(height: 72),
+                          const SizedBox(height: 20),
+                          for (final w in [0.42, 0.86, 0.68]) ...[
+                            FractionallySizedBox(widthFactor: w, child: Container(height: 14, decoration: BoxDecoration(color: AppColors.ivoryWarm, borderRadius: BorderRadius.circular(7)))),
+                            const SizedBox(height: 12),
                           ],
-                        ),
+                          Text("Loading today's ayat, please wait.", style: AppTextStyles.body(14.5, color: AppColors.inkSoft, weight: FontWeight.w600)),
+                        ]),
                       ),
                     )
-                  : controller.errorMessage != null
-                      ? _ErrorNotice(
                           message: controller.errorMessage!,
                           onRetry: controller.initialize,
                         )
@@ -230,7 +229,7 @@ Text(
                       ],
                     ),
                     const SizedBox(height: 22),
-                    for (final entry in controller.entries.where((e) => e.slug != featured?.slug))
+                    for (final entry in controller.entries.where((e) => e.slug != featured?.slug && e.slug != start?.slug))
                       InkWell(
                         onTap: () => onOpenAyat(entry),
                         child: Padding(
@@ -385,11 +384,11 @@ class _HeroBanner extends StatelessWidget {
                   Expanded(flex: 3, child: words),
                   const SizedBox(width: 36),
                   SizedBox(
-                    width: 330,
+                    width: 356,
                     child: Stack(
                       alignment: Alignment.topCenter,
                       children: [
-                        const DawnArchMotif(height: 330),
+                        const DawnArchMotif(height: 356),
                         if (entry != null)
                           Padding(
                             padding: const EdgeInsets.fromLTRB(58, 74, 58, 0),
