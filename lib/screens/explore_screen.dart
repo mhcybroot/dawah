@@ -39,6 +39,20 @@ class _ExploreScreenState extends State<ExploreScreen> {
   final _gratitudeCtrl = TextEditingController();
   final Map<int, int> _quizAnswers = {};
   bool _submitted = false;
+  final _feelingsKey = GlobalKey();
+  final _duasKey = GlobalKey();
+  final _answersKey = GlobalKey();
+  final _namesKey = GlobalKey();
+  final _questionsKey = GlobalKey();
+  final _topicsKey = GlobalKey();
+  final _coursesKey = GlobalKey();
+
+  void _jumpTo(GlobalKey key) {
+    final ctx = key.currentContext;
+    if (ctx != null) {
+      Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 450), curve: Curves.easeOut, alignment: 0.02);
+    }
+  }
 
   @override
   void dispose() {
@@ -165,6 +179,30 @@ Text(
                     'Start where you are. Feelings, duas with sources, and honest answers, one question at a time.',
                     style: AppTextStyles.body(15, color: AppColors.onPineSoft),
                   ),
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final (label, key) in <(String, GlobalKey)>[
+                        ('Feelings', _feelingsKey),
+                        ('Duas', _duasKey),
+                        ('Answers', _answersKey),
+                        ('Names of Allah', _namesKey),
+                        ('7 questions', _questionsKey),
+                        ('Topics', _topicsKey),
+                        ('Courses', _coursesKey),
+                      ])
+                        ActionChip(
+                          key: Key('explore-jump-$label'),
+                          label: Text(label),
+                          labelStyle: AppTextStyles.body(13.5, color: AppColors.onPine, weight: FontWeight.w600),
+                          backgroundColor: AppColors.pine800,
+                          side: const BorderSide(color: AppColors.sage400),
+                          onPressed: () => _jumpTo(key),
+                        ),
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -180,6 +218,7 @@ Text(
                 children: [
                   Text(
                     'How are you feeling right now?',
+                    key: _feelingsKey,
                     style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
@@ -295,6 +334,7 @@ Text(
                 children: [
                   Text(
                     'Duas you can say today',
+                    key: _duasKey,
                     style: AppTextStyles.display(32, color: AppColors.onPine, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
@@ -368,6 +408,7 @@ Text(
                 children: [
                   Text(
                     'Answers with Quran references',
+                    key: _answersKey,
                     style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
@@ -463,6 +504,7 @@ Text(
                 children: [
                   Text(
                     'Getting to know the Creator',
+                    key: _namesKey,
                     style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
@@ -819,6 +861,7 @@ Text(
                 children: [
                   Text(
                     'The 7 opening questions before Al-Alaq 96:1',
+                    key: _questionsKey,
                     style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
@@ -911,6 +954,7 @@ Text(
                 children: [
                   Text(
                     'Explore by big life topic',
+                    key: _topicsKey,
                     style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
@@ -1360,6 +1404,7 @@ Text(
                 children: [
                   Text(
                     'Courses and live classes',
+                    key: _coursesKey,
                     style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
