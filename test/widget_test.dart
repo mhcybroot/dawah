@@ -645,4 +645,38 @@ void main() {
         reason: 'light card surfaces remain in dark mode: $lightSurfaces');
     expect(tester.takeException(), isNull);
   });
+  testWidgets('Ayat page marks no nav tab as the open page', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+    final controller = AppController();
+    await tester.runAsync(() => controller.initialize());
+    await tester.pumpWidget(
+      MaterialApp(
+        home: AppShell(controller: controller, initialAyatSlug: '51-56'),
+      ),
+    );
+    await settle(tester);
+    // The ayat page is not Home, Explore, Archive or About, so no
+    // bottom tab may claim to be the open page.
+    for (final label in ['Home', 'Explore', 'Archive', 'About']) {
+      expect(
+        find.bySemanticsLabel('$label · this page is open'),
+        findsNothing,
+        reason: '$label must not be active on an ayat page',
+      );
+      expect(find.byKey(Key('bottom-nav-${label.toLowerCase()}')),
+          findsOneWidget);
+    }
+    // On a real tab page that tab, and only that tab, is open.
+    await tester.pumpWidget(
+      MaterialApp(home: AppShell(controller: controller)),
+    );
+    await settle(tester);
+    expect(find.bySemanticsLabel('Home · this page is open'), findsOneWidget);
+    expect(find.bySemanticsLabel('Archive · this page is open'), findsNothing);
+  });
 }
