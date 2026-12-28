@@ -24,6 +24,7 @@ jobs:
       - name: Get packages
         run: flutter pub get
       - name: Check code
+        shell: bash
         run: |
           flutter analyze --no-fatal-infos 2>&1 | tee /tmp/analyze.txt; test ${PIPESTATUS[0]} -eq 0 || { grep -E 'error|warning' /tmp/analyze.txt | head -20 | while IFS= read -r line; do echo "::error::$line"; done; exit 1; }
       - name: Run tests
