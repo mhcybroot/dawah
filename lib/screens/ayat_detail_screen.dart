@@ -545,7 +545,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                           color: AppColors.sageTint,
                                           shape: BoxShape.circle,
                                         ),
-                                        child: Text('${wi + 1}', style: AppTextStyles.body(12.5, color: AppColors.sage700, weight: FontWeight.w700, height: 1.2)),
+                                        child: Text('${wi + 1}', style: AppTextStyles.body(13.5, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700, height: 1.2)),
                                       ),
                                       const SizedBox(width: 14),
                                       Expanded(
@@ -556,7 +556,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                             const SizedBox(height: 2),
                                             Text(words[wi].translit, style: AppTextStyles.body(13.5, color: AppColors.adaptiveAccent(context), weight: FontWeight.w600, style: FontStyle.italic, height: 1.35)),
                                             if (words[wi].root.isNotEmpty)
-                                              Text(AppStrings.t('root_label', {'root': words[wi].root}), style: AppTextStyles.body(12.5, color: AppColors.adaptiveInkSoft(context), height: 1.35)),
+                                              Text(AppStrings.t('root_label', {'root': words[wi].root}), style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkSoft(context), height: 1.45)),
                                           ],
                                         ),
                                       ),

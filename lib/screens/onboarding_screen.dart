@@ -166,7 +166,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
               Text(
                 AppConfig.subtitle,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.body(12.5, color: AppColors.onPineMuted),
+                style: AppTextStyles.body(13.5, color: AppColors.onPineSoft),
               ),
             ],
           ),
