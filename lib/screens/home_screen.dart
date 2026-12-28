@@ -6,7 +6,6 @@ import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/ayat_card.dart';
 import '../widgets/common_widgets.dart';
-import 'galaxy_progress_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
@@ -47,9 +46,9 @@ class HomeScreen extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
                   decoration: BoxDecoration(
-                    color: AppColors.goldTint,
+                    color: AppColors.sageTint,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.gold500.withValues(alpha: 0.4)),
+                    border: Border.all(color: AppColors.sage500.withValues(alpha: 0.4)),
                   ),
                   child: LayoutBuilder(
                     builder: (context, constraints) {
@@ -72,7 +71,7 @@ class HomeScreen extends StatelessWidget {
                               children: [
                                 const Icon(
                                     Icons.notifications_active_outlined,
-                                    color: AppColors.gold700,
+                                    color: AppColors.sage700,
                                     size: 20),
                                 const SizedBox(width: 12),
                                 Expanded(child: message),
@@ -85,7 +84,7 @@ class HomeScreen extends StatelessWidget {
                       return Row(
                         children: [
                           const Icon(Icons.notifications_active_outlined,
-                              color: AppColors.gold700, size: 20),
+                              color: AppColors.sage700, size: 20),
                           const SizedBox(width: 12),
                           Expanded(child: message),
                           button,
@@ -163,7 +162,7 @@ class HomeScreen extends StatelessWidget {
           ),
           // How the journey works (order of revelation)
           Container(
-            color: AppColors.paperWarm,
+            color: AppColors.ivoryWarm,
             padding: const EdgeInsets.symmetric(vertical: 60),
             child: ContentContainer(
               child: Column(
@@ -175,7 +174,7 @@ class HomeScreen extends StatelessWidget {
                     'In order of revelation, not book serial',
                     style: AppTextStyles.display(
                       isWide ? 36 : 29,
-                      color: AppColors.navy900,
+                      color: AppColors.pine900,
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -220,7 +219,7 @@ class HomeScreen extends StatelessWidget {
                                 'Begin with the big questions',
                                 style: AppTextStyles.display(
                                   isWide ? 34 : 27,
-                                  color: AppColors.navy900,
+                                  color: AppColors.pine900,
                                 ),
                               ),
                             ],
@@ -301,7 +300,7 @@ class _HeroBanner extends StatelessWidget {
             fit: BoxFit.cover,
             alignment: const Alignment(0, 0.25),
             errorBuilder: (_, _, _) =>
-                const ColoredBox(color: AppColors.navy950),
+                const ColoredBox(color: AppColors.pine950),
           ),
         ),
         Positioned.fill(
@@ -311,9 +310,9 @@ class _HeroBanner extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  AppColors.navy950.withValues(alpha: 0.72),
-                  AppColors.navy900.withValues(alpha: 0.54),
-                  AppColors.navy950.withValues(alpha: 0.88),
+                  AppColors.pine950.withValues(alpha: 0.72),
+                  AppColors.pine900.withValues(alpha: 0.54),
+                  AppColors.pine950.withValues(alpha: 0.88),
                 ],
               ),
             ),
@@ -346,7 +345,7 @@ class _HeroBanner extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: AppTextStyles.display(
                       isWide ? 26 : 21,
-                      color: AppColors.gold300,
+                      color: AppColors.sage300,
                       style: FontStyle.italic,
                       height: 1.25,
                     ),
@@ -357,7 +356,7 @@ class _HeroBanner extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: AppTextStyles.body(
                       isWide ? 16 : 14.5,
-                      color: AppColors.onNavySoft,
+                      color: AppColors.onPineSoft,
                       height: 1.6,
                     ),
                   ),
@@ -370,8 +369,8 @@ class _HeroBanner extends StatelessWidget {
                       FilledButton.icon(
                         onPressed: onStartReading,
                         style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.gold400,
-                          foregroundColor: AppColors.navy950,
+                          backgroundColor: AppColors.sage400,
+                          foregroundColor: AppColors.pine950,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 20,
                             vertical: 15,
@@ -388,8 +387,8 @@ class _HeroBanner extends StatelessWidget {
                       OutlinedButton(
                         onPressed: onBrowseArchive,
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.onNavy,
-                          side: const BorderSide(color: Color(0x66F2D599)),
+                          foregroundColor: AppColors.onPine,
+                          side: const BorderSide(color: Color(0x66CDE3D2)),
                           backgroundColor: const Color(0x14FFFFFF),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 20,
@@ -438,7 +437,7 @@ class _FeaturedAyatCard extends StatelessWidget {
         border: Border.all(color: AppColors.border),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x10091322),
+            color: Color(0x1006231A),
             blurRadius: 44,
             offset: Offset(0, 18),
           ),
@@ -477,14 +476,14 @@ class _FeaturedAyatCard extends StatelessWidget {
                       ? Icons.bookmark_rounded
                       : Icons.bookmark_border_rounded,
                   color:
-                      isBookmarked ? AppColors.gold600 : AppColors.inkMuted,
+                      isBookmarked ? AppColors.sage600 : AppColors.inkMuted,
                   size: 19,
                 ),
                 label: Text(
                   isBookmarked ? 'Saved' : 'Save',
                   style: AppTextStyles.body(
                     13,
-                    color: isBookmarked ? AppColors.gold700 : AppColors.inkMuted,
+                    color: isBookmarked ? AppColors.sage700 : AppColors.inkMuted,
                     weight: FontWeight.w600,
                   ),
                 ),
@@ -496,7 +495,7 @@ class _FeaturedAyatCard extends StatelessWidget {
             entry.step1Question.headline,
             style: AppTextStyles.display(
               32,
-              color: AppColors.navy900,
+              color: AppColors.pine900,
               height: 1.15,
             ),
           ),
@@ -515,7 +514,7 @@ class _FeaturedAyatCard extends StatelessWidget {
                 textAlign: TextAlign.right,
                 style: AppTextStyles.arabic(
                   27,
-                  color: AppColors.navy950,
+                  color: AppColors.pine950,
                   height: 2.0,
                 ),
               ),
@@ -526,7 +525,7 @@ class _FeaturedAyatCard extends StatelessWidget {
             '“${entry.step2Ayat.translation}”',
             style: AppTextStyles.display(
               22,
-              color: AppColors.navy850,
+              color: AppColors.pine850,
               style: FontStyle.italic,
               height: 1.32,
             ),
@@ -547,8 +546,8 @@ class _FeaturedAyatCard extends StatelessWidget {
             child: FilledButton.icon(
               onPressed: onOpen,
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.navy900,
-                foregroundColor: AppColors.onNavy,
+                backgroundColor: AppColors.pine900,
+                foregroundColor: AppColors.onPine,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
                 shape: const StadiumBorder(),
@@ -578,12 +577,12 @@ class _ProgressPanel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppColors.navy900,
+        color: AppColors.pine900,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: AppColors.onNavyBorder),
+        border: Border.all(color: AppColors.onPineBorder),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x3008111E),
+            color: Color(0x3006231A),
             blurRadius: 32,
             offset: Offset(0, 14),
           ),
@@ -594,7 +593,7 @@ class _ProgressPanel extends StatelessWidget {
         children: [
           Text(
             'JOURNEY PROGRESS',
-            style: AppTextStyles.eyebrow(color: AppColors.gold300),
+            style: AppTextStyles.eyebrow(color: AppColors.sage300),
           ),
           const SizedBox(height: 10),
           RichText(
@@ -612,7 +611,7 @@ class _ProgressPanel extends StatelessWidget {
                   text: 'of 6,236',
                   style: AppTextStyles.display(
                     26,
-                    color: AppColors.gold300,
+                    color: AppColors.sage300,
                     height: 1.0,
                   ),
                 ),
@@ -622,7 +621,7 @@ class _ProgressPanel extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             'Ayat seeded and ready to read (${controller.publishedCount} published on Facebook · ${controller.approvedDraftCount} approved draft for 28 Dec 2026).',
-            style: AppTextStyles.body(13.5, color: AppColors.onNavyMuted),
+            style: AppTextStyles.body(13.5, color: AppColors.onPineMuted),
           ),
           const SizedBox(height: 18),
           ClipRRect(
@@ -639,7 +638,7 @@ class _ProgressPanel extends StatelessWidget {
                     height: 8,
                     decoration: const BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [AppColors.gold500, AppColors.gold300],
+                        colors: [AppColors.sage500, AppColors.sage300],
                       ),
                     ),
                   ),
@@ -682,18 +681,14 @@ class _ProgressPanel extends StatelessWidget {
           const SizedBox(height: 14),
           Text(
             'Catch-up plan: ${(controller.seededOrLiveCount - controller.readCount).clamp(0, 6236)} unread available · 1 ayat/day = ${AppConfig.journeyYears} years.',
-            style: AppTextStyles.body(12, color: AppColors.onNavySoft),
+            style: AppTextStyles.body(12, color: AppColors.onPineSoft),
           ),
           const SizedBox(height: 12),
           OutlinedButton.icon(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => GalaxyProgressScreen(controller: controller),
-              ),
-            ),
+            onPressed: () => Navigator.of(context).pushNamed('/journey'),
             style: OutlinedButton.styleFrom(
-              foregroundColor: AppColors.gold300,
-              side: const BorderSide(color: AppColors.onNavyBorder),
+              foregroundColor: AppColors.sage300,
+              side: const BorderSide(color: AppColors.onPineBorder),
               shape: const StadiumBorder(),
             ),
             icon: const Icon(Icons.auto_awesome_outlined, size: 17),
@@ -702,7 +697,7 @@ class _ProgressPanel extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             'Data source: ${controller.repository.sourceLabel}',
-            style: AppTextStyles.body(12.5, color: AppColors.onNavyMuted),
+            style: AppTextStyles.body(12.5, color: AppColors.onPineMuted),
           ),
         ],
       ),
@@ -725,7 +720,7 @@ class _MiniStat extends StatelessWidget {
           label.toUpperCase(),
           style: AppTextStyles.body(
             10.5,
-            color: AppColors.onNavyMuted,
+            color: AppColors.onPineMuted,
             weight: FontWeight.w600,
             letterSpacing: 0.8,
           ),
@@ -735,7 +730,7 @@ class _MiniStat extends StatelessWidget {
           value,
           style: AppTextStyles.body(
             14.5,
-            color: AppColors.gold300,
+            color: AppColors.sage300,
             weight: FontWeight.w600,
           ),
         ),
@@ -792,7 +787,7 @@ class _SevenStepsOverview extends StatelessWidget {
                           s.$1,
                           style: AppTextStyles.display(
                             22,
-                            color: AppColors.gold600,
+                            color: AppColors.sage600,
                             weight: FontWeight.w600,
                           ),
                         ),
@@ -801,7 +796,7 @@ class _SevenStepsOverview extends StatelessWidget {
                           s.$2,
                           style: AppTextStyles.body(
                             14.5,
-                            color: AppColors.navy900,
+                            color: AppColors.pine900,
                             weight: FontWeight.w600,
                           ),
                         ),
@@ -861,16 +856,16 @@ class _EmptyAyatNotice extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.paperWarm,
+        color: AppColors.ivoryWarm,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.borderStrong),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.menu_book_outlined, size: 36, color: AppColors.gold700),
+          const Icon(Icons.menu_book_outlined, size: 36, color: AppColors.sage700),
           const SizedBox(height: 14),
-          Text('No ayat is ready yet', style: AppTextStyles.display(24, color: AppColors.navy900)),
+          Text('No ayat is ready yet', style: AppTextStyles.display(24, color: AppColors.pine900)),
           const SizedBox(height: 8),
           Text('The first ayat is being prepared with its sources. Please see all ayat, or come back soon.',
               style: AppTextStyles.body(15.5, color: AppColors.inkSoft)),
