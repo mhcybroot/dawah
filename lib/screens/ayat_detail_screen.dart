@@ -417,7 +417,6 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 // The headline already stands in the hero above and
                 // in the post photo. Repeating it here made the same
                 // words appear three times before the hook.
-
                 Text(
                   CuratedStrings.entry(entry.slug, 'hook', entry.step1Question.hook),
                   style: AppTextStyles.body(
