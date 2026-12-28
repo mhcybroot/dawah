@@ -602,15 +602,22 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                     )),
                                   ],
                                 ),
-                                Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Checkbox(
-                                      value: _isThematicOpening,
-                                      onChanged: (v) => setState(() => _isThematicOpening = v ?? false),
+                                InkWell(
+                                  borderRadius: BorderRadius.circular(10),
+                                  onTap: () => setState(() => _isThematicOpening = !_isThematicOpening),
+                                  child: ConstrainedBox(
+                                    constraints: const BoxConstraints(minHeight: 48),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Checkbox(
+                                          value: _isThematicOpening,
+                                          onChanged: (v) => setState(() => _isThematicOpening = v ?? false),
+                                        ),
+                                        const Text('Opening question ayat (first 7 days)'),
+                                      ],
                                     ),
-                                    const Text('Opening question ayat (first 7 days)'),
-                                  ],
+                                  ),
                                 ),
                               ],
                             ),
@@ -680,8 +687,8 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                   margin: const EdgeInsets.only(bottom: 14),
                                   padding: const EdgeInsets.all(14),
                                   decoration: BoxDecoration(
-                                    color: AppColors.ivory,
-                                    borderRadius: BorderRadius.circular(14),
+                                    color: AppColors.surface,
+                                    borderRadius: BorderRadius.circular(12),
                                     border: Border.all(color: AppColors.border),
                                   ),
                                   child: Column(
@@ -711,14 +718,15 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                                   weight: FontWeight.w600,
                                                 ),
                                               ),
-                                              DropdownButton<String>(
+                                              SizedBox(width: 220, child: DropdownButtonFormField<String>(
                                                 value: tf.status,
+                                                decoration: const InputDecoration(isDense: true),
                                                 items: const [
                                                   DropdownMenuItem(value: 'verified', child: Text('Verified')),
                                                   DropdownMenuItem(value: 'pending', child: Text('Research pending')),
                                                 ],
                                                 onChanged: (v) => setState(() => tf.status = v ?? 'pending'),
-                                              ),
+                                              )),
                                             ],
                                           ),
                                         ],
@@ -806,7 +814,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
             ),
           ),
                 const SiteFooter(),
-                const SizedBox(height: 32),
+                const SizedBox(height: 120),
               ],
             ),
           ),
@@ -819,7 +827,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
             border: Border(top: BorderSide(color: AppColors.borderStrong)),
             boxShadow: [BoxShadow(color: Color(0x1A06231A), blurRadius: 18, offset: Offset(0, -6))],
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          padding: EdgeInsets.fromLTRB(20, 12, 20, 12 + MediaQuery.paddingOf(context).bottom),
           child: ContentContainer(
             maxWidth: 1020,
             padding: EdgeInsets.zero,
@@ -922,6 +930,17 @@ class _EditorCardState extends State<_EditorCard> {
   bool _open = true;
 
   @override
+  void initState() {
+    super.initState();
+    _open = PageStorage.of(context).readState(context, identifier: widget.title) as bool? ?? true;
+  }
+
+  void _toggle() {
+    setState(() => _open = !_open);
+    PageStorage.of(context).writeState(context, _open, identifier: widget.title);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -935,7 +954,7 @@ class _EditorCardState extends State<_EditorCard> {
         children: [
           InkWell(
             borderRadius: BorderRadius.circular(12),
-            onTap: () => setState(() => _open = !_open),
+            onTap: _toggle,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Row(
@@ -998,11 +1017,11 @@ class _AdminSummaryStrip extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(label.toUpperCase(),
-              style: AppTextStyles.body(10.5,
+          Text(label,
+              style: AppTextStyles.body(12,
                   color: AppColors.onPineMuted,
                   weight: FontWeight.w700,
-                  letterSpacing: 0.9)),
+                  letterSpacing: 0.1)),
           const SizedBox(height: 2),
           Text(value, style: AppTextStyles.display(19, color: AppColors.onPine)),
         ],
