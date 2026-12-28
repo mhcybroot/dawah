@@ -267,6 +267,24 @@ void main() {
     }
   });
 
+  test('Switch on and off look clearly different, light and dark', () {
+    for (final theme in [buildAppTheme(), buildAppDarkTheme()]) {
+      final sw = theme.switchTheme;
+      final onTrack = sw.trackColor!.resolve({WidgetState.selected});
+      final offTrack = sw.trackColor!.resolve({});
+      expect(onTrack, isNot(offTrack));
+      final onThumb = sw.thumbColor!.resolve({WidgetState.selected});
+      final offThumb = sw.thumbColor!.resolve({});
+      expect(onThumb, isNot(offThumb));
+      // A check mark when on and a cross when off, never colour alone.
+      final onIcon = sw.thumbIcon!.resolve({WidgetState.selected});
+      final offIcon = sw.thumbIcon!.resolve({});
+      expect(onIcon!.icon, Icons.check_rounded);
+      expect(offIcon!.icon, Icons.close_rounded);
+      expect(sw.trackOutlineWidth!.resolve({}), greaterThanOrEqualTo(1.5));
+    }
+  });
+
   testWidgets('Explore, Archive and About hold at the biggest text size',
       (tester) async {
     tester.view.physicalSize = const Size(360, 800);
