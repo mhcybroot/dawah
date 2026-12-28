@@ -152,16 +152,16 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Deep navy header band
+          // Deep green header band
           Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [AppColors.navy950, AppColors.navy900],
+                colors: [AppColors.pine950, AppColors.pine900],
               ),
               border: Border(
-                bottom: BorderSide(color: Color(0x38E0B366)),
+                bottom: BorderSide(color: Color(0x38A9CBB4)),
               ),
             ),
             padding: const EdgeInsets.symmetric(vertical: 34),
@@ -179,7 +179,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       TextButton.icon(
                         onPressed: widget.onBackToArchive,
                         style: TextButton.styleFrom(
-                          foregroundColor: AppColors.onNavySoft,
+                          foregroundColor: AppColors.onPineSoft,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,
                             vertical: 8,
@@ -200,7 +200,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                               pageOrSlug: 'ayat/${entry.slug}',
                             ),
                             style: TextButton.styleFrom(
-                              foregroundColor: AppColors.onNavySoft,
+                              foregroundColor: AppColors.onPineSoft,
                             ),
                             icon: const Icon(Icons.flag_outlined, size: 17),
                             label: const Text('Report'),
@@ -208,7 +208,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           TextButton.icon(
                             onPressed: () => _copyPrintableSummary(entry),
                             style: TextButton.styleFrom(
-                              foregroundColor: AppColors.onNavySoft,
+                              foregroundColor: AppColors.onPineSoft,
                             ),
                             icon: const Icon(Icons.print_outlined, size: 17),
                             label: const Text('Print'),
@@ -216,7 +216,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           TextButton.icon(
                             onPressed: () => shareAyatCard(context, entry),
                             style: TextButton.styleFrom(
-                              foregroundColor: AppColors.onNavySoft,
+                              foregroundColor: AppColors.onPineSoft,
                             ),
                             icon: const Icon(Icons.share_outlined, size: 17),
                             label: const Text('Share'),
@@ -226,8 +226,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                 controller.toggleBookmark(entry.slug),
                             style: TextButton.styleFrom(
                               foregroundColor: isBookmarked
-                                  ? AppColors.gold300
-                                  : AppColors.onNavySoft,
+                                  ? AppColors.sage300
+                                  : AppColors.onPineSoft,
                             ),
                             icon: Icon(
                               isBookmarked
@@ -241,15 +241,15 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             onPressed: () => controller.toggleRead(entry.slug),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: isRead
-                                  ? AppColors.navy950
-                                  : AppColors.onNavy,
+                                  ? AppColors.pine950
+                                  : AppColors.onPine,
                               backgroundColor: isRead
-                                  ? AppColors.gold300
+                                  ? AppColors.sage300
                                   : Colors.transparent,
                               side: BorderSide(
                                 color: isRead
-                                    ? AppColors.gold300
-                                    : const Color(0x55F2D599),
+                                    ? AppColors.sage300
+                                    : const Color(0x55CDE3D2),
                               ),
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 14,
@@ -282,7 +282,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     children: [
                       StatusBadge(
                         label: entry.displayOrderLabel,
-                        tone: BadgeTone.gold,
+                        tone: BadgeTone.accent,
                       ),
                       StatusBadge(
                         label: entry.statusLabel,
@@ -302,7 +302,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   const SizedBox(height: 14),
                   Text(
                     'Read this ayat in 7 small steps. Take your time. No pressure.',
-                    style: AppTextStyles.body(14, color: AppColors.onNavySoft),
+                    style: AppTextStyles.body(14, color: AppColors.onPineSoft),
                   ),
                   const SizedBox(height: 10),
                   Text(
@@ -318,7 +318,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     entry.reference,
                     style: AppTextStyles.body(
                       15,
-                      color: AppColors.gold300,
+                      color: AppColors.sage300,
                       weight: FontWeight.w500,
                     ),
                   ),
@@ -328,7 +328,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       entry.revelationOrderNote,
                       style: AppTextStyles.body(
                         13,
-                        color: AppColors.onNavyMuted,
+                        color: AppColors.onPineMuted,
                         height: 1.5,
                       ),
                     ),
@@ -339,7 +339,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
           ),
           // Step jump strip
           Container(
-            color: AppColors.paperWarm,
+            color: AppColors.ivoryWarm,
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: ContentContainer(
               maxWidth: 820,
@@ -483,15 +483,15 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   Container(
                     padding: const EdgeInsets.all(26),
                     decoration: BoxDecoration(
-                      color: AppColors.navy900,
+                      color: AppColors.pine900,
                       borderRadius: BorderRadius.circular(26),
-                      border: Border.all(color: AppColors.onNavyBorder),
+                      border: Border.all(color: AppColors.onPineBorder),
                     ),
                     child: Column(
                       children: [
                         Text(
                           'TRANSLITERATION',
-                          style: AppTextStyles.eyebrow(color: AppColors.gold300),
+                          style: AppTextStyles.eyebrow(color: AppColors.sage300),
                         ),
                         const SizedBox(height: 12),
                         Text(
@@ -511,7 +511,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           textAlign: TextAlign.center,
                           style: AppTextStyles.body(
                             15,
-                            color: AppColors.gold300,
+                            color: AppColors.sage300,
                           ),
                         ),
                       ],
@@ -524,12 +524,12 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       vertical: 34,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.navy900,
+                      color: AppColors.pine900,
                       borderRadius: BorderRadius.circular(26),
-                      border: Border.all(color: AppColors.onNavyBorder),
+                      border: Border.all(color: AppColors.onPineBorder),
                       boxShadow: const [
                         BoxShadow(
-                          color: Color(0x3008111E),
+                          color: Color(0x3006231A),
                           blurRadius: 30,
                           offset: Offset(0, 14),
                         ),
@@ -556,7 +556,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             textAlign: TextAlign.center,
                             style: AppTextStyles.body(
                               14,
-                              color: AppColors.onNavyMuted,
+                              color: AppColors.onPineMuted,
                               style: FontStyle.italic,
                             ),
                           ),
@@ -567,7 +567,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           textAlign: TextAlign.center,
                           style: AppTextStyles.display(
                             25,
-                            color: AppColors.gold300,
+                            color: AppColors.sage300,
                             height: 1.35,
                           ),
                         ),
@@ -577,7 +577,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           textAlign: TextAlign.center,
                           style: AppTextStyles.body(
                             12.5,
-                            color: AppColors.onNavyMuted,
+                            color: AppColors.onPineMuted,
                           ),
                         ),
                       ],
@@ -626,7 +626,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           Icon(
                             Icons.volume_up_outlined,
                             size: 20,
-                            color: AppColors.adaptiveGold(context),
+                            color: AppColors.adaptiveAccent(context),
                           ),
                           const SizedBox(width: 10),
                           Flexible(
@@ -772,7 +772,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                               '↗ ${s.label}',
                               style: AppTextStyles.body(
                                 13,
-                                color: AppColors.adaptiveGold(context),
+                                color: AppColors.adaptiveAccent(context),
                                 weight: FontWeight.w600,
                               ).copyWith(
                                 decoration: TextDecoration.underline,
@@ -841,7 +841,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           horizontal: 14,
                           vertical: 12,
                         ),
-                        color: AppColors.paperWarm,
+                        color: AppColors.ivoryWarm,
                         child: const Row(
                           children: [
                             SizedBox(
@@ -1000,7 +1000,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: AppColors.paperWarm,
+                      color: AppColors.ivoryWarm,
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: AppColors.border),
                     ),
@@ -1046,7 +1046,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     border: Border.all(color: AppColors.adaptiveBorder(context)),
                     boxShadow: const [
                       BoxShadow(
-                        color: Color(0x0A091322),
+                        color: Color(0x0A06231A),
                         blurRadius: 18,
                         offset: Offset(0, 6),
                       ),
@@ -1082,7 +1082,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                 width: 8,
                                 height: 8,
                                 decoration: const BoxDecoration(
-                                  color: AppColors.gold500,
+                                  color: AppColors.sage500,
                                   shape: BoxShape.circle,
                                 ),
                               ),
@@ -1134,12 +1134,12 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     vertical: 34,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.navy900,
+                    color: AppColors.pine900,
                     borderRadius: BorderRadius.circular(26),
-                    border: Border.all(color: AppColors.onNavyBorder),
+                    border: Border.all(color: AppColors.onPineBorder),
                     boxShadow: const [
                       BoxShadow(
-                        color: Color(0x3008111E),
+                        color: Color(0x3006231A),
                         blurRadius: 30,
                         offset: Offset(0, 14),
                       ),
@@ -1163,7 +1163,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         textAlign: TextAlign.center,
                         style: AppTextStyles.body(
                           14.5,
-                          color: AppColors.gold300,
+                          color: AppColors.sage300,
                         ),
                       ),
                       const SizedBox(height: 20),
@@ -1171,12 +1171,12 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         onPressed: () => controller.markRead(entry.slug),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: isRead
-                              ? AppColors.navy950
-                              : AppColors.onNavy,
+                              ? AppColors.pine950
+                              : AppColors.onPine,
                           backgroundColor: isRead
-                              ? AppColors.gold300
+                              ? AppColors.sage300
                               : Colors.transparent,
-                          side: const BorderSide(color: Color(0x66F2D599)),
+                          side: const BorderSide(color: Color(0x66CDE3D2)),
                           shape: const StadiumBorder(),
                         ),
                         icon: Icon(
@@ -1199,7 +1199,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: AppColors.paperWarm,
+                      color: AppColors.ivoryWarm,
                       borderRadius: BorderRadius.circular(26),
                       border: Border.all(color: AppColors.border),
                     ),
@@ -1507,7 +1507,7 @@ class _TafsirCard extends StatelessWidget {
             ? null
             : const [
                 BoxShadow(
-                  color: Color(0x0A091322),
+                  color: Color(0x0A06231A),
                   blurRadius: 16,
                   offset: Offset(0, 5),
                 ),
@@ -1562,7 +1562,7 @@ class _TafsirCard extends StatelessWidget {
                 color: AppColors.adaptiveWarm(context),
                 borderRadius: BorderRadius.circular(6),
                 border: const Border(
-                  left: BorderSide(color: AppColors.gold500, width: 2.5),
+                  left: BorderSide(color: AppColors.sage500, width: 2.5),
                 ),
               ),
               child: Text(
@@ -1596,7 +1596,7 @@ class _TafsirCard extends StatelessWidget {
                     'Open source ↗',
                     style: AppTextStyles.body(
                       12.5,
-                      color: AppColors.adaptiveGold(context),
+                      color: AppColors.adaptiveAccent(context),
                       weight: FontWeight.w600,
                     ).copyWith(decoration: TextDecoration.underline),
                   ),
@@ -1656,7 +1656,7 @@ class _ComparisonBox extends StatelessWidget {
                     '•  ',
                     style: AppTextStyles.body(
                       15,
-                      color: AppColors.adaptiveGold(context),
+                      color: AppColors.adaptiveAccent(context),
                       weight: FontWeight.w700,
                     ),
                   ),
@@ -1720,7 +1720,7 @@ class _PagerCard extends StatelessWidget {
                 style: AppTextStyles.body(
                   11,
                   color: enabled
-                      ? AppColors.adaptiveGold(context)
+                      ? AppColors.adaptiveAccent(context)
                       : AppColors.adaptiveInkMuted(context),
                   weight: FontWeight.w600,
                   letterSpacing: 0.9,
