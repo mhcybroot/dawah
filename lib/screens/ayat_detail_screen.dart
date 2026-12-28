@@ -473,7 +473,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                 children: [
                                   for (final w in words)
                                     Container(
-                                      width: 150,
+                                      width: MediaQuery.sizeOf(context).width < 420 ? 132 : 150,
                                       padding: const EdgeInsets.all(14),
                                       decoration: BoxDecoration(
                                         color: AppColors.adaptiveSurface(context),
@@ -956,7 +956,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         child: const Row(
                           children: [
                             SizedBox(
-                              width: 150,
+                              width: MediaQuery.sizeOf(context).width < 420 ? 132 : 150,
                               child: Text(
                                 'Tafsir',
                                 style: TextStyle(fontWeight: FontWeight.w700),
@@ -1049,7 +1049,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   SizedBox(
-                                    width: 150,
+                                    width: MediaQuery.sizeOf(context).width < 420 ? 132 : 150,
                                     child: Text(
                                       t.name,
                                       style: const TextStyle(
