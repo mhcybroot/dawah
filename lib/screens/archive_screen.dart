@@ -130,7 +130,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(28),
+                    padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: AppColors.surface,
                       borderRadius: BorderRadius.circular(22),
@@ -450,7 +450,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                         ...filtered.map(
                           (entry) => Container(
                             margin: const EdgeInsets.only(bottom: 12),
-                            padding: const EdgeInsets.all(30),
+                            padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
                               color: AppColors.surface,
                               borderRadius: BorderRadius.circular(26),
@@ -500,7 +500,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                           ),
                         ),
                         Container(
-                          padding: const EdgeInsets.all(30),
+                          padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             color: AppColors.paperWarm,
                             borderRadius: BorderRadius.circular(26),
@@ -530,7 +530,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                         ...CuratedGuides.earlyRevelationSequence.map(
                           (item) => Container(
                             margin: const EdgeInsets.only(bottom: 10),
-                            padding: const EdgeInsets.all(30),
+                            padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
                               color: AppColors.surface,
                               borderRadius: BorderRadius.circular(26),
