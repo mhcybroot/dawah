@@ -79,10 +79,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
               const SizedBox(height: 16),
               Container(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(28),
                 decoration: BoxDecoration(
                   color: AppColors.navy900,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(26),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -215,17 +215,17 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                 width: w,
                                 child: Material(
                                   color: AppColors.surface,
-                                  borderRadius: BorderRadius.circular(14),
+                                  borderRadius: BorderRadius.circular(22),
                                   child: Semantics(
                                     button: true,
                                     label: '${f.label}. ${f.subtitle} Tap to read.',
                                     child: InkWell(
                                     onTap: () => _openFeelingDialog(f),
-                                    borderRadius: BorderRadius.circular(14),
+                                    borderRadius: BorderRadius.circular(22),
                                     child: Container(
-                                      padding: const EdgeInsets.all(18),
+                                      padding: const EdgeInsets.all(32),
                                       decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(14),
+                                        borderRadius: BorderRadius.circular(22),
                                         border: Border.all(color: AppColors.border),
                                       ),
                                       child: Column(
@@ -319,10 +319,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           return SizedBox(
                             width: w,
                             child: Container(
-                              padding: const EdgeInsets.all(20),
+                              padding: const EdgeInsets.all(28),
                               decoration: BoxDecoration(
                                 color: AppColors.surface,
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(22),
                                 border: Border.all(color: AppColors.border),
                               ),
                               child: Column(
@@ -413,10 +413,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           return SizedBox(
                             width: w,
                             child: Container(
-                              padding: const EdgeInsets.all(18),
+                              padding: const EdgeInsets.all(32),
                               decoration: BoxDecoration(
                                 color: AppColors.surface,
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(22),
                                 border: Border.all(color: AppColors.border),
                               ),
                               child: Column(
@@ -486,10 +486,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     (d) => Container(
                       width: double.infinity,
                       margin: const EdgeInsets.only(bottom: 10),
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(30),
                       decoration: BoxDecoration(
                         color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(26),
                         border: Border.all(color: AppColors.border),
                       ),
                       child: Column(
@@ -534,10 +534,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(28),
                     decoration: BoxDecoration(
                       color: AppColors.navy900,
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(22),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -614,10 +614,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     return Container(
                       width: double.infinity,
                       margin: const EdgeInsets.only(bottom: 12),
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(30),
                       decoration: BoxDecoration(
                         color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(26),
                         border: Border.all(color: AppColors.border),
                       ),
                       child: Column(
@@ -674,10 +674,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   ),
                   const SizedBox(height: 10),
                   Container(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(30),
                     decoration: BoxDecoration(
                       color: AppColors.surface,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(26),
                       border: Border.all(color: AppColors.border),
                     ),
                     child: Column(
@@ -731,10 +731,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 20),
                   // Reading Together invite card
                   Container(
-                    padding: const EdgeInsets.all(18),
+                    padding: const EdgeInsets.all(32),
                     decoration: BoxDecoration(
                       color: AppColors.navy900,
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(22),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -812,12 +812,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         : widget.controller.findBySlug(step.slug!);
                     return Container(
                       margin: const EdgeInsets.only(bottom: 10),
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(30),
                       decoration: BoxDecoration(
                         color: entry != null
                             ? AppColors.surface
                             : AppColors.paperWarm,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(26),
                         border: Border.all(color: AppColors.border),
                       ),
                       child: Row(
@@ -918,10 +918,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               (j) => SizedBox(
                                 width: w,
                                 child: Container(
-                                  padding: const EdgeInsets.all(20),
+                                  padding: const EdgeInsets.all(28),
                                   decoration: BoxDecoration(
                                     color: AppColors.surface,
-                                    borderRadius: BorderRadius.circular(14),
+                                    borderRadius: BorderRadius.circular(22),
                                     border: Border.all(color: AppColors.border),
                                   ),
                                   child: Column(
@@ -1018,10 +1018,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   ...CuratedGuides.glossary.map(
                     (g) => Container(
                       margin: const EdgeInsets.only(bottom: 10),
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(30),
                       decoration: BoxDecoration(
                         color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(26),
                         border: Border.all(color: AppColors.border),
                       ),
                       child: Column(
@@ -1077,7 +1077,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       elevation: 0,
                       margin: const EdgeInsets.only(bottom: 10),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(26),
                         side: const BorderSide(color: AppColors.border),
                       ),
                       child: ExpansionTile(
@@ -1114,10 +1114,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
             child: ContentContainer(
               maxWidth: 720,
               child: Container(
-                padding: const EdgeInsets.all(24),
+                padding: const EdgeInsets.all(32),
                 decoration: BoxDecoration(
                   color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(24),
                   border: Border.all(color: AppColors.border),
                 ),
                 child: Column(
@@ -1260,10 +1260,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         padding: const EdgeInsets.only(bottom: 12),
                         child: Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(30),
                           decoration: BoxDecoration(
                             color: Theme.of(context).colorScheme.surfaceContainerLow,
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(22),
                             border: Border.all(
                               color: Theme.of(context).colorScheme.outlineVariant,
                             ),
@@ -1382,10 +1382,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             SizedBox(
                               width: cardWidth,
                               child: Container(
-                                padding: const EdgeInsets.all(18),
+                                padding: const EdgeInsets.all(32),
                                 decoration: BoxDecoration(
                                   color: AppColors.surface,
-                                  borderRadius: BorderRadius.circular(16),
+                                  borderRadius: BorderRadius.circular(24),
                                   border: Border.all(color: AppColors.border),
                                 ),
                                 child: Column(
@@ -1491,10 +1491,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             SizedBox(
                               width: cardWidth,
                               child: Container(
-                                padding: const EdgeInsets.all(18),
+                                padding: const EdgeInsets.all(32),
                                 decoration: BoxDecoration(
                                   color: AppColors.surface,
-                                  borderRadius: BorderRadius.circular(16),
+                                  borderRadius: BorderRadius.circular(24),
                                   border: Border.all(color: AppColors.border),
                                 ),
                                 child: Column(
@@ -1600,10 +1600,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             SizedBox(
                               width: cardWidth,
                               child: Container(
-                                padding: const EdgeInsets.all(18),
+                                padding: const EdgeInsets.all(32),
                                 decoration: BoxDecoration(
                                   color: AppColors.surface,
-                                  borderRadius: BorderRadius.circular(16),
+                                  borderRadius: BorderRadius.circular(24),
                                   border: Border.all(color: AppColors.border),
                                 ),
                                 child: Column(
