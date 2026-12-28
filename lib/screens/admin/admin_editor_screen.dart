@@ -715,14 +715,13 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                                   weight: FontWeight.w600,
                                                 ),
                                               ),
-                                              SegmentedButton<String>(
-                                                segments: const [
-                                                  ButtonSegment(value: 'verified', label: Text('Verified')),
-                                                  ButtonSegment(value: 'pending', label: Text('Pending')),
+                                              DropdownButton<String>(
+                                                value: tf.status,
+                                                items: const [
+                                                  DropdownMenuItem(value: 'verified', child: Text('Verified')),
+                                                  DropdownMenuItem(value: 'pending', child: Text('Research pending')),
                                                 ],
-                                                selected: {tf.status},
-                                                onSelectionChanged: (v) =>
-                                                    setState(() => tf.status = v.first),
+                                                onChanged: (v) => setState(() => tf.status = v ?? 'pending'),
                                               ),
                                             ],
                                           ),
