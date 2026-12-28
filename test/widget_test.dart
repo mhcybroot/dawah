@@ -6,6 +6,7 @@ import 'package:why_are_we_here/repositories/ayat_repository.dart';
 import 'package:why_are_we_here/repositories/reader_state_repository.dart';
 import 'package:why_are_we_here/state/app_controller.dart';
 import 'package:why_are_we_here/screens/admin/admin_gate_screen.dart';
+import 'package:why_are_we_here/screens/app_shell.dart';
 import 'package:why_are_we_here/theme/app_theme.dart';
 
 void main() {
@@ -79,11 +80,20 @@ void main() {
     expect(find.textContaining('of 6,236', findRichText: true),
         findsOneWidget);
     expect(find.textContaining('dawah@mhr.bd'), findsOneWidget);
+    // Public top bar carries no Admin entry and no Settings word,
+    // settings is one small icon button with a tooltip.
+    expect(find.text('Admin'), findsNothing);
+    expect(find.text('Settings'), findsNothing);
+    expect(find.byKey(const Key('home-settings-button')), findsOneWidget);
 
     // Navigate to Explore (Beginner Path, Guided Journeys, Glossary, Q&A).
     await tester.tap(find.text('Explore').first);
     await settle(tester);
     expect(find.text('The 7 opening questions before Al-Alaq 96:1'), findsOneWidget);
+    // Navigation is a real named route, so the browser URL updates.
+    final exploreRoute =
+        ModalRoute.of(tester.element(find.byType(AppShell).last));
+    expect(exploreRoute?.settings.name, '/explore');
 
     // Navigate to Archive via bottom/top nav.
     await tester.tap(find.text('Archive').first);
@@ -188,6 +198,25 @@ void main() {
     expect(find.text('The Question'), findsOneWidget);
     expect(find.text('Arabic + English'), findsOneWidget);
     expect(find.text('Word by Word'), findsOneWidget);
+  });
+
+  test('Deep green and ivory text colours pass WCAG AA contrast', () {
+    double ratio(Color a, Color b) {
+      final la = a.computeLuminance();
+      final lb = b.computeLuminance();
+      final hi = la > lb ? la : lb;
+      final lo = la > lb ? lb : la;
+      return (hi + 0.05) / (lo + 0.05);
+    }
+
+    // Normal text pairs, all must clear 4.5 to 1.
+    expect(ratio(AppColors.inkMuted, AppColors.ivory), greaterThan(4.5));
+    expect(ratio(AppColors.sage600, AppColors.ivory), greaterThan(4.5));
+    expect(ratio(AppColors.sage700, AppColors.surface), greaterThan(4.5));
+    expect(ratio(AppColors.onPine, AppColors.pine950), greaterThan(7));
+    expect(ratio(AppColors.onPineMuted, AppColors.pine950), greaterThan(4.5));
+    expect(ratio(AppColors.sage300, AppColors.pine950), greaterThan(4.5));
+    expect(ratio(AppColors.pendingInk, AppColors.pendingBg), greaterThan(4.5));
   });
 
   test('Keyboard focus ring is clear on buttons, light and dark', () {
