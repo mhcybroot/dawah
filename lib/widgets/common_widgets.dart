@@ -141,7 +141,8 @@ class _DawnArchPainter extends CustomPainter {
       ..arcToPoint(Offset(w * 0.78, h * 0.34), radius: Radius.circular(w * 0.28))
       ..lineTo(w * 0.78, horizonY)
       ..close();
-    canvas.drawPath(inner, Paint()..color = AppColors.sage400.withValues(alpha: 0.10));
+    canvas.drawPath(inner, Paint()..color = AppColors.sage400.withValues(alpha: 0.18));
+    canvas.drawLine(Offset(w * 0.04, horizonY), Offset(w * 0.96, horizonY), Paint()..color = AppColors.sage300.withValues(alpha: 0.55)..strokeWidth = 1.6..strokeCap = StrokeCap.round);
     for (final o in [Offset(w*0.30,h*0.20),Offset(w*0.50,h*0.12),Offset(w*0.70,h*0.20),Offset(w*0.40,h*0.30),Offset(w*0.60,h*0.30)]) {
       canvas.drawCircle(o, 2.4, Paint()..color = AppColors.sage300.withValues(alpha: 0.8));
     }
