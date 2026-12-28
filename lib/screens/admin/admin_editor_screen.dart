@@ -638,7 +638,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                     SizedBox(width: 260, child: DropdownButtonFormField<String>(
                                       isExpanded: true,
                                       value: _status,
-                                      decoration: const InputDecoration(isDense: true, filled: true, fillColor: Colors.white, contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10)),
+                                      decoration: const InputDecoration(isDense: true, filled: true, fillColor: Colors.white, contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12)),
                                   items: const [
                                     DropdownMenuItem(value: 'draft', child: Text('Draft')),
                                     DropdownMenuItem(value: 'approved-draft', child: Text('Approved Draft')),
@@ -849,13 +849,15 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                       ],
                     ),
                   ),
-                  if (_adminStep == 8) const SizedBox(height: 28),
-                  if (_adminStep == 8)
-                    Text('Tools', style: AppTextStyles.display(26)),
-                  if (_adminStep == 8) const SizedBox(height: 6),
-                  if (_adminStep == 8)
-                    Text('Checks, caption, queue and inbox. Not a step, nothing here changes the 7 steps above.', style: AppTextStyles.body(14, color: AppColors.inkSoft)),
-                  if (_adminStep == 8) const SizedBox(height: 16),
+                  if (_adminStep == 8) ...[
+                    const SizedBox(height: 4),
+                    Text('Tools', style: AppTextStyles.display(28, color: AppColors.pine900)),
+                    const SizedBox(height: 4),
+                    Text('Checks, caption, queue and inbox. Nothing here changes the 7 steps.', style: AppTextStyles.body(14.5, color: AppColors.inkSoft, height: 1.45)),
+                    const SizedBox(height: 14),
+                    const Divider(height: 1, color: AppColors.borderStrong),
+                    const SizedBox(height: 18),
+                  ],
                   if (_adminStep == 8) AdminOpsPanel(
                     controller: widget.controller,
                     activeEntry: _selectedSlug == null
@@ -868,7 +870,6 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
             ),
           ),
                 const SiteFooter(),
-                const SizedBox(height: 180),
               ],
             ),
           ),
@@ -878,7 +879,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           key: const Key('admin-step-tabs'),
           width: double.infinity,
           decoration: const BoxDecoration(color: AppColors.ivory, border: Border(top: BorderSide(color: AppColors.borderStrong))),
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
           child: ContentContainer(maxWidth: 1020, padding: EdgeInsets.zero, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 SingleChildScrollView(
   scrollDirection: Axis.horizontal,
@@ -889,13 +890,18 @@ SingleChildScrollView(
         label: Text(_stepLabels[i]),
         selected: _adminStep == i,
         onSelected: (_) => _goToStep(i),
+        showCheckmark: false,
+        visualDensity: VisualDensity.compact,
+        labelStyle: AppTextStyles.body(13.5, color: _adminStep == i ? AppColors.onPine : AppColors.pine900, weight: FontWeight.w600),
+        selectedColor: AppColors.pine900,
+        backgroundColor: AppColors.surface,
+        side: const BorderSide(color: AppColors.borderStrong),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     ),
   ]),
 ),
-const SizedBox(height: 6),
-Text('You are in: ${_stepLabels[_adminStep]}. Details and Tools sit outside the 7 steps.', style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600)),
-const SizedBox(height: 14),
+
           ])),
         ),
         Container(
@@ -985,7 +991,7 @@ const SizedBox(height: 14),
           style: rtl
               ? AppTextStyles.arabic(20, color: AppColors.pine950, height: 1.7)
               : null,
-          decoration: const InputDecoration(isDense: true, filled: true, fillColor: Colors.white, contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10)),
+          decoration: const InputDecoration(isDense: true, filled: true, fillColor: Colors.white, contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12)),
           validator: required
               ? (v) => (v == null || v.trim().isEmpty) ? 'Required' : null
               : null,
