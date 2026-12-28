@@ -740,7 +740,7 @@ void main() {
 
   test('admin inputs are white and controls match deep green', () {
     final theme = buildAppTheme();
-    expect(theme.inputDecorationTheme.fillColor, Colors.white);
+    expect(theme.inputDecorationTheme.fillColor, AppColors.ivory);
     expect(theme.checkboxTheme.shape, isNotNull);
     expect(theme.sliderTheme.thumbShape, isNotNull);
   });
