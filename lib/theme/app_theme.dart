@@ -395,7 +395,9 @@ ThemeData buildAppTheme() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Colors.white,
+      // Ivory fill on white cards. White on white read as one
+      // beige slab with no field edge at a glance.
+      fillColor: AppColors.ivory,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
