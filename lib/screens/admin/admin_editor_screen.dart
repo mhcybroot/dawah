@@ -481,13 +481,33 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _AdminSummaryStrip(
-                    entries: widget.controller.seededOrLiveCount,
-                    published: widget.controller.publishedCount,
-                    approved: widget.controller.approvedDraftCount,
-                    drafts: widget.controller.draftCount,
-                    verified: widget.controller.totalVerifiedTafsirs,
-                    pending: widget.controller.totalPendingTafsirs,
+                  // Dashboard progress & counts
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      _AdminStatChip(
+                        label: 'Ayat entries saved',
+                        value: '${widget.controller.seededOrLiveCount} / 6,236',
+                      ),
+                      _AdminStatChip(
+                        label: 'Published ayat',
+                        value: '${widget.controller.publishedCount}',
+                      ),
+                      _AdminStatChip(
+                        label: 'Approved, not posted yet',
+                        value: '${widget.controller.approvedDraftCount}',
+                      ),
+                      _AdminStatChip(
+                        label: 'Drafts, not ready',
+                        value: '${widget.controller.draftCount}',
+                      ),
+                      _AdminStatChip(
+                        label: 'Tafsirs checked',
+                        value:
+                            '${widget.controller.totalVerifiedTafsirs} (${widget.controller.totalPendingTafsirs} pending)',
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 18),
                   Row(
@@ -605,12 +625,17 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Switch.adaptive(
+                                    Checkbox(
                                       value: _isThematicOpening,
-                                      onChanged: (v) => setState(() => _isThematicOpening = v),
+                                      onChanged: (v) => setState(
+                                          () => _isThematicOpening = v ?? false),
                                     ),
-                                    const SizedBox(width: 8),
-                                    const Text('Opening question ayat (first 7 days)'),
+                                    ConstrainedBox(
+                                      constraints: const BoxConstraints(
+                                          maxWidth: 320),
+                                      child: Text(
+                                          'Opening question ayat (first 7 days)'),
+                                    ),
                                   ],
                                 ),
                               ],
@@ -714,11 +739,14 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                               ),
                                               DropdownButton<String>(
                                                 value: tf.status,
-                                                items: const [
-                                                  DropdownMenuItem(value: 'verified', child: Text('Verified')),
-                                                  DropdownMenuItem(value: 'pending', child: Text('Research pending')),
-                                                ],
-                                                onChanged: (v) => setState(() => tf.status = v ?? 'pending'),
+                                            items: const [
+                                              DropdownMenuItem(value: 'verified', child: Text('Verified')),
+                                              DropdownMenuItem(value: 'pending', child: Text('Research pending')),
+                                            ],
+                                                onChanged: (v) => setState(
+                                                  () => tf.status =
+                                                      v ?? 'pending',
+                                                ),
                                               ),
                                             ],
                                           ),
@@ -817,7 +845,6 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           decoration: const BoxDecoration(
             color: AppColors.surface,
             border: Border(top: BorderSide(color: AppColors.borderStrong)),
-            boxShadow: [BoxShadow(color: Color(0x1A06231A), blurRadius: 18, offset: Offset(0, -6))],
           ),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           child: ContentContainer(
@@ -886,7 +913,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
             height: 1.35,
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 6),
         TextFormField(
           controller: controller,
           maxLines: maxLines,
@@ -894,7 +921,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           style: rtl
               ? AppTextStyles.arabic(20, color: AppColors.pine950, height: 1.7)
               : null,
-          decoration: const InputDecoration(isDense: true, contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10)),
+          decoration: const InputDecoration(),
           validator: required
               ? (v) => (v == null || v.trim().isEmpty) ? 'Required' : null
               : null,
@@ -908,118 +935,31 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
   }
 }
 
-class _EditorCard extends StatefulWidget {
-  const _EditorCard({required this.title, required this.children, this.initiallyExpanded = true});
+class _EditorCard extends StatelessWidget {
+  const _EditorCard({required this.title, required this.children});
 
   final String title;
   final List<Widget> children;
-  final bool initiallyExpanded;
-
-  @override
-  State<_EditorCard> createState() => _EditorCardState();
-}
-
-class _EditorCardState extends State<_EditorCard> {
-  late bool _open = widget.initiallyExpanded;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          InkWell(
-            borderRadius: BorderRadius.circular(12),
-            onTap: () => setState(() => _open = !_open),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      widget.title,
-                      style: AppTextStyles.body(15.5,
-                          color: AppColors.pine900, weight: FontWeight.w700),
-                    ),
-                  ),
-                  Text(_open ? 'Hide' : 'Show',
-                      style: AppTextStyles.body(12.5,
-                          color: AppColors.sage700, weight: FontWeight.w600)),
-                  const SizedBox(width: 4),
-                  Icon(_open ? Icons.expand_less_rounded : Icons.expand_more_rounded,
-                      color: AppColors.sage700, size: 22),
-                ],
-              ),
-            ),
+          Text(
+            title,
+            style: AppTextStyles.display(24, color: AppColors.pine900),
           ),
-          if (_open) ...[
-            const Divider(height: 1, color: AppColors.border),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: widget.children,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _AdminSummaryStrip extends StatelessWidget {
-  const _AdminSummaryStrip({
-    required this.entries,
-    required this.published,
-    required this.approved,
-    required this.drafts,
-    required this.verified,
-    required this.pending,
-  });
-
-  final int entries, published, approved, drafts, verified, pending;
-
-  @override
-  Widget build(BuildContext context) {
-    final items = <(String, String)>[
-      ('Entries', '$entries / 6,236'),
-      ('Published', '$published'),
-      ('Approved', '$approved'),
-      ('Drafts', '$drafts'),
-      ('Tafsirs checked', '$verified checked, $pending pending'),
-    ];
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: AppColors.pine900,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Wrap(
-        spacing: 28,
-        runSpacing: 10,
-        children: [
-          for (final (label, value) in items)
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(label.toUpperCase(),
-                    style: AppTextStyles.body(10.5,
-                        color: AppColors.onPineMuted,
-                        weight: FontWeight.w700,
-                        letterSpacing: 0.9)),
-                const SizedBox(height: 2),
-                Text(value,
-                    style: AppTextStyles.display(19, color: AppColors.onPine)),
-              ],
-            ),
+          const SizedBox(height: 14),
+          ...children,
         ],
       ),
     );
@@ -1100,5 +1040,48 @@ class _LessonFields {
   void dispose() {
     text.dispose();
     sources.dispose();
+  }
+}
+
+class _AdminStatChip extends StatelessWidget {
+  const _AdminStatChip({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            label.toUpperCase(),
+            style: AppTextStyles.body(
+              10.5,
+              color: AppColors.inkMuted,
+              weight: FontWeight.w600,
+              letterSpacing: 0.8,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            value,
+            style: AppTextStyles.body(
+              14.5,
+              color: AppColors.pine900,
+              weight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
