@@ -73,14 +73,33 @@ void main() {
       'Noto Sans',
       'Noto Naskh Arabic',
       'Hind Siliguri',
+      'Noto Sans Bengali',
       'Noto Sans Devanagari',
       'Noto Nastaliq Urdu',
     ]) {
       expect(main, contains(family), reason: family);
     }
-    // No unbundled family in the fallback chain.
+    // No unbundled family in the fallback chain. CanvasKit has
+    // no system fonts, so a system name in a fallback list only
+    // sends it hunting for a download while words paint blank.
     final theme = File('lib/theme/app_theme.dart').readAsStringSync();
-    expect(theme, isNot(contains('Noto Serif Bengali')));
-    expect(theme, isNot(contains('Noto Serif Devanagari')));
+    for (final unbundled in [
+      'Noto Serif Bengali',
+      'Noto Serif Devanagari',
+      "'Georgia'",
+      "'Roboto'",
+      "'Segoe UI'",
+      "'Helvetica Neue'",
+      "'Scheherazade New'",
+      "'Traditional Arabic'",
+      "'serif'",
+      "'sans-serif'",
+    ]) {
+      expect(theme, isNot(contains(unbundled)), reason: unbundled);
+    }
+    // Preload is awaited with no timeout, so the first frame
+    // cannot paint before a script font arrives.
+    expect(main, isNot(contains('.timeout(')));
+    expect(main, contains('await _preloadFonts()'));
   });
 }
