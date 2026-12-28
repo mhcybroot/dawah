@@ -481,12 +481,16 @@ class EntryPhoto extends StatelessWidget {
     required this.alt,
     this.aspectRatio = 1,
     this.borderRadius = 12,
+    this.maxWidth = 380,
+    this.alignment = Alignment.center,
   });
 
   final String photo;
   final String alt;
   final double aspectRatio;
   final double borderRadius;
+  final double maxWidth;
+  final Alignment alignment;
 
   @override
   Widget build(BuildContext context) {
@@ -524,9 +528,10 @@ class EntryPhoto extends StatelessWidget {
       // frame is capped and centred so a square photo never
       // towers over the words under it, and contain still keeps
       // every baked-in word visible, never cropped.
-      child: Center(
+      child: Align(
+        alignment: alignment,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 380),
+          constraints: BoxConstraints(maxWidth: maxWidth),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(borderRadius),
             child: AspectRatio(

@@ -383,26 +383,49 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               padding: const EdgeInsets.only(top: 28),
               child: ContentContainer(
                 maxWidth: 820,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    EntryPhoto(
+                // Smaller photo at the side, below the headline.
+                // At 380 centred it dominated the top of the page
+                // and repeated the headline a third time at full
+                // size. Wide screens sit it beside its caption,
+                // narrow screens keep it left at 260.
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final caption = entry.facebook.photoAlt.trim().isEmpty
+                        ? const SizedBox.shrink()
+                        : Text(
+                            entry.facebook.photoAlt,
+                            style: AppTextStyles.body(
+                              13.5,
+                              color: AppColors.adaptiveInkSoft(context),
+                              height: 1.5,
+                            ),
+                          );
+                    final photo = EntryPhoto(
                       photo: entry.facebook.photo!,
                       alt: entry.facebook.photoAlt,
                       borderRadius: 14,
-                    ),
-                    if (entry.facebook.photoAlt.trim().isNotEmpty) ...[
-                      const SizedBox(height: 10),
-                      Text(
-                        entry.facebook.photoAlt,
-                        style: AppTextStyles.body(
-                          13.5,
-                          color: AppColors.adaptiveInkSoft(context),
-                          height: 1.5,
-                        ),
-                      ),
-                    ],
-                  ],
+                      maxWidth: 260,
+                      alignment: Alignment.centerLeft,
+                    );
+                    if (constraints.maxWidth >= 720) {
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(width: 260, child: photo),
+                          const SizedBox(width: 20),
+                          Expanded(child: caption),
+                        ],
+                      );
+                    }
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        photo,
+                        const SizedBox(height: 10),
+                        caption,
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
