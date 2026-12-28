@@ -489,11 +489,11 @@ void main() {
     expect(hindiLabel.style?.fontFamilyFallback,
         contains('Noto Sans Devanagari'));
     expect(hindiLabel.style?.fontFamilyFallback,
-        contains('Noto Sans Bengali'));
+        contains('Hind Siliguri'));
     // Each native name is set in its own script face first.
     expect(hindiLabel.style?.fontFamily, 'Noto Sans Devanagari');
     final banglaLabel = tester.widget<Text>(find.text('বাংলা (Bangla)'));
-    expect(banglaLabel.style?.fontFamily, 'Noto Sans Bengali');
+    expect(banglaLabel.style?.fontFamily, 'Hind Siliguri');
     // Bengali is bundled only at 400 and 700, so the row must ask
     // for the bold cut or it renders thin and washed out on dark.
     expect(banglaLabel.style?.fontWeight, FontWeight.w700);
@@ -501,11 +501,11 @@ void main() {
     expect(urduLabel.style?.fontFamily, 'Noto Nastaliq Urdu');
     expect(urduLabel.style?.fontWeight, FontWeight.w700);
     // Tall line box plus tile headroom, or the top of اردو clips.
-    expect(urduLabel.style?.height, greaterThanOrEqualTo(2.2));
+    expect(urduLabel.style?.height, greaterThanOrEqualTo(2.6));
     final urduTile = tester.widget<ListTile>(
       find.byKey(const Key('language-option-ur')),
     );
-    expect(urduTile.minTileHeight, greaterThanOrEqualTo(84));
+    expect(urduTile.minTileHeight, greaterThanOrEqualTo(96));
     expect(urduTile.contentPadding!.resolve(TextDirection.ltr).top,
         greaterThanOrEqualTo(10));
     expect(find.byKey(const Key('language-option-hi')), findsOneWidget);

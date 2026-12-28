@@ -65,8 +65,8 @@ void main() {
   test('Urdu is RTL and Hindi line height cannot clip matras', () {
     AppStrings.setLocale('ur');
     expect(AppStrings.isRtl, isTrue);
-    expect(AppTextStyles.body(16, height: 1.2).height, greaterThanOrEqualTo(1.95));
-    expect(AppTextStyles.display(54, height: 1.02).height, greaterThanOrEqualTo(1.7));
+    expect(AppTextStyles.body(16, height: 1.2).height, greaterThanOrEqualTo(2.5));
+    expect(AppTextStyles.display(54, height: 1.02).height, greaterThanOrEqualTo(2.3));
     AppStrings.setLocale('hi');
     expect(AppStrings.isRtl, isFalse);
     expect(AppTextStyles.body(16, height: 1.2).height, greaterThanOrEqualTo(1.75));
@@ -157,5 +157,21 @@ void main() {
       expect(nav, isNot(contains('X,')), reason: code);
       expect(nav, isNot(contains('X،')), reason: code);
     }
+  });
+
+  test('native script rows use own face, Urdu line cannot clip', () {
+    // Bangla must be set in the bundled Bengali face first, never
+    // reached through the Devanagari fallback, or বাংলা reads as
+    // Hindi system fallback on the settings sheet.
+    final bn = AppTextStyles.nativeScript('bn', 17, color: AppColors.ink);
+    expect(bn.fontFamily, 'Hind Siliguri');
+    final fallback = AppTextStyles.body(16).fontFamilyFallback!;
+    expect(fallback.indexOf('Hind Siliguri'),
+        lessThan(fallback.indexOf('Noto Sans Devanagari')));
+    // Nastaliq natural line height is 2.50em (ascent 1904 plus
+    // descent 596 at 1000 upm). Anything under that clips اردو.
+    final ur = AppTextStyles.nativeScript('ur', 17, color: AppColors.ink);
+    expect(ur.fontFamily, 'Noto Nastaliq Urdu');
+    expect(ur.height, greaterThanOrEqualTo(2.6));
   });
 }

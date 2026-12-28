@@ -300,11 +300,11 @@ AppStrings.t('reading_settings_body'),
                       // top of its row.
                       contentPadding: EdgeInsets.fromLTRB(
                         10,
-                        language.code == 'ur' ? 10 : 6,
+                        language.code == 'ur' ? 14 : 6,
                         10,
                         6,
                       ),
-                      minTileHeight: language.code == 'ur' ? 88 : 68,
+                      minTileHeight: language.code == 'ur' ? 100 : 68,
                       selected: c.languageCode == language.code,
                       // Selected row must read at a glance on the
                       // dark sheet too, where pine800 on pine900
@@ -358,7 +358,7 @@ AppStrings.t('reading_settings_body'),
                               color: AppColors.adaptiveInk(ctx),
                             ).fontFamily,
                             fontSize: 17,
-                            height: language.code == 'ur' ? 2.3 : 1.8,
+                            height: language.code == 'ur' ? 2.65 : 1.8,
                             forceStrutHeight: true,
                           ),
                         ),

@@ -75,7 +75,7 @@ abstract final class AppTextStyles {
   static const String displayFont = 'Noto Serif Display';
   static const String bodyFont = 'Noto Sans';
   static const String arabicFont = 'Noto Naskh Arabic';
-  static const String bengaliFont = 'Noto Sans Bengali';
+  static const String bengaliFont = 'Hind Siliguri';
   static const String devanagariFont = 'Noto Sans Devanagari';
   static const String urduFont = 'Noto Nastaliq Urdu';
 
@@ -87,14 +87,14 @@ abstract final class AppTextStyles {
   static double _minDisplayHeight(double height) => switch (AppStrings.locale) {
         'hi' => height < 1.38 ? 1.38 : height,
         'bn' => height < 1.32 ? 1.32 : height,
-        'ur' => height < 1.7 ? 1.7 : height,
+        'ur' => height < 2.3 ? 2.3 : height,
         _ => height,
       };
 
   static double _minBodyHeight(double height) => switch (AppStrings.locale) {
         'hi' => height < 1.75 ? 1.75 : height,
         'bn' => height < 1.7 ? 1.7 : height,
-        'ur' => height < 1.95 ? 1.95 : height,
+        'ur' => height < 2.5 ? 2.5 : height,
         _ => height,
       };
 
@@ -104,8 +104,8 @@ abstract final class AppTextStyles {
   static const List<String> _scriptFallback = [
     arabicFont,
     'Noto Nastaliq Urdu',
+    'Hind Siliguri',
     'Noto Sans Devanagari',
-    'Noto Sans Bengali',
   ];
 
   static TextStyle display(
@@ -184,7 +184,7 @@ abstract final class AppTextStyles {
       // Nastaliq ascenders stack high above the baseline, so the
       // line box must be taller than the glyphs or the top of
       // اردو clips against the row above it.
-      height: code == 'ur' ? 2.3 : 1.8,
+      height: code == 'ur' ? 2.65 : 1.8,
       letterSpacing: 0,
     );
   }
