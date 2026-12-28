@@ -483,6 +483,14 @@ void main() {
     expect(find.textContaining('Bangla'), findsWidgets);
     expect(find.textContaining('Urdu'), findsWidgets);
     expect(find.textContaining('Hindi'), findsWidgets);
+    // Native names must carry every script font as fallback, or
+    // हिन्दी renders blank with an Arabic-only fallback list.
+    final hindiLabel = tester.widget<Text>(find.text('हिन्दी (Hindi)'));
+    expect(hindiLabel.style?.fontFamilyFallback,
+        contains('Noto Sans Devanagari'));
+    expect(hindiLabel.style?.fontFamilyFallback,
+        contains('Noto Sans Bengali'));
+    expect(find.byKey(const Key('language-option-hi')), findsOneWidget);
     expect(find.textContaining('Spanish'), findsWidgets);
     expect(
       find.textContaining('full entry text'),
