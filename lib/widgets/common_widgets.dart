@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../config/app_config.dart';
+import '../l10n/app_strings.dart';
 import '../services/link_helper.dart';
 import '../theme/app_theme.dart';
 
@@ -346,7 +347,7 @@ class SiteFooter extends StatelessWidget {
             const DawnLogoMark(size: 40),
             const SizedBox(height: 14),
             Text(
-              AppConfig.appTitle,
+              AppStrings.t('hero_title'),
               textAlign: TextAlign.center,
               style: AppTextStyles.display(
                 27,
@@ -356,7 +357,7 @@ class SiteFooter extends StatelessWidget {
             ),
             const SizedBox(height: 5),
             Text(
-              AppConfig.tagline,
+              AppStrings.t('one_question'),
               textAlign: TextAlign.center,
               style: AppTextStyles.body(14, color: AppColors.onPineSoft),
             ),
@@ -393,7 +394,7 @@ class SiteFooter extends StatelessWidget {
               runSpacing: 4,
               children: [
                 Text(
-                  'One ayat a day. No pressure.',
+                  AppStrings.t('footer_line'),
                   style: AppTextStyles.body(
                     12.5,
                     color: AppColors.onPineMuted,
@@ -402,7 +403,7 @@ class SiteFooter extends StatelessWidget {
                 if (kIsWeb)
                   Semantics(
                     button: true,
-                    label: 'Admin, editor sign in',
+                    label: AppStrings.t('admin_sign_in'),
                     child: InkWell(
                       onTap: () {
                         if (ModalRoute.of(context)?.settings.name !=
@@ -417,7 +418,7 @@ class SiteFooter extends StatelessWidget {
                           vertical: 8,
                         ),
                         child: Text(
-                          'Admin',
+                          AppStrings.t('nav_admin'),
                           style: AppTextStyles.body(
                             12,
                             color: AppColors.onPineMuted,
