@@ -41,7 +41,7 @@ class AyatCard extends StatelessWidget {
             border: Border.all(color: AppColors.border),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x0D091322),
+                color: Color(0x0D06231A),
                 blurRadius: 20,
                 offset: Offset(0, 6),
               ),
@@ -81,7 +81,7 @@ class AyatCard extends StatelessWidget {
                         if (isRead)
                           const StatusBadge(
                             label: 'You read this',
-                            tone: BadgeTone.gold,
+                            tone: BadgeTone.accent,
                           ),
                       ],
                     ),
@@ -102,7 +102,7 @@ class AyatCard extends StatelessWidget {
                           ? Icons.bookmark_rounded
                           : Icons.bookmark_border_rounded,
                       color: isBookmarked
-                          ? AppColors.gold600
+                          ? AppColors.sage600
                           : AppColors.inkMuted,
                       size: 19,
                     ),
@@ -111,7 +111,7 @@ class AyatCard extends StatelessWidget {
                       style: AppTextStyles.body(
                         12.5,
                         color: isBookmarked
-                            ? AppColors.gold700
+                            ? AppColors.sage700
                             : AppColors.inkMuted,
                         weight: FontWeight.w600,
                       ),
@@ -125,7 +125,7 @@ class AyatCard extends StatelessWidget {
                 entry.step1Question.headline,
                 style: AppTextStyles.display(
                   24,
-                  color: AppColors.navy900,
+                  color: AppColors.pine900,
                   height: 1.18,
                 ),
               ),
@@ -137,7 +137,7 @@ class AyatCard extends StatelessWidget {
                   textAlign: TextAlign.right,
                   style: AppTextStyles.arabic(
                     22,
-                    color: AppColors.navy950,
+                    color: AppColors.pine950,
                     height: 1.9,
                   ),
                 ),
@@ -178,7 +178,7 @@ class AyatCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.body(
                           13,
-                          color: AppColors.navy800,
+                          color: AppColors.pine800,
                           weight: FontWeight.w600,
                         ),
                         ),
@@ -187,7 +187,7 @@ class AyatCard extends StatelessWidget {
                       const Icon(
                         Icons.arrow_forward_rounded,
                         size: 16,
-                        color: AppColors.gold600,
+                        color: AppColors.sage600,
                       ),
                     ],
                     ),

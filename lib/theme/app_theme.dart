@@ -1,82 +1,82 @@
 import 'package:flutter/material.dart';
 
-/// Calm dawn-and-night-sky design palette and typography system.
+/// Calm deep green and ivory design palette and typography system.
 abstract final class AppColors {
-  // Deep midnight navy
-  static const Color navy950 = Color(0xFF08111E);
-  static const Color navy900 = Color(0xFF0D1A2D);
-  static const Color navy850 = Color(0xFF12233B);
-  static const Color navy800 = Color(0xFF192F4D);
-  static const Color navy700 = Color(0xFF274368);
+  // Deep green. Ivory text on pine900 is 13.3:1, on pine950 higher.
+  static const Color pine950 = Color(0xFF06231A);
+  static const Color pine900 = Color(0xFF0B2E23);
+  static const Color pine850 = Color(0xFF103A2C);
+  static const Color pine800 = Color(0xFF174734);
+  static const Color pine700 = Color(0xFF20573F);
 
-  // Soft dawn ivory & paper surfaces
-  static const Color paper = Color(0xFFFAF8F3);
-  static const Color paperWarm = Color(0xFFF3EFE6);
-  static const Color surface = Color(0xFFFFFFFF);
-  static const Color ink = Color(0xFF132033);
-  static const Color inkSoft = Color(0xFF3A4A60);
-  static const Color inkMuted = Color(0xFF5A6A80);
-  static const Color border = Color(0xFFE5DFD2);
-  static const Color borderStrong = Color(0xFFD5CCBA);
+  // Ivory surfaces. inkMuted on ivory is about 6.8:1 (WCAG AA).
+  static const Color ivory = Color(0xFFF7F3E8);
+  static const Color ivoryWarm = Color(0xFFEFE9D8);
+  static const Color surface = Color(0xFFFFFDF6);
+  static const Color ink = Color(0xFF14231C);
+  static const Color inkSoft = Color(0xFF33473C);
+  static const Color inkMuted = Color(0xFF43594C);
+  static const Color border = Color(0xFFDCD8C4);
+  static const Color borderStrong = Color(0xFFAEB99B);
 
-  // Warm dawn gold accents
-  static const Color gold300 = Color(0xFFF2D599);
-  static const Color gold400 = Color(0xFFE0B366);
-  static const Color gold500 = Color(0xFFC79440);
-  static const Color gold600 = Color(0xFF9A6D20);
-  static const Color gold700 = Color(0xFF7C5616);
-  static const Color goldTint = Color(0x1CC99642);
+  // Sage accents. sage600 on ivory is about 6.2:1 (WCAG AA);
+  static const Color sage300 = Color(0xFFCDE3D2);
+  static const Color sage400 = Color(0xFFA9CBB4);
+  static const Color sage500 = Color(0xFF5E8F73);
+  static const Color sage600 = Color(0xFF2A6347);
+  static const Color sage700 = Color(0xFF1E4D36);
+  static const Color sageTint = Color(0x1F2A6347);
 
-  // Light ink on navy
-  static const Color onNavy = Color(0xFFF3F1EC);
-  static const Color onNavySoft = Color(0xFFD5DBE4);
-  static const Color onNavyMuted = Color(0xFFA6B4C8);
-  static const Color onNavyBorder = Color(0x38F2D599);
+  // Ivory and pale sage on deep green, all above 7:1 on pine950.
+  static const Color onPine = Color(0xFFF7F3E8);
+  static const Color onPineSoft = Color(0xFFDCE8D8);
+  static const Color onPineMuted = Color(0xFFB9CFBC);
+  static const Color onPineBorder = Color(0x38CDE3D2);
 
   // Honest status tones
-  static const Color verifiedBg = Color(0xFFEDF4EF);
+  static const Color verifiedBg = Color(0xFFE2EFE1);
   static const Color verifiedInk = Color(0xFF1F5438);
-  static const Color pendingBg = Color(0xFFF8F1E4);
-  static const Color pendingInk = Color(0xFF7A5212);
-  static const Color draftBg = Color(0xFFEDF1F6);
-  static const Color draftInk = Color(0xFF274368);
+  static const Color pendingBg = Color(0xFFF1E8CF);
+  static const Color pendingInk = Color(0xFF63490E);
+  static const Color draftBg = Color(0xFFE6EEE4);
+  static const Color draftInk = Color(0xFF20573F);
 
   static bool isDark(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark;
 
   static Color adaptiveSurface(BuildContext context) =>
-      isDark(context) ? const Color(0xFF101E33) : surface;
+      isDark(context) ? const Color(0xFF0E3528) : surface;
 
   static Color adaptiveWarm(BuildContext context) =>
-      isDark(context) ? const Color(0xFF14243D) : paperWarm;
+      isDark(context) ? const Color(0xFF123B2C) : ivoryWarm;
 
   static Color adaptiveHeading(BuildContext context) =>
-      isDark(context) ? Colors.white : navy900;
+      isDark(context) ? Colors.white : pine900;
 
   static Color adaptiveInk(BuildContext context) =>
-      isDark(context) ? onNavy : ink;
+      isDark(context) ? onPine : ink;
 
   static Color adaptiveInkSoft(BuildContext context) =>
-      isDark(context) ? onNavySoft : inkSoft;
+      isDark(context) ? onPineSoft : inkSoft;
 
   static Color adaptiveInkMuted(BuildContext context) =>
-      isDark(context) ? onNavyMuted : inkMuted;
+      isDark(context) ? onPineMuted : inkMuted;
 
   static Color adaptiveBorder(BuildContext context) =>
-      isDark(context) ? onNavyBorder : border;
+      isDark(context) ? onPineBorder : border;
 
-  static Color adaptiveGold(BuildContext context) =>
-      isDark(context) ? gold300 : gold600;
+  static Color adaptiveAccent(BuildContext context) =>
+      isDark(context) ? sage300 : sage600;
 }
 
 abstract final class AppTextStyles {
-  static const String displayFont = 'Cormorant Garamond';
-  static const String bodyFont = 'Inter';
-  static const String arabicFont = 'Amiri';
+  static const String displayFont = 'Noto Serif Display';
+  static const String bodyFont = 'Noto Sans';
+  static const String arabicFont = 'Noto Naskh Arabic';
 
   static TextStyle display(
     double size, {
-    Color color = AppColors.navy900,
+    Color color = AppColors.pine900,
     FontWeight weight = FontWeight.w500,
     FontStyle style = FontStyle.normal,
     double height = 1.16,
@@ -84,7 +84,7 @@ abstract final class AppTextStyles {
   }) {
     return TextStyle(
       fontFamily: displayFont,
-      fontFamilyFallback: const ['Georgia', 'Times New Roman', 'serif'],
+      fontFamilyFallback: const ['Georgia', 'Noto Serif', 'serif'],
       fontSize: size,
       color: color,
       fontWeight: weight,
@@ -104,7 +104,7 @@ abstract final class AppTextStyles {
   }) {
     return TextStyle(
       fontFamily: bodyFont,
-      fontFamilyFallback: const ['Roboto', 'Segoe UI', 'sans-serif'],
+      fontFamilyFallback: const ['Roboto', 'Segoe UI', 'Helvetica Neue', 'sans-serif'],
       fontSize: size,
       color: color,
       fontWeight: weight,
@@ -124,7 +124,6 @@ abstract final class AppTextStyles {
       fontFamily: arabicFont,
       fontFamilyFallback: const [
         'Scheherazade New',
-        'Noto Naskh Arabic',
         'Traditional Arabic',
         'serif',
       ],
@@ -135,7 +134,7 @@ abstract final class AppTextStyles {
     );
   }
 
-  static TextStyle eyebrow({Color color = AppColors.gold600}) {
+  static TextStyle eyebrow({Color color = AppColors.sage600}) {
     return body(
       11.5,
       color: color,
@@ -173,10 +172,10 @@ ButtonStyle _focusRingStyle(Color ring, {Color? restingSide}) {
 
 ThemeData buildAppTheme() {
   final colorScheme = const ColorScheme.light(
-    primary: AppColors.navy900,
-    onPrimary: AppColors.onNavy,
-    secondary: AppColors.gold500,
-    onSecondary: AppColors.navy950,
+    primary: AppColors.pine900,
+    onPrimary: AppColors.onPine,
+    secondary: AppColors.sage600,
+    onSecondary: AppColors.pine950,
     surface: AppColors.surface,
     onSurface: AppColors.ink,
     error: Color(0xFF9C2F2F),
@@ -186,44 +185,44 @@ ThemeData buildAppTheme() {
   return ThemeData(
     useMaterial3: true,
     colorScheme: colorScheme,
-    scaffoldBackgroundColor: AppColors.paper,
+    scaffoldBackgroundColor: AppColors.ivory,
     cardTheme: CardThemeData(elevation: 0, margin: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: BorderSide(color: AppColors.border))),
     dividerTheme: const DividerThemeData(space: 32, thickness: 1),
-    focusColor: AppColors.gold600.withValues(alpha: 0.22),
+    focusColor: AppColors.sage600.withValues(alpha: 0.22),
     filledButtonTheme: FilledButtonThemeData(
-      style: _focusRingStyle(AppColors.gold600),
+      style: _focusRingStyle(AppColors.sage600),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
-      style: _focusRingStyle(AppColors.gold600),
+      style: _focusRingStyle(AppColors.sage600),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: _focusRingStyle(AppColors.gold600,
+      style: _focusRingStyle(AppColors.sage600,
           restingSide: AppColors.borderStrong),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: _focusRingStyle(AppColors.gold600),
+      style: _focusRingStyle(AppColors.sage600),
     ),
     iconButtonTheme: IconButtonThemeData(
-      style: _focusRingStyle(AppColors.gold600),
+      style: _focusRingStyle(AppColors.sage600),
     ),
     fontFamily: AppTextStyles.bodyFont,
     appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.navy950,
-      foregroundColor: AppColors.onNavy,
+      backgroundColor: AppColors.pine950,
+      foregroundColor: AppColors.onPine,
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: AppColors.navy950,
-      indicatorColor: const Color(0x2AE0B366),
+      backgroundColor: AppColors.pine950,
+      indicatorColor: const Color(0x2AA9CBB4),
       surfaceTintColor: Colors.transparent,
       height: 68,
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return AppTextStyles.body(
           11.5,
-          color: selected ? AppColors.gold300 : AppColors.onNavyMuted,
+          color: selected ? AppColors.sage300 : AppColors.onPineMuted,
           weight: selected ? FontWeight.w600 : FontWeight.w500,
           height: 1.2,
         );
@@ -231,14 +230,14 @@ ThemeData buildAppTheme() {
       iconTheme: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return IconThemeData(
-          color: selected ? AppColors.gold300 : AppColors.onNavyMuted,
+          color: selected ? AppColors.sage300 : AppColors.onPineMuted,
           size: 23,
         );
       }),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: AppColors.paper,
+      fillColor: AppColors.ivory,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
@@ -250,15 +249,15 @@ ThemeData buildAppTheme() {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: AppColors.gold600, width: 1.8),
+        borderSide: const BorderSide(color: AppColors.sage600, width: 1.8),
       ),
       labelStyle: AppTextStyles.body(14, color: AppColors.inkSoft),
       hintStyle: AppTextStyles.body(14, color: AppColors.inkMuted),
     ),
     dividerColor: AppColors.border,
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: AppColors.navy900,
-      contentTextStyle: AppTextStyles.body(14, color: AppColors.onNavy),
+      backgroundColor: AppColors.pine900,
+      contentTextStyle: AppTextStyles.body(14, color: AppColors.onPine),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
@@ -266,60 +265,60 @@ ThemeData buildAppTheme() {
 }
 
 ThemeData buildAppDarkTheme() {
-  const darkSurface = Color(0xFF101E33);
-  const darkBg = AppColors.navy950;
+  const darkSurface = Color(0xFF0E3528);
+  const darkBg = AppColors.pine950;
   const darkColorScheme = ColorScheme.dark(
-    primary: AppColors.gold400,
-    onPrimary: AppColors.navy950,
-    secondary: AppColors.gold300,
-    onSecondary: AppColors.navy950,
+    primary: AppColors.sage400,
+    onPrimary: AppColors.pine950,
+    secondary: AppColors.sage300,
+    onSecondary: AppColors.pine950,
     surface: darkSurface,
-    onSurface: AppColors.onNavy,
+    onSurface: AppColors.onPine,
     error: Color(0xFFE07A7A),
-    onError: AppColors.navy950,
+    onError: AppColors.pine950,
   );
 
   return ThemeData(
     useMaterial3: true,
     colorScheme: darkColorScheme,
     scaffoldBackgroundColor: darkBg,
-    cardTheme: CardThemeData(elevation: 0, margin: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: BorderSide(color: AppColors.onNavyBorder))),
+    cardTheme: CardThemeData(elevation: 0, margin: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: BorderSide(color: AppColors.onPineBorder))),
     dividerTheme: const DividerThemeData(space: 32, thickness: 1),
-    focusColor: AppColors.gold300.withValues(alpha: 0.26),
+    focusColor: AppColors.sage300.withValues(alpha: 0.26),
     filledButtonTheme: FilledButtonThemeData(
-      style: _focusRingStyle(AppColors.gold300),
+      style: _focusRingStyle(AppColors.sage300),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
-      style: _focusRingStyle(AppColors.gold300),
+      style: _focusRingStyle(AppColors.sage300),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: _focusRingStyle(AppColors.gold300,
-          restingSide: AppColors.onNavyBorder),
+      style: _focusRingStyle(AppColors.sage300,
+          restingSide: AppColors.onPineBorder),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: _focusRingStyle(AppColors.gold300),
+      style: _focusRingStyle(AppColors.sage300),
     ),
     iconButtonTheme: IconButtonThemeData(
-      style: _focusRingStyle(AppColors.gold300),
+      style: _focusRingStyle(AppColors.sage300),
     ),
     fontFamily: AppTextStyles.bodyFont,
     appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.navy950,
-      foregroundColor: AppColors.onNavy,
+      backgroundColor: AppColors.pine950,
+      foregroundColor: AppColors.onPine,
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: AppColors.navy950,
-      indicatorColor: const Color(0x2AE0B366),
+      backgroundColor: AppColors.pine950,
+      indicatorColor: const Color(0x2AA9CBB4),
       surfaceTintColor: Colors.transparent,
       height: 68,
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return AppTextStyles.body(
           11.5,
-          color: selected ? AppColors.gold300 : AppColors.onNavyMuted,
+          color: selected ? AppColors.sage300 : AppColors.onPineMuted,
           weight: selected ? FontWeight.w600 : FontWeight.w500,
           height: 1.2,
         );
@@ -327,7 +326,7 @@ ThemeData buildAppDarkTheme() {
       iconTheme: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return IconThemeData(
-          color: selected ? AppColors.gold300 : AppColors.onNavyMuted,
+          color: selected ? AppColors.sage300 : AppColors.onPineMuted,
           size: 23,
         );
       }),
@@ -338,23 +337,23 @@ ThemeData buildAppDarkTheme() {
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: AppColors.onNavyBorder),
+        borderSide: const BorderSide(color: AppColors.onPineBorder),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: AppColors.onNavyBorder),
+        borderSide: const BorderSide(color: AppColors.onPineBorder),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: AppColors.gold400, width: 1.8),
+        borderSide: const BorderSide(color: AppColors.sage400, width: 1.8),
       ),
-      labelStyle: AppTextStyles.body(14, color: AppColors.onNavySoft),
-      hintStyle: AppTextStyles.body(14, color: AppColors.onNavyMuted),
+      labelStyle: AppTextStyles.body(14, color: AppColors.onPineSoft),
+      hintStyle: AppTextStyles.body(14, color: AppColors.onPineMuted),
     ),
-    dividerColor: AppColors.onNavyBorder,
+    dividerColor: AppColors.onPineBorder,
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: AppColors.navy850,
-      contentTextStyle: AppTextStyles.body(14, color: AppColors.onNavy),
+      backgroundColor: AppColors.pine850,
+      contentTextStyle: AppTextStyles.body(14, color: AppColors.onPine),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),

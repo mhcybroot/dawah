@@ -423,7 +423,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [AppColors.navy950, AppColors.navy900],
+                colors: [AppColors.pine950, AppColors.pine900],
               ),
             ),
             child: ContentContainer(
@@ -440,7 +440,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                       children: [
                         Text(
                           'WEB ADMIN EDITOR',
-                          style: AppTextStyles.eyebrow(color: AppColors.gold300),
+                          style: AppTextStyles.eyebrow(color: AppColors.sage300),
                         ),
                         const SizedBox(height: 4),
                         Text(
@@ -453,15 +453,15 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                   TextButton(
                     onPressed: widget.controller.signOutAdmin,
                     style: TextButton.styleFrom(
-                      foregroundColor: AppColors.onNavySoft,
+                      foregroundColor: AppColors.onPineSoft,
                     ),
                     child: const Text('Sign out of admin'),
                   ),
                   OutlinedButton(
                     onPressed: widget.onExitAdmin,
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.gold300,
-                      side: const BorderSide(color: Color(0x66F2D599)),
+                      foregroundColor: AppColors.sage300,
+                      side: const BorderSide(color: Color(0x66CDE3D2)),
                     ),
                     child: const Text('See reader page'),
                   ),
@@ -670,7 +670,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                   margin: const EdgeInsets.only(bottom: 14),
                                   padding: const EdgeInsets.all(14),
                                   decoration: BoxDecoration(
-                                    color: AppColors.paper,
+                                    color: AppColors.ivory,
                                     borderRadius: BorderRadius.circular(24),
                                     border: Border.all(color: AppColors.border),
                                   ),
@@ -684,7 +684,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                               tf.name,
                                               style: AppTextStyles.display(
                                                 21,
-                                                color: AppColors.navy900,
+                                                color: AppColors.pine900,
                                               ),
                                             ),
                                           ),
@@ -733,7 +733,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                               'Lessons from this Ayat (3 to 5 bullets from researched tafsirs only)',
                               style: AppTextStyles.body(
                                 13.5,
-                                color: AppColors.navy900,
+                                color: AppColors.pine900,
                                 weight: FontWeight.w600,
                               ),
                             ),
@@ -772,8 +772,8 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                           child: FilledButton.icon(
                             onPressed: _saving ? null : _save,
                             style: FilledButton.styleFrom(
-                              backgroundColor: AppColors.navy900,
-                              foregroundColor: AppColors.onNavy,
+                              backgroundColor: AppColors.pine900,
+                              foregroundColor: AppColors.onPine,
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 28,
                                 vertical: 16,
@@ -817,7 +817,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
       controller: controller,
       maxLines: maxLines,
       textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-      style: rtl ? AppTextStyles.arabic(20, color: AppColors.navy950, height: 1.7) : null,
+      style: rtl ? AppTextStyles.arabic(20, color: AppColors.pine950, height: 1.7) : null,
       decoration: InputDecoration(labelText: label),
       validator: required
           ? (v) => (v == null || v.trim().isEmpty) ? 'Required' : null
@@ -851,7 +851,7 @@ class _EditorCard extends StatelessWidget {
         children: [
           Text(
             title,
-            style: AppTextStyles.display(24, color: AppColors.navy900),
+            style: AppTextStyles.display(24, color: AppColors.pine900),
           ),
           const SizedBox(height: 14),
           ...children,
@@ -971,7 +971,7 @@ class _AdminStatChip extends StatelessWidget {
             value,
             style: AppTextStyles.body(
               14.5,
-              color: AppColors.navy900,
+              color: AppColors.pine900,
               weight: FontWeight.w600,
             ),
           ),

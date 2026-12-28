@@ -2,11 +2,15 @@ import 'package:flutter/material.dart';
 
 import 'config/app_config.dart';
 import 'screens/app_shell.dart';
+import 'screens/galaxy_progress_screen.dart';
+import 'services/url_strategy.dart';
 import 'state/app_controller.dart';
 import 'theme/app_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  // Clean browser paths: /, /explore, /archive, /about, /ayat/51-56.
+  configureUrlStrategy();
   final controller = AppController()..initialize();
   runApp(WhyAreWeHereApp(controller: controller));
 }
@@ -16,31 +20,47 @@ class WhyAreWeHereApp extends StatelessWidget {
 
   final AppController controller;
 
+  /// Every page and every ayat is a real named route, so the browser
+  /// address bar, the back button and copied links all tell the truth.
   Route<dynamic> _onGenerateRoute(RouteSettings settings) {
     final name = settings.name ?? '/';
     final uri = Uri.tryParse(name) ?? Uri(path: '/');
     final segments = uri.pathSegments.where((s) => s.isNotEmpty).toList();
 
+    if (segments.isNotEmpty && segments.first == 'journey') {
+      return MaterialPageRoute<void>(
+        settings: const RouteSettings(name: '/journey'),
+        builder: (_) => GalaxyProgressScreen(controller: controller),
+      );
+    }
+
     AppTab initialTab = AppTab.home;
     String? initialSlug;
     bool showAdmin = false;
+    String canonical = '/';
 
     if (segments.isEmpty || segments.first == 'home') {
       initialTab = AppTab.home;
+      canonical = '/';
     } else if (segments.first == 'explore') {
       initialTab = AppTab.explore;
+      canonical = '/explore';
     } else if (segments.first == 'archive') {
       initialTab = AppTab.archive;
+      canonical = '/archive';
     } else if (segments.first == 'about') {
       initialTab = AppTab.about;
+      canonical = '/about';
     } else if (segments.first == 'admin') {
       showAdmin = true;
+      canonical = '/admin';
     } else if (segments.first == 'ayat' && segments.length >= 2) {
       initialSlug = Uri.decodeComponent(segments[1]);
+      canonical = '/ayat/$initialSlug';
     }
 
     return MaterialPageRoute<void>(
-      settings: settings,
+      settings: RouteSettings(name: canonical, arguments: settings.arguments),
       builder: (_) => AppShell(
         controller: controller,
         initialTab: initialTab,
@@ -62,7 +82,8 @@ class WhyAreWeHereApp extends StatelessWidget {
           darkTheme: buildAppDarkTheme(),
           themeMode: controller.isDarkMode ? ThemeMode.dark : ThemeMode.light,
           // No fixed initialRoute, so web deep links like /ayat/51-56,
-          // /explore and /archive open where the link points.
+          // /explore and /archive open where the link points, and every
+          // tap inside the app pushes a named route that updates the URL.
           onGenerateRoute: _onGenerateRoute,
           builder: (context, child) {
             final mq = MediaQuery.of(context);

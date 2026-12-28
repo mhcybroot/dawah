@@ -77,7 +77,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
               Text(
                 'Web-only admin workspace',
                 textAlign: TextAlign.center,
-                style: AppTextStyles.display(28, color: AppColors.navy900),
+                style: AppTextStyles.display(28, color: AppColors.pine900),
               ),
               const SizedBox(height: 10),
               Text(
@@ -128,7 +128,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                         'Connect Appwrite to unlock admin publishing',
                         style: AppTextStyles.display(
                           30,
-                          color: AppColors.navy900,
+                          color: AppColors.pine900,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -141,7 +141,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                         width: double.infinity,
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: AppColors.navy950,
+                          color: AppColors.pine950,
                           borderRadius: BorderRadius.circular(24),
                         ),
                         child: const SelectableText(
@@ -156,7 +156,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                           style: TextStyle(
                             fontFamily: 'monospace',
                             fontSize: 13,
-                            color: AppColors.gold300,
+                            color: AppColors.sage300,
                             height: 1.55,
                           ),
                         ),
@@ -218,7 +218,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                   children: [
                     Text(
                       'Admin Sign In',
-                      style: AppTextStyles.display(28, color: AppColors.navy900),
+                      style: AppTextStyles.display(28, color: AppColors.pine900),
                     ),
                     const SizedBox(height: 6),
                     Text(
@@ -264,8 +264,8 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                     FilledButton(
                       onPressed: _submitting ? null : _signIn,
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.navy900,
-                        foregroundColor: AppColors.onNavy,
+                        backgroundColor: AppColors.pine900,
+                        foregroundColor: AppColors.onPine,
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: const StadiumBorder(),
                       ),
@@ -312,10 +312,10 @@ class _AdminHeader extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [AppColors.navy950, AppColors.navy900],
+          colors: [AppColors.pine950, AppColors.pine900],
         ),
         border: Border(
-          bottom: BorderSide(color: Color(0x33E0B366)),
+          bottom: BorderSide(color: Color(0x33A9CBB4)),
         ),
       ),
       child: ContentContainer(
@@ -328,7 +328,7 @@ class _AdminHeader extends StatelessWidget {
                 children: [
                   Text(
                     'WEB ADMIN',
-                    style: AppTextStyles.eyebrow(color: AppColors.gold300),
+                    style: AppTextStyles.eyebrow(color: AppColors.sage300),
                   ),
                   const SizedBox(height: 6),
                   Text(
@@ -338,14 +338,14 @@ class _AdminHeader extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     subtitle,
-                    style: AppTextStyles.body(14, color: AppColors.onNavyMuted),
+                    style: AppTextStyles.body(14, color: AppColors.onPineMuted),
                   ),
                 ],
               ),
             ),
             TextButton.icon(
               onPressed: onExit,
-              style: TextButton.styleFrom(foregroundColor: AppColors.gold300),
+              style: TextButton.styleFrom(foregroundColor: AppColors.sage300),
               icon: const Icon(Icons.close_rounded, size: 18),
               label: const Text('Back to reader'),
             ),
