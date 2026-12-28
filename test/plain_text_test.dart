@@ -155,7 +155,9 @@ void main() {
         File('lib/screens/explore_screen.dart').readAsStringSync();
     expect(explore, contains("Key('explore-show-fewer')"));
     expect(explore, contains("Key('explore-show-fewer-top')"));
-    expect(explore, contains("Key('explore-show-fewer-bar')"));
+    // Both fold controls scroll with the page. A sticky bar kept
+    // reading as covering the first dua card, so it stays removed.
+    expect(explore, isNot(contains("Key('explore-show-fewer-bar')")));
     expect(explore, isNot(contains('Positioned(')));
     expect(explore, contains("Key('explore-show-more')"));
   });

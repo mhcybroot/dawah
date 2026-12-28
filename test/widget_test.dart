@@ -99,26 +99,24 @@ void main() {
     await tester.tap(find.byKey(const Key('explore-show-more')));
     await settle(tester);
     expect(find.text('The 7 opening questions before Al-Alaq 96:1'), findsOneWidget);
-    // Show fewer is pinned at the top once expanded, not buried
-    // screens below the long stack.
+    // Show fewer is nonsticky at the top of the expanded stack
+    // and again at the bottom. No reserved or floating bar may
+    // cover dua Arabic or card text while scrolling.
     expect(find.byKey(const Key('explore-show-fewer-top')), findsOneWidget);
-    // Reserved strip above the scroll area, never a floating overlay
-    // covering card text.
-    expect(find.byKey(const Key('explore-show-fewer-bar')), findsOneWidget);
-    expect(tester.getRect(find.byKey(const Key('explore-show-fewer-bar'))).height,
-        greaterThan(40));
+    expect(find.byKey(const Key('explore-show-fewer')), findsOneWidget);
+    expect(find.byKey(const Key('explore-show-fewer-bar')), findsNothing);
+    expect(find.ancestor(
+        of: find.byKey(const Key('explore-show-fewer-top')),
+        matching: find.byType(SingleChildScrollView)), findsOneWidget);
+    expect(find.ancestor(
+        of: find.byKey(const Key('explore-show-fewer')),
+        matching: find.byType(SingleChildScrollView)), findsOneWidget);
     expect(find.ancestor(
         of: find.byKey(const Key('explore-show-fewer-top')),
         matching: find.byType(Positioned)), findsNothing);
-    // Scroll padding keeps content clear of the reserved bar:
-    // the scroll viewport starts below the bar and its top
-    // padding leaves air before the first content.
     final exploreScroll = tester.widget<SingleChildScrollView>(
         find.byKey(const Key('explore-scroll')));
-    expect((exploreScroll.padding as EdgeInsets).top, greaterThanOrEqualTo(24));
-    expect(tester.getRect(find.byKey(const Key('explore-scroll'))).top,
-        greaterThanOrEqualTo(
-            tester.getRect(find.byKey(const Key('explore-show-fewer-bar'))).bottom));
+    expect(exploreScroll.padding, isNull);
     // Duas are a visible named section near the top of Explore,
     // with both cited duas, not buried under another heading.
     expect(find.byKey(const Key('explore-duas-section')), findsOneWidget);

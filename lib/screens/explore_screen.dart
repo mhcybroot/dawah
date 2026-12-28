@@ -60,10 +60,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
     }
     final ctx = key.currentContext;
     if (ctx != null) {
-      // Land the section below the reserved Show fewer bar with
-      // clear air above it, never flush against the bar edge
-      // where the first card line reads as clipped.
-      Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 450), curve: Curves.easeOut, alignment: 0.06);
+      // Leave clear air above the section heading. There is no
+      // sticky Show fewer bar to clear, both fold controls scroll
+      // with the page at the top and bottom of the long stack.
+      Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 450), curve: Curves.easeOut, alignment: 0.04);
     }
   }
 
@@ -171,51 +171,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Reserved bar, never an overlay. When the long stack is open,
-    // Show fewer sits in its own strip above the scroll area, so it
-    // can never float over and hide card text while reading.
-    return Column(
-      children: [
-        if (_showMoreSections)
-          Container(
-            key: const Key('explore-show-fewer-bar'),
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: AppColors.adaptiveSurface(context),
-              border: Border(
-                bottom: BorderSide(color: AppColors.adaptiveBorder(context)),
-              ),
-            ),
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            child: Center(
-              child: FilledButton.icon(
-                key: const Key('explore-show-fewer-top'),
-                onPressed: _showFewer,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.pine900,
-                  foregroundColor: AppColors.onPine,
-                  elevation: 0,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(999),
-                    side: const BorderSide(color: AppColors.sage400),
-                  ),
-                ),
-                icon: const Icon(Icons.expand_less_rounded, size: 20),
-                label: Text(AppStrings.t('show_fewer')),
-              ),
-            ),
-          ),
-        Expanded(
-          child: SingleChildScrollView(
-          key: const Key('explore-scroll'),
-          controller: _scrollController,
-          // Scroll padding at the top, only while the reserved
-          // Show fewer bar is present, so the first content
-          // never sits flush under the bar.
-          padding: EdgeInsets.only(top: _showMoreSections ? 24 : 0),
-          child: Column(
+    // No sticky fold bar. Show fewer lives inside the scroll at
+    // the top of the expanded stack and again at its bottom, so
+    // nothing can cover dua Arabic or any card text while reading.
+    return SingleChildScrollView(
+      key: const Key('explore-scroll'),
+      controller: _scrollController,
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
@@ -483,6 +445,30 @@ Text(
               ),
             )
           else ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(0, 24, 0, 2),
+            child: ContentContainer(
+              maxWidth: 880,
+              child: Center(
+                child: FilledButton.icon(
+                  key: const Key('explore-show-fewer-top'),
+                  onPressed: _showFewer,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.pine900,
+                    foregroundColor: AppColors.onPine,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(999),
+                      side: const BorderSide(color: AppColors.sage400),
+                    ),
+                  ),
+                  icon: const Icon(Icons.expand_less_rounded, size: 20),
+                  label: Text(AppStrings.t('show_fewer')),
+                ),
+              ),
+            ),
+          ),
           // 0.5 Misconceptions Library
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 22),
@@ -1831,11 +1817,8 @@ Text(
           ),
           ],
           const SiteFooter(),
-          ],
-          ),
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
