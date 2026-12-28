@@ -66,7 +66,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
               border: Border(bottom: BorderSide(color: Color(0x33A9CBB4))),
             ),
             child: ContentContainer(
-              maxWidth: 960,
+              maxWidth: 840,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -91,7 +91,7 @@ Text(
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 30),
             child: ContentContainer(
-              maxWidth: 960,
+              maxWidth: 840,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -119,37 +119,21 @@ Text(
                     ),
                   ),
                   const SizedBox(height: 14),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    crossAxisAlignment: WrapCrossAlignment.center,
+                  Row(
                     children: [
-                      ChoiceChip(
-                        label: const Text('All ayat'),
-                        selected: !_onlySaved,
-                        showCheckmark: false,
-                        onSelected: (_) => setState(() => _onlySaved = false),
+                      SegmentedButton<bool>(
+                        segments: [
+                          const ButtonSegment(value: false, label: Text('All ayat')),
+                          ButtonSegment(value: true, label: Text('Saved (${controller.bookmarkCount})')),
+                        ],
+                        selected: {_onlySaved},
+                        showSelectedIcon: false,
+                        onSelectionChanged: (v) => setState(() => _onlySaved = v.first),
                       ),
-                      ChoiceChip(
-                        label: Text('Saved (${controller.bookmarkCount})'),
-                        avatar: const Icon(
-                          Icons.bookmark_outline_rounded,
-                          size: 16,
-                        ),
-                        selected: _onlySaved,
-                        showCheckmark: false,
-                        onSelected: (_) => setState(() => _onlySaved = true),
-                      ),
-                      const SizedBox(width: 4),
+                      const SizedBox(width: 14),
                       Text(
-                        filtered.length == 1
-                            ? '1 ayat'
-                            : '${filtered.length} ayat',
-                        style: AppTextStyles.body(
-                          13.5,
-                          color: AppColors.ink,
-                          weight: FontWeight.w600,
-                        ),
+                        filtered.length == 1 ? '1 ayat' : '${filtered.length} ayat',
+                        style: AppTextStyles.body(13.5, color: AppColors.inkSoft, weight: FontWeight.w600),
                       ),
                     ],
                   ),
