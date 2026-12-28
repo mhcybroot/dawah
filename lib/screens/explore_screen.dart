@@ -761,7 +761,7 @@ Text(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'READING TOGETHER',
+                              'Reading together',
                               style: AppTextStyles.eyebrow(
                                 color: AppColors.sage300,
                               ),
