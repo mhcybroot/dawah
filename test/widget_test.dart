@@ -460,7 +460,7 @@ void main() {
     expect(find.textContaining('Hindi'), findsWidgets);
     expect(find.textContaining('Spanish'), findsWidgets);
     expect(
-      find.textContaining('checked translation'),
+      find.textContaining('full entry text'),
       findsWidgets,
     );
     // Language rows sit above Dark mode, at the top of the one sheet.
