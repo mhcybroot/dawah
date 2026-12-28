@@ -473,7 +473,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
         Container(
           key: const Key('admin-sticky-search'),
           width: double.infinity,
-          decoration: BoxDecoration(color: AppColors.adaptiveWarm(context), border: Border(bottom: BorderSide(color: AppColors.adaptiveBorder(context)))),
+          decoration: BoxDecoration(color: AppColors.adaptiveSurface(context), border: Border(bottom: BorderSide(color: AppColors.adaptiveBorder(context)))),
           padding: EdgeInsets.fromLTRB(MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 8, MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 2),
           child: ContentContainer(
             maxWidth: 1020,
@@ -557,7 +557,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
         Container(
           key: const Key('admin-step-tabs'),
           width: double.infinity,
-          decoration: BoxDecoration(color: AppColors.adaptiveWarm(context), border: Border(bottom: BorderSide(color: AppColors.adaptiveBorder(context)))),
+          decoration: BoxDecoration(color: AppColors.adaptiveSurface(context), border: Border(bottom: BorderSide(color: AppColors.adaptiveBorder(context)))),
           padding: EdgeInsets.fromLTRB(MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 6, MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 6),
           child: ContentContainer(
             maxWidth: 1020,
@@ -660,7 +660,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(0, 24, 0, 40),
+            padding: const EdgeInsets.fromLTRB(0, 24, 0, 72),
             child: ContentContainer(
               maxWidth: 1020,
               child: Column(
@@ -826,7 +826,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                   margin: const EdgeInsets.only(bottom: 14),
                                   padding: const EdgeInsets.all(14),
                                   decoration: BoxDecoration(
-                                    color: AppColors.adaptiveWarm(context),
+                                    color: AppColors.adaptiveSurface(context),
                                     borderRadius: BorderRadius.circular(12),
                                     border: Border.all(color: AppColors.adaptiveBorder(context)),
                                   ),
