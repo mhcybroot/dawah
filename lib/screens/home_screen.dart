@@ -97,7 +97,7 @@ class HomeScreen extends StatelessWidget {
             ),
           // Featured today's/latest ayat + honest 6,236 progress panel
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 60),
+            padding: const EdgeInsets.symmetric(vertical: 44),
             child: ContentContainer(
               child: controller.isLoading
                   ? Center(
@@ -163,7 +163,7 @@ class HomeScreen extends StatelessWidget {
           // How the journey works (order of revelation)
           Container(
             color: AppColors.ivoryWarm,
-            padding: const EdgeInsets.symmetric(vertical: 60),
+            padding: const EdgeInsets.symmetric(vertical: 44),
             child: ContentContainer(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -194,7 +194,7 @@ class HomeScreen extends StatelessWidget {
           // Entries currently available
           if (controller.entries.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 60),
+              padding: const EdgeInsets.symmetric(vertical: 44),
               child: ContentContainer(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -290,126 +290,127 @@ class _HeroBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    final isWide = width >= 720;
+    final isWide = width >= 860;
+    final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
 
-    return Stack(
+    final words = Column(
+      crossAxisAlignment:
+          isWide ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Positioned.fill(
-          child: Image.asset(
-            'assets/images/dawn-night-sky.jpg',
-            fit: BoxFit.cover,
-            alignment: const Alignment(0, 0.25),
-            errorBuilder: (_, _, _) =>
-                const ColoredBox(color: AppColors.pine950),
+        Text(
+          AppConfig.appTitle,
+          textAlign: isWide ? TextAlign.left : TextAlign.center,
+          style: AppTextStyles.display(
+            isWide ? 84 : 54,
+            color: AppColors.onPine,
+            weight: FontWeight.w600,
+            height: 1.02,
+            letterSpacing: -1,
           ),
         ),
-        Positioned.fill(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  AppColors.pine950.withValues(alpha: 0.72),
-                  AppColors.pine900.withValues(alpha: 0.54),
-                  AppColors.pine950.withValues(alpha: 0.88),
-                ],
-              ),
+        const SizedBox(height: 14),
+        Text(
+          AppConfig.tagline,
+          textAlign: isWide ? TextAlign.left : TextAlign.center,
+          style: AppTextStyles.display(
+            isWide ? 27 : 22,
+            color: AppColors.sage300,
+            style: FontStyle.italic,
+            height: 1.25,
+          ),
+        ),
+        const SizedBox(height: 10),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 520),
+          child: Text(
+            '${AppConfig.subtitle} One ayat at a time, in 7 calm steps, '
+            'with clear sources.',
+            textAlign: isWide ? TextAlign.left : TextAlign.center,
+            style: AppTextStyles.body(
+              16,
+              color: AppColors.onPineSoft,
+              height: 1.55,
             ),
           ),
         ),
-        Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: 24,
-            vertical: isWide ? 110 : 72,
-          ),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 760),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    AppConfig.appTitle,
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.display(
-                      isWide ? 72 : 46,
-                      color: Colors.white,
-                      height: 1.06,
-                      letterSpacing: -0.8,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    AppConfig.tagline,
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.display(
-                      isWide ? 26 : 21,
-                      color: AppColors.sage300,
-                      style: FontStyle.italic,
-                      height: 1.25,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    '${AppConfig.subtitle} One ayat at a time, in 7 calm steps with 5 researched tafsirs and clear citations.',
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.body(
-                      isWide ? 16 : 14.5,
-                      color: AppColors.onPineSoft,
-                      height: 1.6,
-                    ),
-                  ),
-                  const SizedBox(height: 28),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 12,
-                    runSpacing: 12,
-                    children: [
-                      FilledButton.icon(
-                        onPressed: onStartReading,
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.sage400,
-                          foregroundColor: AppColors.pine950,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 15,
-                          ),
-                          shape: const StadiumBorder(),
-                        ),
-                        icon: const Icon(Icons.menu_book_rounded, size: 18),
-                        label: const Text(
-                          'Start reading',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                      OutlinedButton(
-                        onPressed: onBrowseArchive,
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.onPine,
-                          side: const BorderSide(color: Color(0x66CDE3D2)),
-                          backgroundColor: const Color(0x14FFFFFF),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 15,
-                          ),
-                          shape: const StadiumBorder(),
-                        ),
-                        child: const Text(
-                          'See all ayat',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+        const SizedBox(height: 26),
+        Wrap(
+          alignment: isWide ? WrapAlignment.start : WrapAlignment.center,
+          spacing: 12,
+          runSpacing: 12,
+          children: [
+            FilledButton.icon(
+              onPressed: onStartReading,
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.sage300,
+                foregroundColor: AppColors.pine950,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+                shape: const StadiumBorder(),
+              ),
+              icon: const Icon(Icons.menu_book_rounded, size: 18),
+              label: const Text(
+                'Start reading',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontWeight: FontWeight.w600),
               ),
             ),
-          ),
+            OutlinedButton(
+              onPressed: onBrowseArchive,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.onPine,
+                side: const BorderSide(color: Color(0x66CDE3D2)),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+                shape: const StadiumBorder(),
+              ),
+              child: const Text(
+                'See all ayat',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ),
+          ],
         ),
       ],
+    );
+
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [AppColors.pine950, AppColors.pine900, AppColors.pine850],
+        ),
+        border: Border(bottom: BorderSide(color: Color(0x38A9CBB4))),
+      ),
+      padding: EdgeInsets.symmetric(
+        horizontal: 24,
+        vertical: isWide ? 52 : 36,
+      ),
+      child: ContentContainer(
+        maxWidth: 1040,
+        padding: EdgeInsets.zero,
+        child: isWide && !largeText
+            ? Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(flex: 3, child: words),
+                  const SizedBox(width: 36),
+                  const DawnArchMotif(height: 250),
+                ],
+              )
+            : Column(
+                children: [
+                  if (!largeText) ...[
+                    const DawnArchMotif(height: 118),
+                    const SizedBox(height: 18),
+                  ],
+                  words,
+                ],
+              ),
+      ),
     );
   }
 }
@@ -571,46 +572,40 @@ class _ProgressPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final total = AppConfig.totalQuranAyat;
-    final seeded = controller.seededOrLiveCount;
-    final ratio = (seeded / total).clamp(0.0, 1.0);
+    final ready = controller.seededOrLiveCount;
+    final ratio = (ready / total).clamp(0.0, 1.0);
 
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: AppColors.pine900,
         borderRadius: BorderRadius.circular(28),
         border: Border.all(color: AppColors.onPineBorder),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x3006231A),
-            blurRadius: 32,
-            offset: Offset(0, 14),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'JOURNEY PROGRESS',
+            'THE LONG JOURNEY',
             style: AppTextStyles.eyebrow(color: AppColors.sage300),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           RichText(
             text: TextSpan(
               children: [
                 TextSpan(
-                  text: '$seeded ',
+                  text: '$ready ',
                   style: AppTextStyles.display(
-                    44,
-                    color: Colors.white,
+                    48,
+                    color: AppColors.onPine,
+                    weight: FontWeight.w600,
                     height: 1.0,
                   ),
                 ),
                 TextSpan(
                   text: 'of 6,236',
                   style: AppTextStyles.display(
-                    26,
+                    27,
                     color: AppColors.sage300,
                     height: 1.0,
                   ),
@@ -620,8 +615,9 @@ class _ProgressPanel extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Ayat seeded and ready to read (${controller.publishedCount} published on Facebook · ${controller.approvedDraftCount} approved draft for 28 Dec 2026).',
-            style: AppTextStyles.body(13.5, color: AppColors.onPineMuted),
+            'Ayat are ready to read. One new ayat comes each day, '
+            'and none is skipped.',
+            style: AppTextStyles.body(14.5, color: AppColors.onPineSoft),
           ),
           const SizedBox(height: 18),
           ClipRRect(
@@ -630,111 +626,30 @@ class _ProgressPanel extends StatelessWidget {
               children: [
                 Container(
                   height: 8,
-                  color: Colors.white.withValues(alpha: 0.14),
+                  color: Colors.white.withValues(alpha: 0.16),
                 ),
                 FractionallySizedBox(
                   widthFactor: ratio < 0.02 ? 0.02 : ratio,
-                  child: Container(
-                    height: 8,
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [AppColors.sage500, AppColors.sage300],
-                      ),
-                    ),
-                  ),
+                  child: Container(height: 8, color: AppColors.sage300),
                 ),
               ],
             ),
           ),
           const SizedBox(height: 18),
-          const Divider(color: Color(0x26FFFFFF), height: 1),
-          const SizedBox(height: 16),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final largeText =
-                  MediaQuery.textScalerOf(context).scale(1) > 1.3;
-              final stats = [
-                _MiniStat(
-                  label: 'Your reading',
-                  value: '${controller.readCount} read',
-                ),
-                _MiniStat(
-                  label: 'Streak',
-                  value:
-                      '${controller.streakDays} ${controller.streakDays == 1 ? 'day' : 'days'}',
-                ),
-                _MiniStat(
-                  label: 'Saved',
-                  value: '${controller.bookmarkCount} saved',
-                ),
-              ];
-              if (largeText || constraints.maxWidth < 360) {
-                return Wrap(spacing: 24, runSpacing: 12, children: stats);
-              }
-              return Row(
-                children: [
-                  for (final stat in stats) Expanded(child: stat),
-                ],
-              );
-            },
-          ),
-          const SizedBox(height: 14),
-          Text(
-            'Catch-up plan: ${(controller.seededOrLiveCount - controller.readCount).clamp(0, 6236)} unread available · 1 ayat/day = ${AppConfig.journeyYears} years.',
-            style: AppTextStyles.body(12, color: AppColors.onPineSoft),
-          ),
-          const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: () => Navigator.of(context).pushNamed('/journey'),
             style: OutlinedButton.styleFrom(
               foregroundColor: AppColors.sage300,
               side: const BorderSide(color: AppColors.onPineBorder),
               shape: const StadiumBorder(),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
             ),
             icon: const Icon(Icons.auto_awesome_outlined, size: 17),
             label: const Text('See the stars'),
           ),
-          const SizedBox(height: 12),
-          Text(
-            'Data source: ${controller.repository.sourceLabel}',
-            style: AppTextStyles.body(12.5, color: AppColors.onPineMuted),
-          ),
         ],
       ),
-    );
-  }
-}
-
-class _MiniStat extends StatelessWidget {
-  const _MiniStat({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label.toUpperCase(),
-          style: AppTextStyles.body(
-            10.5,
-            color: AppColors.onPineMuted,
-            weight: FontWeight.w600,
-            letterSpacing: 0.8,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          value,
-          style: AppTextStyles.body(
-            14.5,
-            color: AppColors.sage300,
-            weight: FontWeight.w600,
-          ),
-        ),
-      ],
     );
   }
 }

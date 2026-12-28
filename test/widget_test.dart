@@ -98,12 +98,12 @@ void main() {
     // Navigate to Archive via bottom/top nav.
     await tester.tap(find.text('Archive').first);
     await settle(tester);
-    expect(find.text('Showing 2 of 2 entries'), findsOneWidget);
+    expect(find.text('2 ayat'), findsOneWidget);
 
     // Search filters to 52:35.
     await tester.enterText(find.byType(TextField), 'At-Tur');
     await settle(tester);
-    expect(find.text('Showing 1 of 2 entries'), findsOneWidget);
+    expect(find.text('1 ayat'), findsOneWidget);
 
     // Open 52:35 detail page and verify 7 steps + Lessons + verified tafsirs.
     await tester.ensureVisible(find.text('Read in 7 easy steps').first);
@@ -283,7 +283,7 @@ void main() {
     }
 
     await openAndCheck('Explore', 'opening questions');
-    await openAndCheck('Archive', 'Showing 2 of 2');
+    await openAndCheck('Archive', 'Every ayat');
     await openAndCheck('About', '17-year journey');
     FlutterError.onError = oldOnError;
   });
