@@ -31,6 +31,8 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
   bool _saving = false;
   bool _uploadingPhoto = false;
   String? _selectedSlug;
+  int _adminStep = 0;
+  static const _stepLabels = ['Details','1 Question','2 Ayat','3 Context','4 Tafsirs','5 Compare','6 Lessons','7 Think','Tools'];
 
   // Core metadata
   final _surahNum = TextEditingController();
@@ -284,6 +286,22 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
   }
 
   Future<void> _save() async {
+    final requiredByStep = <int, List<TextEditingController>>{
+      0: [_surahNum,_ayahNum,_surahName,_topic,_topicsCsv,_publishedDate,_statusLabel],
+      1: [_qHeadline,_qHook],
+      2: [_arabic,_translation,_translationSrc],
+      3: [_ctxPeriod,_ctxSummary,_ctxReason],
+      5: [_agreeLines,_differLines],
+      6: [_reflectionLines],
+      7: [_closingQ,_closingInv],
+    };
+    for (final e in requiredByStep.entries) {
+      if (e.value.any((c) => c.text.trim().isEmpty)) {
+        setState(() => _adminStep = e.key);
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Fill the required fields in ${_stepLabels[e.key]} first.')));
+        return;
+      }
+    }
     if (!_formKey.currentState!.validate()) return;
 
     final lessons = _lessons
@@ -547,12 +565,28 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                         .toList(),
                   ),
                   const SizedBox(height: 22),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(children: [
+                      for (var i = 0; i < _stepLabels.length; i++) Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          label: Text(_stepLabels[i]),
+                          selected: _adminStep == i,
+                          onSelected: (_) => setState(() => _adminStep = i),
+                        ),
+                      ),
+                    ]),
+                  ),
+                  const SizedBox(height: 6),
+                  Text('Step ${_adminStep + 1} of ${_stepLabels.length}: ${_stepLabels[_adminStep]}. One part at a time.', style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600)),
+                  const SizedBox(height: 14),
                   Form(
                     key: _formKey,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _EditorCard(
+                        if (_adminStep == 0) _EditorCard(
                           title: 'Ayat details and Facebook link',
                           children: [
                             Wrap(
@@ -648,7 +682,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             _field(_photoAlt, 'Photo alt text'),
                           ],
                         ),
-                        _EditorCard(
+                        if (_adminStep == 1) _EditorCard(
                           title: 'Step 1: The Question',
                           children: [
                             _field(_qHeadline, 'Headline question', required: true),
@@ -656,7 +690,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             _field(_qHook, 'Opening hook', maxLines: 3, required: true),
                           ],
                         ),
-                        _EditorCard(
+                        if (_adminStep == 2) _EditorCard(
                           title: 'Step 2: The Ayat',
                           children: [
                             _field(_arabic, 'Arabic text (RTL)', maxLines: 2, required: true, rtl: true),
@@ -670,7 +704,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             _field(_readingNote, 'Optional reading note', maxLines: 2),
                           ],
                         ),
-                        _EditorCard(
+                        if (_adminStep == 3) _EditorCard(
                           title: 'Step 3: The Context',
                           children: [
                             _field(_ctxPeriod, 'Period / location', required: true),
@@ -680,7 +714,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             _field(_ctxReason, 'Reason for revelation (mark uncertain when unconfirmed)', maxLines: 3, required: true),
                           ],
                         ),
-                        _EditorCard(
+                        if (_adminStep == 4) _EditorCard(
                           title: 'Step 4: Five Tafsirs (with Citations)',
                           children: _tafsirs
                               .map(
@@ -746,7 +780,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                               )
                               .toList(),
                         ),
-                        _EditorCard(
+                        if (_adminStep == 5) _EditorCard(
                           title: 'Step 5: Where They Agree and Differ',
                           children: [
                             _field(_agreeLines, 'Points of agreement (one per line)', maxLines: 3, required: true),
@@ -756,7 +790,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             _field(_compareNote, 'Research transparency note', maxLines: 2),
                           ],
                         ),
-                        _EditorCard(
+                        if (_adminStep == 6) _EditorCard(
                           title: 'Step 6: What This Means For You & Lessons (3-5 bullets)',
                           children: [
                             _field(_reflectionLines, 'Reflection paragraphs (blank line between paragraphs)', maxLines: 5, required: true),
@@ -791,7 +825,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             ),
                           ],
                         ),
-                        _EditorCard(
+                        if (_adminStep == 7) _EditorCard(
                           title: 'Step 7: Think About It',
                           children: [
                             _field(_closingQ, 'Closing question', maxLines: 2, required: true),
@@ -802,8 +836,8 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 28),
-                  AdminOpsPanel(
+                  if (_adminStep == 8) const SizedBox(height: 28),
+                  if (_adminStep == 8) AdminOpsPanel(
                     controller: widget.controller,
                     activeEntry: _selectedSlug == null
                         ? null
@@ -848,6 +882,10 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                     weight: FontWeight.w600,
                   ),
                 ),
+                Wrap(spacing: 8, children: [
+                  OutlinedButton(onPressed: _adminStep == 0 ? null : () => setState(() => _adminStep--), child: const Text('Back')),
+                  OutlinedButton(onPressed: _adminStep >= _stepLabels.length - 1 ? null : () => setState(() => _adminStep++), child: const Text('Next part')),
+                ]),
                 FilledButton.icon(
                   onPressed: _saving ? null : _save,
                   style: FilledButton.styleFrom(
