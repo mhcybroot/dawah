@@ -111,6 +111,12 @@ abstract final class AppTextStyles {
   /// plain style or the default text theme carried no fallback,
   /// because CanvasKit has no system fonts to fall back to. The
   /// script face must be first, fallback is only for mixed text.
+  /// The active language's bundled face, for ThemeData.fontFamily.
+  /// A static Latin family there left plain settings labels in
+  /// Noto Sans while the words were Bangla, Urdu or Hindi, and
+  /// CanvasKit has no system font to rescue them.
+  static String get localeFont => _localeFace;
+
   static String get _localeFace => switch (AppStrings.locale) {
         'bn' => bengaliFont,
         'hi' => devanagariFont,
@@ -150,7 +156,10 @@ abstract final class AppTextStyles {
   }) {
     return TextStyle(
       fontFamily: _scriptLocale ? _localeFace : displayFont,
-      fontFamilyFallback: const [..._scriptFallback, 'Georgia', 'Noto Serif', 'serif'],
+      // Bundled families only. CanvasKit has no system fonts,
+      // so unbundled system names only sent it hunting for a
+      // download while script words painted as tofu.
+      fontFamilyFallback: const [..._scriptFallback, bodyFont],
       fontSize: size,
       color: color,
       fontWeight: _scriptWeight(weight),
@@ -170,7 +179,7 @@ abstract final class AppTextStyles {
   }) {
     return TextStyle(
       fontFamily: _localeFace,
-      fontFamilyFallback: const [..._scriptFallback, 'Roboto', 'Segoe UI', 'Helvetica Neue', 'sans-serif'],
+      fontFamilyFallback: const [..._scriptFallback, displayFont],
       fontSize: size,
       color: color,
       fontWeight: _scriptWeight(weight),
@@ -209,7 +218,7 @@ abstract final class AppTextStyles {
     };
     return TextStyle(
       fontFamily: family,
-      fontFamilyFallback: const [..._scriptFallback, bodyFont, 'sans-serif'],
+      fontFamilyFallback: const [..._scriptFallback, bodyFont],
       fontSize: size,
       color: color,
       fontWeight: scriptWeight,
@@ -231,11 +240,13 @@ abstract final class AppTextStyles {
       fontFamily: arabicFont,
       fontFamilyFallback: const [
         // Urdu-only letters in an Arabic-styled line must land in
-        // Nastaliq, not a missing-glyph box.
+        // Nastaliq, not a missing-glyph box. Bundled faces only,
+        // CanvasKit cannot reach system Arabic fonts.
         urduFont,
-        'Scheherazade New',
-        'Traditional Arabic',
-        'serif',
+        bengaliFont,
+        bengaliFallbackFont,
+        devanagariFont,
+        bodyFont,
       ],
       fontSize: size,
       color: color,
@@ -342,7 +353,7 @@ ThemeData buildAppTheme() {
     iconButtonTheme: IconButtonThemeData(
       style: _focusRingStyle(AppColors.sage600),
     ),
-    fontFamily: AppTextStyles.bodyFont,
+    fontFamily: AppTextStyles.localeFont,
     textTheme: _scriptTextTheme(AppColors.ink),
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.pine950,
@@ -518,7 +529,7 @@ ThemeData buildAppDarkTheme() {
     iconButtonTheme: IconButtonThemeData(
       style: _focusRingStyle(AppColors.sage300),
     ),
-    fontFamily: AppTextStyles.bodyFont,
+    fontFamily: AppTextStyles.localeFont,
     textTheme: _scriptTextTheme(AppColors.onPine),
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.pine950,

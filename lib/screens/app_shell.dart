@@ -244,6 +244,22 @@ class _AppShellState extends State<AppShell> {
           animation: widget.controller,
           builder: (ctx, _) {
             final c = widget.controller;
+            // Every settings label carries the active language's
+            // bundled face explicitly. A plain style or the tile
+            // theme alone left CanvasKit guessing the family, and
+            // script labels could paint blank or in a wrong face
+            // while the words themselves were correct.
+            final labelStyle = AppTextStyles.body(
+              16,
+              color: AppColors.adaptiveInk(ctx),
+              weight: FontWeight.w600,
+              height: 1.45,
+            );
+            final labelBodyStyle = AppTextStyles.body(
+              13.5,
+              color: AppColors.adaptiveInkSoft(ctx),
+              height: 1.5,
+            );
             return FractionallySizedBox(
               heightFactor: 0.92,
               child: Scrollbar(
@@ -388,7 +404,7 @@ AppStrings.t('reading_settings_body'),
                     leading: Icon(c.isDarkMode
                         ? Icons.dark_mode_rounded
                         : Icons.light_mode_rounded),
-                    title: Text(AppStrings.t('dark_mode')),
+                    title: Text(AppStrings.t('dark_mode'), style: labelStyle),
                     subtitle: Text(
                       c.isDarkMode
                           ? AppStrings.t('dark_screen_on')
@@ -425,10 +441,7 @@ AppStrings.t('reading_settings_body'),
                     children: [
                       Text(
                         AppStrings.t('text_size'),
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: labelStyle,
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -450,7 +463,21 @@ AppStrings.t('reading_settings_body'),
                             (1.15, AppStrings.t('large')),
                           ])
                             ChoiceChip(
-                              label: Text(label),
+                              label: Text(
+                                label,
+                                style: AppTextStyles.body(
+                                  14,
+                                  color: (c.fontScale <= 0.97
+                                              ? 0.95
+                                              : c.fontScale >= 1.1
+                                                  ? 1.15
+                                                  : 1.0) ==
+                                          value
+                                      ? AppColors.onPine
+                                      : AppColors.adaptiveInk(ctx),
+                                  weight: FontWeight.w600,
+                                ),
+                              ),
                               selected: (c.fontScale <= 0.97
                                       ? 0.95
                                       : c.fontScale >= 1.1
@@ -466,7 +493,7 @@ AppStrings.t('reading_settings_body'),
                   const Divider(height: 20),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: Text(AppStrings.t('daily_reminder_title')),
+                    title: Text(AppStrings.t('daily_reminder_title'), style: labelStyle),
                     subtitle: Text(
                       c.dailyReminderEnabled
                           ? AppStrings.t('settings_reminder_topic', {'topic': c.dailyReminderTopic == 'Any topic' ? AppStrings.t('any_topic') : AppStrings.topicLabel(c.dailyReminderTopic), 'time': c.dailyReminderTime})
@@ -500,10 +527,7 @@ AppStrings.t('reading_settings_body'),
                       SizedBox(width: 8),
                       Text(
                         AppStrings.t('settings_help_title'),
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: labelStyle,
                       ),
                     ],
                   ),
@@ -515,32 +539,32 @@ AppStrings.t('reading_settings_body'),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.motion_photos_off_rounded),
-                    title: Text(AppStrings.t('calm_motion')),
-                    subtitle: Text(AppStrings.t('calm_motion_body')),
+                    title: Text(AppStrings.t('calm_motion'), style: labelStyle),
+                    subtitle: Text(AppStrings.t('calm_motion_body'), style: labelBodyStyle),
                     value: c.reduceMotion,
                     onChanged: (v) => c.setAccessibility(reduceMotion: v),
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.sign_language_rounded),
-                    title: Text(AppStrings.t('sign_language')),
-                    subtitle: Text(AppStrings.t('sign_language_body')),
+                    title: Text(AppStrings.t('sign_language'), style: labelStyle),
+                    subtitle: Text(AppStrings.t('sign_language_body'), style: labelBodyStyle),
                     value: c.signLanguage,
                     onChanged: (v) => c.setAccessibility(signLanguage: v),
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.blind_rounded),
-                    title: Text(AppStrings.t('braille')),
-                    subtitle: Text(AppStrings.t('braille_body')),
+                    title: Text(AppStrings.t('braille'), style: labelStyle),
+                    subtitle: Text(AppStrings.t('braille_body'), style: labelBodyStyle),
                     value: c.brailleExport,
                     onChanged: (v) => c.setAccessibility(brailleExport: v),
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.headphones_rounded),
-                    title: Text(AppStrings.t('audio_nav')),
-                    subtitle: Text(AppStrings.t('audio_nav_body')),
+                    title: Text(AppStrings.t('audio_nav'), style: labelStyle),
+                    subtitle: Text(AppStrings.t('audio_nav_body'), style: labelBodyStyle),
                     value: c.audioNavigation,
                     onChanged: (v) => c.setAccessibility(audioNavigation: v),
                   ),
@@ -551,10 +575,7 @@ AppStrings.t('reading_settings_body'),
                       SizedBox(width: 8),
                       Text(
                         AppStrings.t('offline_title'),
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: labelStyle,
                       ),
                     ],
                   ),
@@ -579,7 +600,7 @@ AppStrings.t('reading_settings_body'),
                             }
                           },
                     icon: const Icon(Icons.save_alt_rounded),
-                    label: Text(AppStrings.t('offline_save')),
+                    label: Text(AppStrings.t('offline_save'), style: AppTextStyles.body(15, color: AppColors.onPine, weight: FontWeight.w700)),
                   ),
                   const SizedBox(height: 4),
                   Row(
@@ -596,7 +617,7 @@ AppStrings.t('reading_settings_body'),
                           Navigator.of(sheetCtx).pop();
                           _openOnboardingDialog();
                         },
-                        child: Text(AppStrings.t('open_welcome')),
+                        child: Text(AppStrings.t('open_welcome'), style: AppTextStyles.body(14, color: AppColors.adaptiveAccent(ctx), weight: FontWeight.w700)),
                       ),
                     ],
                   ),

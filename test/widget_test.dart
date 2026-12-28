@@ -547,6 +547,90 @@ void main() {
     );
   });
 
+
+  testWidgets('English settings labels render in English only, explicit font',
+      (tester) async {
+    AppStrings.setLocale('en');
+    final controller = AppController();
+    await tester.runAsync(() => controller.initialize());
+    await tester.runAsync(() => controller.setLanguage('en'));
+    await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('home-settings-button')));
+    await settle(tester);
+    // Every settings label in the active language, English here.
+    // Language names themselves stay native, that is the picker.
+    for (final label in [
+      'Reading Settings',
+      'Language',
+      'Dark mode',
+      'Text size',
+      'Small',
+      'Medium',
+      'Large',
+      'Daily reminder in this app',
+      'Help for reading and listening',
+      'Less movement on screen',
+      'Sign language',
+      'Braille export',
+      'Audio navigation',
+      'Offline reading',
+      'Save ayat to read without internet',
+      'Open welcome guide',
+    ]) {
+      expect(find.text(label), findsOneWidget, reason: label);
+    }
+    // No other language's settings words leak into the sheet.
+    for (final foreign in [
+      'পড়ার সেটিংস',
+      'ভাষা',
+      'ডার্ক মোড',
+      'پڑھنے کی ترتیبات',
+      'زبان',
+      'ڈارک موڈ',
+      'पढ़ने की सेटिंग्स',
+      'भाषा',
+      'डार्क मोड',
+      'Ajustes de lectura',
+      'Idioma',
+      'Modo oscuro',
+    ]) {
+      expect(find.text(foreign), findsNothing, reason: foreign);
+    }
+    // Labels carry an explicit bundled family, never a system
+    // name CanvasKit cannot load. Heading is the display face,
+    // the rest the English body face.
+    final heading = tester.widget<Text>(find.text('Reading Settings'));
+    expect(heading.style?.fontFamily, 'Noto Serif Display');
+    for (final label in [
+      'Language',
+      'Dark mode',
+      'Text size',
+      'Help for reading and listening',
+      'Sign language',
+      'Offline reading',
+    ]) {
+      final text = tester.widget<Text>(find.text(label));
+      expect(text.style?.fontFamily, 'Noto Sans', reason: label);
+      for (final fallback in text.style?.fontFamilyFallback ?? const []) {
+        expect(
+          const {
+            'Noto Serif Display',
+            'Noto Sans',
+            'Noto Naskh Arabic',
+            'Hind Siliguri',
+            'Noto Sans Bengali',
+            'Noto Sans Devanagari',
+            'Noto Nastaliq Urdu',
+          },
+          contains(fallback),
+          reason: '$label fallback $fallback is not bundled',
+        );
+      }
+    }
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Dark settings sheet keeps Bangla row ivory and bold',
       (tester) async {
     final controller = AppController();

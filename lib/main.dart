@@ -14,7 +14,11 @@ import 'theme/app_theme.dart';
 /// never paints in a fallback face and then jumps when the real
 /// font arrives. Script fonts matter most: Bangla, Urdu and Hindi
 /// readers saw a flash or tofu while their font loaded on demand.
-/// A short timeout means a slow font can never block opening.
+/// Every family is awaited, with no timeout: a timeout let the
+/// first frame paint before a slow script font arrived, which
+/// is the tofu flash this exists to prevent. The files are
+/// bundled and preloaded in the page head, so this is a local
+/// read. One family failing never blocks the others or opening.
 Future<void> _preloadFonts() async {
   const families = <String, List<String>>{
     'Noto Serif Display': [
@@ -50,20 +54,21 @@ Future<void> _preloadFonts() async {
       'assets/fonts/NotoNastaliqUrdu-Bold.ttf',
     ],
   };
-  try {
-    await Future.wait([
-      for (final entry in families.entries)
-        () async {
+  await Future.wait([
+    for (final entry in families.entries)
+      () async {
+        try {
           final loader = FontLoader(entry.key);
           for (final path in entry.value) {
             loader.addFont(rootBundle.load(path));
           }
           await loader.load();
-        }(),
-    ]).timeout(const Duration(seconds: 3));
-  } catch (_) {
-    // Fonts still load on demand as before. Never block opening.
-  }
+        } catch (_) {
+          // This family still loads on demand as before. A single
+          // bad file must never block opening or the other fonts.
+        }
+      }(),
+  ]);
 }
 
 Future<void> main() async {
