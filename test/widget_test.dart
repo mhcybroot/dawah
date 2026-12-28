@@ -479,12 +479,13 @@ void main() {
     await settle(tester);
     // Language is first in the sheet, visible without any scrolling.
     expect(find.text('Language'), findsOneWidget);
-    // Native name only on every row, no English suffix in brackets.
+    // Native name on every row, with the English gloss in
+    // brackets beside it so each row is identifiable.
     for (final native in ['English', 'বাংলা', 'اردو', 'हिन्दी', 'Español']) {
       expect(find.text(native), findsOneWidget, reason: native);
     }
     for (final suffix in ['(Bangla)', '(Urdu)', '(Hindi)', '(Spanish)']) {
-      expect(find.textContaining(suffix), findsNothing, reason: suffix);
+      expect(find.text(suffix), findsOneWidget, reason: suffix);
     }
     // Native names must carry every script font as fallback, or
     // हिन्दी renders blank with an Arabic-only fallback list.
@@ -497,7 +498,7 @@ void main() {
     expect(hindiLabel.style?.fontFamily, 'Noto Sans Devanagari');
     expect(hindiLabel.style?.fontSize, 22);
     final banglaLabel = tester.widget<Text>(find.text('বাংলা'));
-    expect(banglaLabel.style?.fontFamily, 'Hind Siliguri');
+    expect(banglaLabel.style?.fontFamily, 'Noto Sans Bengali');
     expect(banglaLabel.style?.fontSize, 22);
     // Bengali is bundled only at 400 and 700, so the row must ask
     // for the bold cut or it renders thin and washed out on dark.
@@ -506,6 +507,20 @@ void main() {
     expect(urduLabel.style?.fontFamily, 'Noto Nastaliq Urdu');
     expect(urduLabel.style?.fontSize, 22);
     expect(urduLabel.style?.fontWeight, FontWeight.w700);
+    // Urdu row carries its own direction and locale, even in
+    // the English interface, or Nastaliq lays out wrong.
+    expect(urduLabel.textDirection, TextDirection.rtl);
+    expect(urduLabel.locale, const Locale('ur'));
+    expect(banglaLabel.textDirection, TextDirection.ltr);
+    expect(banglaLabel.locale, const Locale('bn'));
+    // Hind Siliguri stays as the Bangla label fallback.
+    expect(banglaLabel.style?.fontFamilyFallback,
+        contains('Hind Siliguri'));
+    // English gloss is left to right, English locale, body face.
+    final urduGloss = tester.widget<Text>(find.text('(Urdu)'));
+    expect(urduGloss.textDirection, TextDirection.ltr);
+    expect(urduGloss.locale, const Locale('en'));
+    expect(urduGloss.style?.fontFamily, 'Noto Sans');
     final englishLabel = tester.widget<Text>(find.text('English'));
     expect(englishLabel.style?.fontFamily, 'Noto Sans');
     expect(englishLabel.style?.fontSize, 22);
@@ -641,12 +656,12 @@ void main() {
       }
     }
     // Render proof in the English interface: every native row
-    // paints with its own explicit family at size 22 and no
-    // English suffix, even though the sheet words are English.
+    // paints with its own explicit family at size 22 beside
+    // its English gloss, even though the sheet words are English.
     // This is the exact view where script names once went blank.
     for (final (native, family) in [
       ('English', 'Noto Sans'),
-      ('বাংলা', 'Hind Siliguri'),
+      ('বাংলা', 'Noto Sans Bengali'),
       ('اردو', 'Noto Nastaliq Urdu'),
       ('हिन्दी', 'Noto Sans Devanagari'),
       ('Español', 'Noto Sans'),
@@ -656,13 +671,13 @@ void main() {
       final text = tester.widget<Text>(row);
       expect(text.style?.fontFamily, family, reason: native);
       expect(text.style?.fontSize, 22, reason: native);
-      expect(text.data, native, reason: 'no suffix on $native');
+      expect(text.data, native, reason: 'native name on $native');
       final rect = tester.getRect(row);
       expect(rect.width, greaterThan(0), reason: native);
       expect(rect.height, greaterThan(30), reason: native);
     }
     for (final suffix in ['(Bangla)', '(Urdu)', '(Hindi)', '(Spanish)']) {
-      expect(find.textContaining(suffix), findsNothing, reason: suffix);
+      expect(find.text(suffix), findsOneWidget, reason: suffix);
     }
     // Urdu row keeps its larger Nastaliq padding in English too.
     final urduTile = tester.widget<ListTile>(
@@ -685,7 +700,7 @@ void main() {
     await settle(tester);
     final banglaLabel = tester.widget<Text>(find.text('বাংলা'));
     expect(banglaLabel.style?.color, AppColors.onPine);
-    expect(banglaLabel.style?.fontFamily, 'Hind Siliguri');
+    expect(banglaLabel.style?.fontFamily, 'Noto Sans Bengali');
     expect(banglaLabel.style?.fontSize, 22);
     expect(banglaLabel.style?.fontWeight, FontWeight.w700);
     final urduLabel = tester.widget<Text>(find.text('اردو'));
