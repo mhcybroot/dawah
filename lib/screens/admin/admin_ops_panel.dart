@@ -351,14 +351,15 @@ class _StatChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      // Deep green count tiles on the white card. White tiles
+      // with a thin border read as empty beige slabs.
       decoration: BoxDecoration(
-        color: AppColors.adaptiveSurface(context),
+        color: AppColors.pine900,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.adaptiveBorder(context)),
       ),
       child: Text(
         '$label: $value',
-        style: AppTextStyles.body(14, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
+        style: AppTextStyles.body(14, color: AppColors.onPine, weight: FontWeight.w600),
       ),
     );
   }
