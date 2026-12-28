@@ -508,12 +508,17 @@ class EntryPhoto extends StatelessWidget {
     final image = trimmed.startsWith('assets/')
         ? Image.asset(
             trimmed,
+            // Decode near display size, not full post size.
+            // A 633 KB square post photo shown at 180 to 380
+            // wide should not decode at full resolution.
+            cacheWidth: (maxWidth * 2).round(),
             fit: BoxFit.contain,
             semanticLabel: alt.isEmpty ? null : alt,
             errorBuilder: (_, _, _) => placeholder,
           )
         : Image.network(
             trimmed,
+            cacheWidth: (maxWidth * 2).round(),
             fit: BoxFit.contain,
             semanticLabel: alt.isEmpty ? null : alt,
             loadingBuilder: (_, child, progress) =>
