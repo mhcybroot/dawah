@@ -91,7 +91,7 @@ Text(
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: ContentContainer(
-              maxWidth: 920,
+              maxWidth: 1040,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -236,6 +236,16 @@ Text(
                       },
                     ),
                   const SizedBox(height: 28),
+                  Container(
+                    padding: const EdgeInsets.all(22),
+                    decoration: BoxDecoration(color: AppColors.pine900, borderRadius: BorderRadius.circular(14)),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('How to read this archive', style: AppTextStyles.display(26, color: AppColors.onPine, weight: FontWeight.w600)),
+                      const SizedBox(height: 8),
+                      Text('Start with the opening questions. Then follow the ayat in the order they were revealed, one each day. No ayat is skipped.', style: AppTextStyles.body(15, color: AppColors.onPineSoft)),
+                    ]),
+                  ),
+                  const SizedBox(height: 18),
                   ExpansionTile(
                     tilePadding: const EdgeInsets.symmetric(horizontal: 18),
                     collapsedBackgroundColor: AppColors.surface,
