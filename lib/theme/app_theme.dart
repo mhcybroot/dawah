@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_strings.dart';
+
 /// Calm deep green and ivory design palette and typography system.
 abstract final class AppColors {
   // Deep green. Ivory text on pine900 is 13.3:1, on pine950 higher.
@@ -74,6 +76,37 @@ abstract final class AppTextStyles {
   static const String bodyFont = 'Noto Sans';
   static const String arabicFont = 'Noto Naskh Arabic';
 
+  // Script-safe line height. Devanagari matras sit above and below
+  // the headline, Bengali has tall conjuncts, and Urdu Nastaliq
+  // stacks diagonally, so Latin-tight leading clips all three.
+  // Letter spacing is forced to zero for those scripts because it
+  // breaks joined and stacked letterforms.
+  static double _minDisplayHeight(double height) => switch (AppStrings.locale) {
+        'hi' => height < 1.38 ? 1.38 : height,
+        'bn' => height < 1.32 ? 1.32 : height,
+        'ur' => height < 1.7 ? 1.7 : height,
+        _ => height,
+      };
+
+  static double _minBodyHeight(double height) => switch (AppStrings.locale) {
+        'hi' => height < 1.75 ? 1.75 : height,
+        'bn' => height < 1.7 ? 1.7 : height,
+        'ur' => height < 1.95 ? 1.95 : height,
+        _ => height,
+      };
+
+  static double _safeLetterSpacing(double spacing) =>
+      const {'bn', 'ur', 'hi'}.contains(AppStrings.locale) ? 0 : spacing;
+
+  static const List<String> _scriptFallback = [
+    arabicFont,
+    'Noto Nastaliq Urdu',
+    'Noto Sans Devanagari',
+    'Noto Serif Devanagari',
+    'Noto Sans Bengali',
+    'Noto Serif Bengali',
+  ];
+
   static TextStyle display(
     double size, {
     Color color = AppColors.pine900,
@@ -84,13 +117,13 @@ abstract final class AppTextStyles {
   }) {
     return TextStyle(
       fontFamily: displayFont,
-      fontFamilyFallback: const [arabicFont, 'Georgia', 'Noto Serif', 'serif'],
+      fontFamilyFallback: const [..._scriptFallback, 'Georgia', 'Noto Serif', 'serif'],
       fontSize: size,
       color: color,
       fontWeight: weight,
       fontStyle: style,
-      height: height,
-      letterSpacing: letterSpacing,
+      height: _minDisplayHeight(height),
+      letterSpacing: _safeLetterSpacing(letterSpacing),
     );
   }
 
@@ -104,13 +137,13 @@ abstract final class AppTextStyles {
   }) {
     return TextStyle(
       fontFamily: bodyFont,
-      fontFamilyFallback: const [arabicFont, 'Roboto', 'Segoe UI', 'Helvetica Neue', 'sans-serif'],
+      fontFamilyFallback: const [..._scriptFallback, 'Roboto', 'Segoe UI', 'Helvetica Neue', 'sans-serif'],
       fontSize: size,
       color: color,
       fontWeight: weight,
       fontStyle: style,
-      height: height,
-      letterSpacing: letterSpacing,
+      height: _minBodyHeight(height),
+      letterSpacing: _safeLetterSpacing(letterSpacing),
     );
   }
 
