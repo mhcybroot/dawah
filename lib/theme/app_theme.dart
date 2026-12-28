@@ -152,6 +152,12 @@ abstract final class AppTextStyles {
   /// bundled face first, not reached through fallback. Fallback
   /// alone rendered हिन्दी blank once and left বাংলা and اردو at
   /// the mercy of load order. Nastaliq needs the tallest line.
+  ///
+  /// The Bengali, Devanagari and Nastaliq faces are bundled only
+  /// at 400 and 700, so asking for w600 quietly fell back to the
+  /// thin 400 cut. On the dark sheet বাংলা then looked washed
+  /// out beside the true semibold English rows. Map any weight
+  /// at or above w600 to the bundled 700 bold instead.
   static TextStyle nativeScript(
     String code,
     double size, {
@@ -164,13 +170,21 @@ abstract final class AppTextStyles {
       'ur' => urduFont,
       _ => bodyFont,
     };
+    final scriptWeight = switch (code) {
+      'bn' || 'hi' || 'ur' =>
+        weight.index >= FontWeight.w600.index ? FontWeight.w700 : weight,
+      _ => weight,
+    };
     return TextStyle(
       fontFamily: family,
       fontFamilyFallback: const [..._scriptFallback, bodyFont, 'sans-serif'],
       fontSize: size,
       color: color,
-      fontWeight: weight,
-      height: code == 'ur' ? 2.0 : 1.75,
+      fontWeight: scriptWeight,
+      // Nastaliq ascenders stack high above the baseline, so the
+      // line box must be taller than the glyphs or the top of
+      // اردو clips against the row above it.
+      height: code == 'ur' ? 2.3 : 1.8,
       letterSpacing: 0,
     );
   }
