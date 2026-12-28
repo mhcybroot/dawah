@@ -138,7 +138,7 @@ abstract final class CuratedGuides {
       pending: false,
     ),
     (
-      name: 'Al-Mu'min',
+      name: 'Al-Mu\'min',
       arabic: 'المؤمن',
       meaning: 'The Grantor of Security, who keeps His promise and never wrongs His servants.',
       source: 'Quran 59:23',
