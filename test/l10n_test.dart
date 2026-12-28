@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:why_are_we_here/l10n/app_strings.dart';
+import 'package:why_are_we_here/l10n/curated_strings.dart';
 import 'package:why_are_we_here/theme/app_theme.dart';
 
 void main() {
@@ -101,4 +102,3 @@ void main() {
     expect(AppStrings.ayatTranslation('96-1'), isNull);
     expect(AppStrings.t('english_fallback_note'), contains('ইংরেজিতে'));
   });
-}
