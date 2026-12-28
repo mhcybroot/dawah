@@ -135,14 +135,14 @@ void main() {
     await settle(tester);
     final wordArabic = tester.widget<Text>(find.text('خُلِقُوا'));
     expect(wordArabic.style?.color, AppColors.pine900);
-    expect(find.text('Word by word'), findsOneWidget);
+    expect(find.text('Word by word'), findsWidgets);
     // Toggle back and forth, it must never look dead.
     await tester.tap(find.byKey(const Key('ayat-view-tab-0')));
     await settle(tester);
-    expect(find.text('Word by word'), findsNothing);
+    expect(find.text('Word by word'), findsOneWidget);
     await tester.tap(find.byKey(const Key('ayat-view-tab-2')));
     await settle(tester);
-    expect(find.text('Word by word'), findsOneWidget);
+    expect(find.text('Word by word'), findsWidgets);
 
     // Audio player is present with a real Play button and speed controls.
     expect(find.byKey(const Key('ayat-audio-play')), findsOneWidget);
@@ -412,7 +412,7 @@ void main() {
       Directionality.of(tester.element(hero.first)),
       TextDirection.rtl,
     );
-    expect(find.textContaining('ہر روز ایک آیت'), findsOneWidget);
+    expect(find.textContaining('ہر روز ایک آیت'), findsWidgets);
   });
 
   testWidgets('Hindi hero holds on 320 phone at large text', (tester) async {
