@@ -260,6 +260,16 @@ void main() {
     expect(ratio(AppColors.pine950, AppColors.sage300), greaterThan(4.5));
     expect(
         ratio(AppColors.sage400, const Color(0xFF0E3528)), greaterThan(3));
+    // Active nav pill is solid sage, never a faint tint, with deep
+    // green icon and text on it in both modes.
+    expect(ratio(AppColors.sage300, AppColors.pine950), greaterThan(4.5));
+    expect(ratio(AppColors.pine950, AppColors.sage300), greaterThan(4.5));
+    for (final theme in [buildAppTheme(), buildAppDarkTheme()]) {
+      expect(theme.navigationBarTheme.indicatorColor, AppColors.sage300);
+      final icon = theme.navigationBarTheme.iconTheme!
+          .resolve({WidgetState.selected});
+      expect(icon!.color, AppColors.pine950);
+    }
     for (final theme in [buildAppTheme(), buildAppDarkTheme()]) {
       final chip = theme.chipTheme;
       expect(chip.backgroundColor, isNot(chip.selectedColor));
