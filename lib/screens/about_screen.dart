@@ -64,20 +64,20 @@ Text(
                 children: [
                   Text(
                     'Read slowly. Think freely. No debate, no pressure',
-                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 14),
                   Text(
                     'Each Facebook post asks one simple question. This app and site show the full research behind that post, in plain English, for non-Muslims and anyone curious about Islam.',
-                    style: AppTextStyles.body(16, color: AppColors.ink, height: 1.65),
+                    style: AppTextStyles.body(16, color: AppColors.adaptiveInk(context), height: 1.65),
                   ),
                   const SizedBox(height: 12),
                   Text(
                     'There is no sectarian arguing, no politics, no belittling, and no depiction of Allah or any prophet anywhere. Read at your own pace.',
-                    style: AppTextStyles.body(16, color: AppColors.ink, height: 1.65),
+                    style: AppTextStyles.body(16, color: AppColors.adaptiveInk(context), height: 1.65),
                   ),
                   const SizedBox(height: 30),
-                  Text('New here? Start in 3 easy steps', style: AppTextStyles.display(26,color: AppColors.pine900, weight: FontWeight.w600)),
+                  Text('New here? Start in 3 easy steps', style: AppTextStyles.display(26,color: AppColors.adaptiveHeading(context), weight: FontWeight.w600)),
                   const SizedBox(height: 12),
                   const _EasyStep(number: '1', title: 'Read one question', text: 'Open today\'s ayat and read the simple question first.'),
                   const _EasyStep(number: '2', title: 'See what it means', text: 'Read the ayat, then the five explanations and the lessons.'),
@@ -138,7 +138,7 @@ Text(
             ),
           ),
           Container(
-            color: AppColors.ivoryWarm,
+            color: AppColors.adaptiveWarm(context),
             padding: const EdgeInsets.symmetric(vertical: 32),
             child: ContentContainer(
               maxWidth: 920,
@@ -147,12 +147,12 @@ Text(
                 children: [
                   Text(
                     'Five explanation books checked for every ayat',
-                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 12),
                   Text(
                     'A tafsir is a book that explains the Qur\'an. We read five of them for each ayat and link every source. If we cannot check one yet, we write "Research pending" honestly. We never make up a quote.',
-                    style: AppTextStyles.body(15.5, color: AppColors.ink),
+                    style: AppTextStyles.body(15.5, color: AppColors.adaptiveInk(context)),
                   ),
                   const SizedBox(height: 20),
                   ...tafsirs.map(
@@ -171,14 +171,14 @@ Text(
                             t.$1,
                             style: AppTextStyles.display(
                               21,
-                              color: AppColors.pine900,
+                              color: AppColors.adaptiveHeading(context),
                             ),
                           ),
                           Text(
                             t.$2,
                             style: AppTextStyles.body(
                               13.5,
-                              color: AppColors.inkSoft,
+                              color: AppColors.adaptiveInkSoft(context),
                               weight: FontWeight.w500,
                             ),
                           ),
@@ -239,12 +239,12 @@ class _JourneyStatCard extends StatelessWidget {
         children: [
           Text(
             stat,
-            style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
+            style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
           ),
           const SizedBox(height: 6),
           Text(
             text,
-            style: AppTextStyles.body(14.5, color: AppColors.inkSoft, weight: FontWeight.w500),
+            style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(context), weight: FontWeight.w500),
           ),
         ],
       ),
@@ -263,8 +263,8 @@ class _EasyStep extends StatelessWidget {
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(vertical: 16),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: AppColors.border)),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: AppColors.adaptiveBorder(context))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -279,9 +279,9 @@ class _EasyStep extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: AppTextStyles.display(20, color: AppColors.pine900, weight: FontWeight.w600)),
+                Text(title, style: AppTextStyles.display(20, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600)),
                 const SizedBox(height: 4),
-                Text(text, style: AppTextStyles.body(15, color: AppColors.ink)),
+                Text(text, style: AppTextStyles.body(15, color: AppColors.adaptiveInk(context))),
               ],
             ),
           ),

@@ -23,7 +23,7 @@ class AyatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.surface,
+      color: AppColors.adaptiveSurface(context),
       borderRadius: BorderRadius.circular(12),
       child: Semantics(
         button: true,
@@ -38,7 +38,7 @@ class AyatCard extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: AppColors.adaptiveBorder(context)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -55,7 +55,7 @@ class AyatCard extends StatelessWidget {
                           entry.displayOrderLabel,
                           style: AppTextStyles.body(
                             12.5,
-                            color: AppColors.inkSoft,
+                            color: AppColors.adaptiveInkSoft(context),
                             weight: FontWeight.w600,
                             letterSpacing: 0.1,
                             height: 1.2,
@@ -85,8 +85,8 @@ class AyatCard extends StatelessWidget {
                           ? Icons.bookmark_rounded
                           : Icons.bookmark_border_rounded,
                       color: isBookmarked
-                          ? AppColors.sage600
-                          : AppColors.inkMuted,
+                          ? AppColors.adaptiveAccent(context)
+                          : AppColors.adaptiveInkMuted(context),
                       size: 19,
                     ),
                     label: Text(
@@ -94,8 +94,8 @@ class AyatCard extends StatelessWidget {
                       style: AppTextStyles.body(
                         12.5,
                         color: isBookmarked
-                            ? AppColors.sage700
-                            : AppColors.inkMuted,
+                            ? AppColors.adaptiveAccent(context)
+                            : AppColors.adaptiveInkMuted(context),
                         weight: FontWeight.w600,
                       ),
                     ),
@@ -108,7 +108,7 @@ class AyatCard extends StatelessWidget {
                 entry.step1Question.headline,
                 style: AppTextStyles.display(
                   24,
-                  color: AppColors.pine900,
+                  color: AppColors.adaptiveHeading(context),
                   height: 1.18,
                 ),
               ),
@@ -125,12 +125,12 @@ class AyatCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const Divider(height: 18, color: AppColors.border),
+              Divider(height: 18, color: AppColors.adaptiveBorder(context)),
               Text(
                 '“${entry.step2Ayat.translation}”',
                 style: AppTextStyles.body(
                   14.5,
-                  color: AppColors.inkSoft,
+                  color: AppColors.adaptiveInkSoft(context),
                   style: FontStyle.italic,
                   height: 1.55,
                 ),
@@ -146,7 +146,7 @@ class AyatCard extends StatelessWidget {
                     '${entry.surahName} ${entry.shortRef} · ${entry.topic}',
                     style: AppTextStyles.body(
                       13.5,
-                      color: AppColors.ink,
+                      color: AppColors.adaptiveInk(context),
                       weight: FontWeight.w600,
                       height: 1.4,
                     ),
@@ -159,14 +159,14 @@ class AyatCard extends StatelessWidget {
                         'Read in 7 easy steps',
                         style: AppTextStyles.body(
                           13,
-                          color: AppColors.pine800,
+                          color: AppColors.adaptiveHeading(context),
                           weight: FontWeight.w700,
                         ),
                       ),
-                      const Icon(
+                      Icon(
                         Icons.arrow_forward_rounded,
                         size: 16,
-                        color: AppColors.sage600,
+                        color: AppColors.adaptiveAccent(context),
                       ),
                     ],
                   ),
