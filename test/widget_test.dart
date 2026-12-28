@@ -661,7 +661,6 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
     final semantics = tester.ensureSemantics();
-    addTearDown(semantics.dispose);
     final controller = AppController();
     await tester.runAsync(() => controller.initialize());
     await tester.pumpWidget(
@@ -693,5 +692,6 @@ void main() {
     await settle(tester);
     expect(find.bySemanticsLabel(RegExp(r'^Home · this page is open')), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp(r'^Archive · this page is open')), findsNothing);
+    semantics.dispose();
   });
 }
