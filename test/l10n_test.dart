@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:why_are_we_here/l10n/app_strings.dart';
 import 'package:why_are_we_here/l10n/curated_strings.dart';
@@ -157,6 +158,57 @@ void main() {
       expect(nav, isNot(contains('X,')), reason: code);
       expect(nav, isNot(contains('X،')), reason: code);
     }
+  });
+
+  test('no replacement character in any language strings', () {
+    // Scan every interface and curated value in all five
+    // languages. Hindi once showed replacement boxes on the
+    // live site; the strings were clean and the font chain was
+    // at fault, so this guards the strings and the face tests
+    // below guard the rendering.
+    for (final code in ['en', 'bn', 'ur', 'hi', 'es']) {
+      for (final value in AppStrings.allValuesFor(code)) {
+        expect(value, isNot(contains('\uFFFD')), reason: '$code: $value');
+      }
+      for (final value in CuratedStrings.allValuesFor(code)) {
+        expect(value, isNot(contains('\uFFFD')), reason: '$code: $value');
+      }
+    }
+    // Hindi ayat text is the cited Azizul Haq al-Umari wording,
+    // checked against Quran.com translation 122, not retyped
+    // from a broken copy.
+    AppStrings.setLocale('hi');
+    expect(AppStrings.ayatTranslation('51-56')!.text,
+        contains('इबादत'));
+    expect(AppStrings.ayatTranslation('51-56')!.source,
+        contains('Azizul Haq'));
+  });
+
+  test('script face is first for bn hi ur body and display', () {
+    const faces = {
+      'bn': 'Hind Siliguri',
+      'hi': 'Noto Sans Devanagari',
+      'ur': 'Noto Nastaliq Urdu',
+    };
+    faces.forEach((code, face) {
+      AppStrings.setLocale(code);
+      expect(AppTextStyles.body(16).fontFamily, face, reason: code);
+      expect(AppTextStyles.display(30).fontFamily, face, reason: code);
+      // Bundled script faces are 400 and 700 only.
+      expect(AppTextStyles.body(16, weight: FontWeight.w600).fontWeight,
+          FontWeight.w700, reason: code);
+      expect(AppTextStyles.body(16, weight: FontWeight.w500).fontWeight,
+          FontWeight.w400, reason: code);
+      final theme = buildAppTheme();
+      expect(theme.textTheme.bodyMedium?.fontFamily, face, reason: code);
+      expect(theme.textTheme.bodyMedium?.fontFamilyFallback,
+          contains('Noto Sans Devanagari'), reason: code);
+      final dark = buildAppDarkTheme();
+      expect(dark.textTheme.titleMedium?.fontFamily, face, reason: code);
+    });
+    AppStrings.setLocale('en');
+    expect(AppTextStyles.body(16).fontFamily, 'Noto Sans');
+    expect(AppTextStyles.display(30).fontFamily, 'Noto Serif Display');
   });
 
   test('native script rows use own face, Urdu line cannot clip', () {
