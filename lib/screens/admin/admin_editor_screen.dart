@@ -630,7 +630,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                       children: [
                         Text(
                           'Admin editor',
-                          style: AppTextStyles.eyebrow(color: AppColors.sage300),
+                          style: AppTextStyles.body(13.5, color: AppColors.sage300, weight: FontWeight.w600),
                         ),
                         const SizedBox(height: 4),
                         Text(
@@ -1148,6 +1148,9 @@ class _EditorCardState extends State<_EditorCard> {
         color: AppColors.adaptiveSurface(context),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.adaptiveBorder(context)),
+        boxShadow: const [
+          BoxShadow(color: Color(0x1406231A), blurRadius: 14, offset: Offset(0, 4)),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

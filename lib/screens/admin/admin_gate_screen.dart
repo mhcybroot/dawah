@@ -348,7 +348,7 @@ class _AdminHeader extends StatelessWidget {
                 children: [
                   Text(
                     'Web admin',
-                    style: AppTextStyles.eyebrow(color: AppColors.sage300),
+                    style: AppTextStyles.body(13.5, color: AppColors.sage300, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
                   Text(

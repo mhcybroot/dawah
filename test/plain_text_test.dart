@@ -147,6 +147,8 @@ void main() {
     expect(ops, isNot(contains('adaptiveWarm')));
     final theme = File('lib/theme/app_theme.dart').readAsStringSync();
     expect(theme, isNot(contains('backgroundColor: AppColors.ivoryWarm')));
+    // Cards are clean white on ivory, not beige slabs.
+    expect(theme, contains('surface = Color(0xFFFFFFFF)'));
   });
   test('explore stack can fold again, no beige pills', () {
     final explore =
