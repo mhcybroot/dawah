@@ -42,6 +42,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   final Map<int, int> _quizAnswers = {};
   bool _submitted = false;
   bool _showAllNames = false;
+  bool _showMoreSections = false;
   final _feelingsKey = GlobalKey();
   final _duasKey = GlobalKey();
   final _answersKey = GlobalKey();
@@ -51,6 +52,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
   final _coursesKey = GlobalKey();
 
   void _jumpTo(GlobalKey key) {
+    if (!_showMoreSections && key != _feelingsKey && key != _duasKey) {
+      setState(() => _showMoreSections = true);
+      WidgetsBinding.instance.addPostFrameCallback((_) => _jumpTo(key));
+      return;
+    }
     final ctx = key.currentContext;
     if (ctx != null) {
       Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 450), curve: Curves.easeOut, alignment: 0.02);
@@ -401,6 +407,27 @@ Text(
               ),
             ),
           ),
+          if (!_showMoreSections)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 28),
+              child: ContentContainer(
+                maxWidth: 880,
+                child: Center(
+                  child: FilledButton.icon(
+                    key: const Key('explore-show-more'),
+                    onPressed: () => setState(() => _showMoreSections = true),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.pine900,
+                      foregroundColor: AppColors.onPine,
+                      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+                    ),
+                    icon: const Icon(Icons.expand_more_rounded, size: 20),
+                    label: Text(AppStrings.t('show_all')),
+                  ),
+                ),
+              ),
+            )
+          else ...[
           // 0.5 Misconceptions Library
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 22),
@@ -1733,6 +1760,7 @@ Text(
               ),
             ),
           ),
+          ],
           const SiteFooter(),
         ],
       ),

@@ -91,6 +91,13 @@ void main() {
     // Navigate to Explore (Beginner Path, Guided Journeys, Glossary, Q&A).
     await tester.tap(find.text('Explore').first);
     await settle(tester);
+    // Long sections stay collapsed until asked, then all appear.
+    expect(find.byKey(const Key('explore-show-more')), findsOneWidget);
+    expect(find.text('The 7 opening questions before Al-Alaq 96:1'), findsNothing);
+    await tester.ensureVisible(find.byKey(const Key('explore-show-more')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('explore-show-more')));
+    await settle(tester);
     expect(find.text('The 7 opening questions before Al-Alaq 96:1'), findsOneWidget);
     // Duas are a visible named section near the top of Explore,
     // with both cited duas, not buried under another heading.
@@ -358,7 +365,7 @@ void main() {
       errors.clear();
     }
 
-    await openAndCheck('Explore', 'opening questions');
+    await openAndCheck('Explore', 'Show all');
     await openAndCheck('Archive', 'Every ayat');
     await openAndCheck('About', '17-year journey');
     FlutterError.onError = oldOnError;
