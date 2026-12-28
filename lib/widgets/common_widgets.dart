@@ -151,13 +151,13 @@ class _DawnArchPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF0B3D2A), Color(0xFF14532D), Color(0xFF7A9B6D), Color(0xFFE8DCC0)],
-          stops: [0.0, 0.45, 0.78, 1.0],
+          colors: [Color(0xFF06231A), Color(0xFF0B2E23), Color(0xFF2A6347), Color(0xFFC9D8B8)],
+          stops: [0.0, 0.55, 0.85, 1.0],
         ).createShader(Offset.zero & size),
     );
     // Eight-point star lattice, faint, like carved geometric screens.
     final lattice = Paint()
-      ..color = AppColors.sage300.withValues(alpha: 0.16)
+      ..color = AppColors.sage300.withValues(alpha: 0.07)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.1;
     for (var row = 0; row < 4; row++) {
