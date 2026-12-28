@@ -152,4 +152,10 @@ void main() {
     expect(explore, contains("Key('explore-show-fewer')"));
     expect(explore, contains("Key('explore-show-more')"));
   });
+  test('ayat headline is not repeated in step 1', () {
+    final detail =
+        File('lib/screens/ayat_detail_screen.dart').readAsStringSync();
+    final uses = "entry.${'$'}{entry.slug}.headline".allMatches(detail).length;
+    expect(uses, 1, reason: 'headline only in the hero');
+  });
 }
