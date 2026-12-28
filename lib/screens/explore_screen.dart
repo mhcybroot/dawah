@@ -81,7 +81,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: AppColors.navy900,
+                  color: AppColors.pine900,
                   borderRadius: BorderRadius.circular(26),
                 ),
                 child: Column(
@@ -91,7 +91,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       feeling.ayatRef,
                       style: AppTextStyles.body(
                         12.5,
-                        color: AppColors.gold300,
+                        color: AppColors.sage300,
                         weight: FontWeight.w600,
                       ),
                     ),
@@ -122,8 +122,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 widget.onOpenAyat(entry);
               },
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.navy900,
-                foregroundColor: AppColors.onNavy,
+                backgroundColor: AppColors.pine900,
+                foregroundColor: AppColors.onPine,
               ),
               icon: const Icon(Icons.auto_stories_outlined, size: 17),
               label: const Text('Read all 7 steps'),
@@ -145,10 +145,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [AppColors.navy950, AppColors.navy900],
+                colors: [AppColors.pine950, AppColors.pine900],
               ),
               border: Border(
-                bottom: BorderSide(color: Color(0x33E0B366)),
+                bottom: BorderSide(color: Color(0x33A9CBB4)),
               ),
             ),
             child: ContentContainer(
@@ -158,7 +158,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 children: [
                   Text(
                     'EXPLORE',
-                    style: AppTextStyles.eyebrow(color: AppColors.gold300),
+                    style: AppTextStyles.eyebrow(color: AppColors.sage300),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -168,7 +168,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 10),
                   Text(
                     'Pick how you feel, follow 7 opening questions, learn key words in plain English, or ask your own question. Tap any card to begin.',
-                    style: AppTextStyles.body(15, color: AppColors.onNavySoft),
+                    style: AppTextStyles.body(15, color: AppColors.onPineSoft),
                   ),
                 ],
               ),
@@ -176,7 +176,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           // 0. Feeling Finder, Anxious, Lonely, Grateful, Searching
           Container(
-            color: AppColors.paperWarm,
+            color: AppColors.ivoryWarm,
             padding: const EdgeInsets.symmetric(vertical: 34),
             child: ContentContainer(
               maxWidth: 960,
@@ -187,7 +187,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'How are you feeling right now?',
-                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                    style: AppTextStyles.display(30, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -234,14 +234,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                           Icon(
                                             iconFor(f.id),
                                             size: 24,
-                                            color: AppColors.gold600,
+                                            color: AppColors.sage600,
                                           ),
                                           const SizedBox(height: 10),
                                           Text(
                                             f.label,
                                             style: AppTextStyles.display(
                                               24,
-                                              color: AppColors.navy900,
+                                              color: AppColors.pine900,
                                             ),
                                           ),
                                           const SizedBox(height: 4),
@@ -260,7 +260,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                                 'Tap to read',
                                                 style: AppTextStyles.body(
                                                   13,
-                                                  color: AppColors.gold600,
+                                                  color: AppColors.sage600,
                                                   weight: FontWeight.w600,
                                                 ),
                                                 ),
@@ -269,7 +269,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                               const Icon(
                                                 Icons.arrow_forward_rounded,
                                                 size: 16,
-                                                color: AppColors.gold600,
+                                                color: AppColors.sage600,
                                               ),
                                             ],
                                           ),
@@ -301,7 +301,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Honest answers with Quran references',
-                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                    style: AppTextStyles.display(30, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -332,7 +332,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                     m.reference.toUpperCase(),
                                     style: AppTextStyles.body(
                                       12,
-                                      color: AppColors.gold600,
+                                      color: AppColors.sage600,
                                       weight: FontWeight.w600,
                                       letterSpacing: 0.7,
                                     ),
@@ -342,7 +342,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                     m.question,
                                     style: AppTextStyles.display(
                                       24,
-                                      color: AppColors.navy900,
+                                      color: AppColors.pine900,
                                     ),
                                   ),
                                   const SizedBox(height: 8),
@@ -358,8 +358,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                     FilledButton.icon(
                                       onPressed: () => widget.onOpenAyat(entry),
                                       style: FilledButton.styleFrom(
-                                        backgroundColor: AppColors.navy900,
-                                        foregroundColor: AppColors.onNavy,
+                                        backgroundColor: AppColors.pine900,
+                                        foregroundColor: AppColors.onPine,
                                         shape: const StadiumBorder(),
                                       ),
                                       icon: const Icon(
@@ -387,7 +387,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           // 0.75 Names of Allah, Dua Collection, Hadith of the Day
           Container(
-            color: AppColors.paperWarm,
+            color: AppColors.ivoryWarm,
             padding: const EdgeInsets.symmetric(vertical: 34),
             child: ContentContainer(
               maxWidth: 960,
@@ -398,7 +398,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Getting to know the Creator',
-                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                    style: AppTextStyles.display(30, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -431,7 +431,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                         n.name,
                                         style: AppTextStyles.display(
                                           23,
-                                          color: AppColors.navy900,
+                                          color: AppColors.pine900,
                                         ),
                                         ),
                                       ),
@@ -443,7 +443,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                           n.arabic,
                                           style: AppTextStyles.arabic(
                                             22,
-                                            color: AppColors.gold600,
+                                            color: AppColors.sage600,
                                             height: 1.4,
                                           ),
                                         ),
@@ -479,7 +479,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Simple prayers (Research pending)',
-                    style: AppTextStyles.display(28, color: AppColors.navy900),
+                    style: AppTextStyles.display(28, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 12),
                   ...CuratedGuides.duas.map(
@@ -503,7 +503,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                 d.title,
                                 style: AppTextStyles.body(
                                   15,
-                                  color: AppColors.navy900,
+                                  color: AppColors.pine900,
                                   weight: FontWeight.w600,
                                 ),
                                 ),
@@ -536,7 +536,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: AppColors.navy900,
+                      color: AppColors.pine900,
                       borderRadius: BorderRadius.circular(22),
                     ),
                     child: Column(
@@ -556,7 +556,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           CuratedGuides.hadithOfTheDay.source,
                           style: AppTextStyles.body(
                             12.5,
-                            color: AppColors.gold300,
+                            color: AppColors.sage300,
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -568,8 +568,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             if (entry != null) widget.onOpenAyat(entry);
                           },
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.gold400,
-                            foregroundColor: AppColors.navy950,
+                            backgroundColor: AppColors.sage400,
+                            foregroundColor: AppColors.pine950,
                             shape: const StadiumBorder(),
                           ),
                           icon: const Icon(
@@ -587,7 +587,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Check what you read (51:56 & 52:35)',
-                    style: AppTextStyles.display(28, color: AppColors.navy900),
+                    style: AppTextStyles.display(28, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 12),
                   ...[
@@ -627,7 +627,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             item.q,
                             style: AppTextStyles.body(
                               14.5,
-                              color: AppColors.navy900,
+                              color: AppColors.pine900,
                               weight: FontWeight.w600,
                             ),
                           ),
@@ -670,7 +670,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Write one quiet thank-you today',
-                    style: AppTextStyles.display(28, color: AppColors.navy900),
+                    style: AppTextStyles.display(28, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 10),
                   Container(
@@ -703,8 +703,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               _gratitudeCtrl.clear();
                             },
                             style: FilledButton.styleFrom(
-                              backgroundColor: AppColors.navy900,
-                              foregroundColor: AppColors.onNavy,
+                              backgroundColor: AppColors.pine900,
+                              foregroundColor: AppColors.onPine,
                             ),
                             icon: const Icon(Icons.favorite_border_rounded, size: 17),
                             label: const Text('Save gratitude'),
@@ -733,7 +733,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   Container(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: AppColors.navy900,
+                      color: AppColors.pine900,
                       borderRadius: BorderRadius.circular(22),
                     ),
                     child: Column(
@@ -745,7 +745,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             Text(
                               'READING TOGETHER',
                               style: AppTextStyles.eyebrow(
-                                color: AppColors.gold300,
+                                color: AppColors.sage300,
                               ),
                             ),
                             const SizedBox(height: 4),
@@ -777,8 +777,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             }
                           },
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.gold400,
-                            foregroundColor: AppColors.navy950,
+                            backgroundColor: AppColors.sage400,
+                            foregroundColor: AppColors.pine950,
                             shape: const StadiumBorder(),
                           ),
                           icon: const Icon(Icons.group_add_outlined, size: 18),
@@ -803,7 +803,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'The 7 opening questions before Al-Alaq 96:1',
-                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                    style: AppTextStyles.display(30, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 16),
                   ...CuratedGuides.beginnerPath.map((step) {
@@ -816,7 +816,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       decoration: BoxDecoration(
                         color: entry != null
                             ? AppColors.surface
-                            : AppColors.paperWarm,
+                            : AppColors.ivoryWarm,
                         borderRadius: BorderRadius.circular(26),
                         border: Border.all(color: AppColors.border),
                       ),
@@ -829,7 +829,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               style: AppTextStyles.display(
                                 22,
                                 color: entry != null
-                                    ? AppColors.gold600
+                                    ? AppColors.sage600
                                     : AppColors.inkMuted,
                                 weight: FontWeight.w600,
                               ),
@@ -843,7 +843,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                   step.question,
                                   style: AppTextStyles.body(
                                     15,
-                                    color: AppColors.navy900,
+                                    color: AppColors.pine900,
                                     weight: FontWeight.w600,
                                   ),
                                 ),
@@ -862,8 +862,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               child: FilledButton(
                               onPressed: () => widget.onOpenAyat(entry),
                               style: FilledButton.styleFrom(
-                                backgroundColor: AppColors.navy900,
-                                foregroundColor: AppColors.onNavy,
+                                backgroundColor: AppColors.pine900,
+                                foregroundColor: AppColors.onPine,
                                 shape: const StadiumBorder(),
                               ),
                                 child: const Text('Read now'),
@@ -886,7 +886,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           // 2. Guided Topic Journeys
           Container(
-            color: AppColors.paperWarm,
+            color: AppColors.ivoryWarm,
             padding: const EdgeInsets.symmetric(vertical: 38),
             child: ContentContainer(
               maxWidth: 960,
@@ -897,7 +897,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Explore by big life topic',
-                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                    style: AppTextStyles.display(30, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 6),
                   Text(
@@ -932,7 +932,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                         j.subtitle.toUpperCase(),
                                         style: AppTextStyles.body(
                                           11,
-                                          color: AppColors.gold600,
+                                          color: AppColors.sage600,
                                           weight: FontWeight.w600,
                                           letterSpacing: 0.9,
                                         ),
@@ -942,7 +942,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                         j.title,
                                         style: AppTextStyles.display(
                                           25,
-                                          color: AppColors.navy900,
+                                          color: AppColors.pine900,
                                         ),
                                       ),
                                       const SizedBox(height: 8),
@@ -1007,7 +1007,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Key words in plain English',
-                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                    style: AppTextStyles.display(30, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 6),
                   Text(
@@ -1031,7 +1031,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             g.term,
                                   style: AppTextStyles.body(
                                     15,
-                                    color: AppColors.navy900,
+                                    color: AppColors.pine900,
                                     weight: FontWeight.w600,
                                   ),
                                 ),
@@ -1050,7 +1050,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               g.arabic,
                               style: AppTextStyles.arabic(
                                 22,
-                                color: AppColors.navy900,
+                                color: AppColors.pine900,
                                 height: 1.5,
                               ),
                             ),
@@ -1064,7 +1064,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Honest answers for first-time readers',
-                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                    style: AppTextStyles.display(30, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -1085,7 +1085,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           f.question,
                           style: AppTextStyles.body(
                             14.5,
-                            color: AppColors.navy900,
+                            color: AppColors.pine900,
                             weight: FontWeight.w600,
                           ),
                         ),
@@ -1109,7 +1109,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           // 4. Ask a Question Form
           Container(
-            color: AppColors.paperWarm,
+            color: AppColors.ivoryWarm,
             padding: const EdgeInsets.symmetric(vertical: 38),
             child: ContentContainer(
               maxWidth: 720,
@@ -1129,7 +1129,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       'Have a question we haven\'t covered yet?',
                       style: AppTextStyles.display(
                         28,
-                        color: AppColors.navy900,
+                        color: AppColors.pine900,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -1203,8 +1203,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             FilledButton(
                               onPressed: _submitQuestion,
                               style: FilledButton.styleFrom(
-                                backgroundColor: AppColors.navy900,
-                                foregroundColor: AppColors.onNavy,
+                                backgroundColor: AppColors.pine900,
+                                foregroundColor: AppColors.onPine,
                               ),
                               child: const Text('Send question'),
                             ),
@@ -1231,7 +1231,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         Icon(
                           Icons.volunteer_activism_outlined,
                           size: 20,
-                          color: AppColors.gold600,
+                          color: AppColors.sage600,
                         ),
                         const SizedBox(width: 8),
                         Expanded(
@@ -1326,8 +1326,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         icon: const Icon(Icons.mail_outline),
                         label: const Text('Request a friendly mentor (dawah@mhr.bd)'),
                         style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.navy900,
-                          foregroundColor: AppColors.onNavy,
+                          backgroundColor: AppColors.pine900,
+                          foregroundColor: AppColors.onPine,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 20,
                             vertical: 16,
@@ -1343,7 +1343,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           // 5. Courses and classes structure. Content stays research
           // pending until each lesson and rule is verified.
           Container(
-            color: AppColors.paperWarm,
+            color: AppColors.ivoryWarm,
             padding: const EdgeInsets.symmetric(vertical: 38),
             child: ContentContainer(
               maxWidth: 960,
@@ -1354,7 +1354,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Courses and live classes',
-                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                    style: AppTextStyles.display(30, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -1396,7 +1396,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                         Icon(
                                           icons[entry.key],
                                           size: 26,
-                                          color: AppColors.gold600,
+                                          color: AppColors.sage600,
                                         ),
                                         const SizedBox(width: 10),
                                         Expanded(
@@ -1404,7 +1404,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                             entry.value.title,
                                             style: AppTextStyles.body(
                                               17,
-                                              color: AppColors.navy900,
+                                              color: AppColors.pine900,
                                               weight: FontWeight.w700,
                                             ),
                                           ),
@@ -1426,7 +1426,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                         vertical: 5,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.paperWarm,
+                                        color: AppColors.ivoryWarm,
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
@@ -1463,7 +1463,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Street dawah kit',
-                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                    style: AppTextStyles.display(30, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -1505,7 +1505,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                         Icon(
                                           icons[entry.key],
                                           size: 26,
-                                          color: AppColors.gold600,
+                                          color: AppColors.sage600,
                                         ),
                                         const SizedBox(width: 10),
                                         Expanded(
@@ -1513,7 +1513,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                             entry.value.title,
                                             style: AppTextStyles.body(
                                               17,
-                                              color: AppColors.navy900,
+                                              color: AppColors.pine900,
                                               weight: FontWeight.w700,
                                             ),
                                           ),
@@ -1535,7 +1535,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                         vertical: 5,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.paperWarm,
+                                        color: AppColors.ivoryWarm,
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
@@ -1572,7 +1572,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'One ayat, many ways to share',
-                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                    style: AppTextStyles.display(30, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -1614,7 +1614,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                         Icon(
                                           icons[entry.key],
                                           size: 26,
-                                          color: AppColors.gold600,
+                                          color: AppColors.sage600,
                                         ),
                                         const SizedBox(width: 10),
                                         Expanded(
@@ -1622,7 +1622,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                             entry.value.title,
                                             style: AppTextStyles.body(
                                               17,
-                                              color: AppColors.navy900,
+                                              color: AppColors.pine900,
                                               weight: FontWeight.w700,
                                             ),
                                           ),
@@ -1644,7 +1644,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                         vertical: 5,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.paperWarm,
+                                        color: AppColors.ivoryWarm,
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
