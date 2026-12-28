@@ -337,7 +337,7 @@ Text(
                                     ),
                                   ),
                                   const SizedBox(height: 12),
-                                  Text(lines[1], style: AppTextStyles.body(14.5, color: AppColors.sage700, style: FontStyle.italic)),
+                                  Text(lines[1], key: const Key('dua-transliteration'), style: AppTextStyles.body(15.5, color: AppColors.pine800, weight: FontWeight.w600, style: FontStyle.italic, height: 1.55)),
                                   const SizedBox(height: 8),
                                   Text(lines[2], style: AppTextStyles.body(15.5, color: AppColors.ink)),
                                   const SizedBox(height: 14),
