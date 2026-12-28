@@ -270,6 +270,14 @@ ThemeData buildAppTheme() {
         surfaceTintColor: WidgetStatePropertyAll(Colors.transparent),
       ),
     ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: ButtonStyle(
+        backgroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.pine900 : AppColors.surface),
+        foregroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.onPine : AppColors.inkSoft),
+        side: const WidgetStatePropertyAll(BorderSide(color: AppColors.borderStrong)),
+        textStyle: WidgetStatePropertyAll(AppTextStyles.body(13.5, weight: FontWeight.w600, height: 1.2)),
+      ),
+    ),
     chipTheme: ChipThemeData(
       backgroundColor: AppColors.surface,
       selectedColor: AppColors.pine900,
@@ -280,7 +288,7 @@ ThemeData buildAppTheme() {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
     ),
-    sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage600, inactiveTrackColor: AppColors.borderStrong, thumbColor: AppColors.pine900, trackHeight: 3, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 6), overlayShape: RoundSliderOverlayShape(overlayRadius: 14)),
+    sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage600, inactiveTrackColor: AppColors.borderStrong, thumbColor: AppColors.pine900, trackHeight: 3, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 5), overlayShape: RoundSliderOverlayShape(overlayRadius: 12)),
     dividerColor: AppColors.border,
     snackBarTheme: SnackBarThemeData(
       backgroundColor: AppColors.pine900,
@@ -377,6 +385,15 @@ ThemeData buildAppDarkTheme() {
       labelStyle: AppTextStyles.body(14, color: AppColors.onPineSoft),
       hintStyle: AppTextStyles.body(14, color: AppColors.onPineMuted),
     ),
+    checkboxTheme: CheckboxThemeData(
+      fillColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.sage300 : darkSurface),
+      checkColor: const WidgetStatePropertyAll(AppColors.pine950),
+      side: const BorderSide(color: AppColors.sage400, width: 1.4),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+    ),
+    dropdownMenuTheme: const DropdownMenuThemeData(menuStyle: MenuStyle(backgroundColor: WidgetStatePropertyAll(darkSurface), surfaceTintColor: WidgetStatePropertyAll(Colors.transparent))),
+    sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage300, inactiveTrackColor: AppColors.sage500, thumbColor: AppColors.onPine, trackHeight: 3, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 5), overlayShape: RoundSliderOverlayShape(overlayRadius: 12)),
+    segmentedButtonTheme: SegmentedButtonThemeData(style: ButtonStyle(backgroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.sage300 : darkSurface), foregroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.pine950 : AppColors.onPineSoft), side: const WidgetStatePropertyAll(BorderSide(color: AppColors.onPineBorder)))),
     dividerColor: AppColors.onPineBorder,
     snackBarTheme: SnackBarThemeData(
       backgroundColor: AppColors.pine850,
