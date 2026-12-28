@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../config/app_config.dart';
@@ -26,66 +29,150 @@ class _DawnLogoPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-
-    final bgPaint = Paint()..color = AppColors.navy900;
     canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Offset.zero & size,
-        Radius.circular(w * 0.24),
-      ),
-      bgPaint,
+      RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(w * 0.24)),
+      Paint()..color = AppColors.pine900,
     );
-
-    final borderPaint = Paint()
-      ..color = AppColors.gold400.withValues(alpha: 0.4)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.03;
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromLTWH(1, 1, w - 2, h - 2),
         Radius.circular(w * 0.23),
       ),
-      borderPaint,
+      Paint()
+        ..color = AppColors.sage400.withValues(alpha: 0.45)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.03,
     );
-
-    final horizonPaint = Paint()
-      ..color = AppColors.gold400.withValues(alpha: 0.65)
-      ..strokeWidth = w * 0.045
-      ..strokeCap = StrokeCap.round;
-    canvas.drawLine(
-      Offset(w * 0.2, h * 0.72),
-      Offset(w * 0.8, h * 0.72),
-      horizonPaint,
+    // A real drawn arch with the sun rising inside it, over one horizon.
+    final arch = Path()
+      ..moveTo(w * 0.28, h * 0.78)
+      ..lineTo(w * 0.28, h * 0.46)
+      ..arcToPoint(Offset(w * 0.72, h * 0.46),
+          radius: Radius.circular(w * 0.22))
+      ..lineTo(w * 0.72, h * 0.78);
+    canvas.drawPath(
+      arch,
+      Paint()
+        ..color = AppColors.sage300
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.055
+        ..strokeCap = StrokeCap.round,
     );
-
-    final arcPaint = Paint()
-      ..color = AppColors.gold300
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.05
-      ..strokeCap = StrokeCap.round;
     canvas.drawArc(
       Rect.fromCenter(
-        center: Offset(w * 0.5, h * 0.72),
-        width: w * 0.44,
-        height: h * 0.44,
+        center: Offset(w * 0.5, h * 0.68),
+        width: w * 0.3,
+        height: h * 0.3,
       ),
       3.14159265,
       3.14159265,
-      false,
-      arcPaint,
+      true,
+      Paint()..color = AppColors.sage300,
     );
+    canvas.drawLine(
+      Offset(w * 0.18, h * 0.78),
+      Offset(w * 0.82, h * 0.78),
+      Paint()
+        ..color = AppColors.sage400
+        ..strokeWidth = w * 0.05
+        ..strokeCap = StrokeCap.round,
+    );
+  }
 
-    final starPath = Path()
-      ..moveTo(w * 0.5, h * 0.22)
-      ..lineTo(w * 0.538, h * 0.315)
-      ..lineTo(w * 0.635, h * 0.35)
-      ..lineTo(w * 0.538, h * 0.385)
-      ..lineTo(w * 0.5, h * 0.48)
-      ..lineTo(w * 0.462, h * 0.385)
-      ..lineTo(w * 0.365, h * 0.35)
-      ..lineTo(w * 0.462, h * 0.315)
-      ..close();
-    canvas.drawPath(starPath, Paint()..color = AppColors.gold300);
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// Large drawn dawn motif: a tall arch, a rising sun with short rays and
+/// two horizon lines. Pure vector, so it stays sharp at every size and
+/// never looks like a stock photo. No person is depicted.
+class DawnArchMotif extends StatelessWidget {
+  const DawnArchMotif({super.key, this.height = 190});
+
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: CustomPaint(
+        size: Size(height * 0.82, height),
+        painter: _DawnArchPainter(),
+      ),
+    );
+  }
+}
+
+class _DawnArchPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final horizonY = h * 0.86;
+    final archPaint = Paint()
+      ..color = AppColors.sage300.withValues(alpha: 0.9)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.round;
+    for (final inset in [0.0, 14.0, 28.0]) {
+      final left = w * 0.14 + inset;
+      final right = w * 0.86 - inset;
+      final top = h * 0.06 + inset * 0.7;
+      final arch = Path()
+        ..moveTo(left, horizonY)
+        ..lineTo(left, top + (right - left) / 2)
+        ..arcToPoint(
+          Offset(right, top + (right - left) / 2),
+          radius: Radius.circular((right - left) / 2),
+        )
+        ..lineTo(right, horizonY);
+      canvas.drawPath(
+        arch,
+        Paint()
+          ..color = AppColors.sage300
+              .withValues(alpha: inset == 0 ? 0.9 : 0.38)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = inset == 0 ? 2.2 : 1.4
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+    // Sun: a filled half disc sitting on the horizon, with short rays.
+    final sunCenter = Offset(w * 0.5, horizonY);
+    final sunR = w * 0.17;
+    canvas.drawArc(
+      Rect.fromCircle(center: sunCenter, radius: sunR),
+      3.14159265,
+      3.14159265,
+      true,
+      Paint()..color = AppColors.sage300,
+    );
+    final rayPaint = Paint()
+      ..color = AppColors.sage300.withValues(alpha: 0.85)
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.round;
+    for (final angle in [3.65, 4.05, 4.71, 5.37, 5.77]) {
+      final from = Offset(
+        sunCenter.dx + (sunR + 9) * math.cos(angle),
+        sunCenter.dy + (sunR + 9) * math.sin(angle),
+      );
+      final to = Offset(
+        sunCenter.dx + (sunR + 22) * math.cos(angle),
+        sunCenter.dy + (sunR + 22) * math.sin(angle),
+      );
+      canvas.drawLine(from, to, rayPaint);
+    }
+    canvas.drawLine(
+      Offset(w * 0.04, horizonY),
+      Offset(w * 0.96, horizonY),
+      archPaint,
+    );
+    canvas.drawLine(
+      Offset(w * 0.18, h * 0.94),
+      Offset(w * 0.82, h * 0.94),
+      Paint()
+        ..color = AppColors.sage400.withValues(alpha: 0.55)
+        ..strokeWidth = 1.6
+        ..strokeCap = StrokeCap.round,
+    );
   }
 
   @override
@@ -108,7 +195,7 @@ class StatusBadge extends StatelessWidget {
       BadgeTone.verified => (AppColors.verifiedBg, AppColors.verifiedInk),
       BadgeTone.pending => (AppColors.pendingBg, AppColors.pendingInk),
       BadgeTone.draft => (AppColors.draftBg, AppColors.draftInk),
-      BadgeTone.gold => (AppColors.goldTint, AppColors.gold700),
+      BadgeTone.accent => (AppColors.sageTint, AppColors.sage700),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -130,7 +217,7 @@ class StatusBadge extends StatelessWidget {
   }
 }
 
-enum BadgeTone { verified, pending, draft, gold }
+enum BadgeTone { verified, pending, draft, accent }
 
 class ContentContainer extends StatelessWidget {
   const ContentContainer({
@@ -177,7 +264,7 @@ class StepSectionHeading extends StatelessWidget {
           '0$number',
           style: AppTextStyles.display(
             22,
-            color: AppColors.adaptiveGold(context),
+            color: AppColors.adaptiveAccent(context),
             weight: FontWeight.w600,
           ),
         ),
@@ -197,8 +284,9 @@ class StepSectionHeading extends StatelessWidget {
   }
 }
 
-/// Strict project footer: email + Facebook link ONLY.
-/// No phone, address, location, or opening hours anywhere.
+/// Premium footer. Email and Facebook only, no phone, address, location
+/// or opening hours anywhere. The editor entry is one small quiet link
+/// here, never in the public top navigation.
 class SiteFooter extends StatelessWidget {
   const SiteFooter({super.key});
 
@@ -207,32 +295,106 @@ class SiteFooter extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
-        color: AppColors.navy950,
-        border: Border(
-          top: BorderSide(color: Color(0x38E0B366)),
-        ),
+        color: AppColors.pine950,
+        border: Border(top: BorderSide(color: Color(0x38A9CBB4))),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 24,
-        runSpacing: 10,
-        children: [
-          _FooterLink(
-            label: AppConfig.contactEmail,
-            icon: Icons.mail_outline_rounded,
-            onTap: () => openExternalUrl(
-              context,
-              'mailto:${AppConfig.contactEmail}',
+      padding: const EdgeInsets.fromLTRB(24, 40, 24, 26),
+      child: ContentContainer(
+        maxWidth: 960,
+        padding: EdgeInsets.zero,
+        child: Column(
+          children: [
+            const DawnLogoMark(size: 40),
+            const SizedBox(height: 14),
+            Text(
+              AppConfig.appTitle,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.display(
+                27,
+                color: AppColors.onPine,
+                weight: FontWeight.w600,
+              ),
             ),
-          ),
-          _FooterLink(
-            label: 'Facebook: ${AppConfig.facebookHandle}',
-            icon: Icons.open_in_new_rounded,
-            onTap: () => openExternalUrl(context, AppConfig.facebookUrl),
-          ),
-        ],
+            const SizedBox(height: 5),
+            Text(
+              AppConfig.tagline,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.body(14, color: AppColors.onPineSoft),
+            ),
+            const SizedBox(height: 20),
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 10,
+              runSpacing: 6,
+              children: [
+                _FooterLink(
+                  label: AppConfig.contactEmail,
+                  icon: Icons.mail_outline_rounded,
+                  onTap: () => openExternalUrl(
+                    context,
+                    'mailto:${AppConfig.contactEmail}',
+                  ),
+                ),
+                _FooterLink(
+                  label: 'Facebook: ${AppConfig.facebookHandle}',
+                  icon: Icons.open_in_new_rounded,
+                  onTap: () =>
+                      openExternalUrl(context, AppConfig.facebookUrl),
+                ),
+              ],
+            ),
+            const SizedBox(height: 18),
+            const Divider(color: Color(0x26CDE3D2), height: 1),
+            const SizedBox(height: 12),
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 16,
+              runSpacing: 4,
+              children: [
+                Text(
+                  'One ayat a day. No pressure.',
+                  style: AppTextStyles.body(
+                    12.5,
+                    color: AppColors.onPineMuted,
+                  ),
+                ),
+                if (kIsWeb)
+                  Semantics(
+                    button: true,
+                    label: 'Admin, editor sign in',
+                    child: InkWell(
+                      onTap: () {
+                        if (ModalRoute.of(context)?.settings.name !=
+                            '/admin') {
+                          Navigator.of(context).pushNamed('/admin');
+                        }
+                      },
+                      borderRadius: BorderRadius.circular(6),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 8,
+                        ),
+                        child: Text(
+                          'Admin',
+                          style: AppTextStyles.body(
+                            12,
+                            color: AppColors.onPineMuted,
+                            height: 1.3,
+                          ).copyWith(
+                            decoration: TextDecoration.underline,
+                            decorationColor: const Color(0x55CDE3D2),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -256,31 +418,32 @@ class _FooterLink extends StatelessWidget {
       label: label,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(6),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 16, color: AppColors.gold300),
-            const SizedBox(width: 7),
-            Flexible(
-              child: Text(
-              label,
-              style: AppTextStyles.body(
-                14,
-                color: AppColors.gold300,
-                weight: FontWeight.w500,
-                height: 1.3,
-              ).copyWith(
-                decoration: TextDecoration.underline,
-                decorationColor: const Color(0x55F2D599),
+        borderRadius: BorderRadius.circular(999),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: BoxDecoration(
+            border: Border.all(color: AppColors.onPineBorder),
+            borderRadius: BorderRadius.circular(999),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 16, color: AppColors.sage300),
+              const SizedBox(width: 7),
+              Flexible(
+                child: Text(
+                  label,
+                  style: AppTextStyles.body(
+                    13.5,
+                    color: AppColors.sage300,
+                    weight: FontWeight.w500,
+                    height: 1.3,
+                  ),
+                ),
               ),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
       ),
     );
   }
