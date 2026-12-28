@@ -186,6 +186,22 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
       );
     }
 
+    if (!widget.controller.isAdminChecked) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 96),
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircularProgressIndicator(color: AppColors.pine900),
+              SizedBox(height: 16),
+              Text('Checking your editor session'),
+            ],
+          ),
+        ),
+      );
+    }
+
     if (widget.controller.isAdminSignedIn) {
       return AdminEditorScreen(
         controller: widget.controller,
@@ -198,7 +214,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
         children: [
           _AdminHeader(
             title: 'Editor sign in',
-            subtitle: 'For the site editor only.',
+            subtitle: 'One editor account. Readers never need to sign in.',
             onExit: widget.onExitAdmin,
           ),
           Padding(
