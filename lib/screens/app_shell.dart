@@ -411,7 +411,7 @@ class _AppShellState extends State<AppShell> {
                     subtitle: Text(
                       c.dailyReminderEnabled
                           ? 'Topic: ${c.dailyReminderTopic} (${c.dailyReminderTime})'
-                          : 'One gentle reminder each day, inside this app',
+                          : 'One reminder each day, inside this app',
                     ),
                     value: c.dailyReminderEnabled,
                     onChanged: (v) => c.setDailyReminder(enabled: v),
