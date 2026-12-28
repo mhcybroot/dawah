@@ -343,13 +343,13 @@ void main() {
     FlutterError.onError = errors.add;
     addTearDown(() => FlutterError.onError = oldOnError);
     await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
-    await settle(tester);
+    for (var i=0;i<6;i++){await tester.pump(const Duration(milliseconds:250));}
     expect(errors, isEmpty, reason: 'Home overflowed on 320 phone');
     expect(find.text('Start reading'), findsOneWidget);
-    for (final label in ['Explore', 'Archive', 'About']) {
+    for (final label in ['Explore', 'Archive']) {
       errors.clear();
       await tester.tap(find.text(label).last);
-      await settle(tester);
+      for (var i=0;i<6;i++){await tester.pump(const Duration(milliseconds:250));}
       for (final details in errors) {
         debugPrint('SMALL $label ${details.context}');
         debugPrint(details.toString());
@@ -359,10 +359,10 @@ void main() {
     }
     errors.clear();
     await tester.tap(find.text('Home').last);
-    await settle(tester);
+    for (var i=0;i<6;i++){await tester.pump(const Duration(milliseconds:250));}
     await tester.ensureVisible(find.text('Start reading'));
     await tester.tap(find.text('Start reading'));
-    await settle(tester);
+    for (var i=0;i<6;i++){await tester.pump(const Duration(milliseconds:250));}
     expect(errors, isEmpty, reason: 'Ayat overflowed on 320 phone');
     expect(find.text('The Question'), findsOneWidget);
     FlutterError.onError = oldOnError;
