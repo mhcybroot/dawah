@@ -75,6 +75,9 @@ abstract final class AppTextStyles {
   static const String displayFont = 'Noto Serif Display';
   static const String bodyFont = 'Noto Sans';
   static const String arabicFont = 'Noto Naskh Arabic';
+  static const String bengaliFont = 'Noto Sans Bengali';
+  static const String devanagariFont = 'Noto Sans Devanagari';
+  static const String urduFont = 'Noto Nastaliq Urdu';
 
   // Script-safe line height. Devanagari matras sit above and below
   // the headline, Bengali has tall conjuncts, and Urdu Nastaliq
@@ -142,6 +145,33 @@ abstract final class AppTextStyles {
       fontStyle: style,
       height: _minBodyHeight(height),
       letterSpacing: _safeLetterSpacing(letterSpacing),
+    );
+  }
+
+  /// A language name in its own script, set in that script's own
+  /// bundled face first, not reached through fallback. Fallback
+  /// alone rendered हिन्दी blank once and left বাংলা and اردو at
+  /// the mercy of load order. Nastaliq needs the tallest line.
+  static TextStyle nativeScript(
+    String code,
+    double size, {
+    required Color color,
+    FontWeight weight = FontWeight.w600,
+  }) {
+    final family = switch (code) {
+      'bn' => bengaliFont,
+      'hi' => devanagariFont,
+      'ur' => urduFont,
+      _ => bodyFont,
+    };
+    return TextStyle(
+      fontFamily: family,
+      fontFamilyFallback: const [..._scriptFallback, bodyFont, 'sans-serif'],
+      fontSize: size,
+      color: color,
+      fontWeight: weight,
+      height: code == 'ur' ? 2.0 : 1.75,
+      letterSpacing: 0,
     );
   }
 
