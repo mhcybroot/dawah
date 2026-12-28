@@ -91,6 +91,12 @@ void main() {
     await tester.tap(find.text('Explore').first);
     await settle(tester);
     expect(find.text('The 7 opening questions before Al-Alaq 96:1'), findsOneWidget);
+    // Duas are a visible named section near the top of Explore,
+    // with both cited duas, not buried under another heading.
+    expect(find.byKey(const Key('explore-duas-section')), findsOneWidget);
+    expect(find.text('Duas you can say today'), findsOneWidget);
+    expect(find.text('Dua for Guidance & Clarity'), findsOneWidget);
+    expect(find.text('Dua for Peace in Hard Times'), findsOneWidget);
     // Navigation is a real named route, so the browser URL updates.
     final exploreRoute =
         ModalRoute.of(tester.element(find.byType(AppShell).last));
@@ -120,6 +126,14 @@ void main() {
     expect(find.text('Lessons from this Ayat'), findsOneWidget);
     expect(find.text('Think About It'), findsOneWidget);
     expect(find.text('Open source'), findsWidgets);
+
+    // Word by word Arabic is dark on the ivory card, never ivory on ivory.
+    await tester.ensureVisible(find.text('Word by Word'));
+    await settle(tester);
+    await tester.tap(find.text('Word by Word'));
+    await settle(tester);
+    final wordArabic = tester.widget<Text>(find.text('خُلِقُوا'));
+    expect(wordArabic.style?.color, AppColors.pine900);
 
     // Audio player is present with a real Play button and speed controls.
     expect(find.byKey(const Key('ayat-audio-play')), findsOneWidget);
