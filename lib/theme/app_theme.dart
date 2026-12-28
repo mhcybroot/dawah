@@ -254,6 +254,16 @@ ThemeData buildAppTheme() {
       labelStyle: AppTextStyles.body(14, color: AppColors.inkSoft),
       hintStyle: AppTextStyles.body(14, color: AppColors.inkMuted),
     ),
+    chipTheme: ChipThemeData(
+      backgroundColor: AppColors.surface,
+      selectedColor: AppColors.pine900,
+      checkmarkColor: AppColors.onPine,
+      side: const BorderSide(color: AppColors.borderStrong),
+      labelStyle: AppTextStyles.body(13.5, color: AppColors.inkSoft, weight: FontWeight.w600, height: 1.2),
+      secondaryLabelStyle: AppTextStyles.body(13.5, color: AppColors.onPine, weight: FontWeight.w600, height: 1.2),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    ),
+    sliderTheme: const SliderThemeData(trackHeight: 3, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 8), overlayShape: RoundSliderOverlayShape(overlayRadius: 16)),
     dividerColor: AppColors.border,
     snackBarTheme: SnackBarThemeData(
       backgroundColor: AppColors.pine900,
