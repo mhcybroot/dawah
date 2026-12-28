@@ -127,14 +127,14 @@ Text(
                       SegmentedButton<bool>(
                         segments: [
                           const ButtonSegment(value: false, label: Text('All ayat')),
-                          ButtonSegment(value: true, label: Text('Saved (${controller.bookmarkCount})')),
+                          ButtonSegment(value: true, label: Text(controller.isLoading && controller.entries.isEmpty ? 'Saved' : 'Saved (${controller.bookmarkCount})')),
                         ],
                         selected: {_onlySaved},
                         showSelectedIcon: false,
                         onSelectionChanged: (v) => setState(() => _onlySaved = v.first),
                       ),
                       Text(
-                        filtered.length == 1 ? '1 ayat' : '${filtered.length} ayat',
+                        controller.isLoading && controller.entries.isEmpty ? 'Loading ayat' : filtered.length == 1 ? '1 ayat' : '${filtered.length} ayat',
                         style: AppTextStyles.body(13.5, color: AppColors.inkSoft, weight: FontWeight.w600),
                       ),
                     ],
