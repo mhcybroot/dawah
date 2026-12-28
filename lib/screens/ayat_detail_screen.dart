@@ -330,24 +330,33 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: ContentContainer(
               maxWidth: 820,
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: List.generate(
-                  stepLabels.length,
-                  (i) => ActionChip(
-                        label: Text(stepLabels[i]),
-                        onPressed: () => _jumpToStep(i),
-                        backgroundColor: AppColors.surface,
-                        side: const BorderSide(color: AppColors.border),
-                        labelStyle: AppTextStyles.body(
-                          13.5,
-                          color: AppColors.inkSoft,
-                          weight: FontWeight.w500,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final cols = constraints.maxWidth >= 760 ? 7 : constraints.maxWidth >= 480 ? 4 : 2;
+                  const spacing = 8.0;
+                  final w = (constraints.maxWidth - spacing * (cols - 1)) / cols;
+                  return Wrap(
+                    spacing: spacing,
+                    runSpacing: spacing,
+                    children: List.generate(
+                      stepLabels.length,
+                      (i) => SizedBox(
+                        width: w,
+                        child: OutlinedButton(
+                          onPressed: () => _jumpToStep(i),
+                          style: OutlinedButton.styleFrom(
+                            backgroundColor: AppColors.surface,
+                            foregroundColor: AppColors.inkSoft,
+                            side: const BorderSide(color: AppColors.border),
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                          ),
+                          child: Text(stepLabels[i], textAlign: TextAlign.center, style: AppTextStyles.body(13, color: AppColors.inkSoft, weight: FontWeight.w600, height: 1.25)),
                         ),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  ),
-                ),
+                      ),
+                    ),
+                  );
+                },
               ),
             ),
           ),
@@ -849,23 +858,15 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         title: 'Five Tafsirs',
                       ),
                     ),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        ChoiceChip(
-                          label: const Text('Cards'),
-                          selected: !_compareView,
-                          onSelected: (_) =>
-                              setState(() => _compareView = false),
-                        ),
-                        ChoiceChip(
-                          label: const Text('Compare View'),
-                          selected: _compareView,
-                          onSelected: (_) =>
-                              setState(() => _compareView = true),
-                        ),
+                    SegmentedButton<bool>(
+                      segments: const [
+                        ButtonSegment(value: false, label: Text('Cards')),
+                        ButtonSegment(value: true, label: Text('Compare View')),
                       ],
+                      selected: {_compareView},
+                      showSelectedIcon: false,
+                      onSelectionChanged: (v) => setState(() => _compareView = v.first),
+                    ),
                     ),
                   ],
                 ),
@@ -1594,8 +1595,8 @@ class _TafsirCard extends StatelessWidget {
               Text(
                 '${tafsir.author} · ${tafsir.era}',
                 style: AppTextStyles.body(
-                  12.5,
-                  color: AppColors.adaptiveInkMuted(context),
+                  13.5,
+                  color: AppColors.adaptiveInkSoft(context),
                 ),
               ),
               const SizedBox(height: 8),
