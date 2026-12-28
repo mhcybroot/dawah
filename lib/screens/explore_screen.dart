@@ -463,7 +463,7 @@ Text(
                       );
                     },
                   ),
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 22),
                   Text(
                     'Simple prayers (Research pending)',
                     style: AppTextStyles.display(28, color: AppColors.pine900),
@@ -566,7 +566,7 @@ Text(
                       ],
                     ),
                   ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 20),
                   // Quiz & Reflection (from seeded ayat only)
                   Text(
                     'Check what you read (51:56 & 52:35)',
@@ -1053,7 +1053,7 @@ Text(
                       ),
                     ),
                   ),
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 22),
                   Text(
                     'Answers for first-time readers',
                     style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),

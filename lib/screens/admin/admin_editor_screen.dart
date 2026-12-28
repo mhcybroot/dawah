@@ -827,7 +827,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
             border: Border(top: BorderSide(color: AppColors.borderStrong)),
             boxShadow: [BoxShadow(color: Color(0x1A06231A), blurRadius: 18, offset: Offset(0, -6))],
           ),
-          padding: EdgeInsets.fromLTRB(20, 12, 20, 12 + MediaQuery.paddingOf(context).bottom),
+          padding: EdgeInsets.fromLTRB(20, 10, 20, 10 + MediaQuery.paddingOf(context).bottom),
           child: ContentContainer(
             maxWidth: 1020,
             padding: EdgeInsets.zero,
