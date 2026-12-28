@@ -96,7 +96,7 @@ class DawnArchMotif extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExcludeSemantics(
       child: CustomPaint(
-        size: Size(height * 0.82, height),
+        size: Size(height * 0.95, height),
         painter: _DawnArchPainter(),
       ),
     );
@@ -137,10 +137,10 @@ class _DawnArchPainter extends CustomPainter {
       );
     }
     final inner = Path()
-      ..moveTo(w * 0.22, horizonY)
-      ..lineTo(w * 0.22, h * 0.34)
-      ..arcToPoint(Offset(w * 0.78, h * 0.34), radius: Radius.circular(w * 0.28))
-      ..lineTo(w * 0.78, horizonY)
+      ..moveTo(w * 0.14, horizonY)
+      ..lineTo(w * 0.14, h * 0.34)
+      ..arcToPoint(Offset(w * 0.86, h * 0.34), radius: Radius.circular(w * 0.36))
+      ..lineTo(w * 0.86, horizonY)
       ..close();
     // Layered dawn sky inside the arch: deep green at the top melting
     // into a warm ivory glow at the horizon, clipped to the arch shape.
@@ -201,21 +201,7 @@ class _DawnArchPainter extends CustomPainter {
       true,
       Paint()..color = AppColors.sage300,
     );
-    final rayPaint = Paint()
-      ..color = AppColors.sage300.withValues(alpha: 0.85)
-      ..strokeWidth = 2.2
-      ..strokeCap = StrokeCap.round;
-    for (final angle in [3.65, 4.05, 4.71, 5.37, 5.77]) {
-      final from = Offset(
-        sunCenter.dx + (sunR + 9) * math.cos(angle),
-        sunCenter.dy + (sunR + 9) * math.sin(angle),
-      );
-      final to = Offset(
-        sunCenter.dx + (sunR + 22) * math.cos(angle),
-        sunCenter.dy + (sunR + 22) * math.sin(angle),
-      );
-      canvas.drawLine(from, to, rayPaint);
-    }
+    canvas.drawCircle(sunCenter, sunR * 1.45, Paint()..color = AppColors.sage300.withValues(alpha: 0.16));
     canvas.drawLine(
       Offset(w * 0.04, horizonY),
       Offset(w * 0.96, horizonY),
