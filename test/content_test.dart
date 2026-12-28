@@ -1,5 +1,7 @@
 import 'package:why_are_we_here/data/curated_guides.dart';
 import 'package:why_are_we_here/models/ayat_entry.dart';
+import 'package:why_are_we_here/widgets/common_widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:why_are_we_here/data/word_by_word.dart';
 import 'dart:convert';
 
@@ -104,5 +106,12 @@ test('opening entries carry bundled photos with alt text', () async {
     final short = TafsirCitation.fromJson({'name': 'x', 'summary': 'short'});
     expect(short.textKind, 'summary');
     expect(short.isSummaryOnly, isTrue);
+  });
+
+  testWidgets('hero arch is wide enough for the ayat panel', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: DawnArchMotif(height: 400)));
+    final size = tester.getSize(find.byType(CustomPaint).first);
+    expect(size.width, greaterThanOrEqualTo(380));
+    expect(size.height, 400);
   });
 }
