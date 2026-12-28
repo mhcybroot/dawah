@@ -305,7 +305,7 @@ class _AppShellState extends State<AppShell> {
                   Text(
                     'Make reading easy for your eyes. '
                     'Changes save on this device.',
-                    style: AppTextStyles.body(13, color: AppColors.adaptiveInkMuted(ctx)),
+                    style: AppTextStyles.body(14, color: AppColors.adaptiveInkMuted(ctx)),
                   ),
                   const SizedBox(height: 12),
                   Row(
@@ -325,7 +325,7 @@ class _AppShellState extends State<AppShell> {
                   const SizedBox(height: 4),
                   Text(
                     AppStrings.t('settings_language_note'),
-                    style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkSoft(ctx), height: 1.5),
+                    style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(ctx), height: 1.5),
                   ),
                   const SizedBox(height: 8),
                   for (final language in AppStrings.supportedLanguages)
@@ -492,7 +492,7 @@ class _AppShellState extends State<AppShell> {
                     'now. Sign language videos and braille files are '
                     'not ready yet, your choice is saved on this '
                     'device and will turn on when they are.',
-                    style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkSoft(ctx), height: 1.5),
+                    style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(ctx), height: 1.5),
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
@@ -546,7 +546,7 @@ class _AppShellState extends State<AppShell> {
                     'Saved ayat open without internet. '
                     'On the web, use your browser menu, Add to Home screen, '
                     'to install this app.',
-                    style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkSoft(ctx), height: 1.5),
+                    style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(ctx), height: 1.5),
                   ),
                   const SizedBox(height: 8),
                   FilledButton.icon(
@@ -577,7 +577,7 @@ class _AppShellState extends State<AppShell> {
                       Expanded(
                         child: Text(
                           'Your reading is saved: ${c.isUsingAppwrite ? (c.isReaderSignedIn ? 'online account' : 'this device, account is optional') : 'this device'}',
-                          style: AppTextStyles.body(13, color: AppColors.adaptiveInkMuted(ctx)),
+                          style: AppTextStyles.body(14, color: AppColors.adaptiveInkMuted(ctx)),
                         ),
                       ),
                       TextButton(
