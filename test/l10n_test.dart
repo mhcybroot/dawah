@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:why_are_we_here/l10n/app_strings.dart';
+import 'package:why_are_we_here/theme/app_theme.dart';
 
 void main() {
   tearDown(() => AppStrings.setLocale('en'));
@@ -23,6 +24,40 @@ void main() {
       }
       expect(AppStrings.t('nav_home'), isNot('Home'));
     }
+  });
+  test('hero and step body copy translated in four languages', () {
+    const keys = [
+      'hero_title', 'hero_body', 'journey_heading', 'journey_body',
+      'overview_step_1_body', 'overview_step_7_body', 'step_short_4',
+      'tafsir_intro', 'lessons_intro', 'related_empty',
+    ];
+    for (final code in ['bn', 'ur', 'hi', 'es']) {
+      AppStrings.setLocale(code);
+      for (final key in keys) {
+        expect(AppStrings.t(key), isNot(key), reason: '$code $key');
+      }
+      expect(AppStrings.t('hero_title'), isNot('Why Are We Here?'));
+      expect(
+        AppStrings.t('journey_body', {'opening': 7, 'firstRef': 'Al-Alaq 96:1'}),
+        contains('Al-Alaq 96:1'),
+      );
+      expect(AppStrings.t('journey_body'), contains('{opening}'));
+    }
+  });
+  test('Urdu is RTL and Hindi line height cannot clip matras', () {
+    AppStrings.setLocale('ur');
+    expect(AppStrings.isRtl, isTrue);
+    expect(AppTextStyles.body(16, height: 1.2).height, greaterThanOrEqualTo(1.95));
+    expect(AppTextStyles.display(54, height: 1.02).height, greaterThanOrEqualTo(1.7));
+    AppStrings.setLocale('hi');
+    expect(AppStrings.isRtl, isFalse);
+    expect(AppTextStyles.body(16, height: 1.2).height, greaterThanOrEqualTo(1.75));
+    expect(AppTextStyles.display(54, height: 1.02).height, greaterThanOrEqualTo(1.38));
+    expect(AppTextStyles.display(54, letterSpacing: -1).letterSpacing, 0);
+    expect(
+      AppTextStyles.body(16).fontFamilyFallback,
+      contains('Noto Sans Devanagari'),
+    );
   });
   test('unknown ayat falls back honestly to English entry', () {
     AppStrings.setLocale('bn');
