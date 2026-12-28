@@ -56,12 +56,15 @@ class HomeScreen extends StatelessWidget {
                       final largeText =
                           MediaQuery.textScalerOf(context).scale(1) > 1.3;
                       final message = Text(
-                        'Daily reminder (${controller.dailyReminderTime}): "${featured.step1Question.headline}" is ready to read today.',
+                        AppStrings.t('daily_reminder', {
+                          'time': controller.dailyReminderTime,
+                          'headline': featured.step1Question.headline,
+                        }),
                         style: AppTextStyles.body(13.5, color: AppColors.adaptiveInk(context)),
                       );
                       final button = TextButton(
                         onPressed: () => onOpenAyat(featured),
-                        child: const Text('Read now'),
+                        child: Text(AppStrings.t('read_now')),
                       );
                       if (largeText || constraints.maxWidth < 420) {
                         return Column(
@@ -102,7 +105,7 @@ class HomeScreen extends StatelessWidget {
             child: ContentContainer(
               child: controller.isLoading
                   ? Semantics(
-                      label: "Loading today's ayat",
+                      label: AppStrings.t('loading_ayat'),
                       child: Container(
                         padding: const EdgeInsets.all(28),
                         decoration: BoxDecoration(color: AppColors.adaptiveSurface(context), borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.adaptiveBorder(context))),
@@ -113,7 +116,7 @@ class HomeScreen extends StatelessWidget {
                             FractionallySizedBox(widthFactor: w, child: Container(height: 14, decoration: BoxDecoration(color: AppColors.adaptiveWarm(context), borderRadius: BorderRadius.circular(7)))),
                             const SizedBox(height: 12),
                           ],
-                          Text("Loading today's ayat, please wait.", style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(context), weight: FontWeight.w600)),
+                          Text(AppStrings.t('loading_wait'), style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(context), weight: FontWeight.w600)),
                         ]),
                       ),
                     )
@@ -165,7 +168,7 @@ class HomeScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'In order of revelation, not book serial',
+                    AppStrings.t('journey_heading'),
                     style: AppTextStyles.display(
                       isWide ? 36 : 29,
                       color: AppColors.adaptiveHeading(context),
@@ -175,7 +178,10 @@ class HomeScreen extends StatelessWidget {
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 680),
                     child: Text(
-                      'The short Facebook post opens the door. Here you get the full detail for every ayat, one day at a time, skipping none of the 6,236 verses. After ${AppConfig.openingPostsCount} opening questions, we begin in the order it was revealed, at ${AppConfig.firstRevelationRef}.',
+                      AppStrings.t('journey_body', {
+                        'opening': AppConfig.openingPostsCount,
+                        'firstRef': AppConfig.firstRevelationRef,
+                      }),
                       style: AppTextStyles.body(15.5, color: AppColors.adaptiveInkSoft(context)),
                     ),
                   ),
@@ -205,7 +211,7 @@ class HomeScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
 Text(
-                                'Begin with the big questions',
+                                AppStrings.t('begin_questions'),
                                 style: AppTextStyles.display(
                                   isWide ? 34 : 27,
                                   color: AppColors.adaptiveHeading(context),
@@ -221,7 +227,7 @@ Text(
                             Icons.arrow_forward_rounded,
                             size: 16,
                           ),
-                          label: const Text('All entries'),
+                          label: Text(AppStrings.t('all_entries')),
                         ),
                       ],
                     ),
@@ -282,8 +288,8 @@ class _HeroBanner extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          AppConfig.appTitle,
-          textAlign: isWide ? TextAlign.left : TextAlign.center,
+          AppStrings.t('hero_title'),
+          textAlign: isWide ? TextAlign.start : TextAlign.center,
           style: AppTextStyles.display(
             isWide ? 84 : 54,
             color: AppColors.onPine,
@@ -294,8 +300,8 @@ class _HeroBanner extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          AppConfig.tagline,
-          textAlign: isWide ? TextAlign.left : TextAlign.center,
+          AppStrings.t('one_question'),
+          textAlign: isWide ? TextAlign.start : TextAlign.center,
           style: AppTextStyles.display(
             isWide ? 27 : 22,
             color: AppColors.sage300,
@@ -307,8 +313,8 @@ class _HeroBanner extends StatelessWidget {
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
           child: Text(
-            'One ayat a day. Read it slowly, with five tafsirs and clear sources.',
-            textAlign: isWide ? TextAlign.left : TextAlign.center,
+            AppStrings.t('hero_body'),
+            textAlign: isWide ? TextAlign.start : TextAlign.center,
             style: AppTextStyles.body(
               16,
               color: AppColors.onPineSoft,
@@ -347,8 +353,8 @@ class _HeroBanner extends StatelessWidget {
                     const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
-              child: const Text(
-                'See all ayat',
+              child: Text(
+                AppStrings.t('see_all_ayat'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontWeight: FontWeight.w600),
               ),
@@ -405,7 +411,7 @@ class _HeroBanner extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 10),
                                 Text(
-                                  entry!.step2Ayat.translation,
+                                  AppStrings.ayatTranslation(entry!.slug)?.text ?? entry!.step2Ayat.translation,
                                   textAlign: TextAlign.center,
                                   style: AppTextStyles.body(13.5, color: AppColors.onPineSoft, height: 1.45),
                                 ),
@@ -505,8 +511,8 @@ class _FeaturedAyatCard extends StatelessWidget {
                   children: [
                     Text(
                       entry.isPublished
-                          ? "Today's ayat"
-                          : 'Next ayat',
+                          ? AppStrings.t('today_ayat')
+                          : AppStrings.t('next_ayat'),
                       style: AppTextStyles.eyebrow(
                         color: AppColors.adaptiveAccent(context),
                       ),
@@ -525,7 +531,7 @@ class _FeaturedAyatCard extends StatelessWidget {
                   size: 19,
                 ),
                 label: Text(
-                  isBookmarked ? 'Saved' : 'Save',
+                  isBookmarked ? AppStrings.t('saved') : AppStrings.t('save'),
                   style: AppTextStyles.body(
                     13,
                     color: isBookmarked ? AppColors.adaptiveAccent(context) : AppColors.adaptiveInkMuted(context),
@@ -567,7 +573,7 @@ class _FeaturedAyatCard extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            '“${entry.step2Ayat.translation}”',
+            '“${AppStrings.ayatTranslation(entry.slug)?.text ?? entry.step2Ayat.translation}”',
             style: AppTextStyles.display(
               22,
               color: AppColors.pine850,
@@ -585,9 +591,16 @@ class _FeaturedAyatCard extends StatelessWidget {
             entry.step1Question.hook,
             style: AppTextStyles.body(15, color: AppColors.adaptiveInkSoft(context)),
           ),
+          if (AppStrings.locale != 'en') ...[
+            const SizedBox(height: 10),
+            Text(
+              AppStrings.t('english_fallback_note'),
+              style: AppTextStyles.body(13, color: AppColors.adaptiveInkMuted(context), weight: FontWeight.w600),
+            ),
+          ],
           const SizedBox(height: 22),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: FilledButton.icon(
               onPressed: onOpen,
               style: FilledButton.styleFrom(
@@ -598,7 +611,7 @@ class _FeaturedAyatCard extends StatelessWidget {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               icon: const Icon(Icons.auto_stories_outlined, size: 18),
-              label: const Text('Read all 7 steps',
+              label: Text(AppStrings.t('read_all_steps'),
                   textAlign: TextAlign.center),
             ),
           ),
@@ -613,15 +626,15 @@ class _SevenStepsOverview extends StatelessWidget {
 
   final bool isWide;
 
-  static const _steps = [
-    ('01', 'The Question', 'A universal human question anyone would pause at.'),
-    ('02', 'The Ayat', 'Arabic RTL, simple English, and exact reference.'),
-    ('03', 'The Context', 'When and why it was revealed. Uncertain points are marked.'),
-    ('04', 'Five Tafsirs', 'Verified summaries with real citations and links.'),
-    ('05', 'Agree & Differ', 'Where scholars align and where emphasis differs.'),
-    ('06', 'For You & Lessons', 'Reflection plus 3 to 5 lessons, each with its source.'),
-    ('07', 'Think About It', 'One closing question. No pressure.'),
-  ];
+  static List<(String, String, String)> get _steps => [
+        ('01', AppStrings.t('step_1'), AppStrings.t('overview_step_1_body')),
+        ('02', AppStrings.t('step_2'), AppStrings.t('overview_step_2_body')),
+        ('03', AppStrings.t('step_3'), AppStrings.t('overview_step_3_body')),
+        ('04', AppStrings.t('step_4'), AppStrings.t('overview_step_4_body')),
+        ('05', AppStrings.t('overview_step_5_title'), AppStrings.t('overview_step_5_body')),
+        ('06', AppStrings.t('overview_step_6_title'), AppStrings.t('overview_step_6_body')),
+        ('07', AppStrings.t('step_7'), AppStrings.t('overview_step_7_body')),
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -709,7 +722,7 @@ class _ErrorNotice extends StatelessWidget {
         children: [
           Text(message, style: AppTextStyles.body(14, color: AppColors.adaptiveInk(context))),
           const SizedBox(height: 12),
-          OutlinedButton(onPressed: onRetry, child: const Text('Try again')),
+          OutlinedButton(onPressed: onRetry, child: Text(AppStrings.t('try_again'))),
         ],
       ),
     );
@@ -734,15 +747,15 @@ class _EmptyAyatNotice extends StatelessWidget {
         children: [
           Icon(Icons.menu_book_outlined, size: 36, color: AppColors.adaptiveAccent(context)),
           const SizedBox(height: 14),
-          Text('No ayat is ready yet', style: AppTextStyles.display(24, color: AppColors.adaptiveHeading(context))),
+          Text(AppStrings.t('no_ayat_ready'), style: AppTextStyles.display(24, color: AppColors.adaptiveHeading(context))),
           const SizedBox(height: 8),
-          Text('The first ayat is being prepared with its sources. Please see all ayat, or come back soon.',
+          Text(AppStrings.t('no_ayat_body'),
               style: AppTextStyles.body(15.5, color: AppColors.adaptiveInkSoft(context))),
           const SizedBox(height: 18),
           FilledButton.icon(
             onPressed: onBrowseArchive,
             icon: const Icon(Icons.archive_outlined),
-            label: const Text('See all ayat'),
+            label: Text(AppStrings.t('see_all_ayat')),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
           ),
         ],
