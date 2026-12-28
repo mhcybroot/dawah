@@ -76,6 +76,11 @@ abstract final class AppTextStyles {
   static const String bodyFont = 'Noto Sans';
   static const String arabicFont = 'Noto Naskh Arabic';
   static const String bengaliFont = 'Hind Siliguri';
+  // Per-glyph fallback for Bengali codepoints Hind Siliguri does
+  // not carry (U+09F2, U+09FC to U+09FE). Verified against the
+  // bundled binaries: Hind cmap 427, Bengali block 92 of 128,
+  // Noto Sans Bengali covers the four Hind misses.
+  static const String bengaliFallbackFont = 'Noto Sans Bengali';
   static const String devanagariFont = 'Noto Sans Devanagari';
   static const String urduFont = 'Noto Nastaliq Urdu';
 
@@ -87,14 +92,14 @@ abstract final class AppTextStyles {
   static double _minDisplayHeight(double height) => switch (AppStrings.locale) {
         'hi' => height < 1.38 ? 1.38 : height,
         'bn' => height < 1.32 ? 1.32 : height,
-        'ur' => height < 2.3 ? 2.3 : height,
+        'ur' => height < 2.6 ? 2.6 : height,
         _ => height,
       };
 
   static double _minBodyHeight(double height) => switch (AppStrings.locale) {
         'hi' => height < 1.75 ? 1.75 : height,
         'bn' => height < 1.7 ? 1.7 : height,
-        'ur' => height < 2.5 ? 2.5 : height,
+        'ur' => height < 2.6 ? 2.6 : height,
         _ => height,
       };
 
@@ -129,6 +134,9 @@ abstract final class AppTextStyles {
     arabicFont,
     'Noto Nastaliq Urdu',
     'Hind Siliguri',
+    // After Hind so Bangla keeps its own face, before Devanagari
+    // so a glyph Hind lacks lands in a Bengali face, not tofu.
+    bengaliFallbackFont,
     'Noto Sans Devanagari',
   ];
 
@@ -222,6 +230,9 @@ abstract final class AppTextStyles {
     return TextStyle(
       fontFamily: arabicFont,
       fontFamilyFallback: const [
+        // Urdu-only letters in an Arabic-styled line must land in
+        // Nastaliq, not a missing-glyph box.
+        urduFont,
         'Scheherazade New',
         'Traditional Arabic',
         'serif',
