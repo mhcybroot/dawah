@@ -60,7 +60,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
     }
     final ctx = key.currentContext;
     if (ctx != null) {
-      Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 450), curve: Curves.easeOut, alignment: 0.02);
+      // Land the section below the reserved Show fewer bar with
+      // clear air above it, never flush against the bar edge
+      // where the first card line reads as clipped.
+      Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 450), curve: Curves.easeOut, alignment: 0.06);
     }
   }
 
@@ -206,7 +209,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
         Expanded(
           child: SingleChildScrollView(
+          key: const Key('explore-scroll'),
           controller: _scrollController,
+          // Scroll padding at the top, only while the reserved
+          // Show fewer bar is present, so the first content
+          // never sits flush under the bar.
+          padding: EdgeInsets.only(top: _showMoreSections ? 24 : 0),
           child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -429,7 +437,7 @@ Text(
                                       lines[0],
                                       textDirection: TextDirection.rtl,
                                       textAlign: TextAlign.right,
-                                      style: AppTextStyles.arabic(27, color: AppColors.adaptiveHeading(context), height: 1.9),
+                                      style: AppTextStyles.arabic(27, color: AppColors.adaptiveHeading(context), height: 2.05),
                                     ),
                                   ),
                                   const SizedBox(height: 12),
