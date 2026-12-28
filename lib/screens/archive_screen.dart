@@ -66,7 +66,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
               border: Border(bottom: BorderSide(color: Color(0x33A9CBB4))),
             ),
             child: ContentContainer(
-              maxWidth: 760,
+              maxWidth: 1040,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -91,7 +91,7 @@ Text(
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: ContentContainer(
-              maxWidth: 760,
+              maxWidth: 1040,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -207,7 +207,7 @@ Text(
                   else
                     LayoutBuilder(
                       builder: (context, constraints) {
-                        final cols = 1;
+                        final cols = constraints.maxWidth >= 760 ? 2 : 1;
                         const spacing = 18.0;
                         final itemWidth =
                             (constraints.maxWidth - spacing * (cols - 1)) /
