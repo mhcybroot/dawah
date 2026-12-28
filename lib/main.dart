@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'config/app_config.dart';
+import 'l10n/app_strings.dart';
 import 'screens/app_shell.dart';
 import 'screens/galaxy_progress_screen.dart';
 import 'services/url_strategy.dart';
@@ -99,7 +100,14 @@ class WhyAreWeHereApp extends StatelessWidget {
                 textScaler:
                     TextScaler.linear(systemScale * controller.fontScale),
               ),
-              child: child ?? const SizedBox.shrink(),
+              child: Directionality(
+                // Urdu reads right to left through the whole reader,
+                // including dialogs and the settings sheet.
+                textDirection: AppStrings.isRtl
+                    ? TextDirection.rtl
+                    : TextDirection.ltr,
+                child: child ?? const SizedBox.shrink(),
+              ),
             );
           },
         );
