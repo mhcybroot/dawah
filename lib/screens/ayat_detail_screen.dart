@@ -7,6 +7,7 @@ import '../data/word_by_word.dart';
 import '../models/ayat_entry.dart';
 import '../services/audio_player.dart';
 import '../services/link_helper.dart';
+import '../services/page_meta.dart';
 import '../services/quran_audio.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
@@ -16,6 +17,16 @@ import '../widgets/report_error_dialog.dart';
 /// Displays one Quran ayat in EXACTLY the 7 ordered steps,
 /// with 'Lessons from this Ayat' in Step 6, bookmark/read toggles,
 /// optional Facebook companion link/photo, and previous/next links.
+
+String _localizedTafsir(AyatEntry entry, TafsirCitation t) {
+  final i = entry.step4Tafsirs.indexOf(t);
+  final parts = t.summary.split('\n\nFull tafsir');
+  final head = parts.first.replaceFirst('Summary: ', '');
+  final localized = CuratedStrings.entry(entry.slug, 'tafsir.$i', head);
+  if (parts.length == 1) return localized;
+  return '$localized\n\nFull tafsir${parts.sublist(1).join('\n\nFull tafsir')}';
+}
+
 class AyatDetailScreen extends StatefulWidget {
   const AyatDetailScreen({
     super.key,
@@ -82,34 +93,34 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
       ..writeln('${entry.reference} · ${AppStrings.topicLabel(entry.topic)}')
       ..writeln()
       ..writeln('1. THE QUESTION')
-      ..writeln(entry.step1Question.hook)
+      ..writeln(CuratedStrings.entry(entry.slug, 'hook', entry.step1Question.hook))
       ..writeln()
       ..writeln('2. THE AYAT')
       ..writeln(entry.step2Ayat.arabic)
       ..writeln('"${entry.step2Ayat.translation}"')
       ..writeln()
       ..writeln('3. THE CONTEXT')
-      ..writeln(entry.step3Context.summary)
+      ..writeln(CuratedStrings.entry(entry.slug, 'context', entry.step3Context.summary))
       ..writeln()
       ..writeln('4. FIVE TAFSIRS');
     for (final t in entry.step4Tafsirs) {
-      buf.writeln('- ${t.name}: ${t.summary} (${t.citation})');
+      buf.writeln('- ${t.name}: ${_localizedTafsir(entry, t)} (${t.citation})');
     }
     buf
       ..writeln()
       ..writeln('5. WHERE THEY AGREE & DIFFER')
-      ..writeln('Agree: ${entry.step5Comparison.agree.join(" | ")}')
-      ..writeln('Differ: ${entry.step5Comparison.differ.join(" | ")}')
+      ..writeln('${AppStrings.t('agree_title')}: ${[for (var i = 0; i < entry.step5Comparison.agree.length; i++) CuratedStrings.entry(entry.slug, 'agree.$i', entry.step5Comparison.agree[i])].join(' | ')}')
+      ..writeln('${AppStrings.t('differ_title')}: ${[for (var i = 0; i < entry.step5Comparison.differ.length; i++) CuratedStrings.entry(entry.slug, 'differ.$i', entry.step5Comparison.differ[i])].join(' | ')}')
       ..writeln()
       ..writeln('6. WHAT THIS MEANS FOR YOU & LESSONS')
-      ..writeln(entry.step6Reflection.paragraphs.join('\n\n'));
-    for (final l in entry.lessons) {
-      buf.writeln('- ${l.text} (${l.sourceTafsirs})');
+      ..writeln([for (var i = 0; i < entry.step6Reflection.paragraphs.length; i++) CuratedStrings.entry(entry.slug, 'reflection.$i', entry.step6Reflection.paragraphs[i])].join('\n\n'));
+    for (var i = 0; i < entry.lessons.length; i++) {
+      buf.writeln('- ${CuratedStrings.entry(entry.slug, 'lesson.$i', entry.lessons[i].text)} (${entry.lessons[i].sourceTafsirs})');
     }
     buf
       ..writeln()
       ..writeln('7. THINK ABOUT IT')
-      ..writeln(entry.step7ClosingQuestion.question);
+      ..writeln(CuratedStrings.entry(entry.slug, 'closing', entry.step7ClosingQuestion.question));
 
     await Clipboard.setData(ClipboardData(text: buf.toString()));
     if (mounted) {
@@ -141,6 +152,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    updatePageMeta(lang: AppStrings.locale, rtl: AppStrings.isRtl, title: '${CuratedStrings.t('entry.${widget.entry.slug}.headline', widget.entry.step1Question.headline)} · ${widget.entry.reference}', description: CuratedStrings.entry(widget.entry.slug, 'meta', widget.entry.metaDescription));
     final entry = widget.entry;
     final controller = widget.controller;
     final isBookmarked = controller.bookmarkedSlugs.contains(entry.slug);
@@ -399,7 +411,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  entry.step1Question.hook,
+                  CuratedStrings.entry(entry.slug, 'hook', entry.step1Question.hook),
                   style: AppTextStyles.body(
                     16,
                     color: AppColors.adaptiveInkSoft(context),
@@ -686,7 +698,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       ),
                     ),
                     child: Text(
-                      entry.step2Ayat.readingNote,
+                      CuratedStrings.entry(entry.slug, 'readingNote', entry.step2Ayat.readingNote),
                       style: AppTextStyles.body(
                         14.5,
                         color: AppColors.adaptiveInkSoft(context),
@@ -860,7 +872,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     final wide = constraints.maxWidth >= 600;
                     final periodCard = _ContextMetaBox(
                       label: AppStrings.t('context_when_where'),
-                      value: entry.step3Context.period,
+                      value: CuratedStrings.entry(entry.slug, 'period', entry.step3Context.period),
                       badge: _certaintyLabel(
                         entry.step3Context.periodCertainty,
                       ),
@@ -899,7 +911,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  entry.step3Context.summary,
+                  CuratedStrings.entry(entry.slug, 'context', entry.step3Context.summary),
                   style: AppTextStyles.body(
                     15.5,
                     color: AppColors.adaptiveInkSoft(context),
@@ -907,7 +919,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  entry.step3Context.reasonForRevelation,
+                  CuratedStrings.entry(entry.slug, 'reason', entry.step3Context.reasonForRevelation),
                   style: AppTextStyles.body(
                     15.5,
                     color: AppColors.adaptiveInkSoft(context),
@@ -1031,7 +1043,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                 constraints:
                                     const BoxConstraints(maxWidth: 680),
                                 child: Text(
-                                  '${t.summary}\n${AppStrings.t('source_label', {'source': t.citation})}',
+                                  '${_localizedTafsir(entry, t)}\n${AppStrings.t('source_label', {'source': t.citation})}',
                                   style: AppTextStyles.body(
                                     15,
                                     height: 1.7,
@@ -1130,11 +1142,11 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     final wide = constraints.maxWidth >= 620;
                     final agreeBox = _ComparisonBox(
                       title: AppStrings.t('agree_title'),
-                      items: entry.step5Comparison.agree,
+                      items: [for (var i = 0; i < entry.step5Comparison.agree.length; i++) CuratedStrings.entry(entry.slug, 'agree.$i', entry.step5Comparison.agree[i])],
                     );
                     final differBox = _ComparisonBox(
                       title: AppStrings.t('differ_title'),
-                      items: entry.step5Comparison.differ,
+                      items: [for (var i = 0; i < entry.step5Comparison.differ.length; i++) CuratedStrings.entry(entry.slug, 'differ.$i', entry.step5Comparison.differ[i])],
                     );
                     if (wide) {
                       return Row(
@@ -1165,7 +1177,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       border: Border.all(color: AppColors.border),
                     ),
                     child: Text(
-                      entry.step5Comparison.note,
+                      CuratedStrings.entry(entry.slug, 'compareNote', entry.step5Comparison.note),
                       style: AppTextStyles.body(13.5, color: AppColors.inkSoft),
                     ),
                   ),
@@ -1184,11 +1196,11 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   title: AppStrings.t('step_6'),
                 ),
                 const SizedBox(height: 16),
-                ...entry.step6Reflection.paragraphs.map(
-                  (p) => Padding(
+                ...entry.step6Reflection.paragraphs.asMap().entries.map(
+                  (e) => Padding(
                     padding: const EdgeInsets.only(bottom: 14),
                     child: Text(
-                      p,
+                      CuratedStrings.entry(entry.slug, 'reflection.${e.key}', e.value),
                       style: AppTextStyles.body(
                         16,
                         color: AppColors.adaptiveInkSoft(context),
@@ -1231,8 +1243,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      ...entry.lessons.map(
-                        (lesson) => Padding(
+                      ...entry.lessons.asMap().entries.map(
+                        (e) => Padding(
                           padding: const EdgeInsets.only(bottom: 12),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1251,16 +1263,16 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      lesson.text,
+                                      CuratedStrings.entry(entry.slug, 'lesson.${e.key}', e.value.text),
                                       style: AppTextStyles.body(
                                         15,
                                         color: AppColors.adaptiveInk(context),
                                         height: 1.55,
                                       ),
                                     ),
-                                    if (lesson.sourceTafsirs.isNotEmpty)
+                                    if (e.value.sourceTafsirs.isNotEmpty)
                                       Text(
-                                        AppStrings.t('source_label', {'source': lesson.sourceTafsirs}),
+                                        AppStrings.t('source_label', {'source': e.value.sourceTafsirs}),
                                         style: AppTextStyles.body(
                                           12,
                                           color: AppColors.adaptiveInkMuted(context),
@@ -1308,7 +1320,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   child: Column(
                     children: [
                       Text(
-                        entry.step7ClosingQuestion.question,
+                        CuratedStrings.entry(entry.slug, 'closing', entry.step7ClosingQuestion.question),
                         textAlign: TextAlign.center,
                         style: AppTextStyles.display(
                           27,
@@ -1319,7 +1331,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       ),
                       const SizedBox(height: 14),
                       Text(
-                        entry.step7ClosingQuestion.invitation,
+                        CuratedStrings.entry(entry.slug, 'invitation', entry.step7ClosingQuestion.invitation),
                         textAlign: TextAlign.center,
                         style: AppTextStyles.body(
                           14.5,
