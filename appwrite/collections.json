@@ -18,55 +18,314 @@
             "delete(\"label:admin\")"
           ],
           "attributes": [
-            { "key": "slug", "type": "string", "size": 24, "required": true },
-            { "key": "surahNumber", "type": "integer", "min": 1, "max": 114, "required": true },
-            { "key": "surahName", "type": "string", "size": 100, "required": true },
-            { "key": "surahArabicName", "type": "string", "size": 100, "required": false },
-            { "key": "ayahNumber", "type": "integer", "min": 1, "max": 286, "required": true },
-            { "key": "reference", "type": "string", "size": 180, "required": true },
-            { "key": "topic", "type": "string", "size": 100, "required": true },
-            { "key": "topics", "type": "string", "size": 80, "array": true, "required": true },
-            { "key": "keywords", "type": "string", "size": 80, "array": true, "required": false },
-            { "key": "status", "type": "enum", "elements": ["published", "approved-draft", "draft"], "required": true },
-            { "key": "statusLabel", "type": "string", "size": 120, "required": true },
-            { "key": "publishedDate", "type": "string", "size": 16, "required": true },
-            { "key": "isPinned", "type": "boolean", "required": false, "default": false },
-            { "key": "isThematicOpening", "type": "boolean", "required": true, "default": false },
-            { "key": "publicationOrder", "type": "integer", "min": 1, "required": true },
-            { "key": "revelationOrder", "type": "integer", "min": 1, "max": 6236, "required": false },
-            { "key": "revelationOrderNote", "type": "string", "size": 500, "required": false },
-            { "key": "facebookPostUrl", "type": "url", "required": false },
-            { "key": "photoFileId", "type": "string", "size": 64, "required": false },
-            { "key": "photoUrl", "type": "url", "required": false },
-            { "key": "photoAlt", "type": "string", "size": 300, "required": false },
-            { "key": "metaDescription", "type": "string", "size": 240, "required": false },
-            { "key": "questionHeadline", "type": "string", "size": 240, "required": true },
-            { "key": "questionHook", "type": "string", "size": 2000, "required": true },
-            { "key": "arabicText", "type": "string", "size": 2000, "required": true },
-            { "key": "transliteration", "type": "string", "size": 1000, "required": false },
-            { "key": "englishTranslation", "type": "string", "size": 2000, "required": true },
-            { "key": "translationSource", "type": "string", "size": 240, "required": true },
-            { "key": "readingNote", "type": "string", "size": 1500, "required": false },
-            { "key": "contextPeriod", "type": "string", "size": 240, "required": true },
-            { "key": "periodCertainty", "type": "enum", "elements": ["established", "majority-view", "uncertain"], "required": true },
-            { "key": "contextSummary", "type": "string", "size": 3000, "required": true },
-            { "key": "reasonForRevelation", "type": "string", "size": 3000, "required": true },
-            { "key": "reasonCertainty", "type": "enum", "elements": ["established", "reported-context", "uncertain"], "required": true },
-            { "key": "contextSourcesJson", "type": "string", "size": 4000, "required": false },
-            { "key": "comparisonAgree", "type": "string", "size": 1000, "array": true, "required": true },
-            { "key": "comparisonDiffer", "type": "string", "size": 1000, "array": true, "required": true },
-            { "key": "comparisonNote", "type": "string", "size": 1500, "required": false },
-            { "key": "reflectionParagraphs", "type": "string", "size": 2000, "array": true, "required": true },
-            { "key": "lessonsJson", "type": "string", "size": 4000, "required": true, "comment": "JSON array of 3-5 {text, sourceTafsirs} objects drawn only from verified tafsirs." },
-            { "key": "closingQuestion", "type": "string", "size": 1000, "required": true },
-            { "key": "closingInvitation", "type": "string", "size": 600, "required": true }
+            {
+              "key": "slug",
+              "type": "string",
+              "size": 24,
+              "required": true
+            },
+            {
+              "key": "surahNumber",
+              "type": "integer",
+              "min": 1,
+              "max": 114,
+              "required": true
+            },
+            {
+              "key": "surahName",
+              "type": "string",
+              "size": 100,
+              "required": true
+            },
+            {
+              "key": "surahArabicName",
+              "type": "string",
+              "size": 100,
+              "required": false
+            },
+            {
+              "key": "ayahNumber",
+              "type": "integer",
+              "min": 1,
+              "max": 286,
+              "required": true
+            },
+            {
+              "key": "reference",
+              "type": "string",
+              "size": 180,
+              "required": true
+            },
+            {
+              "key": "topic",
+              "type": "string",
+              "size": 100,
+              "required": true
+            },
+            {
+              "key": "topics",
+              "type": "string",
+              "size": 80,
+              "array": true,
+              "required": true
+            },
+            {
+              "key": "keywords",
+              "type": "string",
+              "size": 80,
+              "array": true,
+              "required": false
+            },
+            {
+              "key": "status",
+              "type": "enum",
+              "elements": [
+                "published",
+                "approved-draft",
+                "draft"
+              ],
+              "required": true
+            },
+            {
+              "key": "statusLabel",
+              "type": "string",
+              "size": 120,
+              "required": true
+            },
+            {
+              "key": "publishedDate",
+              "type": "string",
+              "size": 16,
+              "required": true
+            },
+            {
+              "key": "isPinned",
+              "type": "boolean",
+              "required": false,
+              "default": false
+            },
+            {
+              "key": "isThematicOpening",
+              "type": "boolean",
+              "required": true,
+              "default": false
+            },
+            {
+              "key": "publicationOrder",
+              "type": "integer",
+              "min": 1,
+              "required": true
+            },
+            {
+              "key": "revelationOrder",
+              "type": "integer",
+              "min": 1,
+              "max": 6236,
+              "required": false
+            },
+            {
+              "key": "revelationOrderNote",
+              "type": "string",
+              "size": 500,
+              "required": false
+            },
+            {
+              "key": "facebookPostUrl",
+              "type": "url",
+              "required": false
+            },
+            {
+              "key": "photoFileId",
+              "type": "string",
+              "size": 64,
+              "required": false
+            },
+            {
+              "key": "photoUrl",
+              "type": "url",
+              "required": false
+            },
+            {
+              "key": "photoAlt",
+              "type": "string",
+              "size": 300,
+              "required": false
+            },
+            {
+              "key": "metaDescription",
+              "type": "string",
+              "size": 240,
+              "required": false
+            },
+            {
+              "key": "questionHeadline",
+              "type": "string",
+              "size": 240,
+              "required": true
+            },
+            {
+              "key": "questionHook",
+              "type": "string",
+              "size": 2000,
+              "required": true
+            },
+            {
+              "key": "arabicText",
+              "type": "string",
+              "size": 2000,
+              "required": true
+            },
+            {
+              "key": "transliteration",
+              "type": "string",
+              "size": 1000,
+              "required": false
+            },
+            {
+              "key": "englishTranslation",
+              "type": "string",
+              "size": 2000,
+              "required": true
+            },
+            {
+              "key": "translationSource",
+              "type": "string",
+              "size": 240,
+              "required": true
+            },
+            {
+              "key": "readingNote",
+              "type": "string",
+              "size": 1500,
+              "required": false
+            },
+            {
+              "key": "contextPeriod",
+              "type": "string",
+              "size": 240,
+              "required": true
+            },
+            {
+              "key": "periodCertainty",
+              "type": "enum",
+              "elements": [
+                "established",
+                "majority-view",
+                "uncertain"
+              ],
+              "required": true
+            },
+            {
+              "key": "contextSummary",
+              "type": "string",
+              "size": 3000,
+              "required": true
+            },
+            {
+              "key": "reasonForRevelation",
+              "type": "string",
+              "size": 3000,
+              "required": true
+            },
+            {
+              "key": "reasonCertainty",
+              "type": "enum",
+              "elements": [
+                "established",
+                "reported-context",
+                "uncertain"
+              ],
+              "required": true
+            },
+            {
+              "key": "contextSourcesJson",
+              "type": "string",
+              "size": 4000,
+              "required": false
+            },
+            {
+              "key": "comparisonAgree",
+              "type": "string",
+              "size": 1000,
+              "array": true,
+              "required": true
+            },
+            {
+              "key": "comparisonDiffer",
+              "type": "string",
+              "size": 1000,
+              "array": true,
+              "required": true
+            },
+            {
+              "key": "comparisonNote",
+              "type": "string",
+              "size": 1500,
+              "required": false
+            },
+            {
+              "key": "reflectionParagraphs",
+              "type": "string",
+              "size": 2000,
+              "array": true,
+              "required": true
+            },
+            {
+              "key": "lessonsJson",
+              "type": "string",
+              "size": 4000,
+              "required": true,
+              "comment": "JSON array of 3-5 {text, sourceTafsirs} objects drawn only from verified tafsirs."
+            },
+            {
+              "key": "closingQuestion",
+              "type": "string",
+              "size": 1000,
+              "required": true
+            },
+            {
+              "key": "closingInvitation",
+              "type": "string",
+              "size": 600,
+              "required": true
+            }
           ],
           "indexes": [
-            { "key": "idx_slug_unique", "type": "unique", "attributes": ["slug"] },
-            { "key": "idx_status", "type": "key", "attributes": ["status"] },
-            { "key": "idx_pub_order", "type": "key", "attributes": ["publicationOrder"] },
-            { "key": "idx_rev_order", "type": "key", "attributes": ["revelationOrder"] },
-            { "key": "idx_topic", "type": "key", "attributes": ["topic"] }
+            {
+              "key": "idx_slug_unique",
+              "type": "unique",
+              "attributes": [
+                "slug"
+              ]
+            },
+            {
+              "key": "idx_status",
+              "type": "key",
+              "attributes": [
+                "status"
+              ]
+            },
+            {
+              "key": "idx_pub_order",
+              "type": "key",
+              "attributes": [
+                "publicationOrder"
+              ]
+            },
+            {
+              "key": "idx_rev_order",
+              "type": "key",
+              "attributes": [
+                "revelationOrder"
+              ]
+            },
+            {
+              "key": "idx_topic",
+              "type": "key",
+              "attributes": [
+                "topic"
+              ]
+            }
           ]
         },
         {
@@ -80,8 +339,19 @@
             "delete(\"label:admin\")"
           ],
           "attributes": [
-            { "key": "ayatSlug", "type": "string", "size": 24, "required": true },
-            { "key": "sortOrder", "type": "integer", "min": 1, "max": 5, "required": true },
+            {
+              "key": "ayatSlug",
+              "type": "string",
+              "size": 24,
+              "required": true
+            },
+            {
+              "key": "sortOrder",
+              "type": "integer",
+              "min": 1,
+              "max": 5,
+              "required": true
+            },
             {
               "key": "name",
               "type": "enum",
@@ -94,18 +364,83 @@
               ],
               "required": true
             },
-            { "key": "author", "type": "string", "size": 140, "required": true },
-            { "key": "era", "type": "string", "size": 80, "required": true },
-            { "key": "status", "type": "enum", "elements": ["verified", "pending"], "required": true },
-            { "key": "summary", "type": "string", "size": 4000, "required": true },
-            { "key": "quotedPhrase", "type": "string", "size": 400, "required": false },
-            { "key": "citation", "type": "string", "size": 400, "required": true },
-            { "key": "sourceUrl", "type": "url", "required": false },
-            { "key": "sourceNote", "type": "string", "size": 600, "required": false }
+            {
+              "key": "author",
+              "type": "string",
+              "size": 140,
+              "required": true
+            },
+            {
+              "key": "era",
+              "type": "string",
+              "size": 80,
+              "required": true
+            },
+            {
+              "key": "status",
+              "type": "enum",
+              "elements": [
+                "verified",
+                "pending"
+              ],
+              "required": true
+            },
+            {
+              "key": "summary",
+              "type": "string",
+              "size": 4000,
+              "required": true
+            },
+            {
+              "key": "quotedPhrase",
+              "type": "string",
+              "size": 400,
+              "required": false
+            },
+            {
+              "key": "citation",
+              "type": "string",
+              "size": 400,
+              "required": true
+            },
+            {
+              "key": "sourceUrl",
+              "type": "url",
+              "required": false
+            },
+            {
+              "key": "sourceNote",
+              "type": "string",
+              "size": 600,
+              "required": false
+            },
+            {
+              "key": "textKind",
+              "type": "enum",
+              "elements": [
+                "exact",
+                "faithful",
+                "summary"
+              ],
+              "required": false,
+              "default": "faithful"
+            }
           ],
           "indexes": [
-            { "key": "idx_ayat_slug", "type": "key", "attributes": ["ayatSlug"] },
-            { "key": "idx_tafsir_name", "type": "key", "attributes": ["name"] }
+            {
+              "key": "idx_ayat_slug",
+              "type": "key",
+              "attributes": [
+                "ayatSlug"
+              ]
+            },
+            {
+              "key": "idx_tafsir_name",
+              "type": "key",
+              "attributes": [
+                "name"
+              ]
+            }
           ]
         },
         {
@@ -119,13 +454,40 @@
             "delete(\"label:admin\")"
           ],
           "attributes": [
-            { "key": "slug", "type": "string", "size": 100, "required": true },
-            { "key": "name", "type": "string", "size": 100, "required": true },
-            { "key": "description", "type": "string", "size": 400, "required": false }
+            {
+              "key": "slug",
+              "type": "string",
+              "size": 100,
+              "required": true
+            },
+            {
+              "key": "name",
+              "type": "string",
+              "size": 100,
+              "required": true
+            },
+            {
+              "key": "description",
+              "type": "string",
+              "size": 400,
+              "required": false
+            }
           ],
           "indexes": [
-            { "key": "idx_topic_slug", "type": "unique", "attributes": ["slug"] },
-            { "key": "idx_topic_name", "type": "key", "attributes": ["name"] }
+            {
+              "key": "idx_topic_slug",
+              "type": "unique",
+              "attributes": [
+                "slug"
+              ]
+            },
+            {
+              "key": "idx_topic_name",
+              "type": "key",
+              "attributes": [
+                "name"
+              ]
+            }
           ]
         }
       ]
@@ -142,7 +504,12 @@
         "update(\"label:admin\")",
         "delete(\"label:admin\")"
       ],
-      "allowedFileExtensions": ["jpg", "jpeg", "png", "webp"],
+      "allowedFileExtensions": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp"
+      ],
       "maximumFileSize": 5242880,
       "compression": "gzip"
     }

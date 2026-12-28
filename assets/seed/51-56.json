@@ -76,7 +76,8 @@
       "quotedPhrase": "\"not that I need them\"",
       "citation": "Tafsir Ibn Kathir (Abridged), Surah Adh-Dhariyat 51:52-60",
       "sourceUrl": "https://quran.com/adh-dhariyat/56/tafsirs/en-tafisr-ibn-kathir",
-      "sourceNote": "Also cross-checked on quranx.com/Tafsirs/51.56."
+      "sourceNote": "Also cross-checked on quranx.com/Tafsirs/51.56.",
+      "textKind": "summary"
     },
     {
       "name": "Maariful Quran",
@@ -87,7 +88,8 @@
       "quotedPhrase": "\"does not necessarily imply that they are unfit for other functions of life\"",
       "citation": "Ma'arif al-Qur'an, Surah Adh-Dhariyat 51:56",
       "sourceUrl": "https://quran.com/adh-dhariyat/56/tafsirs/en-tafsir-maarif-ul-quran",
-      "sourceNote": "English edition hosted on Quran.com."
+      "sourceNote": "English edition hosted on Quran.com.",
+      "textKind": "summary"
     },
     {
       "name": "Tafsir al-Jalalayn",
@@ -98,7 +100,8 @@
       "quotedPhrase": "\"I sharpened this pencil in order to write with it\"",
       "citation": "Tafsir al-Jalalayn, Surah Adh-Dhariyat 51:56 (English trans. Feras Hamza)",
       "sourceUrl": "https://quranx.com/Tafsirs/51.56",
-      "sourceNote": "Verified directly via QuranX."
+      "sourceNote": "Verified directly via QuranX.",
+      "textKind": "summary"
     },
     {
       "name": "Tafsir as-Sa'di",
@@ -109,7 +112,8 @@
       "quotedPhrase": "\"the more the servant increases in knowledge of his Lord, the more complete his worship becomes\"",
       "citation": "Tafsir as-Sa'di, Surah Adh-Dhariyat 51:56 (Arabic excerpt translated in secondary article)",
       "sourceUrl": "https://theislamicbookcafe.com/blogs/reflections-reminders/what-is-tawheed-three-categories",
-      "sourceNote": "Secondary English translation of as-Sa'di's Arabic text; primary standalone English link can replace this when verified."
+      "sourceNote": "Secondary English translation of as-Sa'di's Arabic text; primary standalone English link can replace this when verified.",
+      "textKind": "summary"
     },
     {
       "name": "Tafsir Ahsanul Bayan",
@@ -120,7 +124,8 @@
       "quotedPhrase": null,
       "citation": "Tafsir Ahsanul Bayan (Bangla edition), Surah Adh-Dhariyat 51:56",
       "sourceUrl": "https://surahquran.com/tafsir-Bangla-aya-56-sora-51.html",
-      "sourceNote": "Summary translated from the verified Bangla text on SurahQuran.com."
+      "sourceNote": "Summary translated from the verified Bangla text on SurahQuran.com.",
+      "textKind": "summary"
     }
   ],
   "step5Comparison": {

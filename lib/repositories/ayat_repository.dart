@@ -241,7 +241,7 @@ class AppwriteAyatRepository implements AyatRepository {
         collectionId: AppConfig.appwriteTafsirCollectionId,
         documentId: tDocId,
         data: {
-          ...tafsir.toJson(),
+          ...tafsir.toAppwriteJson(),
           'ayatSlug': entry.slug,
           'sortOrder': i + 1,
         },

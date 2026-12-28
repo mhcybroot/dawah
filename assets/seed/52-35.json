@@ -76,7 +76,8 @@
       "quotedPhrase": "\"I felt my heart would fly away\"",
       "citation": "Tafsir Ibn Kathir (Abridged), Surah At-Tur 52:35-43 (citing Sahih al-Bukhari)",
       "sourceUrl": "https://myislam.org/surah-tur/ayat-35/",
-      "sourceNote": "Also corroborated directly at quranx.com/Tafsirs/52.35."
+      "sourceNote": "Also corroborated directly at quranx.com/Tafsirs/52.35.",
+      "textKind": "faithful"
     },
     {
       "name": "Maariful Quran",
@@ -87,7 +88,8 @@
       "quotedPhrase": null,
       "citation": "Maariful Quran by Mufti Muhammad Shafi Usmani, English edition, Surah At-Tur verses 29-49 (verse 35)",
       "sourceUrl": null,
-      "sourceNote": "Checked in the English edition text embedded here. No separate commentary note on 52:35 in that section, stated honestly in the text. No PDF link needed to read it."
+      "sourceNote": "Checked in the English edition text embedded here. No separate commentary note on 52:35 in that section, stated honestly in the text. No PDF link needed to read it.",
+      "textKind": "faithful"
     },
     {
       "name": "Tafsir al-Jalalayn",
@@ -98,7 +100,8 @@
       "quotedPhrase": "\"There must be a Creator of them and that is God the One\"",
       "citation": "Tafsir al-Jalalayn, Surah At-Tur 52:35 (English trans. Feras Hamza)",
       "sourceUrl": "https://quranx.com/Tafsirs/52.35",
-      "sourceNote": "Verified directly via QuranX."
+      "sourceNote": "Verified directly via QuranX.",
+      "textKind": "faithful"
     },
     {
       "name": "Tafsir as-Sa'di",
@@ -109,7 +112,8 @@
       "quotedPhrase": null,
       "citation": "Tafsir as-Sa'di, Vol. 9.3 (Juz 25-27), Surah At-Tur 52:35",
       "sourceUrl": null,
-      "sourceNote": "Full meaning text is embedded here in our own words, so the reader does not need to open any PDF or other website."
+      "sourceNote": "Full meaning text is embedded here in our own words, so the reader does not need to open any PDF or other website.",
+      "textKind": "faithful"
     },
     {
       "name": "Tafsir Ahsanul Bayan",
@@ -120,7 +124,8 @@
       "quotedPhrase": null,
       "citation": "Tafsir Ahsanul Bayan (Bangla edition), Surah At-Tur 52:35",
       "sourceUrl": "https://surahquran.com/tafsir-Bangla-aya-35-sora-52.html",
-      "sourceNote": "Summary translated from the verified Bangla text on SurahQuran.com."
+      "sourceNote": "Summary translated from the verified Bangla text on SurahQuran.com.",
+      "textKind": "faithful"
     }
   ],
   "step5Comparison": {
