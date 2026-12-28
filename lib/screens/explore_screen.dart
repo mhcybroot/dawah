@@ -39,6 +39,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   final _gratitudeCtrl = TextEditingController();
   final Map<int, int> _quizAnswers = {};
   bool _submitted = false;
+  bool _showAllNames = false;
   final _feelingsKey = GlobalKey();
   final _duasKey = GlobalKey();
   final _answersKey = GlobalKey();
@@ -507,6 +508,12 @@ Text(
                     key: _namesKey,
                     style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '${CuratedGuides.namesOfAllah.where((n) => !n.pending).length} names so far, each with its Quran source under it. '
+                    'The rest are added one by one, only with a checked source.',
+                    style: AppTextStyles.body(15, color: AppColors.adaptiveInkSoft(context)),
+                  ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
                     builder: (context, constraints) {
@@ -516,7 +523,7 @@ Text(
                       return Wrap(
                         spacing: spacing,
                         runSpacing: spacing,
-                        children: CuratedGuides.namesOfAllah.map((n) {
+                        children: (_showAllNames ? CuratedGuides.namesOfAllah : CuratedGuides.namesOfAllah.take(8)).map((n) {
                           return SizedBox(
                             width: w,
                             child: Container(
@@ -575,6 +582,20 @@ Text(
                         }).toList(),
                       );
                     },
+                  ),
+                  const SizedBox(height: 16),
+                  OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(52),
+                    ),
+                    onPressed: () =>
+                        setState(() => _showAllNames = !_showAllNames),
+                    icon: Icon(_showAllNames
+                        ? Icons.expand_less_rounded
+                        : Icons.expand_more_rounded),
+                    label: Text(_showAllNames
+                        ? 'Show fewer names'
+                        : 'Show all ${CuratedGuides.namesOfAllah.where((n) => !n.pending).length} names with sources'),
                   ),
                   const SizedBox(height: 24),
                   Container(
