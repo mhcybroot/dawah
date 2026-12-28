@@ -52,12 +52,12 @@ class AyatCard extends StatelessWidget {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
-                          entry.displayOrderLabel.toUpperCase(),
+                          entry.displayOrderLabel,
                           style: AppTextStyles.body(
-                            11,
-                            color: AppColors.inkMuted,
+                            12.5,
+                            color: AppColors.inkSoft,
                             weight: FontWeight.w600,
-                            letterSpacing: 0.9,
+                            letterSpacing: 0.1,
                             height: 1.2,
                           ),
                         ),

@@ -157,7 +157,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
 Text(
-                    'Start gently, follow your curiosity',
+                    'Start with your curiosity',
                     style: AppTextStyles.display(42, color: AppColors.onPine, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 10),
@@ -178,8 +178,6 @@ Text(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('How do you feel today?', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 6),
                   Text(
                     'How are you feeling right now?',
                     style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
@@ -292,10 +290,8 @@ Text(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Common questions', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 6),
                   Text(
-                    'Honest answers with Quran references',
+                    'Answers with Quran references',
                     style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
@@ -389,8 +385,6 @@ Text(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Names of Allah', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 6),
                   Text(
                     'Getting to know the Creator',
                     style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
@@ -470,8 +464,6 @@ Text(
                     },
                   ),
                   const SizedBox(height: 30),
-                  Text('Duas with sources', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 6),
                   Text(
                     'Simple prayers (Research pending)',
                     style: AppTextStyles.display(28, color: AppColors.pine900),
@@ -525,8 +517,6 @@ Text(
                     ),
                   ),
                   const SizedBox(height: 24),
-                  Text('Hadith of the day', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 6),
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(14),
@@ -578,8 +568,6 @@ Text(
                   ),
                   const SizedBox(height: 28),
                   // Quiz & Reflection (from seeded ayat only)
-                  Text('Think and answer', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 6),
                   Text(
                     'Check what you read (51:56 & 52:35)',
                     style: AppTextStyles.display(28, color: AppColors.pine900),
@@ -661,8 +649,6 @@ Text(
                   }),
                   const SizedBox(height: 20),
                   // Gratitude Journal (local save)
-                  Text('GRATITUDE JOURNAL', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 6),
                   Text(
                     'Write one quiet thank-you today',
                     style: AppTextStyles.display(28, color: AppColors.pine900),
@@ -813,8 +799,6 @@ Text(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('BEGINNER PATH', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 6),
                   Text(
                     'The 7 opening questions before Al-Alaq 96:1',
                     style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
@@ -907,8 +891,6 @@ Text(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('GUIDED JOURNEYS', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 6),
                   Text(
                     'Explore by big life topic',
                     style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
@@ -1017,8 +999,6 @@ Text(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('SIMPLE GLOSSARY', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 6),
                   Text(
                     'Key words in plain English',
                     style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
@@ -1074,10 +1054,8 @@ Text(
                     ),
                   ),
                   const SizedBox(height: 30),
-                  Text('COMMON Q&A', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 6),
                   Text(
-                    'Honest answers for first-time readers',
+                    'Answers for first-time readers',
                     style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
@@ -1137,8 +1115,6 @@ Text(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text('ASK A QUESTION', style: AppTextStyles.eyebrow()),
-                    const SizedBox(height: 6),
                     Text(
                       'Have a question we haven\'t covered yet?',
                       style: AppTextStyles.display(
@@ -1364,8 +1340,6 @@ Text(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('LEARN STEP BY STEP', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 6),
                   Text(
                     'Courses and live classes',
                     style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
@@ -1473,8 +1447,6 @@ Text(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('SHARE GENTLY', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 6),
                   Text(
                     'Street dawah kit',
                     style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
@@ -1582,8 +1554,6 @@ Text(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('SHARE ONLINE', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 6),
                   Text(
                     'One ayat, many ways to share',
                     style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
