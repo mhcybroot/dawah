@@ -358,15 +358,42 @@ class _AppShellState extends State<AppShell> {
                       onTap: () => c.setLanguage(language.code),
                     ),
                   const Divider(height: 20),
-                  SwitchListTile(
+                  ListTile(
                     contentPadding: EdgeInsets.zero,
-                    secondary: const Icon(Icons.dark_mode_rounded),
+                    minTileHeight: 64,
+                    leading: Icon(c.isDarkMode
+                        ? Icons.dark_mode_rounded
+                        : Icons.light_mode_rounded),
                     title: const Text('Dark mode'),
-                    subtitle: Text(c.isDarkMode
-                        ? 'On now. Dark screen, easier at night'
-                        : 'Off now. Tap to make the screen dark'),
-                    value: c.isDarkMode,
-                    onChanged: c.setDarkMode,
+                    subtitle: Text(
+                      c.isDarkMode
+                          ? 'Dark screen is on, easier at night'
+                          : 'Light screen is on, use the switch for dark',
+                      style: AppTextStyles.body(
+                        13.5,
+                        color: AppColors.adaptiveInkSoft(ctx),
+                        height: 1.45,
+                      ),
+                    ),
+                    trailing: Switch(
+                      key: const Key('dark-mode-switch'),
+                      value: c.isDarkMode,
+                      onChanged: c.setDarkMode,
+                      thumbIcon: WidgetStateProperty.resolveWith(
+                        (states) => Icon(
+                          states.contains(WidgetState.selected)
+                              ? Icons.dark_mode_rounded
+                              : Icons.light_mode_rounded,
+                          size: 18,
+                          color: states.contains(WidgetState.selected)
+                              ? (AppColors.isDark(ctx)
+                                  ? AppColors.sage300
+                                  : AppColors.pine900)
+                              : AppColors.sage700,
+                        ),
+                      ),
+                    ),
+                    onTap: () => c.setDarkMode(!c.isDarkMode),
                   ),
                   const Divider(height: 16),
                   Column(

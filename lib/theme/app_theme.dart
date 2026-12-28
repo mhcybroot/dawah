@@ -289,13 +289,13 @@ ThemeData buildAppTheme() {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
     ),
-    sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage600, inactiveTrackColor: AppColors.borderStrong, thumbColor: AppColors.pine900, trackHeight: 8, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 11), overlayShape: RoundSliderOverlayShape(overlayRadius: 16)),
+    sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage600, inactiveTrackColor: AppColors.borderStrong, thumbColor: AppColors.pine900, trackHeight: 10, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 13), overlayShape: RoundSliderOverlayShape(overlayRadius: 20)),
     dividerColor: AppColors.border,
     listTileTheme: ListTileThemeData(
       iconColor: AppColors.sage700,
       textColor: AppColors.ink,
       titleTextStyle: AppTextStyles.body(16, color: AppColors.ink, weight: FontWeight.w600, height: 1.35),
-      subtitleTextStyle: AppTextStyles.body(13.5, color: AppColors.inkMuted, height: 1.45),
+      subtitleTextStyle: AppTextStyles.body(14, color: AppColors.inkSoft, height: 1.45),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: AppColors.ivory,
@@ -317,7 +317,7 @@ ThemeData buildAppTheme() {
           states.contains(WidgetState.selected)
               ? Icons.check_rounded
               : Icons.close_rounded,
-          size: 16,
+          size: 18,
           color: states.contains(WidgetState.selected)
               ? AppColors.pine900
               : AppColors.sage700,
@@ -437,14 +437,14 @@ ThemeData buildAppDarkTheme() {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
     ),
     dropdownMenuTheme: const DropdownMenuThemeData(menuStyle: MenuStyle(backgroundColor: WidgetStatePropertyAll(darkSurface), surfaceTintColor: WidgetStatePropertyAll(Colors.transparent))),
-    sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage300, inactiveTrackColor: AppColors.sage500, thumbColor: AppColors.onPine, trackHeight: 8, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 11), overlayShape: RoundSliderOverlayShape(overlayRadius: 16)),
+    sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage300, inactiveTrackColor: AppColors.sage500, thumbColor: AppColors.onPine, trackHeight: 10, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 13), overlayShape: RoundSliderOverlayShape(overlayRadius: 20)),
     segmentedButtonTheme: SegmentedButtonThemeData(style: ButtonStyle(backgroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.sage300 : darkSurface), foregroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.pine950 : AppColors.onPineSoft), side: const WidgetStatePropertyAll(BorderSide(color: AppColors.onPineBorder)))),
     dividerColor: AppColors.onPineBorder,
     listTileTheme: ListTileThemeData(
       iconColor: AppColors.sage300,
       textColor: AppColors.onPine,
       titleTextStyle: AppTextStyles.body(16, color: AppColors.onPine, weight: FontWeight.w600, height: 1.35),
-      subtitleTextStyle: AppTextStyles.body(13.5, color: AppColors.onPineMuted, height: 1.45),
+      subtitleTextStyle: AppTextStyles.body(14, color: AppColors.onPineSoft, height: 1.45),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: AppColors.pine900,
@@ -466,7 +466,7 @@ ThemeData buildAppDarkTheme() {
           states.contains(WidgetState.selected)
               ? Icons.check_rounded
               : Icons.close_rounded,
-          size: 16,
+          size: 18,
           color: states.contains(WidgetState.selected)
               ? AppColors.sage300
               : AppColors.pine900,
