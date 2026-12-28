@@ -83,7 +83,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
               const SizedBox(height: 8),
               Text(
                 page.title,
-                style: AppTextStyles.display(32, color: Colors.white, height: 1.12),
+                style: AppTextStyles.display(32, color: AppColors.onPine, height: 1.12),
               ),
               const SizedBox(height: 12),
               Text(
@@ -103,7 +103,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                         decoration: BoxDecoration(
                           color: i == _step
                               ? AppColors.sage400
-                              : Colors.white.withValues(alpha: 0.22),
+                              : AppColors.onPine.withValues(alpha: 0.22),
                           borderRadius: BorderRadius.circular(999),
                         ),
                       ),

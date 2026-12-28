@@ -626,7 +626,7 @@ class _ProgressPanel extends StatelessWidget {
               children: [
                 Container(
                   height: 8,
-                  color: Colors.white.withValues(alpha: 0.16),
+                  color: AppColors.onPine.withValues(alpha: 0.16),
                 ),
                 FractionallySizedBox(
                   widthFactor: ratio < 0.02 ? 0.02 : ratio,

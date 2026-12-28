@@ -76,9 +76,9 @@ void main() {
 
     // Home shows identity and honest 2 of 6,236 count.
     expect(find.text('Why Are We Here?'), findsWidgets);
-    expect(find.textContaining('2 '), findsWidgets);
     expect(find.textContaining('of 6,236', findRichText: true),
         findsOneWidget);
+    expect(find.textContaining('Ayat are ready to read'), findsOneWidget);
     expect(find.textContaining('dawah@mhr.bd'), findsOneWidget);
     // Public top bar carries no Admin entry and no Settings word,
     // settings is one small icon button with a tooltip.
@@ -123,6 +123,9 @@ void main() {
     // Audio player is present with a real Play button and speed controls.
     expect(find.byKey(const Key('ayat-audio-play')), findsOneWidget);
     expect(find.text('Play'), findsOneWidget);
+    // Audio progress bar with plain time on both sides.
+    expect(find.byKey(const Key('ayat-audio-progress')), findsOneWidget);
+    expect(find.text('0:00'), findsWidgets);
     expect(find.textContaining('verified link pending'), findsNothing);
 
     // Compare table rows wrap to full height, text is not cut off.

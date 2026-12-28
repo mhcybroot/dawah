@@ -51,7 +51,7 @@ abstract final class AppColors {
       isDark(context) ? const Color(0xFF123B2C) : ivoryWarm;
 
   static Color adaptiveHeading(BuildContext context) =>
-      isDark(context) ? Colors.white : pine900;
+      isDark(context) ? onPine : pine900;
 
   static Color adaptiveInk(BuildContext context) =>
       isDark(context) ? onPine : ink;
@@ -116,7 +116,7 @@ abstract final class AppTextStyles {
 
   static TextStyle arabic(
     double size, {
-    Color color = Colors.white,
+    Color color = AppColors.onPine,
     FontWeight weight = FontWeight.w400,
     double height = 2.05,
   }) {
@@ -179,7 +179,7 @@ ThemeData buildAppTheme() {
     surface: AppColors.surface,
     onSurface: AppColors.ink,
     error: Color(0xFF9C2F2F),
-    onError: Colors.white,
+    onError: AppColors.onPine,
   );
 
   return ThemeData(

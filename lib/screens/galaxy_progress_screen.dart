@@ -81,7 +81,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                     const SizedBox(height: 6),
                     Text(
                       'Every ayat is one star',
-                      style: AppTextStyles.display(32, color: Colors.white),
+                      style: AppTextStyles.display(32, color: AppColors.onPine),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -146,7 +146,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                           }),
                         ),
                         _LegendChip(
-                          color: Colors.white.withValues(alpha: 0.28),
+                          color: AppColors.onPine.withValues(alpha: 0.28),
                           label: 'Coming later ($remainingCount)',
                           selected: _selectedLegendKey == 'dim',
                           onTap: () => setState(() {
@@ -252,7 +252,7 @@ class _GalaxyPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final dimPaint = Paint()..color = Colors.white.withValues(alpha: 0.16);
+    final dimPaint = Paint()..color = AppColors.onPine.withValues(alpha: 0.16);
     final publishedPaint = Paint()..color = AppColors.sage500;
     final readPaint = Paint()
       ..color = AppColors.sage300.withValues(alpha: 0.8 + 0.2 * pulse);

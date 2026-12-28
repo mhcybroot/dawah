@@ -100,7 +100,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       '“${feeling.ayatQuote}”',
                       style: AppTextStyles.display(
                         20,
-                        color: Colors.white,
+                        color: AppColors.onPine,
                         style: FontStyle.italic,
                       ),
                     ),
@@ -140,7 +140,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 42),
+            padding: const EdgeInsets.symmetric(vertical: 36),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
@@ -152,7 +152,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
             ),
             child: ContentContainer(
-              maxWidth: 960,
+              maxWidth: 880,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -163,7 +163,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 8),
                   Text(
                     'Start gently, follow your curiosity',
-                    style: AppTextStyles.display(38, color: Colors.white),
+                    style: AppTextStyles.display(42, color: AppColors.onPine, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 10),
                   Text(
@@ -177,9 +177,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
           // 0. Feeling Finder, Anxious, Lonely, Grateful, Searching
           Container(
             color: AppColors.ivoryWarm,
-            padding: const EdgeInsets.symmetric(vertical: 34),
+            padding: const EdgeInsets.symmetric(vertical: 46),
             child: ContentContainer(
-              maxWidth: 960,
+              maxWidth: 880,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -187,7 +187,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'How are you feeling right now?',
-                    style: AppTextStyles.display(30, color: AppColors.pine900),
+                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -291,9 +291,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
           // 0.5 Misconceptions Library
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 34),
+            padding: const EdgeInsets.symmetric(vertical: 46),
             child: ContentContainer(
-              maxWidth: 960,
+              maxWidth: 880,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -301,7 +301,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Honest answers with Quran references',
-                    style: AppTextStyles.display(30, color: AppColors.pine900),
+                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -388,9 +388,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
           // 0.75 Names of Allah, Dua Collection, Hadith of the Day
           Container(
             color: AppColors.ivoryWarm,
-            padding: const EdgeInsets.symmetric(vertical: 34),
+            padding: const EdgeInsets.symmetric(vertical: 46),
             child: ContentContainer(
-              maxWidth: 960,
+              maxWidth: 880,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -398,7 +398,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Getting to know the Creator',
-                    style: AppTextStyles.display(30, color: AppColors.pine900),
+                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -546,7 +546,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           CuratedGuides.hadithOfTheDay.text,
                           style: AppTextStyles.display(
                             21,
-                            color: Colors.white,
+                            color: AppColors.onPine,
                             style: FontStyle.italic,
                             height: 1.35,
                           ),
@@ -715,12 +715,31 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           ...widget.controller.gratitudeEntries.take(5).map(
                             (g) => Padding(
                               padding: const EdgeInsets.only(bottom: 6),
-                              child: Text(
-                                '• $g',
-                                style: AppTextStyles.body(
-                                  13.5,
-                                  color: AppColors.inkSoft,
-                                ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    margin: const EdgeInsets.only(
+                                      top: 7,
+                                      right: 10,
+                                    ),
+                                    width: 6,
+                                    height: 6,
+                                    decoration: const BoxDecoration(
+                                      color: AppColors.sage600,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Text(
+                                      g,
+                                      style: AppTextStyles.body(
+                                        13.5,
+                                        color: AppColors.inkSoft,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
@@ -753,7 +772,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               'Invite a friend to read one ayat a day with you',
                               style: AppTextStyles.body(
                                 14.5,
-                                color: Colors.white,
+                                color: AppColors.onPine,
                                 weight: FontWeight.w500,
                               ),
                             ),
@@ -795,7 +814,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 38),
             child: ContentContainer(
-              maxWidth: 960,
+              maxWidth: 880,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -803,7 +822,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'The 7 opening questions before Al-Alaq 96:1',
-                    style: AppTextStyles.display(30, color: AppColors.pine900),
+                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
                   ...CuratedGuides.beginnerPath.map((step) {
@@ -889,7 +908,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             color: AppColors.ivoryWarm,
             padding: const EdgeInsets.symmetric(vertical: 38),
             child: ContentContainer(
-              maxWidth: 960,
+              maxWidth: 880,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -897,7 +916,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Explore by big life topic',
-                    style: AppTextStyles.display(30, color: AppColors.pine900),
+                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
                   Text(
@@ -999,7 +1018,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 38),
             child: ContentContainer(
-              maxWidth: 960,
+              maxWidth: 880,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1007,7 +1026,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Key words in plain English',
-                    style: AppTextStyles.display(30, color: AppColors.pine900),
+                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
                   Text(
@@ -1064,7 +1083,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Honest answers for first-time readers',
-                    style: AppTextStyles.display(30, color: AppColors.pine900),
+                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -1220,7 +1239,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           const SizedBox(height: 12),
           Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 960),
+              constraints: const BoxConstraints(maxWidth: 880),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
                 child: Column(
@@ -1346,7 +1365,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             color: AppColors.ivoryWarm,
             padding: const EdgeInsets.symmetric(vertical: 38),
             child: ContentContainer(
-              maxWidth: 960,
+              maxWidth: 880,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1354,7 +1373,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Courses and live classes',
-                    style: AppTextStyles.display(30, color: AppColors.pine900),
+                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -1455,7 +1474,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 38),
             child: ContentContainer(
-              maxWidth: 960,
+              maxWidth: 880,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1463,7 +1482,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Street dawah kit',
-                    style: AppTextStyles.display(30, color: AppColors.pine900),
+                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -1564,7 +1583,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 38),
             child: ContentContainer(
-              maxWidth: 960,
+              maxWidth: 880,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1572,7 +1591,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'One ayat, many ways to share',
-                    style: AppTextStyles.display(30, color: AppColors.pine900),
+                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
