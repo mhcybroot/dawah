@@ -30,4 +30,10 @@ void main() {
     check(File('README.md'));
     expect(bad, isEmpty, reason: 'Long dash found in: ${bad.join(', ')}');
   });
+  test('arabic font is preloaded so it never flashes as tofu', () {
+    final html = File('web/index.html').readAsStringSync();
+    expect(html, contains('NotoNaskhArabic-Regular.ttf'));
+    expect(html, contains('NotoNaskhArabic-Bold.ttf'));
+    expect(html, contains('rel="preload"'));
+  });
 }
