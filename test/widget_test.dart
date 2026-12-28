@@ -74,11 +74,11 @@ void main() {
     await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
     await settle(tester);
 
-    // Home shows identity and honest 2 of 6,236 count.
+    // Home leads with the question, not an emptiness count.
     expect(find.text('Why Are We Here?'), findsWidgets);
-    expect(find.textContaining('of 6,236', findRichText: true),
+    expect(find.textContaining('One ayat each day', findRichText: true),
         findsOneWidget);
-    expect(find.textContaining('Ayat are ready to read'), findsOneWidget);
+    expect(find.textContaining('no ayat is skipped'), findsOneWidget);
     expect(find.textContaining('dawah@mhr.bd'), findsOneWidget);
     // Public top bar carries no Admin entry and no Settings word,
     // settings is one small icon button with a tooltip.

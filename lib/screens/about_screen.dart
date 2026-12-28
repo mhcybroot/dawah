@@ -38,16 +38,11 @@ class AboutScreen extends StatelessWidget {
               ),
             ),
             child: ContentContainer(
-              maxWidth: 760,
+              maxWidth: 920,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'ABOUT',
-                    style: AppTextStyles.eyebrow(color: AppColors.sage300),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
+Text(
                     'A 17-year journey, one ayat a day',
                     style: AppTextStyles.display(42, color: AppColors.onPine, weight: FontWeight.w600),
                   ),
@@ -63,12 +58,10 @@ class AboutScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 48),
             child: ContentContainer(
-              maxWidth: 760,
+              maxWidth: 920,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('WHY THIS EXISTS', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 8),
                   Text(
                     'Read slowly. Think freely. No debate, no pressure',
                     style: AppTextStyles.display(30, color: AppColors.pine900),
@@ -84,7 +77,7 @@ class AboutScreen extends StatelessWidget {
                     style: AppTextStyles.body(15.5, color: AppColors.inkSoft),
                   ),
                   const SizedBox(height: 30),
-                  Text('NEW HERE? START IN 3 EASY STEPS', style: AppTextStyles.eyebrow()),
+                  Text('New here? Start in 3 easy steps', style: AppTextStyles.display(26,color: AppColors.pine900)),
                   const SizedBox(height: 12),
                   const _EasyStep(number: '1', title: 'Read one question', text: 'Open today\'s ayat and read the simple question first.'),
                   const _EasyStep(number: '2', title: 'See what it means', text: 'Read the ayat, then the five explanations and the lessons.'),
@@ -148,12 +141,10 @@ class AboutScreen extends StatelessWidget {
             color: AppColors.ivoryWarm,
             padding: const EdgeInsets.symmetric(vertical: 48),
             child: ContentContainer(
-              maxWidth: 760,
+              maxWidth: 920,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('OUR METHOD', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 8),
                   Text(
                     'Five explanation books checked for every ayat',
                     style: AppTextStyles.display(30, color: AppColors.pine900),

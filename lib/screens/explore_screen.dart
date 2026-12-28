@@ -156,12 +156,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'EXPLORE',
-                    style: AppTextStyles.eyebrow(color: AppColors.sage300),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
+Text(
                     'Start gently, follow your curiosity',
                     style: AppTextStyles.display(42, color: AppColors.onPine, weight: FontWeight.w600),
                   ),

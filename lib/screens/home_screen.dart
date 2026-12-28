@@ -97,7 +97,7 @@ class HomeScreen extends StatelessWidget {
             ),
           // Featured today's/latest ayat + honest 6,236 progress panel
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 44),
+            padding: const EdgeInsets.symmetric(vertical: 34),
             child: ContentContainer(
               child: controller.isLoading
                   ? Center(
@@ -163,13 +163,11 @@ class HomeScreen extends StatelessWidget {
           // How the journey works (order of revelation)
           Container(
             color: AppColors.ivoryWarm,
-            padding: const EdgeInsets.symmetric(vertical: 44),
+            padding: const EdgeInsets.symmetric(vertical: 34),
             child: ContentContainer(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('THE JOURNEY', style: AppTextStyles.eyebrow()),
-                  const SizedBox(height: 8),
                   Text(
                     'In order of revelation, not book serial',
                     style: AppTextStyles.display(
@@ -194,7 +192,7 @@ class HomeScreen extends StatelessWidget {
           // Entries currently available
           if (controller.entries.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 44),
+              padding: const EdgeInsets.symmetric(vertical: 34),
               child: ContentContainer(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,12 +208,7 @@ class HomeScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                'THEMATIC OPENINGS',
-                                style: AppTextStyles.eyebrow(),
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
+Text(
                                 'Begin with the big questions',
                                 style: AppTextStyles.display(
                                   isWide ? 34 : 27,
@@ -387,7 +380,7 @@ class _HeroBanner extends StatelessWidget {
       ),
       padding: EdgeInsets.symmetric(
         horizontal: 24,
-        vertical: isWide ? 52 : 36,
+        vertical: isWide ? 40 : 30,
       ),
       child: ContentContainer(
         maxWidth: 1040,
@@ -398,7 +391,7 @@ class _HeroBanner extends StatelessWidget {
                 children: [
                   Expanded(flex: 3, child: words),
                   const SizedBox(width: 36),
-                  const DawnArchMotif(height: 250),
+                  const DawnArchMotif(height: 330),
                 ],
               )
             : Column(
@@ -566,90 +559,21 @@ class _FeaturedAyatCard extends StatelessWidget {
 
 class _ProgressPanel extends StatelessWidget {
   const _ProgressPanel({required this.controller});
-
   final AppController controller;
-
   @override
   Widget build(BuildContext context) {
-    final total = AppConfig.totalQuranAyat;
-    final ready = controller.seededOrLiveCount;
-    final ratio = (ready / total).clamp(0.0, 1.0);
-
     return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: AppColors.pine900,
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: AppColors.onPineBorder),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'THE LONG JOURNEY',
-            style: AppTextStyles.eyebrow(color: AppColors.sage300),
-          ),
-          const SizedBox(height: 12),
-          RichText(
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: '$ready ',
-                  style: AppTextStyles.display(
-                    48,
-                    color: AppColors.onPine,
-                    weight: FontWeight.w600,
-                    height: 1.0,
-                  ),
-                ),
-                TextSpan(
-                  text: 'of 6,236',
-                  style: AppTextStyles.display(
-                    27,
-                    color: AppColors.sage300,
-                    height: 1.0,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Ayat are ready to read. One new ayat comes each day, '
-            'and none is skipped.',
-            style: AppTextStyles.body(14.5, color: AppColors.onPineSoft),
-          ),
-          const SizedBox(height: 18),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(999),
-            child: Stack(
-              children: [
-                Container(
-                  height: 8,
-                  color: AppColors.onPine.withValues(alpha: 0.16),
-                ),
-                FractionallySizedBox(
-                  widthFactor: ratio < 0.02 ? 0.02 : ratio,
-                  child: Container(height: 8, color: AppColors.sage300),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 18),
-          OutlinedButton.icon(
-            onPressed: () => Navigator.of(context).pushNamed('/journey'),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: AppColors.sage300,
-              side: const BorderSide(color: AppColors.onPineBorder),
-              shape: const StadiumBorder(),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
-            ),
-            icon: const Icon(Icons.auto_awesome_outlined, size: 17),
-            label: const Text('See the stars'),
-          ),
-        ],
-      ),
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(color: AppColors.pine900,borderRadius: BorderRadius.circular(20),border: Border.all(color: AppColors.onPineBorder)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start,children: [
+        const DawnArchMotif(height: 120),
+        const SizedBox(height: 18),
+        Text('One ayat each day',style: AppTextStyles.display(32,color: AppColors.onPine,weight: FontWeight.w600,height: 1.12)),
+        const SizedBox(height: 10),
+        Text('Read today, come back tomorrow. The journey follows the order of revelation, and no ayat is skipped.',style: AppTextStyles.body(15.5,color: AppColors.onPineSoft)),
+        const SizedBox(height: 20),
+        OutlinedButton.icon(onPressed: () => Navigator.of(context).pushNamed('/journey'),style: OutlinedButton.styleFrom(foregroundColor: AppColors.sage300,side: const BorderSide(color: AppColors.onPineBorder),shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),padding: const EdgeInsets.symmetric(horizontal: 18,vertical: 13)),icon: const Icon(Icons.auto_awesome_outlined,size: 17),label: const Text('See the journey')),
+      ]),
     );
   }
 }

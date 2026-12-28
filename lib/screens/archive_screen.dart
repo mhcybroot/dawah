@@ -70,12 +70,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'ARCHIVE',
-                    style: AppTextStyles.eyebrow(color: AppColors.sage300),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
+Text(
                     'Every ayat, one step at a time',
                     style: AppTextStyles.display(
                       40,
@@ -106,7 +101,8 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                     textInputAction: TextInputAction.search,
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
-                      hintText: 'Try: 52:35, At-Tur, worship, creator',
+                      labelText: 'Search ayat',
+                      hintText: '52:35, At-Tur, worship, creator',
                       prefixIcon: const Icon(
                         Icons.search_rounded,
                         color: AppColors.inkMuted,

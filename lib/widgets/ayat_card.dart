@@ -24,7 +24,7 @@ class AyatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.surface,
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(18),
       child: Semantics(
         button: true,
         explicitChildNodes: true,
@@ -33,11 +33,11 @@ class AyatCard extends StatelessWidget {
             '${entry.step1Question.headline}',
         child: InkWell(
         onTap: onOpen,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(18),
         child: Container(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(color: AppColors.border),
             boxShadow: const [
               BoxShadow(
@@ -67,16 +67,6 @@ class AyatCard extends StatelessWidget {
                             letterSpacing: 0.9,
                             height: 1.2,
                           ),
-                        ),
-                        StatusBadge(
-                          label: entry.isPublished
-                              ? 'Ready to read'
-                              : entry.isApprovedDraft
-                                  ? 'Coming 28 Dec'
-                                  : 'Not ready yet',
-                          tone: entry.isPublished
-                              ? BadgeTone.verified
-                              : BadgeTone.draft,
                         ),
                         if (isRead)
                           const StatusBadge(
@@ -161,8 +151,8 @@ class AyatCard extends StatelessWidget {
                       '${entry.surahName} ${entry.shortRef} · ${entry.topic}',
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.body(
-                        12.5,
-                        color: AppColors.inkMuted,
+                        13.5,
+                        color: AppColors.inkSoft,
                         weight: FontWeight.w500,
                       ),
                     ),
