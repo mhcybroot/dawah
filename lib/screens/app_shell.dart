@@ -541,7 +541,7 @@ class _AppShellState extends State<AppShell> {
                       Expanded(
                         child: Text(
                           'Your reading is saved: ${c.isUsingAppwrite ? (c.isReaderSignedIn ? 'online account' : 'this device, account is optional') : 'this device'}',
-                          style: AppTextStyles.body(12, color: AppColors.inkMuted),
+                          style: AppTextStyles.body(13, color: AppColors.inkMuted),
                         ),
                       ),
                       TextButton(
