@@ -10,9 +10,25 @@ void main() {
   });
   test('names of Allah cited from Quran 59', () {
     final ready = CuratedGuides.namesOfAllah.where((n) => !n.pending).toList();
-    expect(ready.length, 16);
+    expect(ready.length, 25);
     expect(ready.every((n) => n.source.contains('Quran')), isTrue);
     expect(ready.map((n) => n.name), containsAll(<String>['Ar-Rahman', 'Al-Malik', 'Al-Mutakabbir', 'Al-Bari', 'Al-Musawwir', 'Al-Hakim']));
+    // Ayat al-Kursi names and the four names of Al-Hadid, each cited.
+    expect(ready.map((n) => n.name), containsAll(<String>['Al-Hayy', 'Al-Qayyum', 'Al-Aliyy', 'Al-Azim', 'Al-Awwal', 'Al-Akhir', 'Az-Zahir', 'Al-Batin', 'Al-Alim']));
+    expect(
+      ready.where((n) => n.source == 'Quran 2:255').length,
+      4,
+    );
+    expect(
+      ready.where((n) => n.source == 'Quran 57:3').length,
+      5,
+    );
+    // No duplicate names, and the pending remainder stays honest.
+    expect(ready.map((n) => n.name).toSet().length, ready.length);
+    expect(
+      CuratedGuides.namesOfAllah.singleWhere((n) => n.pending).name,
+      'Remaining 74 Names',
+    );
   });
   test('early surah intros present', () {
     final nums = CuratedGuides.surahIntros.map((s) => s.surahNumber).toSet();
