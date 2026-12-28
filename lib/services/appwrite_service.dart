@@ -26,11 +26,18 @@ class AppwriteService {
   late final Storage storage;
 
   Future<models.User?> getCurrentUser() async {
-    try {
-      return await account.get();
-    } catch (_) {
-      return null;
+    // A reload can race the stored session cookie, so retry once before
+    // deciding the editor is signed out.
+    for (var attempt = 0; attempt < 2; attempt++) {
+      try {
+        return await account.get();
+      } catch (_) {
+        if (attempt == 0) {
+          await Future<void>.delayed(const Duration(milliseconds: 350));
+        }
+      }
     }
+    return null;
   }
 
   bool isAdminUser(models.User? user) {
