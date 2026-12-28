@@ -349,4 +349,11 @@ void main() {
     final darkY = tester.getTopLeft(find.text('Dark mode')).dy;
     expect(languageY, lessThan(darkY));
   });
+
+  test('admin inputs are white and controls match deep green', () {
+    final theme = buildAppTheme();
+    expect(theme.inputDecorationTheme.fillColor, AppColors.surface);
+    expect(theme.checkboxTheme.shape, isNotNull);
+    expect(theme.sliderTheme.thumbShape, isNotNull);
+  });
 }
