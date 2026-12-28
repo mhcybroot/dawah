@@ -295,9 +295,16 @@ AppStrings.t('reading_settings_body'),
                   for (final language in AppStrings.supportedLanguages)
                     ListTile(
                       key: Key('language-option-${language.code}'),
-                      contentPadding:
-                          const EdgeInsets.symmetric(horizontal: 10),
-                      minTileHeight: 64,
+                      // Vertical padding gives the tall Nastaliq
+                      // ascenders room so اردو never clips at the
+                      // top of its row.
+                      contentPadding: EdgeInsets.fromLTRB(
+                        10,
+                        language.code == 'ur' ? 10 : 6,
+                        10,
+                        6,
+                      ),
+                      minTileHeight: language.code == 'ur' ? 88 : 68,
                       selected: c.languageCode == language.code,
                       selectedTileColor: AppColors.isDark(ctx)
                           ? AppColors.pine800
@@ -313,18 +320,37 @@ AppStrings.t('reading_settings_body'),
                             ? AppColors.adaptiveAccent(ctx)
                             : AppColors.adaptiveInkMuted(ctx),
                       ),
-                      title: Text(
-                        language.code == 'en'
-                            ? 'English'
-                            : '${language.nativeName} (${language.englishName})',
-                        // Script fallback for every native name:
-                        // हिन्दी needs Devanagari, বাংলা needs
-                        // Bengali, اردو needs Nastaliq. Arabic
-                        // alone rendered Hindi blank.
-                        style: AppTextStyles.nativeScript(
-                          language.code,
-                          16.5,
-                          color: Theme.of(ctx).colorScheme.onSurface,
+                      title: Padding(
+                        // Extra headroom above the Nastaliq label,
+                        // whose strokes rise well above the line.
+                        padding: EdgeInsets.only(
+                          top: language.code == 'ur' ? 6 : 0,
+                        ),
+                        child: Text(
+                          language.code == 'en'
+                              ? 'English'
+                              : '${language.nativeName} (${language.englishName})',
+                          // Script fallback for every native name:
+                          // हिन्दी needs Devanagari, বাংলা needs
+                          // Bengali, اردو needs Nastaliq. Arabic
+                          // alone rendered Hindi blank. Colour is
+                          // explicit ivory on dark, ink on light, so
+                          // বাংলা stays clear on the dark sheet.
+                          style: AppTextStyles.nativeScript(
+                            language.code,
+                            17,
+                            color: AppColors.adaptiveInk(ctx),
+                          ),
+                          strutStyle: StrutStyle(
+                            fontFamily: AppTextStyles.nativeScript(
+                              language.code,
+                              17,
+                              color: AppColors.adaptiveInk(ctx),
+                            ).fontFamily,
+                            fontSize: 17,
+                            height: language.code == 'ur' ? 2.3 : 1.8,
+                            forceStrutHeight: true,
+                          ),
                         ),
                       ),
                       subtitle: Text(

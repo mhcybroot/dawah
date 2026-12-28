@@ -494,9 +494,20 @@ void main() {
     expect(hindiLabel.style?.fontFamily, 'Noto Sans Devanagari');
     final banglaLabel = tester.widget<Text>(find.text('বাংলা (Bangla)'));
     expect(banglaLabel.style?.fontFamily, 'Noto Sans Bengali');
+    // Bengali is bundled only at 400 and 700, so the row must ask
+    // for the bold cut or it renders thin and washed out on dark.
+    expect(banglaLabel.style?.fontWeight, FontWeight.w700);
     final urduLabel = tester.widget<Text>(find.text('اردو (Urdu)'));
     expect(urduLabel.style?.fontFamily, 'Noto Nastaliq Urdu');
-    expect(urduLabel.style?.height, greaterThanOrEqualTo(1.9));
+    expect(urduLabel.style?.fontWeight, FontWeight.w700);
+    // Tall line box plus tile headroom, or the top of اردو clips.
+    expect(urduLabel.style?.height, greaterThanOrEqualTo(2.2));
+    final urduTile = tester.widget<ListTile>(
+      find.byKey(const Key('language-option-ur')),
+    );
+    expect(urduTile.minTileHeight, greaterThanOrEqualTo(84));
+    expect(urduTile.contentPadding!.resolve(TextDirection.ltr).top,
+        greaterThanOrEqualTo(10));
     expect(find.byKey(const Key('language-option-hi')), findsOneWidget);
     expect(find.textContaining('Spanish'), findsWidgets);
     expect(
@@ -520,6 +531,23 @@ void main() {
       darkSwitch.thumbIcon!.resolve({WidgetState.selected})!.icon,
       Icons.dark_mode_rounded,
     );
+  });
+
+  testWidgets('Dark settings sheet keeps Bangla row ivory and bold',
+      (tester) async {
+    final controller = AppController();
+    await tester.runAsync(() => controller.initialize());
+    await tester.runAsync(() => controller.setDarkMode(true));
+    await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('home-settings-button')));
+    await settle(tester);
+    final banglaLabel = tester.widget<Text>(find.text('বাংলা (Bangla)'));
+    expect(banglaLabel.style?.color, AppColors.onPine);
+    expect(banglaLabel.style?.fontWeight, FontWeight.w700);
+    final urduLabel = tester.widget<Text>(find.text('اردو (Urdu)'));
+    expect(urduLabel.style?.color, AppColors.onPine);
+    expect(tester.takeException(), isNull);
   });
 
   test('admin inputs are white and controls match deep green', () {
