@@ -33,7 +33,7 @@ Future<void> showReportErrorDialog(
               const SizedBox(height: 8),
               Text(
                 'Page: $pageOrSlug',
-                style: AppTextStyles.body(12.5, color: AppColors.inkMuted),
+                style: AppTextStyles.body(13.5, color: AppColors.inkMuted),
               ),
               const SizedBox(height: 12),
               TextField(
