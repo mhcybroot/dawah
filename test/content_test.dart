@@ -1,0 +1,20 @@
+import 'package:why_are_we_here/data/curated_guides.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('duas are cited and not pending', () {
+    expect(CuratedGuides.duas.every((d) => !d.pending), isTrue);
+    expect(CuratedGuides.duas[0].note, contains('Sahih Muslim 2721'));
+    expect(CuratedGuides.duas[1].note, contains('Sahih al-Bukhari 6369'));
+  });
+  test('early surah intros present', () {
+    final nums = CuratedGuides.surahIntros.map((s) => s.surahNumber).toSet();
+    expect(nums, containsAll(<int>[96, 68, 73, 74, 1, 51, 52]));
+    expect(
+      CuratedGuides.earlyRevelationSequence.any(
+        (e) => e.note.contains('Research pending'),
+      ),
+      isFalse,
+    );
+  });
+}

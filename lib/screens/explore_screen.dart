@@ -460,7 +460,7 @@ Text(
                   ),
                   const SizedBox(height: 22),
                   Text(
-                    'Simple prayers (Research pending)',
+                    'Simple prayers, with sources',
                     style: AppTextStyles.display(28, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 12),
@@ -491,12 +491,13 @@ Text(
                                 ),
                               ),
                               const SizedBox(width: 10),
-                              const Flexible(
-                                child: StatusBadge(
-                                  label: 'Research pending',
-                                  tone: BadgeTone.pending,
+                              if (d.pending)
+                                const Flexible(
+                                  child: StatusBadge(
+                                    label: 'Research pending',
+                                    tone: BadgeTone.pending,
+                                  ),
                                 ),
-                              ),
                             ],
                           ),
                           const SizedBox(height: 6),
