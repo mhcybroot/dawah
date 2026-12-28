@@ -478,15 +478,18 @@ void main() {
     await settle(tester);
     expect(find.byKey(const Key('admin-sticky-search')), findsOneWidget);
     expect(find.byKey(const Key('admin-step-tabs')), findsOneWidget);
-    expect(find.text('Find an ayat'), findsOneWidget);
-    expect(find.text('New ayat'), findsOneWidget);
+    expect(find.text('Find an ayat'), findsNothing);
+    expect(find.text('New'), findsOneWidget);
+    // Sticky stack stays compact so the form keeps the screen.
+    final stickyHeight = tester.getSize(find.byKey(const Key('admin-sticky-search'))).height + tester.getSize(find.byKey(const Key('admin-step-tabs'))).height + tester.getSize(find.byKey(const Key('admin-save-bar'))).height;
+    expect(stickyHeight, lessThan(230));
     expect(tester.takeException(), isNull);
     // Scroll the form: search and tabs must not move away.
     final before = tester.getTopLeft(find.byKey(const Key('admin-sticky-search')));
     await tester.drag(find.byKey(const Key('admin-scroll')), const Offset(0, -600));
     await settle(tester);
     expect(tester.getTopLeft(find.byKey(const Key('admin-sticky-search'))), before);
-    expect(find.text('Find an ayat'), findsOneWidget);
+    expect(find.byKey(const Key('admin-step-tabs')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
