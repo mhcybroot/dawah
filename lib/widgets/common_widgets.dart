@@ -141,7 +141,51 @@ class _DawnArchPainter extends CustomPainter {
       ..arcToPoint(Offset(w * 0.78, h * 0.34), radius: Radius.circular(w * 0.28))
       ..lineTo(w * 0.78, horizonY)
       ..close();
-    canvas.drawPath(inner, Paint()..color = AppColors.sage400.withValues(alpha: 0.18));
+    // Layered dawn sky inside the arch: deep green at the top melting
+    // into a warm ivory glow at the horizon, clipped to the arch shape.
+    canvas.save();
+    canvas.clipPath(inner);
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF0B3D2A), Color(0xFF14532D), Color(0xFF7A9B6D), Color(0xFFE8DCC0)],
+          stops: [0.0, 0.45, 0.78, 1.0],
+        ).createShader(Offset.zero & size),
+    );
+    // Eight-point star lattice, faint, like carved geometric screens.
+    final lattice = Paint()
+      ..color = AppColors.sage300.withValues(alpha: 0.16)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.1;
+    for (var row = 0; row < 4; row++) {
+      for (var col = 0; col < 4; col++) {
+        final c = Offset(w * (0.30 + col * 0.135), h * (0.16 + row * 0.13));
+        final r = w * 0.045;
+        for (final rot in [0.0, math.pi / 4]) {
+          final star = Path();
+          for (var i = 0; i < 4; i++) {
+            final a = rot + i * math.pi / 2;
+            final pt = Offset(c.dx + r * math.cos(a), c.dy + r * math.sin(a));
+            i == 0 ? star.moveTo(pt.dx, pt.dy) : star.lineTo(pt.dx, pt.dy);
+          }
+          star.close();
+          canvas.drawPath(star, lattice);
+        }
+      }
+    }
+    // Two soft hill silhouettes so the sun rises behind land, not a line.
+    for (final (lift, alpha) in [(0.05, 0.35), (0.015, 0.55)]) {
+      final hill = Path()
+        ..moveTo(0, horizonY)
+        ..quadraticBezierTo(w * 0.3, horizonY - h * lift, w * 0.55, horizonY - h * lift * 0.4)
+        ..quadraticBezierTo(w * 0.8, horizonY - h * lift * 1.2, w, horizonY)
+        ..close();
+      canvas.drawPath(hill, Paint()..color = AppColors.pine950.withValues(alpha: alpha));
+    }
+    canvas.restore();
     canvas.drawLine(Offset(w * 0.04, horizonY), Offset(w * 0.96, horizonY), Paint()..color = AppColors.sage300.withValues(alpha: 0.55)..strokeWidth = 1.6..strokeCap = StrokeCap.round);
     for (final o in [Offset(w*0.30,h*0.20),Offset(w*0.50,h*0.12),Offset(w*0.70,h*0.20),Offset(w*0.40,h*0.30),Offset(w*0.60,h*0.30)]) {
       canvas.drawCircle(o, 2.4, Paint()..color = AppColors.sage300.withValues(alpha: 0.8));
