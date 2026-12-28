@@ -288,7 +288,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    'Read this ayat in 7 small steps. Take your time. No pressure.',
+                    '7 small steps.',
                     style: AppTextStyles.body(14, color: AppColors.onPineSoft),
                   ),
                   const SizedBox(height: 10),
@@ -315,7 +315,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       entry.revelationOrderNote,
                       style: AppTextStyles.body(
                         13,
-                        color: AppColors.onPineMuted,
+                        color: AppColors.onPineSoft,
                         height: 1.5,
                       ),
                     ),
@@ -348,7 +348,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             backgroundColor: AppColors.surface,
                             foregroundColor: AppColors.inkSoft,
                             side: const BorderSide(color: AppColors.border),
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
+                            minimumSize: const Size(0, 56),
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           ),
                           child: Text(stepLabels[i], textAlign: TextAlign.center, style: AppTextStyles.body(13, color: AppColors.inkSoft, weight: FontWeight.w600, height: 1.25)),
@@ -872,7 +873,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 const SizedBox(height: 8),
                 Text(
                   'Summaries of five commentaries, each with its citation and source link. Any slot not yet checked from a real source is marked "Research pending."',
-                  style: AppTextStyles.body(14.5, color: AppColors.inkMuted),
+                  style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(context)),
                 ),
                 const SizedBox(height: 20),
                 if (_compareView)
@@ -1610,7 +1611,7 @@ class _TafsirCard extends StatelessWidget {
                       12,
                       color: AppColors.adaptiveAccent(context),
                       weight: FontWeight.w700,
-                      letterSpacing: 0.6,
+                      letterSpacing: 0.1,
                     ),
                   ),
                   if (isPending)
@@ -1666,15 +1667,16 @@ class _TafsirCard extends StatelessWidget {
               Text(
                 tafsir.citation,
                 style: AppTextStyles.body(
-                  14,
+                  14.5,
                   color: AppColors.adaptiveInk(context),
                   weight: FontWeight.w600,
                 ),
               ),
               if (tafsir.sourceUrl != null && tafsir.sourceUrl!.isNotEmpty)
                 InkWell(
+                  borderRadius: BorderRadius.circular(8),
                   onTap: () => openExternalUrl(context, tafsir.sourceUrl!),
-                  child: Row(
+                  child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 44), child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Flexible(
@@ -1690,11 +1692,11 @@ class _TafsirCard extends StatelessWidget {
                       const SizedBox(width: 4),
                       Icon(
                         Icons.open_in_new_rounded,
-                        size: 14,
+                        size: 15,
                         color: AppColors.adaptiveAccent(context),
                       ),
                     ],
-                  ),
+                  )),
                 ),
             ],
           ),
