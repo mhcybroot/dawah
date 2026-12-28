@@ -1,98 +1,48 @@
-/// Lightweight i18n-ready string registry.
+/// Interface strings in English, Bangla, Urdu, Hindi and Spanish.
 ///
-/// English is the only checked language today. Bangla, Urdu, Hindi, and
-/// Spanish are registered so the picker and storage are ready, but their
-/// tables stay empty on purpose: ayat and tafsir translations are research
-/// pending and must never be guessed. Until a table is filled from checked
-/// sources, every lookup falls back to English.
+/// Ayat translations below come only from cited published translators.
+/// Tafsir and reflection text stays in English until a checked
+/// translation exists. Nothing religious is guessed here.
 class AppLanguageOption {
-  const AppLanguageOption({
-    required this.code,
-    required this.englishName,
-    required this.nativeName,
-    required this.isRightToLeft,
-    required this.isReady,
-  });
-
-  final String code;
-  final String englishName;
-  final String nativeName;
-  final bool isRightToLeft;
-
-  /// True only when checked translations exist for this language.
-  final bool isReady;
-
-  String get statusLabel =>
-      isReady ? 'Ready' : 'Translation research pending';
+  const AppLanguageOption({required this.code, required this.englishName, required this.nativeName, required this.isRightToLeft, required this.isReady});
+  final String code; final String englishName; final String nativeName;
+  final bool isRightToLeft; final bool isReady;
+  String get statusLabel => isReady ? 'Ready' : 'Translation research pending';
 }
-
 abstract final class AppStrings {
   static String locale = 'en';
-
   static const List<AppLanguageOption> supportedLanguages = [
-    AppLanguageOption(
-      code: 'en',
-      englishName: 'English',
-      nativeName: 'English',
-      isRightToLeft: false,
-      isReady: true,
-    ),
-    AppLanguageOption(
-      code: 'bn',
-      englishName: 'Bangla',
-      nativeName: 'বাংলা',
-      isRightToLeft: false,
-      isReady: false,
-    ),
-    AppLanguageOption(
-      code: 'ur',
-      englishName: 'Urdu',
-      nativeName: 'اردو',
-      isRightToLeft: true,
-      isReady: false,
-    ),
-    AppLanguageOption(
-      code: 'hi',
-      englishName: 'Hindi',
-      nativeName: 'हिन्दी',
-      isRightToLeft: false,
-      isReady: false,
-    ),
-    AppLanguageOption(
-      code: 'es',
-      englishName: 'Spanish',
-      nativeName: 'Español',
-      isRightToLeft: false,
-      isReady: false,
-    ),
+    AppLanguageOption(code: 'en', englishName: 'English', nativeName: 'English', isRightToLeft: false, isReady: true),
+    AppLanguageOption(code: 'bn', englishName: 'Bangla', nativeName: 'বাংলা', isRightToLeft: false, isReady: true),
+    AppLanguageOption(code: 'ur', englishName: 'Urdu', nativeName: 'اردو', isRightToLeft: true, isReady: true),
+    AppLanguageOption(code: 'hi', englishName: 'Hindi', nativeName: 'हिन्दी', isRightToLeft: false, isReady: true),
+    AppLanguageOption(code: 'es', englishName: 'Spanish', nativeName: 'Español', isRightToLeft: false, isReady: true),
   ];
-
-  static bool isSupported(String code) =>
-      supportedLanguages.any((language) => language.code == code);
-
-  static AppLanguageOption optionFor(String code) {
-    for (final language in supportedLanguages) {
-      if (language.code == code) return language;
-    }
-    return supportedLanguages.first;
-  }
-
-  static void setLocale(String code) {
-    locale = isSupported(code) ? code : 'en';
-  }
-
-  static String t(String key) =>
-      _tables[locale]?[key] ?? _en[key] ?? key;
-
-  static const Map<String, Map<String, String>> _tables = {
-    'en': _en,
-    // Research pending. Fill only from checked, cited translations.
-    'bn': {},
-    'ur': {},
-    'hi': {},
-    'es': {},
+  static bool isSupported(String code) => supportedLanguages.any((l) => l.code == code);
+  static AppLanguageOption optionFor(String code) { for (final l in supportedLanguages) { if (l.code == code) return l; } return supportedLanguages.first; }
+  static void setLocale(String code) { locale = isSupported(code) ? code : 'en'; }
+  static String t(String key) => _tables[locale]?[key] ?? _en[key] ?? key;
+  static int get interfaceKeyCount => _en.length;
+  static int interfaceCoverage(String code) => _tables[code]?.length ?? 0;
+  static int ayatCoverage(String code) => _ayatTranslations.values.where((m) => m.containsKey(code)).length;
+  /// Cited published ayat translation for [slug] in the current locale,
+  /// or null so the caller keeps the English entry text honestly.
+  static ({String text, String source})? ayatTranslation(String slug) => _ayatTranslations[slug]?[locale];
+  static const Map<String, Map<String, ({String text, String source})>> _ayatTranslations = {
+    '51-56': {
+      'bn': (text: 'আমার এবাদত করার জন্যই আমি মানব ও জিন জাতি সৃষ্টি করেছি।', source: 'Bangla translation by Muhiuddin Khan'),
+      'ur': (text: 'اور میں نے جنوں اور انسانوں کو اس لئے پیدا کیا ہے کہ میری عبادت کریں', source: 'Urdu translation by Fateh Muhammad Jalandhari'),
+      'hi': (text: 'और मैंने जिन्नों तथा मनुष्यों को केवल इसलिए पैदा किया है कि वे मेरी इबादत करें।', source: 'Hindi translation by Azizul Haq al-Umari'),
+      'es': (text: 'No he creado a los genios y a los hombres sino para que Me sirvan.', source: 'Spanish translation by Julio Cortés'),
+    },
+    '52-35': {
+      'bn': (text: 'তারা কি আপনা-আপনিই সৃজিত হয়ে গেছে, না তারা নিজেরাই স্রষ্টা?', source: 'Bangla translation by Muhiuddin Khan'),
+      'ur': (text: 'کیا یہ کسی کے پیدا کئے بغیر ہی پیدا ہوگئے ہیں۔ یا یہ خود (اپنے تئیں) پیدا کرنے والے ہیں', source: 'Urdu translation by Fateh Muhammad Jalandhari'),
+      'hi': (text: 'या वे बिना किसी चीज़ के पैदा हो गए हैं, या वे (स्वयं) पैदा करने वाले हैं?', source: 'Hindi translation by Azizul Haq al-Umari'),
+      'es': (text: '¿Han sido creados de la nada? ¿O son ellos los creadores?', source: 'Spanish translation by Julio Cortés'),
+    },
   };
-
+  static const Map<String, Map<String, String>> _tables = {'en': _en, 'bn': _bn, 'ur': _ur, 'hi': _hi, 'es': _es};
   static const Map<String, String> _en = {
     'nav_home': 'Home',
     'nav_explore': 'Explore',
@@ -112,10 +62,245 @@ abstract final class AppStrings {
     'lessons_title': 'Lessons from this Ayat',
     'report_error': 'Report an error',
     'ask_question': 'Ask a question',
+    'settings': 'Settings',
     'settings_language': 'Language',
-    'settings_language_note':
-        'Ayat and tafsir translations are research pending. '
-        'We will not guess them, so English stays until each '
-        'translation is checked.',
+    'dark_mode': 'Dark mode',
+    'light_mode_on': 'Light mode on',
+    'dark_mode_on': 'Dark mode on',
+    'text_size': 'Text size',
+    'search': 'Search',
+    'search_hint': 'Search surah, ayat or topic',
+    'today_ayat': 'Today\'s ayat',
+    'read_ayat': 'Read this ayat',
+    'previous': 'Previous',
+    'next': 'Next',
+    'share': 'Share',
+    'bookmark': 'Bookmark',
+    'saved': 'Saved',
+    'listen': 'Listen',
+    'play': 'Play',
+    'pause': 'Pause',
+    'source': 'Source',
+    'word_by_word': 'Word by word',
+    'duas': 'Duas you can say today',
+    'names_of_allah': 'Names of Allah',
+    'show_all': 'Show all',
+    'show_fewer': 'Show fewer',
+    'feelings': 'How are you feeling?',
+    'topics': 'Topics',
+    'courses': 'Free courses',
+    'no_pressure': 'No pressure.',
+    'curious_minds': 'For curious minds.',
+    'one_question': 'Discover Islam, one question at a time.',
+    'english_fallback_note': 'Ayat translation is from the cited published source below. Tafsir and reflection are still in English until a checked translation is added. We will not guess them.',
+    'settings_language_note': 'Interface and the ayat translation use your language. Tafsir and reflection stay in English until a checked translation is added.',
+  };
+  static const Map<String, String> _bn = {
+    'nav_home': 'হোম',
+    'nav_explore': 'ঘুরে দেখুন',
+    'nav_archive': 'সব আয়াত',
+    'nav_about': 'পরিচিতি',
+    'nav_admin': 'অ্যাডমিন',
+    'cta_start_reading': 'পড়া শুরু করুন',
+    'cta_browse_archive': 'সব আয়াত দেখুন',
+    'cta_explore_journeys': 'ধাপে ধাপে পথ',
+    'step_1': 'প্রশ্ন',
+    'step_2': 'আয়াত',
+    'step_3': 'প্রেক্ষাপট',
+    'step_4': 'পাঁচটি তাফসির',
+    'step_5': 'মিল ও অমিল',
+    'step_6': 'আপনার জন্য অর্থ',
+    'step_7': 'একটু ভাবুন',
+    'lessons_title': 'এই আয়াতের শিক্ষা',
+    'report_error': 'ভুল জানান',
+    'ask_question': 'প্রশ্ন করুন',
+    'settings': 'সেটিংস',
+    'settings_language': 'ভাষা',
+    'dark_mode': 'ডার্ক মোড',
+    'light_mode_on': 'হালকা মোড চালু',
+    'dark_mode_on': 'ডার্ক মোড চালু',
+    'text_size': 'লেখার মাপ',
+    'search': 'খুঁজুন',
+    'search_hint': 'সূরা, আয়াত বা বিষয় খুঁজুন',
+    'today_ayat': 'আজকের আয়াত',
+    'read_ayat': 'এই আয়াত পড়ুন',
+    'previous': 'আগেরটি',
+    'next': 'পরেরটি',
+    'share': 'শেয়ার করুন',
+    'bookmark': 'সেভ করুন',
+    'saved': 'সেভ হয়েছে',
+    'listen': 'শুনুন',
+    'play': 'চালান',
+    'pause': 'থামান',
+    'source': 'সূত্র',
+    'word_by_word': 'শব্দে শব্দে',
+    'duas': 'আজই বলতে পারেন এমন দোয়া',
+    'names_of_allah': 'আল্লাহর নাম',
+    'show_all': 'সব দেখুন',
+    'show_fewer': 'কম দেখুন',
+    'feelings': 'আজ কেমন লাগছে?',
+    'topics': 'বিষয়',
+    'courses': 'ফ্রি কোর্স',
+    'no_pressure': 'কোনো চাপ নেই।',
+    'curious_minds': 'কৌতূহলী মনের জন্য।',
+    'one_question': 'একটা একটা প্রশ্নে ইসলাম জানুন।',
+    'english_fallback_note': 'আয়াতের অনুবাদ নিচের প্রকাশিত সূত্র থেকে নেওয়া। তাফসির ও ভাবনা এখনো ইংরেজিতে, যাচাই করা অনুবাদ এলে যোগ হবে। অনুমান করা হবে না।',
+    'settings_language_note': 'পেজের লেখা আর আয়াতের অনুবাদ আপনার ভাষায়। তাফসির ও ভাবনা যাচাই করা অনুবাদ না আসা পর্যন্ত ইংরেজিতে থাকবে।',
+  };
+  static const Map<String, String> _ur = {
+    'nav_home': 'ہوم',
+    'nav_explore': 'دیکھیں',
+    'nav_archive': 'تمام آیات',
+    'nav_about': 'تعارف',
+    'nav_admin': 'ایڈمن',
+    'cta_start_reading': 'پڑھنا شروع کریں',
+    'cta_browse_archive': 'تمام آیات دیکھیں',
+    'cta_explore_journeys': 'رہنمائی والا سفر',
+    'step_1': 'سوال',
+    'step_2': 'آیت',
+    'step_3': 'پس منظر',
+    'step_4': 'پانچ تفسیریں',
+    'step_5': 'اتفاق اور اختلاف',
+    'step_6': 'آپ کے لیے مطلب',
+    'step_7': 'ذرا سوچیں',
+    'lessons_title': 'اس آیت کے اسباق',
+    'report_error': 'غلطی بتائیں',
+    'ask_question': 'سوال پوچھیں',
+    'settings': 'ترتیبات',
+    'settings_language': 'زبان',
+    'dark_mode': 'ڈارک موڈ',
+    'light_mode_on': 'لائٹ موڈ آن ہے',
+    'dark_mode_on': 'ڈارک موڈ آن ہے',
+    'text_size': 'متن کا سائز',
+    'search': 'تلاش',
+    'search_hint': 'سورہ، آیت یا موضوع تلاش کریں',
+    'today_ayat': 'آج کی آیت',
+    'read_ayat': 'یہ آیت پڑھیں',
+    'previous': 'پچھلی',
+    'next': 'اگلی',
+    'share': 'شیئر کریں',
+    'bookmark': 'محفوظ کریں',
+    'saved': 'محفوظ ہو گیا',
+    'listen': 'سنیں',
+    'play': 'چلائیں',
+    'pause': 'روکیں',
+    'source': 'حوالہ',
+    'word_by_word': 'لفظ بہ لفظ',
+    'duas': 'آج کہی جانے والی دعائیں',
+    'names_of_allah': 'اللہ کے نام',
+    'show_all': 'سب دکھائیں',
+    'show_fewer': 'کم دکھائیں',
+    'feelings': 'آج کیسا محسوس ہو رہا ہے؟',
+    'topics': 'موضوعات',
+    'courses': 'مفت کورسز',
+    'no_pressure': 'کوئی دباؤ نہیں۔',
+    'curious_minds': 'متجسس ذہنوں کے لیے۔',
+    'one_question': 'ایک ایک سوال سے اسلام کو جانیں۔',
+    'english_fallback_note': 'آیت کا ترجمہ نیچے دیے گئے شائع شدہ حوالے سے ہے۔ تفسیر اور غور ابھی انگریزی میں ہے، جانچا ہوا ترجمہ آنے پر شامل ہوگا۔ اندازہ نہیں لگایا جائے گا۔',
+    'settings_language_note': 'صفحے کی تحریر اور آیت کا ترجمہ آپ کی زبان میں ہے۔ تفسیر اور غور جانچا ہوا ترجمہ آنے تک انگریزی میں رہے گا۔',
+  };
+  static const Map<String, String> _hi = {
+    'nav_home': 'होम',
+    'nav_explore': 'देखें',
+    'nav_archive': 'सभी आयतें',
+    'nav_about': 'परिचय',
+    'nav_admin': 'एडमिन',
+    'cta_start_reading': 'पढ़ना शुरू करें',
+    'cta_browse_archive': 'सभी आयतें देखें',
+    'cta_explore_journeys': 'मार्गदर्शित यात्रा',
+    'step_1': 'प्रश्न',
+    'step_2': 'आयत',
+    'step_3': 'पृष्ठभूमि',
+    'step_4': 'पाँच तफ़सीरें',
+    'step_5': 'सहमति और अंतर',
+    'step_6': 'आपके लिए अर्थ',
+    'step_7': 'ज़रा सोचें',
+    'lessons_title': 'इस आयत की सीख',
+    'report_error': 'गलती बताएं',
+    'ask_question': 'प्रश्न पूछें',
+    'settings': 'सेटिंग्स',
+    'settings_language': 'भाषा',
+    'dark_mode': 'डार्क मोड',
+    'light_mode_on': 'लाइट मोड चालू है',
+    'dark_mode_on': 'डार्क मोड चालू है',
+    'text_size': 'अक्षर का आकार',
+    'search': 'खोजें',
+    'search_hint': 'सूरह, आयत या विषय खोजें',
+    'today_ayat': 'आज की आयत',
+    'read_ayat': 'यह आयत पढ़ें',
+    'previous': 'पिछली',
+    'next': 'अगली',
+    'share': 'साझा करें',
+    'bookmark': 'सहेजें',
+    'saved': 'सहेजा गया',
+    'listen': 'सुनें',
+    'play': 'चलाएं',
+    'pause': 'रोकें',
+    'source': 'स्रोत',
+    'word_by_word': 'शब्द दर शब्द',
+    'duas': 'आज कही जा सकने वाली दुआएं',
+    'names_of_allah': 'अल्लाह के नाम',
+    'show_all': 'सभी देखें',
+    'show_fewer': 'कम देखें',
+    'feelings': 'आज कैसा महसूस हो रहा है?',
+    'topics': 'विषय',
+    'courses': 'मुफ़्त कोर्स',
+    'no_pressure': 'कोई दबाव नहीं।',
+    'curious_minds': 'जिज्ञासु मन के लिए।',
+    'one_question': 'एक-एक प्रश्न से इस्लाम को जानें।',
+    'english_fallback_note': 'आयत का अनुवाद नीचे दिए प्रकाशित स्रोत से है। तफ़सीर और चिंतन अभी अंग्रेज़ी में है, जाँचा हुआ अनुवाद आने पर जुड़ेगा। अनुमान नहीं लगाया जाएगा।',
+    'settings_language_note': 'पेज का पाठ और आयत का अनुवाद आपकी भाषा में है। तफ़सीर और चिंतन जाँचा हुआ अनुवाद आने तक अंग्रेज़ी में रहेगा।',
+  };
+  static const Map<String, String> _es = {
+    'nav_home': 'Inicio',
+    'nav_explore': 'Explorar',
+    'nav_archive': 'Archivo',
+    'nav_about': 'Acerca de',
+    'nav_admin': 'Admin',
+    'cta_start_reading': 'Empezar a leer',
+    'cta_browse_archive': 'Ver el archivo',
+    'cta_explore_journeys': 'Recorridos guiados',
+    'step_1': 'La pregunta',
+    'step_2': 'La aleya',
+    'step_3': 'El contexto',
+    'step_4': 'Cinco tafsires',
+    'step_5': 'Acuerdos y diferencias',
+    'step_6': 'Qué significa para ti',
+    'step_7': 'Piénsalo',
+    'lessons_title': 'Lecciones de esta aleya',
+    'report_error': 'Reportar un error',
+    'ask_question': 'Hacer una pregunta',
+    'settings': 'Ajustes',
+    'settings_language': 'Idioma',
+    'dark_mode': 'Modo oscuro',
+    'light_mode_on': 'Modo claro activado',
+    'dark_mode_on': 'Modo oscuro activado',
+    'text_size': 'Tamaño del texto',
+    'search': 'Buscar',
+    'search_hint': 'Buscar sura, aleya o tema',
+    'today_ayat': 'La aleya de hoy',
+    'read_ayat': 'Leer esta aleya',
+    'previous': 'Anterior',
+    'next': 'Siguiente',
+    'share': 'Compartir',
+    'bookmark': 'Guardar',
+    'saved': 'Guardado',
+    'listen': 'Escuchar',
+    'play': 'Reproducir',
+    'pause': 'Pausar',
+    'source': 'Fuente',
+    'word_by_word': 'Palabra por palabra',
+    'duas': 'Duas que puedes decir hoy',
+    'names_of_allah': 'Nombres de Allah',
+    'show_all': 'Mostrar todo',
+    'show_fewer': 'Mostrar menos',
+    'feelings': '¿Cómo te sientes hoy?',
+    'topics': 'Temas',
+    'courses': 'Cursos gratuitos',
+    'no_pressure': 'Sin presión.',
+    'curious_minds': 'Para mentes curiosas.',
+    'one_question': 'Descubre el Islam, una pregunta a la vez.',
+    'english_fallback_note': 'La traducción de la aleya viene de la fuente publicada citada abajo. El tafsir y la reflexión siguen en inglés hasta añadir una traducción revisada. No los adivinaremos.',
+    'settings_language_note': 'La interfaz y la traducción de la aleya usan tu idioma. El tafsir y la reflexión quedan en inglés hasta añadir una traducción revisada.',
   };
 }
