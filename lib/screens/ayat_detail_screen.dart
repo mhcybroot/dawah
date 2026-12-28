@@ -871,7 +871,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Faithful summaries of five respected commentaries, each with its citation and source link. Any slot not yet verified from a real source is honestly marked "Research pending."',
+                  'Summaries of five commentaries, each with its citation and source link. Any slot not yet checked from a real source is marked "Research pending."',
                   style: AppTextStyles.body(14.5, color: AppColors.inkMuted),
                 ),
                 const SizedBox(height: 20),
