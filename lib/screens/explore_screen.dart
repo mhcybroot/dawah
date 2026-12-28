@@ -216,6 +216,7 @@ Text(
                                     onTap: () => _openFeelingDialog(f),
                                     borderRadius: BorderRadius.circular(14),
                                     child: Container(
+                                      constraints: const BoxConstraints(minHeight: 132),
                                       padding: const EdgeInsets.all(18),
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(14),
