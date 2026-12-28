@@ -329,7 +329,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               maxWidth: 820,
               child: LayoutBuilder(
                 builder: (context, constraints) {
-                  final cols = constraints.maxWidth >= 760 ? 7 : constraints.maxWidth >= 480 ? 4 : 2;
+                  final cols = constraints.maxWidth >= 760 ? 7 : constraints.maxWidth >= 560 ? 4 : constraints.maxWidth >= 360 ? 3 : 2;
                   const spacing = 8.0;
                   final w = (constraints.maxWidth - spacing * (cols - 1)) / cols;
                   return Wrap(
@@ -345,7 +345,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             backgroundColor: AppColors.surface,
                             foregroundColor: AppColors.pine900,
                             side: const BorderSide(color: AppColors.borderStrong),
-                            minimumSize: const Size(0, 48),
+                            minimumSize: const Size(0, 52),
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           ),
@@ -505,77 +505,60 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                               ),
                             ),
                             if (words != null) ...[
-                              const SizedBox(height: 16),
-                              Wrap(
-                                spacing: 10,
-                                runSpacing: 10,
-                                children: [
-                                  for (final w in words)
-                                    Container(
-                                      width: MediaQuery.sizeOf(context).width < 420 ? 132 : 150,
-                                      padding: const EdgeInsets.all(14),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.adaptiveSurface(context),
-                                        borderRadius: BorderRadius.circular(14),
-                                        border: Border.all(
-                                          color: AppColors.adaptiveBorder(context),
+                              const SizedBox(height: 8),
+                              // Ruled rows, not uniform tiles: the
+                              // meaning leads, then how it sounds,
+                              // then the root. Arabic sits at the
+                              // right, where Arabic reading begins,
+                              // with a small number for the order.
+                              for (var wi = 0; wi < words.length; wi++) ...[
+                                if (wi > 0)
+                                  Divider(height: 1, color: AppColors.adaptiveBorder(context)),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 12),
+                                  child: Row(
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Container(
+                                        width: 26,
+                                        height: 26,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: AppColors.sageTint,
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Text('${wi + 1}', style: AppTextStyles.body(12.5, color: AppColors.sage700, weight: FontWeight.w700, height: 1.2)),
+                                      ),
+                                      const SizedBox(width: 14),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text(words[wi].meaning, style: AppTextStyles.body(15.5, color: AppColors.adaptiveInk(context), weight: FontWeight.w700, height: 1.35)),
+                                            const SizedBox(height: 2),
+                                            Text(words[wi].translit, style: AppTextStyles.body(13.5, color: AppColors.adaptiveAccent(context), weight: FontWeight.w600, style: FontStyle.italic, height: 1.35)),
+                                            if (words[wi].root.isNotEmpty)
+                                              Text('Root ${words[wi].root}', style: AppTextStyles.body(12.5, color: AppColors.adaptiveInkSoft(context), height: 1.35)),
+                                          ],
                                         ),
                                       ),
-                                      child: Column(
-                                        children: [
-                                          Text(
-                                            w.arabic,
-                                            textDirection: TextDirection.rtl,
-                                            // Dark pine on ivory, ivory on dark:
-                                            // the arabic() default is ivory and
-                                            // vanished on the light card.
-                                            style: AppTextStyles.arabic(
-                                              30,
-                                              color: AppColors.adaptiveHeading(context),
-                                              weight: FontWeight.w600,
-                                              height: 1.8,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 6),
-                                          Text(
-                                            w.translit,
-                                            textAlign: TextAlign.center,
-                                            style: AppTextStyles.body(
-                                              13,
-                                              color: AppColors.adaptiveAccent(context),
-                                              weight: FontWeight.w600,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 2),
-                                          Text(
-                                            w.meaning,
-                                            textAlign: TextAlign.center,
-                                            style: AppTextStyles.body(
-                                              13.5,
-                                              color: AppColors.adaptiveInk(context),
-                                            ),
-                                          ),
-                                          if (w.root.isNotEmpty)
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                top: 4,
-                                              ),
-                                              child: Text(
-                                                'Root ${w.root}',
-                                                textDirection:
-                                                    TextDirection.rtl,
-                                                style: AppTextStyles.body(
-                                                  12,
-                                                  color: AppColors.adaptiveHeading(context),
-                                                  weight: FontWeight.w600,
-                                                ),
-                                              ),
-                                            ),
-                                        ],
+                                      const SizedBox(width: 16),
+                                      SizedBox(
+                                        width: 118,
+                                        child: Text(
+                                          words[wi].arabic,
+                                          textDirection: TextDirection.rtl,
+                                          textAlign: TextAlign.right,
+                                          // Dark pine on ivory, ivory on dark:
+                                          // the arabic() default is ivory and
+                                          // vanished on the light card.
+                                          style: AppTextStyles.arabic(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600, height: 1.8),
+                                        ),
                                       ),
-                                    ),
-                                ],
-                              ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ],
                           ],
                         ),
