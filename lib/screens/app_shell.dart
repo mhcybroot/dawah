@@ -194,26 +194,26 @@ class _AppShellState extends State<AppShell> {
             actions: [
               if (isWide) ...[
                 _TopNavButton(
-                  label: 'Home',
+                  label: AppStrings.t('nav_home'),
                   active:
                       !_showAdmin && activeEntry == null && _tab == AppTab.home,
                   onTap: () => _goTab(AppTab.home),
                 ),
                 _TopNavButton(
-                  label: 'Explore',
+                  label: AppStrings.t('nav_explore'),
                   active: !_showAdmin &&
                       activeEntry == null &&
                       _tab == AppTab.explore,
                   onTap: () => _goTab(AppTab.explore),
                 ),
                 _TopNavButton(
-                  label: 'Archive',
+                  label: AppStrings.t('nav_archive'),
                   active: !_showAdmin &&
                       (activeEntry != null || _tab == AppTab.archive),
                   onTap: () => _goTab(AppTab.archive),
                 ),
                 _TopNavButton(
-                  label: 'About',
+                  label: AppStrings.t('nav_about'),
                   active:
                       !_showAdmin && activeEntry == null && _tab == AppTab.about,
                   onTap: () => _goTab(AppTab.about),
@@ -221,7 +221,7 @@ class _AppShellState extends State<AppShell> {
               ],
               IconButton(
                 key: const Key('home-settings-button'),
-                tooltip: 'Settings',
+                tooltip: AppStrings.t('settings'),
                 onPressed: () => _openReaderSettings(context),
                 icon: Icon(
                   widget.controller.isDarkMode
@@ -241,29 +241,29 @@ class _AppShellState extends State<AppShell> {
                   selectedIndex: _tab.index,
                   onDestinationSelected: (index) =>
                       _goTab(AppTab.values[index]),
-                  destinations: const [
+                  destinations: [
                     NavigationDestination(
                       icon: Icon(Icons.nights_stay_outlined),
                       selectedIcon: Icon(Icons.nights_stay_rounded),
-                      label: 'Home',
+                      label: AppStrings.t('nav_home'),
                       tooltip: 'Home page',
                     ),
                     NavigationDestination(
                       icon: Icon(Icons.explore_outlined),
                       selectedIcon: Icon(Icons.explore_rounded),
-                      label: 'Explore',
+                      label: AppStrings.t('nav_explore'),
                       tooltip: 'Find answers to big questions',
                     ),
                     NavigationDestination(
                       icon: Icon(Icons.auto_stories_outlined),
                       selectedIcon: Icon(Icons.auto_stories_rounded),
-                      label: 'Archive',
+                      label: AppStrings.t('nav_archive'),
                       tooltip: 'See all ayat in one place',
                     ),
                     NavigationDestination(
                       icon: Icon(Icons.info_outline_rounded),
                       selectedIcon: Icon(Icons.info_rounded),
-                      label: 'About',
+                      label: AppStrings.t('nav_about'),
                       tooltip: 'About this page and our promise',
                     ),
                   ],
@@ -364,7 +364,7 @@ class _AppShellState extends State<AppShell> {
                     leading: Icon(c.isDarkMode
                         ? Icons.dark_mode_rounded
                         : Icons.light_mode_rounded),
-                    title: const Text('Dark mode'),
+                    title: Text(AppStrings.t('dark_mode')),
                     subtitle: Text(
                       c.isDarkMode
                           ? 'Dark screen is on, easier at night'
