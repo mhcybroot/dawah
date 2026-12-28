@@ -49,6 +49,10 @@ abstract final class AppStrings {
       };
   static int get interfaceKeyCount => _en.length;
   static int interfaceCoverage(String code) => _tables[code]?.length ?? 0;
+  /// Every interface value in [code], for replacement character
+  /// scans. A single U+FFFD in any language fails the test.
+  static List<String> allValuesFor(String code) =>
+      _tables[code]?.values.toList() ?? const [];
   static int ayatCoverage(String code) => _ayatTranslations.values.where((m) => m.containsKey(code)).length;
   /// Cited published ayat translation for [slug] in the current locale,
   /// or null so the caller keeps the English entry text honestly.
