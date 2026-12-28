@@ -602,19 +602,16 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                     )),
                                   ],
                                 ),
-                                SizedBox(
-                                  width: 340,
-                                  child: SwitchListTile.adaptive(
-                                    contentPadding: EdgeInsets.zero,
-                                    dense: true,
-                                    title: const Text(
-                                        'Opening question ayat (first 7 days)'),
-                                    subtitle: const Text(
-                                        'Thematic opening, before revelation order'),
-                                    value: _isThematicOpening,
-                                    onChanged: (v) => setState(
-                                        () => _isThematicOpening = v),
-                                  ),
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Switch.adaptive(
+                                      value: _isThematicOpening,
+                                      onChanged: (v) => setState(() => _isThematicOpening = v),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    const Text('Opening question ayat (first 7 days)'),
+                                  ],
                                 ),
                               ],
                             ),
