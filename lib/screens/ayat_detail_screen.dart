@@ -383,16 +383,26 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               padding: const EdgeInsets.only(top: 28),
               child: ContentContainer(
                 maxWidth: 820,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  child: AspectRatio(
-                    aspectRatio: 16 / 9,
-                    child: Image.network(
-                      entry.facebook.photo!,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    EntryPhoto(
+                      photo: entry.facebook.photo!,
+                      alt: entry.facebook.photoAlt,
+                      borderRadius: 14,
                     ),
-                  ),
+                    if (entry.facebook.photoAlt.trim().isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      Text(
+                        entry.facebook.photoAlt,
+                        style: AppTextStyles.body(
+                          13.5,
+                          color: AppColors.adaptiveInkSoft(context),
+                          height: 1.5,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ),
