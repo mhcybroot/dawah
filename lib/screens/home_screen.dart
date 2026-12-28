@@ -138,11 +138,6 @@ class HomeScreen extends StatelessWidget {
                                       onOpen: () => onOpenAyat(featured),
                                     ),
                                   ),
-                                const SizedBox(width: 28),
-                                Expanded(
-                                  flex: 9,
-                                  child: _ProgressPanel(controller: controller),
-                                ),
                               ],
                             )
                           : Column(
@@ -156,8 +151,6 @@ class HomeScreen extends StatelessWidget {
                                         .toggleBookmark(featured.slug),
                                     onOpen: () => onOpenAyat(featured),
                                   ),
-                                const SizedBox(height: 20),
-                                _ProgressPanel(controller: controller),
                               ],
                             ),
             ),
@@ -384,17 +377,17 @@ class _HeroBanner extends StatelessWidget {
             ? Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Expanded(flex: 3, child: words),
+                  Expanded(flex: 4, child: words),
                   const SizedBox(width: 36),
                   SizedBox(
-                    width: 380,
+                    width: 340,
                     child: Stack(
                       alignment: Alignment.topCenter,
                       children: [
-                        const DawnArchMotif(height: 380),
+                        const DawnArchMotif(height: 340),
                         if (entry != null)
                           Padding(
-                            padding: const EdgeInsets.fromLTRB(46, 62, 46, 0),
+                            padding: const EdgeInsets.fromLTRB(42, 54, 42, 0),
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                               decoration: BoxDecoration(color: AppColors.pine950.withValues(alpha: 0.62), borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.onPineBorder)),
@@ -406,7 +399,7 @@ class _HeroBanner extends StatelessWidget {
                                   child: Text(
                                     entry!.step2Ayat.arabic,
                                     textAlign: TextAlign.center,
-                                    style: AppTextStyles.arabic(30, color: AppColors.onPine, weight: FontWeight.w700, height: 1.9),
+                                    style: AppTextStyles.arabic(27, color: AppColors.onPine, weight: FontWeight.w700, height: 1.9),
                                   ),
                                 ),
                                 const SizedBox(height: 10),
@@ -576,27 +569,6 @@ class _FeaturedAyatCard extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _ProgressPanel extends StatelessWidget {
-  const _ProgressPanel({required this.controller});
-  final AppController controller;
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(28),
-      decoration: BoxDecoration(color: AppColors.pine900,borderRadius: BorderRadius.circular(20),border: Border.all(color: AppColors.onPineBorder)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start,children: [
-        Container(width: 44, height: 3, decoration: BoxDecoration(color: AppColors.sage300, borderRadius: BorderRadius.circular(2))),
-        const SizedBox(height: 18),
-        Text('One ayat each day',style: AppTextStyles.display(32,color: AppColors.onPine,weight: FontWeight.w600,height: 1.12)),
-        const SizedBox(height: 10),
-        Text('The order of revelation, from the first ayat, and no ayat is skipped.',style: AppTextStyles.body(15.5,color: AppColors.onPineSoft)),
-        const SizedBox(height: 20),
-        OutlinedButton.icon(onPressed: () => Navigator.of(context).pushNamed('/journey'),style: OutlinedButton.styleFrom(foregroundColor: AppColors.sage300,side: const BorderSide(color: AppColors.onPineBorder),shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),padding: const EdgeInsets.symmetric(horizontal: 18,vertical: 13)),icon: const Icon(Icons.auto_awesome_outlined,size: 17),label: const Text('See the journey')),
-      ]),
     );
   }
 }
