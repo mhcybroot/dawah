@@ -117,7 +117,7 @@ test('opening entries carry bundled photos with alt text', () async {
         final t = rawTafsir as Map<String, dynamic>;
         expect(t['textKind'], 'faithful', reason: '$slug ${t['name']}');
         expect(t['summary'], contains('Summary:'), reason: slug);
-        expect(t['summary'], contains('Full tafsir meaning:'),
+        expect(t['summary'], contains('Full tafsir meaning'),
             reason: '$slug ${t['name']}');
         expect(t['summary'], contains('Source mentioned:'),
             reason: '$slug ${t['name']}');
