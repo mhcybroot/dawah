@@ -305,11 +305,11 @@ AppStrings.t('reading_settings_body'),
                       // the top of اردو still touched the border.
                       contentPadding: EdgeInsets.fromLTRB(
                         10,
-                        language.code == 'ur' ? 22 : 6,
+                        language.code == 'ur' ? 26 : 6,
                         10,
                         language.code == 'ur' ? 14 : 6,
                       ),
-                      minTileHeight: language.code == 'ur' ? 124 : 68,
+                      minTileHeight: language.code == 'ur' ? 140 : 68,
                       selected: c.languageCode == language.code,
                       // Selected row must read at a glance on the
                       // dark sheet too, where pine800 on pine900
