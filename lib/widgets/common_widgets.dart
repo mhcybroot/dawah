@@ -479,7 +479,7 @@ class EntryPhoto extends StatelessWidget {
     super.key,
     required this.photo,
     required this.alt,
-    this.aspectRatio = 16 / 9,
+    this.aspectRatio = 1,
     this.borderRadius = 12,
   });
 
@@ -519,15 +519,21 @@ class EntryPhoto extends StatelessWidget {
     return Semantics(
       image: true,
       label: alt.isEmpty ? null : alt,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(borderRadius),
-        child: AspectRatio(
-          aspectRatio: aspectRatio,
-          // Contain, never cover: the post photos are square with
-          // words baked in, and cover cropped the headline off.
-          // The deep green backdrop fills the side bars so the
-          // whole photo, words included, stays visible.
-          child: ColoredBox(color: AppColors.pine950, child: image),
+      // Square frame for square post photos. A 16:9 frame left
+      // green side bars and made the photo look pasted in. The
+      // frame is capped and centred so a square photo never
+      // towers over the words under it, and contain still keeps
+      // every baked-in word visible, never cropped.
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 460),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(borderRadius),
+            child: AspectRatio(
+              aspectRatio: aspectRatio,
+              child: ColoredBox(color: AppColors.pine950, child: image),
+            ),
+          ),
         ),
       ),
     );
