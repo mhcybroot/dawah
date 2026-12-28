@@ -843,7 +843,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           key: const Key('admin-sticky-search'),
           width: double.infinity,
           decoration: const BoxDecoration(color: AppColors.ivory, border: Border(top: BorderSide(color: AppColors.borderStrong))),
-          padding: const EdgeInsets.fromLTRB(20, 10, 20, 4),
+          padding: EdgeInsets.fromLTRB(MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 8, MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 2),
           child: ContentContainer(
             maxWidth: 1020,
             padding: EdgeInsets.zero,
@@ -865,11 +865,13 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                'Find an ayat',
-                                style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600),
-                              ),
-                              const SizedBox(height: 6),
+                              if (!narrow) ...[
+                                Text(
+                                  'Find an ayat',
+                                  style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600),
+                                ),
+                                const SizedBox(height: 6),
+                              ],
                               TextField(
                                 controller: _adminSearch,
                                 textInputAction: TextInputAction.search,
@@ -889,11 +891,11 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                         FilledButton.icon(
                           onPressed: _confirmStartNew,
                           icon: const Icon(Icons.add_rounded, size: 18),
-                          label: Text(narrow ? 'New ayat' : 'Start a new ayat'),
+                          label: Text(narrow ? 'New' : 'Start a new ayat'),
                         ),
                       ],
                     ),
-                    if (entries.isNotEmpty)
+                    if (entries.isNotEmpty && (!narrow || _adminSearch.text.trim().isNotEmpty))
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         padding: const EdgeInsets.only(top: 8, bottom: 6),
@@ -922,7 +924,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           key: const Key('admin-step-tabs'),
           width: double.infinity,
           decoration: const BoxDecoration(color: AppColors.ivory, border: Border(top: BorderSide(color: AppColors.borderStrong))),
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+          padding: EdgeInsets.fromLTRB(MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 6, MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 6),
           child: ContentContainer(maxWidth: 1020, padding: EdgeInsets.zero, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 SingleChildScrollView(
   scrollDirection: Axis.horizontal,
@@ -955,7 +957,7 @@ SingleChildScrollView(
             border: Border(top: BorderSide(color: AppColors.borderStrong)),
             boxShadow: [BoxShadow(color: Color(0x1A06231A), blurRadius: 18, offset: Offset(0, -6))],
           ),
-          padding: EdgeInsets.fromLTRB(20, 10, 20, 10 + MediaQuery.paddingOf(context).bottom),
+          padding: EdgeInsets.fromLTRB(MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 8, MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 8 + MediaQuery.paddingOf(context).bottom),
           child: ContentContainer(
             maxWidth: 1020,
             padding: EdgeInsets.zero,
@@ -968,7 +970,7 @@ SingleChildScrollView(
                 Text(
                   _selectedSlug == null
                       ? 'New ayat, not saved yet'
-                      : 'Editing ayat $_selectedSlug',
+                      : MediaQuery.sizeOf(context).width < 600 ? 'Ayat $_selectedSlug' : 'Editing ayat $_selectedSlug',
                   style: AppTextStyles.body(
                     14,
                     color: AppColors.ink,
@@ -985,8 +987,8 @@ SingleChildScrollView(
                     backgroundColor: AppColors.pine900,
                     foregroundColor: AppColors.onPine,
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 28,
-                      vertical: 16,
+                      horizontal: MediaQuery.sizeOf(context).width < 600 ? 18 : 28,
+                      vertical: MediaQuery.sizeOf(context).width < 600 ? 12 : 16,
                     ),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
