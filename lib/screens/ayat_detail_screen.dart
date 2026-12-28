@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_strings.dart';
 import 'package:flutter/services.dart';
 
 import '../data/word_by_word.dart';
@@ -593,7 +594,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          '“${entry.step2Ayat.translation}”',
+                          '“${AppStrings.ayatTranslation(entry.slug)?.text ?? entry.step2Ayat.translation}”',
                           textAlign: TextAlign.center,
                           style: AppTextStyles.body(
                             15,
@@ -650,7 +651,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         ],
                         const SizedBox(height: 18),
                         Text(
-                          '“${entry.step2Ayat.translation}”',
+                          '“${AppStrings.ayatTranslation(entry.slug)?.text ?? entry.step2Ayat.translation}”',
                           textAlign: TextAlign.center,
                           style: AppTextStyles.display(
                             25,
@@ -660,7 +661,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         ),
                         const SizedBox(height: 14),
                         Text(
-                          '${entry.step2Ayat.reference} · ${entry.step2Ayat.translationSource}',
+                          '${entry.step2Ayat.reference} · ${AppStrings.ayatTranslation(entry.slug)?.source ?? entry.step2Ayat.translationSource}',
                           textAlign: TextAlign.center,
                           style: AppTextStyles.body(
                             13.5,
