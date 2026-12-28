@@ -158,7 +158,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 36),
+            padding: const EdgeInsets.symmetric(vertical: 28),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
@@ -213,7 +213,6 @@ Text(
           ),
           // 0. Feeling Finder, Anxious, Lonely, Grateful, Searching
           Container(
-            color: AppColors.adaptiveWarm(context),
             padding: const EdgeInsets.symmetric(vertical: 22),
             child: ContentContainer(
               maxWidth: 880,
@@ -330,7 +329,7 @@ Text(
           Container(
             key: const Key('explore-duas-section'),
             color: AppColors.pine900,
-            padding: const EdgeInsets.symmetric(vertical: 26),
+            padding: const EdgeInsets.symmetric(vertical: 22),
             child: ContentContainer(
               maxWidth: 880,
               child: Column(
@@ -499,7 +498,6 @@ Text(
           ),
           // 0.75 Names of Allah, Dua Collection, Hadith of the Day
           Container(
-            color: AppColors.adaptiveWarm(context),
             padding: const EdgeInsets.symmetric(vertical: 22),
             child: ContentContainer(
               maxWidth: 880,
@@ -876,7 +874,7 @@ Text(
           ),
           // 1. Beginner Path, 7 Thematic Opening Questions
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 38),
+            padding: const EdgeInsets.symmetric(vertical: 24),
             child: ContentContainer(
               maxWidth: 880,
               child: Column(
@@ -968,8 +966,7 @@ Text(
           ),
           // 2. Guided Topic Journeys
           Container(
-            color: AppColors.adaptiveWarm(context),
-            padding: const EdgeInsets.symmetric(vertical: 38),
+            padding: const EdgeInsets.symmetric(vertical: 24),
             child: ContentContainer(
               maxWidth: 880,
               child: Column(
@@ -1078,7 +1075,7 @@ Text(
           ),
           // 3. Simple-English Glossary & Common Q&A
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 38),
+            padding: const EdgeInsets.symmetric(vertical: 24),
             child: ContentContainer(
               maxWidth: 880,
               child: Column(
@@ -1186,8 +1183,7 @@ Text(
           ),
           // 4. Ask a Question Form
           Container(
-            color: AppColors.adaptiveWarm(context),
-            padding: const EdgeInsets.symmetric(vertical: 38),
+            padding: const EdgeInsets.symmetric(vertical: 24),
             child: ContentContainer(
               maxWidth: 720,
               child: Container(
@@ -1418,8 +1414,7 @@ Text(
           // 5. Courses and classes structure. Content stays research
           // pending until each lesson and rule is verified.
           Container(
-            color: AppColors.adaptiveWarm(context),
-            padding: const EdgeInsets.symmetric(vertical: 38),
+            padding: const EdgeInsets.symmetric(vertical: 24),
             child: ContentContainer(
               maxWidth: 880,
               child: Column(
@@ -1527,7 +1522,7 @@ Text(
           // 6. Street dawah kit structure. Pamphlet and poster text
           // stays research pending until sources are verified.
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 38),
+            padding: const EdgeInsets.symmetric(vertical: 24),
             child: ContentContainer(
               maxWidth: 880,
               child: Column(
@@ -1634,7 +1629,7 @@ Text(
           // 7. Social sharing structure. Calendar, reel, podcast, and
           // newsletter content stays research pending until verified.
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 38),
+            padding: const EdgeInsets.symmetric(vertical: 24),
             child: ContentContainer(
               maxWidth: 880,
               child: Column(
