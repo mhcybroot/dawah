@@ -110,7 +110,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
               child: ContentContainer(
                 maxWidth: 680,
                 child: Container(
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(28),
                   decoration: BoxDecoration(
                     color: AppColors.surface,
                     borderRadius: BorderRadius.circular(24),
@@ -197,17 +197,16 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
       child: Column(
         children: [
           _AdminHeader(
-            title: 'Editor Sign In',
-            subtitle:
-                'Only the admin can open this page. Sign in below.',
+            title: 'Editor sign in',
+            subtitle: 'For the site editor only.',
             onExit: widget.onExitAdmin,
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 48),
+            padding: const EdgeInsets.symmetric(vertical: 32),
             child: ContentContainer(
               maxWidth: 460,
               child: Container(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(28),
                 decoration: BoxDecoration(
                   color: AppColors.surface,
                   borderRadius: BorderRadius.circular(24),
@@ -217,13 +216,8 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'Admin Sign In',
+                      'Welcome back',
                       style: AppTextStyles.display(28, color: AppColors.pine900),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      'Type your admin email and password, then tap Sign in. Readers do not need this page.',
-                      style: AppTextStyles.body(14, color: AppColors.inkMuted),
                     ),
                     const SizedBox(height: 20),
                     Text(
@@ -241,7 +235,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                       textInputAction: TextInputAction.next,
                       autofillHints: const [AutofillHints.email],
                       decoration: const InputDecoration(
-                        hintText: 'name@example.com',
+                        hintText: 'you@example.com',
                         prefixIcon: Icon(Icons.mail_outline_rounded),
                       ),
                     ),
