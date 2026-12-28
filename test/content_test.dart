@@ -10,7 +10,7 @@ void main() {
   });
   test('names of Allah cited from Quran 59', () {
     final ready = CuratedGuides.namesOfAllah.where((n) => !n.pending).toList();
-    expect(ready.length, 40);
+    expect(ready.length, 50);
     expect(ready.every((n) => n.source.contains('Quran')), isTrue);
     expect(ready.map((n) => n.name), containsAll(<String>['Ar-Rahman', 'Al-Malik', 'Al-Mutakabbir', 'Al-Bari', 'Al-Musawwir', 'Al-Hakim']));
     // Ayat al-Kursi names and the four names of Al-Hadid, each cited.
@@ -33,11 +33,15 @@ void main() {
     expect(ready.singleWhere((n) => n.name == 'Al-Wadud').source, 'Quran 85:14');
     expect(ready.singleWhere((n) => n.name == 'Al-Akram').source, 'Quran 96:3');
     expect(ready.singleWhere((n) => n.name == 'Ar-Raqib').source, 'Quran 33:52');
+    // Forgiving, hearing, seeing and trusting names, each cited.
+    expect(ready.map((n) => n.name), containsAll(<String>['Al-Ghafur', 'Al-Halim', 'Ash-Shakur', "As-Sami'", 'Al-Baseer', 'Al-Lateef', 'Al-Khabeer', 'Al-Haqq', 'Al-Wakeel', 'Al-Qadeer']));
+    expect(ready.singleWhere((n) => n.name == 'Al-Baseer').source, 'Quran 42:11');
+    expect(ready.where((n) => n.source == 'Quran 67:14').length, 2);
     // No duplicate names, and the pending remainder stays honest.
     expect(ready.map((n) => n.name).toSet().length, ready.length);
     expect(
       CuratedGuides.namesOfAllah.singleWhere((n) => n.pending).name,
-      'Remaining 59 Names',
+      'Remaining 49 Names',
     );
   });
   test('early surah intros present', () {
