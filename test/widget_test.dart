@@ -837,8 +837,9 @@ void main() {
         find.byKey(const Key('admin-scroll')));
     expect((adminScroll.padding as EdgeInsets).top, greaterThanOrEqualTo(24));
     expect((adminScroll.padding as EdgeInsets).bottom, lessThanOrEqualTo(32));
-    final firstField = tester.widget<TextFormField>(
-        find.byType(TextFormField).first);
+    final firstField = tester.widget<TextField>(find.descendant(
+        of: find.byType(TextFormField).first,
+        matching: find.byType(TextField)));
     expect(firstField.scrollPadding.top, greaterThanOrEqualTo(96));
     expect(firstField.scrollPadding.bottom, greaterThanOrEqualTo(160));
     // Every step tab is fully on screen at 555, none cut at the edge.
