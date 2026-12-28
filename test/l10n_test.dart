@@ -104,9 +104,9 @@ void main() {
   });
   test('curated card bodies localized in four languages', () {
     final bnKeys = CuratedStrings.keysFor('bn');
-    expect(bnKeys.length, 285);
+    expect(bnKeys.length, 296);
     for (final code in ['ur', 'hi', 'es']) {
-      expect(CuratedStrings.coverage(code), 285, reason: code);
+      expect(CuratedStrings.coverage(code), 296, reason: code);
       expect(CuratedStrings.keysFor(code), bnKeys, reason: code);
     }
     for (final code in ['bn', 'ur', 'hi', 'es']) {
