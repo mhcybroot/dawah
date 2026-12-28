@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../data/word_by_word.dart';
 import '../models/ayat_entry.dart';
 import '../services/audio_player.dart';
 import '../services/link_helper.dart';
@@ -433,40 +434,105 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 ),
                 const SizedBox(height: 16),
                 if (_ayatViewTab == 2)
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: AppColors.adaptiveWarm(context),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: AppColors.adaptiveBorder(context),
-                      ),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const StatusBadge(
-                          label: 'Research pending',
-                          tone: BadgeTone.pending,
+                  Builder(
+                    builder: (context) {
+                      final words = WordByWord.bySlug[entry.slug];
+                      return Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          color: AppColors.adaptiveWarm(context),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: AppColors.border),
                         ),
-                        const SizedBox(height: 10),
-                        Text(
-                          'Word-by-word breakdown',
-                          style: AppTextStyles.display(
-                            24,
-                            color: AppColors.adaptiveHeading(context),
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Word by word',
+                              style: AppTextStyles.display(
+                                24,
+                                color: AppColors.adaptiveHeading(context),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              words == null
+                                  ? 'Checked word meanings for this ayat are not added yet. We do not guess them.'
+                                  : 'Each Arabic word, how it sounds, and what it means. Source: Quranic Arabic Corpus, corpus.quran.com.',
+                              style: AppTextStyles.body(
+                                14,
+                                color: AppColors.adaptiveInkSoft(context),
+                              ),
+                            ),
+                            if (words != null) ...[
+                              const SizedBox(height: 16),
+                              Wrap(
+                                spacing: 10,
+                                runSpacing: 10,
+                                children: [
+                                  for (final w in words)
+                                    Container(
+                                      width: 150,
+                                      padding: const EdgeInsets.all(14),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.adaptiveSurface(context),
+                                        borderRadius: BorderRadius.circular(14),
+                                        border: Border.all(
+                                          color: AppColors.adaptiveBorder(context),
+                                        ),
+                                      ),
+                                      child: Column(
+                                        children: [
+                                          Text(
+                                            w.arabic,
+                                            textDirection: TextDirection.rtl,
+                                            style: AppTextStyles.arabic(28),
+                                          ),
+                                          const SizedBox(height: 6),
+                                          Text(
+                                            w.translit,
+                                            textAlign: TextAlign.center,
+                                            style: AppTextStyles.body(
+                                              13,
+                                              color: AppColors.adaptiveAccent(context),
+                                              weight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            w.meaning,
+                                            textAlign: TextAlign.center,
+                                            style: AppTextStyles.body(
+                                              13.5,
+                                              color: AppColors.adaptiveInk(context),
+                                            ),
+                                          ),
+                                          if (w.root.isNotEmpty)
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                top: 4,
+                                              ),
+                                              child: Text(
+                                                'Root ${w.root}',
+                                                textDirection:
+                                                    TextDirection.rtl,
+                                                style: AppTextStyles.body(
+                                                  12,
+                                                  color: AppColors.adaptiveInkMuted(context),
+                                                ),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ],
                         ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Research pending, verified word-by-word root and meaning entries will appear here once checked against a cited source. No word meanings are guessed or invented.',
-                          style: AppTextStyles.body(
-                            14.5,
-                            color: AppColors.adaptiveInkSoft(context),
-                          ),
-                        ),
-                      ],
-                    ),
+                      );
+                    },
                   )
                 else if (_ayatViewTab == 1)
                   Container(
@@ -949,7 +1015,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                       'Source checked',
                                       style: AppTextStyles.body(
                                         13,
-                                        color: AppColors.sage700,
+                                        color: AppColors.adaptiveAccent(context),
                                         weight: FontWeight.w700,
                                       ),
                                     );
@@ -1273,7 +1339,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           'This ayat also has a short post on Facebook.',
                           style: AppTextStyles.body(
                             14,
-                            color: AppColors.inkSoft,
+                            color: AppColors.adaptiveInkSoft(context),
                           ),
                         ),
                         OutlinedButton.icon(

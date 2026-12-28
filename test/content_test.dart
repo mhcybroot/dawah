@@ -1,4 +1,5 @@
 import 'package:why_are_we_here/data/curated_guides.dart';
+import 'package:why_are_we_here/data/word_by_word.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -16,5 +17,10 @@ void main() {
       ),
       isFalse,
     );
+  });
+  test('word by word for both opening ayat', () {
+    expect(WordByWord.bySlug['51-56']!.length, 6);
+    expect(WordByWord.bySlug['52-35']!.length, 8);
+    expect(WordByWord.bySlug['51-56']!.last.meaning, contains('worship'));
   });
 }
