@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../config/app_config.dart';
@@ -10,11 +9,9 @@ class AboutScreen extends StatelessWidget {
   const AboutScreen({
     super.key,
     required this.onGoArchive,
-    this.onOpenAdminWebOnly,
   });
 
   final VoidCallback onGoArchive;
-  final VoidCallback? onOpenAdminWebOnly;
 
   @override
   Widget build(BuildContext context) {
@@ -36,10 +33,10 @@ class AboutScreen extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [AppColors.navy950, AppColors.navy900],
+                colors: [AppColors.pine950, AppColors.pine900],
               ),
               border: Border(
-                bottom: BorderSide(color: Color(0x33E0B366)),
+                bottom: BorderSide(color: Color(0x33A9CBB4)),
               ),
             ),
             child: ContentContainer(
@@ -49,7 +46,7 @@ class AboutScreen extends StatelessWidget {
                 children: [
                   Text(
                     'ABOUT',
-                    style: AppTextStyles.eyebrow(color: AppColors.gold300),
+                    style: AppTextStyles.eyebrow(color: AppColors.sage300),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -59,7 +56,7 @@ class AboutScreen extends StatelessWidget {
                   const SizedBox(height: 10),
                   Text(
                     'One ayat (one verse of the Qur\'an) every day. None skipped. No pressure. Simple English for curious minds everywhere.',
-                    style: AppTextStyles.body(15.5, color: AppColors.onNavySoft),
+                    style: AppTextStyles.body(15.5, color: AppColors.onPineSoft),
                   ),
                 ],
               ),
@@ -76,7 +73,7 @@ class AboutScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     'Read slowly. Think freely. No debate, no pressure',
-                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                    style: AppTextStyles.display(30, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 14),
                   Text(
@@ -150,7 +147,7 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           Container(
-            color: AppColors.paperWarm,
+            color: AppColors.ivoryWarm,
             padding: const EdgeInsets.symmetric(vertical: 40),
             child: ContentContainer(
               maxWidth: 820,
@@ -161,7 +158,7 @@ class AboutScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     'Five explanation books checked for every ayat',
-                    style: AppTextStyles.display(30, color: AppColors.navy900),
+                    style: AppTextStyles.display(30, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 12),
                   Text(
@@ -189,7 +186,7 @@ class AboutScreen extends StatelessWidget {
                             t.$1,
                             style: AppTextStyles.display(
                               21,
-                              color: AppColors.navy900,
+                              color: AppColors.pine900,
                             ),
                           ),
                           Text(
@@ -212,8 +209,8 @@ class AboutScreen extends StatelessWidget {
                         onPressed: onGoArchive,
                         icon: const Icon(Icons.menu_book_rounded, size: 19),
                         style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.navy900,
-                          foregroundColor: AppColors.onNavy,
+                          backgroundColor: AppColors.pine900,
+                          foregroundColor: AppColors.onPine,
                           shape: const StadiumBorder(),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 24,
@@ -237,22 +234,6 @@ class AboutScreen extends StatelessWidget {
                         icon: const Icon(Icons.mail_outline_rounded, size: 17),
                         label: const Text('Email us: ${AppConfig.contactEmail}'),
                       ),
-                      if (kIsWeb && onOpenAdminWebOnly != null)
-                        TextButton.icon(
-                          onPressed: onOpenAdminWebOnly,
-                          icon: const Icon(
-                            Icons.edit_note_rounded,
-                            size: 18,
-                            color: AppColors.inkMuted,
-                          ),
-                          label: Text(
-                            'Editor page (web only)',
-                            style: AppTextStyles.body(
-                              13,
-                              color: AppColors.inkMuted,
-                            ),
-                          ),
-                        ),
                     ],
                   ),
                 ],
@@ -279,7 +260,7 @@ class _JourneyStatCard extends StatelessWidget {
       padding: const EdgeInsets.only(top: 14),
       decoration: const BoxDecoration(
         border: Border(
-          top: BorderSide(color: AppColors.gold500, width: 2),
+          top: BorderSide(color: AppColors.sage500, width: 2),
         ),
       ),
       child: Column(
@@ -287,7 +268,7 @@ class _JourneyStatCard extends StatelessWidget {
         children: [
           Text(
             stat,
-            style: AppTextStyles.display(30, color: AppColors.navy900),
+            style: AppTextStyles.display(30, color: AppColors.pine900),
           ),
           const SizedBox(height: 6),
           Text(
@@ -321,15 +302,15 @@ class _EasyStep extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 20,
-            backgroundColor: AppColors.navy900,
-            child: Text(number, style: AppTextStyles.body(16, color: AppColors.onNavy)),
+            backgroundColor: AppColors.pine900,
+            child: Text(number, style: AppTextStyles.body(16, color: AppColors.onPine)),
           ),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: AppTextStyles.display(20, color: AppColors.navy900)),
+                Text(title, style: AppTextStyles.display(20, color: AppColors.pine900)),
                 const SizedBox(height: 4),
                 Text(text, style: AppTextStyles.body(14.5, color: AppColors.inkSoft)),
               ],
