@@ -47,6 +47,10 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
   void initState() {
     super.initState();
     _noteCtrl.text = widget.controller.notesBySlug[widget.entry.slug] ?? '';
+    _player.onProgress = (position, duration) {
+      if (mounted) setState(() { _audioPosition = position; _audioDuration = duration; });
+    };
+    _player.preload(widget.entry.audioRecitationUrl ?? ayatAudioUrl(widget.entry.surahNumber, widget.entry.ayahNumber));
   }
 
   @override
@@ -278,28 +282,9 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 6,
-                    children: [
-                      StatusBadge(
-                        label: entry.displayOrderLabel,
-                        tone: BadgeTone.accent,
-                      ),
-                      StatusBadge(
-                        label: entry.statusLabel,
-                        tone: entry.isPublished
-                            ? BadgeTone.verified
-                            : BadgeTone.draft,
-                      ),
-                      StatusBadge(
-                        label:
-                            '${entry.verifiedTafsirCount} of 5 tafsirs verified',
-                        tone: entry.pendingTafsirCount == 0
-                            ? BadgeTone.verified
-                            : BadgeTone.pending,
-                      ),
-                    ],
+                  Text(
+                    '${entry.displayOrderLabel} · ${entry.verifiedTafsirCount} of 5 tafsirs checked',
+                    style: AppTextStyles.body(13.5, color: AppColors.sage300, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 14),
                   Text(
@@ -345,14 +330,12 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: ContentContainer(
               maxWidth: 820,
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: List.generate(
-                    stepLabels.length,
-                    (i) => Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ActionChip(
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: List.generate(
+                  stepLabels.length,
+                  (i) => ActionChip(
                         label: Text(stepLabels[i]),
                         onPressed: () => _jumpToStep(i),
                         backgroundColor: AppColors.surface,
@@ -362,9 +345,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           color: AppColors.inkSoft,
                           weight: FontWeight.w500,
                         ),
-                        shape: const StadiumBorder(),
-                      ),
-                    ),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
                 ),
               ),
@@ -545,9 +526,9 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             entry.step2Ayat.arabic,
                             textAlign: TextAlign.center,
                             style: AppTextStyles.arabic(
-                              34,
+                              40,
                               color: AppColors.onPine,
-                              height: 2.15,
+                              height: 2.3,
                             ),
                           ),
                         ),
@@ -558,7 +539,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             textAlign: TextAlign.center,
                             style: AppTextStyles.body(
                               14,
-                              color: AppColors.onPineMuted,
+                              color: AppColors.onPineSoft,
                               style: FontStyle.italic,
                             ),
                           ),
@@ -1637,10 +1618,8 @@ class _TafsirCard extends StatelessWidget {
                       letterSpacing: 0.6,
                     ),
                   ),
-                  StatusBadge(
-                    label: isPending ? 'Research pending' : 'Verified source',
-                    tone: isPending ? BadgeTone.pending : BadgeTone.verified,
-                  ),
+                  if (isPending)
+                    const StatusBadge(label: 'Research pending', tone: BadgeTone.pending),
                 ],
               ),
             ],
@@ -1692,8 +1671,8 @@ class _TafsirCard extends StatelessWidget {
               Text(
                 tafsir.citation,
                 style: AppTextStyles.body(
-                  12.5,
-                  color: AppColors.adaptiveInkMuted(context),
+                  13.5,
+                  color: AppColors.adaptiveInkSoft(context),
                 ),
               ),
               if (tafsir.sourceUrl != null && tafsir.sourceUrl!.isNotEmpty)
@@ -1706,7 +1685,7 @@ class _TafsirCard extends StatelessWidget {
                         child: Text(
                         'Open source',
                         style: AppTextStyles.body(
-                          12.5,
+                          13.5,
                           color: AppColors.adaptiveAccent(context),
                           weight: FontWeight.w600,
                         ).copyWith(decoration: TextDecoration.underline),

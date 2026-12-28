@@ -118,7 +118,7 @@ void main() {
     expect(find.text('What This Means For You'), findsOneWidget);
     expect(find.text('Lessons from this Ayat'), findsOneWidget);
     expect(find.text('Think About It'), findsOneWidget);
-    expect(find.text('Verified source'), findsWidgets);
+    expect(find.text('Open source'), findsWidgets);
 
     // Audio player is present with a real Play button and speed controls.
     expect(find.byKey(const Key('ayat-audio-play')), findsOneWidget);
