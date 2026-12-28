@@ -542,64 +542,6 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                     isLoading: widget.controller.isLoading && widget.controller.entries.isEmpty,
                   ),
                   const SizedBox(height: 18),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Find an ayat',
-                              style: AppTextStyles.body(
-                                13.5,
-                                color: AppColors.pine900,
-                                weight: FontWeight.w600,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            TextField(
-                              controller: _adminSearch,
-                              textInputAction: TextInputAction.search,
-                              onChanged: (_) => setState(() {}),
-                              decoration: const InputDecoration(
-                                filled: true,
-                                fillColor: AppColors.surface,
-                                hintText:
-                                    'Type a surah name, number like 52:35, or topic',
-                                prefixIcon: Icon(Icons.search_rounded),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      FilledButton.icon(
-                        onPressed: _confirmStartNew,
-                        icon: const Icon(Icons.add_rounded, size: 18),
-                        label: const Text('Start a new ayat'),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: widget.controller.entries
-                        .where((e) {
-                          final q = _adminSearch.text.trim().toLowerCase();
-                          return q.isEmpty || e.searchText.contains(q);
-                        })
-                        .map(
-                          (e) => ChoiceChip(
-                            label: Text('${e.shortRef} ${e.surahName} (${e.status})'),
-                            selected: _selectedSlug == e.slug,
-                            onSelected: (_) => _loadEntry(e),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                  const SizedBox(height: 22),
                   Form(
                     key: _formKey,
                     // Every part stays alive so typed values survive tab
@@ -883,6 +825,88 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           ),
                 const SiteFooter(),
               ],
+            ),
+          ),
+        ),
+        // Sticky search: finding an ayat stays one tap away while the
+        // long form scrolls. At narrow widths (555 and below) the row
+        // compacts, the hint shortens and entry chips scroll sideways
+        // in one line instead of stacking and pushing the form down.
+        Container(
+          key: const Key('admin-sticky-search'),
+          width: double.infinity,
+          decoration: const BoxDecoration(color: AppColors.ivory, border: Border(top: BorderSide(color: AppColors.borderStrong))),
+          padding: const EdgeInsets.fromLTRB(20, 10, 20, 4),
+          child: ContentContainer(
+            maxWidth: 1020,
+            padding: EdgeInsets.zero,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final narrow = constraints.maxWidth < 600;
+                final entries = widget.controller.entries.where((e) {
+                  final q = _adminSearch.text.trim().toLowerCase();
+                  return q.isEmpty || e.searchText.contains(q);
+                }).toList();
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Find an ayat',
+                                style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600),
+                              ),
+                              const SizedBox(height: 6),
+                              TextField(
+                                controller: _adminSearch,
+                                textInputAction: TextInputAction.search,
+                                onChanged: (_) => setState(() {}),
+                                decoration: InputDecoration(
+                                  filled: true,
+                                  fillColor: AppColors.surface,
+                                  isDense: narrow,
+                                  hintText: narrow ? 'Surah, 52:35, or topic' : 'Type a surah name, number like 52:35, or topic',
+                                  prefixIcon: const Icon(Icons.search_rounded),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        FilledButton.icon(
+                          onPressed: _confirmStartNew,
+                          icon: const Icon(Icons.add_rounded, size: 18),
+                          label: Text(narrow ? 'New ayat' : 'Start a new ayat'),
+                        ),
+                      ],
+                    ),
+                    if (entries.isNotEmpty)
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.only(top: 8, bottom: 6),
+                        child: Row(
+                          children: [
+                            for (final e in entries)
+                              Padding(
+                                padding: const EdgeInsets.only(right: 8),
+                                child: ChoiceChip(
+                                  label: Text('${e.shortRef} ${e.surahName} (${e.status})'),
+                                  selected: _selectedSlug == e.slug,
+                                  onSelected: (_) => _loadEntry(e),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                  ],
+                );
+              },
             ),
           ),
         ),
