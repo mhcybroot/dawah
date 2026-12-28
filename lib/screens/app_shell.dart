@@ -468,8 +468,8 @@ AppStrings.t('reading_settings_body'),
                     const SizedBox(height: 10),
                   ],
                   const Divider(height: 20),
-                  const Row(
-                    children: [
+                  Row(
+                    children: const [
                       Icon(Icons.accessibility_new_rounded, size: 20),
                       SizedBox(width: 8),
                       Text(
@@ -519,7 +519,7 @@ AppStrings.t('reading_settings_body'),
                     onChanged: (v) => c.setAccessibility(audioNavigation: v),
                   ),
                   const Divider(height: 20),
-                  const Row(
+                  Row(
                     children: [
                       Icon(Icons.download_done_rounded, size: 20),
                       SizedBox(width: 8),
