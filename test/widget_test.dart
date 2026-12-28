@@ -127,6 +127,8 @@ void main() {
     expect(tester.getSize(summaryFinder.first).height, greaterThan(60));
 
     // Toggle bookmark & mark read.
+    await tester.ensureVisible(find.text('Save').first);
+    await settle(tester);
     await tester.tap(find.text('Save').first);
     await settle(tester);
     expect(controller.bookmarkedSlugs.contains('52-35'), isTrue);
