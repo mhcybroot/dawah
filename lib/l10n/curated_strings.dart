@@ -3,6 +3,10 @@ import 'curated_bn.dart';
 import 'curated_es.dart';
 import 'curated_hi.dart';
 import 'curated_ur.dart';
+import 'entry_bn.dart';
+import 'entry_es.dart';
+import 'entry_hi.dart';
+import 'entry_ur.dart';
 
 /// Localized curated card bodies (feelings, duas, names meanings,
 /// glossary, FAQ, courses, kit, guide, surah intros, journeys,
@@ -13,15 +17,18 @@ import 'curated_ur.dart';
 /// not yet translated, never a guess.
 abstract final class CuratedStrings {
   static const Map<String, Map<String, String>> _tables = {
-    'bn': curatedBn,
-    'ur': curatedUr,
-    'hi': curatedHi,
-    'es': curatedEs,
+    'bn': {...curatedBn, ...entryBn},
+    'ur': {...curatedUr, ...entryUr},
+    'hi': {...curatedHi, ...entryHi},
+    'es': {...curatedEs, ...entryEs},
   };
 
   /// Translated curated string for [key], or [fallback] English.
   static String t(String key, String fallback) =>
       _tables[AppStrings.locale]?[key] ?? fallback;
+
+  static String entry(String slug, String field, String fallback) =>
+      t('entry.$slug.$field', fallback);
 
   static int coverage(String code) => _tables[code]?.length ?? 0;
 

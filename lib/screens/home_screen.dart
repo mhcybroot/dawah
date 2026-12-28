@@ -589,7 +589,7 @@ class _FeaturedAyatCard extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           Text(
-            entry.step1Question.hook,
+            CuratedStrings.entry(entry.slug, 'hook', entry.step1Question.hook),
             style: AppTextStyles.body(15, color: AppColors.adaptiveInkSoft(context)),
           ),
           if (AppStrings.locale != 'en') ...[
