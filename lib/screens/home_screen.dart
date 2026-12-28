@@ -593,7 +593,7 @@ class _ProgressPanel extends StatelessWidget {
         const SizedBox(height: 18),
         Text('One ayat each day',style: AppTextStyles.display(32,color: AppColors.onPine,weight: FontWeight.w600,height: 1.12)),
         const SizedBox(height: 10),
-        Text('The order of revelation, from the first ayat. None skipped.',style: AppTextStyles.body(15.5,color: AppColors.onPineSoft)),
+        Text('The order of revelation, from the first ayat, and no ayat is skipped.',style: AppTextStyles.body(15.5,color: AppColors.onPineSoft)),
         const SizedBox(height: 20),
         OutlinedButton.icon(onPressed: () => Navigator.of(context).pushNamed('/journey'),style: OutlinedButton.styleFrom(foregroundColor: AppColors.sage300,side: const BorderSide(color: AppColors.onPineBorder),shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),padding: const EdgeInsets.symmetric(horizontal: 18,vertical: 13)),icon: const Icon(Icons.auto_awesome_outlined,size: 17),label: const Text('See the journey')),
       ]),
