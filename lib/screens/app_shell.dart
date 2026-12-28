@@ -297,7 +297,7 @@ AppStrings.t('reading_settings_body'),
                       key: Key('language-option-${language.code}'),
                       contentPadding:
                           const EdgeInsets.symmetric(horizontal: 10),
-                      minTileHeight: 52,
+                      minTileHeight: 64,
                       selected: c.languageCode == language.code,
                       selectedTileColor: AppColors.isDark(ctx)
                           ? AppColors.pine800
@@ -321,17 +321,22 @@ AppStrings.t('reading_settings_body'),
                         // हिन्दी needs Devanagari, বাংলা needs
                         // Bengali, اردو needs Nastaliq. Arabic
                         // alone rendered Hindi blank.
-                        style: AppTextStyles.body(
-                          16,
+                        style: AppTextStyles.nativeScript(
+                          language.code,
+                          16.5,
                           color: Theme.of(ctx).colorScheme.onSurface,
-                          weight: FontWeight.w600,
-                          height: 1.75,
                         ),
                       ),
                       subtitle: Text(
                         language.isReady
                             ? AppStrings.t('ready')
                             : AppStrings.t('research_pending'),
+                        style: AppTextStyles.body(
+                          13.5,
+                          color: AppColors.adaptiveInkSoft(ctx),
+                          weight: FontWeight.w600,
+                          height: 1.45,
+                        ),
                       ),
                       onTap: () => c.setLanguage(language.code),
                     ),
