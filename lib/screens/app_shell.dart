@@ -362,7 +362,9 @@ class _AppShellState extends State<AppShell> {
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.dark_mode_rounded),
                     title: const Text('Dark mode'),
-                    subtitle: const Text('Dark screen, easier at night'),
+                    subtitle: Text(c.isDarkMode
+                        ? 'On now. Dark screen, easier at night'
+                        : 'Off now. Tap to make the screen dark'),
                     value: c.isDarkMode,
                     onChanged: c.setDarkMode,
                   ),
