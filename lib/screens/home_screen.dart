@@ -311,8 +311,7 @@ class _HeroBanner extends StatelessWidget {
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
           child: Text(
-            '${AppConfig.subtitle} One ayat at a time, in 7 calm steps, '
-            'with clear sources.',
+            '${AppConfig.subtitle} One ayat a day, with its sources.',
             textAlign: isWide ? TextAlign.left : TextAlign.center,
             style: AppTextStyles.body(
               16,
@@ -334,7 +333,7 @@ class _HeroBanner extends StatelessWidget {
                 foregroundColor: AppColors.pine950,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
-                shape: const StadiumBorder(),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               icon: const Icon(Icons.menu_book_rounded, size: 18),
               label: const Text(
@@ -350,7 +349,7 @@ class _HeroBanner extends StatelessWidget {
                 side: const BorderSide(color: Color(0x66CDE3D2)),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
-                shape: const StadiumBorder(),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               child: const Text(
                 'See all ayat',
@@ -451,7 +450,7 @@ class _FeaturedAyatCard extends StatelessWidget {
       padding: const EdgeInsets.all(26),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
         boxShadow: const [
           BoxShadow(
@@ -474,8 +473,8 @@ class _FeaturedAyatCard extends StatelessWidget {
                   children: [
                     Text(
                       entry.isPublished
-                          ? "TODAY'S AYAT"
-                          : 'NEXT SCHEDULED AYAT',
+                          ? "Today's ayat"
+                          : 'Next ayat',
                       style: AppTextStyles.eyebrow(),
                     ),
                     StatusBadge(
@@ -568,7 +567,7 @@ class _FeaturedAyatCard extends StatelessWidget {
                 foregroundColor: AppColors.onPine,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
-                shape: const StadiumBorder(),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               icon: const Icon(Icons.auto_stories_outlined, size: 18),
               label: const Text('Read all 7 steps',
@@ -594,7 +593,7 @@ class _ProgressPanel extends StatelessWidget {
         const SizedBox(height: 18),
         Text('One ayat each day',style: AppTextStyles.display(32,color: AppColors.onPine,weight: FontWeight.w600,height: 1.12)),
         const SizedBox(height: 10),
-        Text('Read today, come back tomorrow. The journey follows the order of revelation, and no ayat is skipped.',style: AppTextStyles.body(15.5,color: AppColors.onPineSoft)),
+        Text('The order of revelation, from the first ayat. None skipped.',style: AppTextStyles.body(15.5,color: AppColors.onPineSoft)),
         const SizedBox(height: 20),
         OutlinedButton.icon(onPressed: () => Navigator.of(context).pushNamed('/journey'),style: OutlinedButton.styleFrom(foregroundColor: AppColors.sage300,side: const BorderSide(color: AppColors.onPineBorder),shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),padding: const EdgeInsets.symmetric(horizontal: 18,vertical: 13)),icon: const Icon(Icons.auto_awesome_outlined,size: 17),label: const Text('See the journey')),
       ]),

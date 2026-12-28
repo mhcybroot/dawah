@@ -186,7 +186,7 @@ ThemeData buildAppTheme() {
     useMaterial3: true,
     colorScheme: colorScheme,
     scaffoldBackgroundColor: AppColors.ivory,
-    cardTheme: CardThemeData(elevation: 0, margin: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: BorderSide(color: AppColors.border))),
+    cardTheme: CardThemeData(elevation: 0, margin: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: AppColors.border))),
     dividerTheme: const DividerThemeData(space: 32, thickness: 1),
     focusColor: AppColors.sage600.withValues(alpha: 0.22),
     filledButtonTheme: FilledButtonThemeData(
@@ -240,15 +240,15 @@ ThemeData buildAppTheme() {
       fillColor: AppColors.ivory,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: AppColors.borderStrong),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: AppColors.borderStrong),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: AppColors.sage600, width: 1.8),
       ),
       labelStyle: AppTextStyles.body(14, color: AppColors.inkSoft),
@@ -270,7 +270,7 @@ ThemeData buildAppTheme() {
       backgroundColor: AppColors.pine900,
       contentTextStyle: AppTextStyles.body(14, color: AppColors.onPine),
       behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     ),
   );
 }
@@ -293,7 +293,7 @@ ThemeData buildAppDarkTheme() {
     useMaterial3: true,
     colorScheme: darkColorScheme,
     scaffoldBackgroundColor: darkBg,
-    cardTheme: CardThemeData(elevation: 0, margin: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: BorderSide(color: AppColors.onPineBorder))),
+    cardTheme: CardThemeData(elevation: 0, margin: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: AppColors.onPineBorder))),
     dividerTheme: const DividerThemeData(space: 32, thickness: 1),
     focusColor: AppColors.sage300.withValues(alpha: 0.26),
     filledButtonTheme: FilledButtonThemeData(
@@ -347,15 +347,15 @@ ThemeData buildAppDarkTheme() {
       fillColor: darkSurface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: AppColors.onPineBorder),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: AppColors.onPineBorder),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: AppColors.sage400, width: 1.8),
       ),
       labelStyle: AppTextStyles.body(14, color: AppColors.onPineSoft),
@@ -366,7 +366,7 @@ ThemeData buildAppDarkTheme() {
       backgroundColor: AppColors.pine850,
       contentTextStyle: AppTextStyles.body(14, color: AppColors.onPine),
       behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     ),
   );
 }
