@@ -192,31 +192,19 @@ class _AppShellState extends State<AppShell> {
             ),
             actions: [
               if (isWide) ...[
-                _TopNavButton(
-                  label: AppStrings.t('nav_home'),
-                  active:
-                      !_showAdmin && activeEntry == null && _tab == AppTab.home,
-                  onTap: () => _goTab(AppTab.home),
-                ),
-                _TopNavButton(
-                  label: AppStrings.t('nav_explore'),
-                  active: !_showAdmin &&
-                      activeEntry == null &&
-                      _tab == AppTab.explore,
-                  onTap: () => _goTab(AppTab.explore),
-                ),
-                _TopNavButton(
-                  label: AppStrings.t('nav_archive'),
-                  active: !_showAdmin &&
-                      (activeEntry != null || _tab == AppTab.archive),
-                  onTap: () => _goTab(AppTab.archive),
-                ),
-                _TopNavButton(
-                  label: AppStrings.t('nav_about'),
-                  active:
-                      !_showAdmin && activeEntry == null && _tab == AppTab.about,
-                  onTap: () => _goTab(AppTab.about),
-                ),
+                // An ayat page and the admin page are not one of the
+                // four tabs, so no tab is marked as this page there.
+                // Marking Archive on every ayat page told readers and
+                // screen readers they were in the archive when the
+                // ayat may have been opened from Home or Explore.
+                for (final tab in AppTab.values)
+                  _TopNavButton(
+                    label: AppStrings.t('nav_${tab.name}'),
+                    active: !_showAdmin &&
+                        activeEntry == null &&
+                        _tab == tab,
+                    onTap: () => _goTab(tab),
+                  ),
               ],
               IconButton(
                 key: const Key('home-settings-button'),
@@ -236,36 +224,10 @@ class _AppShellState extends State<AppShell> {
           body: SafeArea(top: false, child: body),
           bottomNavigationBar: isWide
               ? null
-              : NavigationBar(
-                  selectedIndex: activeEntry != null ? AppTab.archive.index : _tab.index,
-                  onDestinationSelected: (index) =>
-                      _goTab(AppTab.values[index]),
-                  destinations: [
-                    NavigationDestination(
-                      icon: Icon(Icons.nights_stay_outlined),
-                      selectedIcon: Icon(Icons.nights_stay_rounded),
-                      label: AppStrings.t('nav_home'),
-                      tooltip: AppStrings.t('tooltip_home'),
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.explore_outlined),
-                      selectedIcon: Icon(Icons.explore_rounded),
-                      label: AppStrings.t('nav_explore'),
-                      tooltip: AppStrings.t('tooltip_explore'),
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.auto_stories_outlined),
-                      selectedIcon: Icon(Icons.auto_stories_rounded),
-                      label: AppStrings.t('nav_archive'),
-                      tooltip: AppStrings.t('tooltip_archive'),
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.info_outline_rounded),
-                      selectedIcon: Icon(Icons.info_rounded),
-                      label: AppStrings.t('nav_about'),
-                      tooltip: AppStrings.t('tooltip_about'),
-                    ),
-                  ],
+              : _BottomNav(
+                  activeTab: (_showAdmin || activeEntry != null) ? null : _tab,
+                  reduceMotion: widget.controller.reduceMotion,
+                  onTap: _goTab,
                 ),
         );
       },
@@ -626,6 +588,98 @@ class _TopNavButton extends StatelessWidget {
             weight: active ? FontWeight.w700 : FontWeight.w500,
           ),
         ),
+        ),
+      ),
+    );
+  }
+}
+
+
+/// Bottom bar for narrow screens. Built by hand because the stock
+/// NavigationBar always marks one destination selected, and on an
+/// ayat page or the admin page none of the four tabs is the open
+/// page. Colours match the top bar: deep green ground, sage pill
+/// behind the open page, ivory words.
+class _BottomNav extends StatelessWidget {
+  const _BottomNav({
+    required this.activeTab,
+    required this.reduceMotion,
+    required this.onTap,
+  });
+
+  final AppTab? activeTab;
+  final bool reduceMotion;
+  final ValueChanged<AppTab> onTap;
+
+  static const _icons = <AppTab, (IconData, IconData)>{
+    AppTab.home: (Icons.nights_stay_outlined, Icons.nights_stay_rounded),
+    AppTab.explore: (Icons.explore_outlined, Icons.explore_rounded),
+    AppTab.archive: (Icons.auto_stories_outlined, Icons.auto_stories_rounded),
+    AppTab.about: (Icons.info_outline_rounded, Icons.info_rounded),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.pine950,
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 68,
+          child: Row(
+            children: [
+              for (final tab in AppTab.values)
+                Expanded(child: _item(tab)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _item(AppTab tab) {
+    final active = tab == activeTab;
+    final label = AppStrings.t('nav_${tab.name}');
+    final (icon, selectedIcon) = _icons[tab]!;
+    return Semantics(
+      button: true,
+      selected: active,
+      label: active ? AppStrings.t('nav_this_page', {'label': label}) : label,
+      child: InkWell(
+        key: Key('bottom-nav-${tab.name}'),
+        onTap: () => onTap(tab),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AnimatedContainer(
+              duration: reduceMotion
+                  ? Duration.zero
+                  : const Duration(milliseconds: 200),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 18, vertical: 3),
+              decoration: BoxDecoration(
+                color: active ? AppColors.sage300 : Colors.transparent,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Icon(
+                active ? selectedIcon : icon,
+                size: 23,
+                color: active ? AppColors.pine950 : AppColors.onPineMuted,
+              ),
+            ),
+            const SizedBox(height: 3),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.body(
+                11.5,
+                color: active ? AppColors.sage300 : AppColors.onPineMuted,
+                weight: active ? FontWeight.w700 : FontWeight.w500,
+                height: 1.2,
+              ),
+            ),
+          ],
         ),
       ),
     );
