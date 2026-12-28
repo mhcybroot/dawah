@@ -867,7 +867,6 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       showSelectedIcon: false,
                       onSelectionChanged: (v) => setState(() => _compareView = v.first),
                     ),
-                    ),
                   ],
                 ),
                 const SizedBox(height: 8),
