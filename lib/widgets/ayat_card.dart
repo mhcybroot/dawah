@@ -143,34 +143,30 @@ class AyatCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                runSpacing: 8,
                 children: [
-                  Expanded(
-                    child: Text(
-                      '${entry.surahName} ${entry.shortRef} · ${entry.topic}',
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.body(
-                        13.5,
-                        color: AppColors.inkSoft,
-                        weight: FontWeight.w500,
-                      ),
+                  Text(
+                    '${entry.surahName} ${entry.shortRef} · ${entry.topic}',
+                    style: AppTextStyles.body(
+                      13.5,
+                      color: AppColors.ink,
+                      weight: FontWeight.w600,
+                      height: 1.4,
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  Flexible(
-                    child: Row(
+                  Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Flexible(
-                        child: Text(
+                      Text(
                         'Read in 7 easy steps',
-                        overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.body(
                           13,
                           color: AppColors.pine800,
-                          weight: FontWeight.w600,
-                        ),
+                          weight: FontWeight.w700,
                         ),
                       ),
                       const SizedBox(width: 3),
@@ -180,7 +176,6 @@ class AyatCard extends StatelessWidget {
                         color: AppColors.sage600,
                       ),
                     ],
-                    ),
                   ),
                 ],
               ),
