@@ -55,7 +55,7 @@ class HomeScreen extends StatelessWidget {
                       final largeText =
                           MediaQuery.textScalerOf(context).scale(1) > 1.3;
                       final message = Text(
-                        'Daily reminder (${controller.dailyReminderTime}): "${featured.step1Question.headline}" is ready for your quiet read today.',
+                        'Daily reminder (${controller.dailyReminderTime}): "${featured.step1Question.headline}" is ready to read today.',
                         style: AppTextStyles.body(13.5, color: AppColors.ink),
                       );
                       final button = TextButton(
@@ -97,7 +97,7 @@ class HomeScreen extends StatelessWidget {
             ),
           // Featured today's/latest ayat + honest 6,236 progress panel
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 26),
+            padding: const EdgeInsets.symmetric(vertical: 20),
             child: ContentContainer(
               child: controller.isLoading
                   ? Center(
@@ -163,7 +163,7 @@ class HomeScreen extends StatelessWidget {
           // How the journey works (order of revelation)
           Container(
             color: AppColors.ivoryWarm,
-            padding: const EdgeInsets.symmetric(vertical: 26),
+            padding: const EdgeInsets.symmetric(vertical: 20),
             child: ContentContainer(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,7 +192,7 @@ class HomeScreen extends StatelessWidget {
           // Entries currently available
           if (controller.entries.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 26),
+              padding: const EdgeInsets.symmetric(vertical: 20),
               child: ContentContainer(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -477,12 +477,6 @@ class _FeaturedAyatCard extends StatelessWidget {
                           : 'Next ayat',
                       style: AppTextStyles.eyebrow(),
                     ),
-                    StatusBadge(
-                      label: entry.statusLabel,
-                      tone: entry.isPublished
-                          ? BadgeTone.verified
-                          : BadgeTone.draft,
-                    ),
                   ],
                 ),
               ),
@@ -589,7 +583,7 @@ class _ProgressPanel extends StatelessWidget {
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(color: AppColors.pine900,borderRadius: BorderRadius.circular(20),border: Border.all(color: AppColors.onPineBorder)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start,children: [
-        const DawnArchMotif(height: 120),
+        const DawnArchMotif(height: 96),
         const SizedBox(height: 18),
         Text('One ayat each day',style: AppTextStyles.display(32,color: AppColors.onPine,weight: FontWeight.w600,height: 1.12)),
         const SizedBox(height: 10),
@@ -609,11 +603,11 @@ class _SevenStepsOverview extends StatelessWidget {
   static const _steps = [
     ('01', 'The Question', 'A universal human question anyone would pause at.'),
     ('02', 'The Ayat', 'Arabic RTL, simple English, and exact reference.'),
-    ('03', 'The Context', 'When and why revealed, uncertainty honestly noted.'),
+    ('03', 'The Context', 'When and why it was revealed. Uncertain points are marked.'),
     ('04', 'Five Tafsirs', 'Verified summaries with real citations and links.'),
     ('05', 'Agree & Differ', 'Where scholars align and where emphasis differs.'),
-    ('06', 'For You & Lessons', 'Gentle reflection plus 3-5 sourced lessons.'),
-    ('07', 'Think About It', 'One quiet closing question, zero pressure.'),
+    ('06', 'For You & Lessons', 'Reflection plus 3 to 5 lessons, each with its source.'),
+    ('07', 'Think About It', 'One closing question. No pressure.'),
   ];
 
   @override
