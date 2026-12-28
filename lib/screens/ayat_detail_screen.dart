@@ -346,13 +346,13 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           onPressed: () => _jumpToStep(i),
                           style: OutlinedButton.styleFrom(
                             backgroundColor: AppColors.surface,
-                            foregroundColor: AppColors.inkSoft,
-                            side: const BorderSide(color: AppColors.border),
-                            minimumSize: const Size(0, 56),
+                            foregroundColor: AppColors.pine900,
+                            side: const BorderSide(color: AppColors.borderStrong),
+                            minimumSize: const Size(0, 60),
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           ),
-                          child: Text(stepLabels[i], textAlign: TextAlign.center, style: AppTextStyles.body(13, color: AppColors.inkSoft, weight: FontWeight.w600, height: 1.25)),
+                          child: Text(stepLabels[i], textAlign: TextAlign.center, style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600, height: 1.25)),
                         ),
                       ),
                     ),
@@ -549,9 +549,10 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             entry.step2Ayat.transliteration!,
                             textAlign: TextAlign.center,
                             style: AppTextStyles.body(
-                              14,
+                              15,
                               color: AppColors.onPineSoft,
                               style: FontStyle.italic,
+                              height: 1.55,
                             ),
                           ),
                         ],
@@ -570,8 +571,9 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           '${entry.step2Ayat.reference} · ${entry.step2Ayat.translationSource}',
                           textAlign: TextAlign.center,
                           style: AppTextStyles.body(
-                            12.5,
+                            13.5,
                             color: AppColors.onPineSoft,
+                            weight: FontWeight.w500,
                           ),
                         ),
                       ],
@@ -707,7 +709,9 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             ),
                           ),
                           Expanded(
-                            child: Slider(
+                            child: SliderTheme(
+                              data: SliderTheme.of(context).copyWith(trackHeight: 4, thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7), overlayShape: const RoundSliderOverlayShape(overlayRadius: 14)),
+                              child: Slider(
                               key: const Key('ayat-audio-progress'),
                               value: _audioDuration == Duration.zero
                                   ? 0
@@ -731,6 +735,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                   'Audio position '
                                   '${formatAudioTime(_audioPosition)} of '
                                   '${formatAudioTime(_audioDuration)}',
+                              ),
                             ),
                           ),
                           Text(
@@ -1591,14 +1596,16 @@ class _TafsirCard extends StatelessWidget {
                       style: AppTextStyles.display(
                         24,
                         color: AppColors.adaptiveHeading(context),
+                        weight: FontWeight.w600,
                       ),
                     ),
               const SizedBox(height: 2),
               Text(
                 '${tafsir.author} · ${tafsir.era}',
                 style: AppTextStyles.body(
-                  13.5,
+                  14,
                   color: AppColors.adaptiveInkSoft(context),
+                  weight: FontWeight.w500,
                 ),
               ),
               const SizedBox(height: 8),
