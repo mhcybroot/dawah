@@ -485,3 +485,58 @@ class _FooterLink extends StatelessWidget {
     );
   }
 }
+
+/// Entry photo, bundled asset or remote URL, with a calm deep green
+/// placeholder while it loads and nothing broken if it fails.
+class EntryPhoto extends StatelessWidget {
+  const EntryPhoto({
+    super.key,
+    required this.photo,
+    required this.alt,
+    this.aspectRatio = 16 / 9,
+    this.borderRadius = 12,
+  });
+
+  final String photo;
+  final String alt;
+  final double aspectRatio;
+  final double borderRadius;
+
+  @override
+  Widget build(BuildContext context) {
+    final trimmed = photo.trim();
+    final placeholder = ColoredBox(
+      color: AppColors.pine900,
+      child: Center(
+        child: Icon(
+          Icons.wb_twilight_rounded,
+          color: AppColors.sage300,
+          size: 34,
+        ),
+      ),
+    );
+    final image = trimmed.startsWith('assets/')
+        ? Image.asset(
+            trimmed,
+            fit: BoxFit.cover,
+            semanticLabel: alt.isEmpty ? null : alt,
+            errorBuilder: (_, _, _) => placeholder,
+          )
+        : Image.network(
+            trimmed,
+            fit: BoxFit.cover,
+            semanticLabel: alt.isEmpty ? null : alt,
+            loadingBuilder: (_, child, progress) =>
+                progress == null ? child : placeholder,
+            errorBuilder: (_, _, _) => placeholder,
+          );
+    return Semantics(
+      image: true,
+      label: alt.isEmpty ? null : alt,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(borderRadius),
+        child: AspectRatio(aspectRatio: aspectRatio, child: image),
+      ),
+    );
+  }
+}
