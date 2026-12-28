@@ -58,6 +58,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
   void didUpdateWidget(covariant AyatDetailScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.entry.slug != widget.entry.slug) {
+      _ayatViewTab = 0;
       _noteCtrl.text = widget.controller.notesBySlug[widget.entry.slug] ?? '';
       if (_scrollController.hasClients) {
         _scrollController.jumpTo(0);
@@ -414,6 +415,10 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 const SizedBox(height: 14),
                 // Chips wrap to the next line at large text sizes,
                 // a segmented bar would cut the words off.
+                // Real buttons, not chips: a chip tap could look dead
+                // when its selected colour matched the page. Each
+                // button is a full 48px target with a clear filled
+                // deep green selected state and a stable key.
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -423,12 +428,46 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       (1, 'Transliteration'),
                       (2, 'Word by Word'),
                     ])
-                      ChoiceChip(
-                        showCheckmark: false,
-                        label: Text(label),
+                      Semantics(
+                        button: true,
                         selected: _ayatViewTab == value,
-                        onSelected: (_) =>
-                            setState(() => _ayatViewTab = value),
+                        child: OutlinedButton(
+                          key: Key('ayat-view-tab-$value'),
+                          onPressed: () =>
+                              setState(() => _ayatViewTab = value),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(0, 48),
+                            backgroundColor: _ayatViewTab == value
+                                ? AppColors.pine900
+                                : AppColors.surface,
+                            foregroundColor: _ayatViewTab == value
+                                ? AppColors.onPine
+                                : AppColors.pine900,
+                            side: BorderSide(
+                              color: _ayatViewTab == value
+                                  ? AppColors.pine900
+                                  : AppColors.borderStrong,
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 12,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          child: Text(
+                            label,
+                            style: AppTextStyles.body(
+                              14,
+                              color: _ayatViewTab == value
+                                  ? AppColors.onPine
+                                  : AppColors.pine900,
+                              weight: FontWeight.w700,
+                              height: 1.2,
+                            ),
+                          ),
+                        ),
                       ),
                   ],
                 ),
