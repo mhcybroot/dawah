@@ -147,10 +147,16 @@ class AppwriteAyatRepository implements AyatRepository {
               final seedTafsir = seedTafsirs[normName(t.name)];
               if (t.hasFullMeaning) {
                 // Full meaning already shown. Repair a stale stored
-                // kind so the label can never say summary only.
-                if (t.textKind == 'summary') {
+                // kind so the label can never say summary only, and
+                // fill a missing short exact excerpt from seed.
+                final quoteGap = (t.quotedPhrase ?? '').trim().isEmpty &&
+                    (seedTafsir?.quotedPhrase ?? '').trim().isNotEmpty;
+                if (t.textKind == 'summary' || quoteGap) {
                   filled = true;
-                  return t.copyWith(textKind: 'faithful');
+                  return t.copyWith(
+                    textKind: t.textKind == 'summary' ? 'faithful' : t.textKind,
+                    quotedPhrase: quoteGap ? seedTafsir!.quotedPhrase : t.quotedPhrase,
+                  );
                 }
                 return t;
               }
@@ -163,6 +169,9 @@ class AppwriteAyatRepository implements AyatRepository {
                 sourceUrl: seedTafsir.sourceUrl,
                 sourceNote: seedTafsir.sourceNote,
                 textKind: seedTafsir.textKind,
+                quotedPhrase: (t.quotedPhrase ?? '').trim().isEmpty
+                    ? seedTafsir.quotedPhrase
+                    : t.quotedPhrase,
               );
             }).toList();
             if (filled) result = result.copyWith(step4Tafsirs: tafsirs);
