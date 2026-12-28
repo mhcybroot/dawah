@@ -437,7 +437,7 @@ ThemeData buildAppTheme() {
       ),
     ),
     chipTheme: ChipThemeData(
-      backgroundColor: AppColors.ivoryWarm,
+      backgroundColor: AppColors.surface,
       selectedColor: AppColors.pine900,
       checkmarkColor: AppColors.onPine,
       side: const BorderSide(color: AppColors.sage700, width: 1.4),

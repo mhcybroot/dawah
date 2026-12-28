@@ -153,7 +153,7 @@ class AdminOpsPanel extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: AppColors.adaptiveWarm(context),
+                    color: AppColors.adaptiveSurface(context),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: AppColors.adaptiveBorder(context)),
                   ),
@@ -352,7 +352,7 @@ class _StatChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.adaptiveWarm(context),
+        color: AppColors.adaptiveSurface(context),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.adaptiveBorder(context)),
       ),
