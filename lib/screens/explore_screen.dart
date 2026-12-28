@@ -130,7 +130,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogCtx).pop(),
-            child: const Text('Close'),
+            child: Text(AppStrings.t('close')),
           ),
           if (entry != null)
             FilledButton.icon(
@@ -143,7 +143,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 foregroundColor: AppColors.onPine,
               ),
               icon: const Icon(Icons.auto_stories_outlined, size: 17),
-              label: const Text('Read this ayat'),
+              label: Text(AppStrings.t('read_ayat')),
             ),
         ],
       ),
@@ -220,13 +220,13 @@ Text(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'How are you feeling right now?',
+                    AppStrings.t('explore_feelings_title'),
                     key: _feelingsKey,
                     style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Tap a feeling. We will show one ayat for it.',
+                    AppStrings.t('explore_feelings_body'),
                     style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(context)),
                   ),
                   const SizedBox(height: 16),
@@ -477,7 +477,7 @@ Text(
                                         Icons.auto_stories_outlined,
                                         size: 17,
                                       ),
-                                      label: const Text('Read this ayat'),
+                                      label: Text(AppStrings.t('read_ayat')),
                                     )
                                   else
                                     const StatusBadge(
@@ -577,7 +577,7 @@ Text(
                                     ),
                                   ),
                                   const SizedBox(height: 10),
-                                  Text('Source: ${n.source}', style: AppTextStyles.body(15, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700, height: 1.4)),
+                                  Text(AppStrings.t('source_named', {'source': n.source}), style: AppTextStyles.body(15, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700, height: 1.4)),
                                 ],
                               ),
                             ),
@@ -597,8 +597,8 @@ Text(
                         ? Icons.expand_less_rounded
                         : Icons.expand_more_rounded),
                     label: Text(_showAllNames
-                        ? 'Show fewer names'
-                        : 'Show all ${CuratedGuides.namesOfAllah.where((n) => !n.pending).length} names with sources'),
+                        ? AppStrings.t('show_fewer_names')
+                        : AppStrings.t('show_all_names_count', {'count': CuratedGuides.namesOfAllah.where((n) => !n.pending).length})),
                   ),
                   const SizedBox(height: 24),
                   Container(
@@ -647,7 +647,7 @@ Text(
                             Icons.auto_stories_outlined,
                             size: 17,
                           ),
-                          label: const Text('Read Quran 52:35'),
+                          label: Text(AppStrings.t('read_quran_ref', {'ref': '52:35'})),
                         ),
                       ],
                     ),
@@ -774,7 +774,7 @@ Text(
                               foregroundColor: AppColors.onPine,
                             ),
                             icon: const Icon(Icons.favorite_border_outlined, size: 17),
-                            label: const Text('Save gratitude'),
+                            label: Text(AppStrings.t('save_gratitude')),
                           ),
                         ),
                         if (widget.controller.gratitudeEntries.isNotEmpty) ...[
@@ -857,7 +857,7 @@ Text(
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
-                                  content: Text('Reading Together invite copied!'),
+                                  content: Text(AppStrings.t('invite_copied')),
                                 ),
                               );
                             }
@@ -868,7 +868,7 @@ Text(
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           ),
                           icon: const Icon(Icons.group_add_outlined, size: 18),
-                          label: const Text('Copy invite link'),
+                          label: Text(AppStrings.t('copy_invite')),
                         ),
                       ],
                     ),
@@ -951,7 +951,7 @@ Text(
                                 foregroundColor: AppColors.onPine,
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                               ),
-                                child: const Text('Read now'),
+                                child: Text(AppStrings.t('read_now')),
                               ),
                             )
                           else
@@ -979,7 +979,7 @@ Text(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Explore by big life topic',
+                    AppStrings.t('explore_topics_title'),
                     key: _topicsKey,
                     style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
@@ -1088,7 +1088,7 @@ Text(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Key words in plain English',
+                    AppStrings.t('explore_glossary_title'),
                     style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
@@ -1143,7 +1143,7 @@ Text(
                   ),
                   const SizedBox(height: 22),
                   Text(
-                    'Answers for first-time readers',
+                    AppStrings.t('explore_answers_title'),
                     style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
@@ -1276,7 +1276,7 @@ Text(
                                   'mailto:${AppConfig.contactEmail}?subject=Question%20from%20Reader&body=$body',
                                 );
                               },
-                              child: const Text('Email directly'),
+                              child: Text(AppStrings.t('email_directly')),
                             ),
                             FilledButton(
                               onPressed: _submitQuestion,
@@ -1284,7 +1284,7 @@ Text(
                                 backgroundColor: AppColors.pine900,
                                 foregroundColor: AppColors.onPine,
                               ),
-                              child: const Text('Send question'),
+                              child: Text(AppStrings.t('send_question')),
                             ),
                           ],
                         ),
@@ -1314,7 +1314,7 @@ Text(
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'New Muslim Starter Guide',
+                            AppStrings.t('explore_guide_title'),
                             style: Theme.of(context)
                                 .textTheme
                                 .titleLarge
@@ -1402,7 +1402,7 @@ Text(
                           'mailto:${AppConfig.contactEmail}?subject=New%20Muslim%20Mentor%20Request',
                         ),
                         icon: const Icon(Icons.mail_outline),
-                        label: const Text('Request a friendly mentor (dawah@mhr.bd)'),
+                        label: Text(AppStrings.t('mentor_request')),
                         style: FilledButton.styleFrom(
                           backgroundColor: AppColors.pine900,
                           foregroundColor: AppColors.onPine,
@@ -1429,7 +1429,7 @@ Text(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Courses and live classes',
+                    AppStrings.t('explore_courses_title'),
                     key: _coursesKey,
                     style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
@@ -1537,7 +1537,7 @@ Text(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Street dawah kit',
+                    AppStrings.t('explore_kit_title'),
                     style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
