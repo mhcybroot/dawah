@@ -368,7 +368,7 @@ class _HeroBanner extends StatelessWidget {
       ),
       padding: EdgeInsets.symmetric(
         horizontal: 24,
-        vertical: isWide ? 40 : 30,
+        vertical: isWide ? 34 : 26,
       ),
       child: ContentContainer(
         maxWidth: 1040,
@@ -380,11 +380,11 @@ class _HeroBanner extends StatelessWidget {
                   Expanded(flex: 4, child: words),
                   const SizedBox(width: 36),
                   SizedBox(
-                    width: 340,
+                    width: 360,
                     child: Stack(
                       alignment: Alignment.topCenter,
                       children: [
-                        const DawnArchMotif(height: 340),
+                        const DawnArchMotif(height: 360),
                         if (entry != null)
                           Padding(
                             padding: const EdgeInsets.fromLTRB(42, 54, 42, 0),
