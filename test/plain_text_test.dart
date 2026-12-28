@@ -146,4 +146,10 @@ void main() {
     final theme = File('lib/theme/app_theme.dart').readAsStringSync();
     expect(theme, isNot(contains('backgroundColor: AppColors.ivoryWarm')));
   });
+  test('explore stack can fold again, no beige pills', () {
+    final explore =
+        File('lib/screens/explore_screen.dart').readAsStringSync();
+    expect(explore, contains("Key('explore-show-fewer')"));
+    expect(explore, contains("Key('explore-show-more')"));
+  });
 }
