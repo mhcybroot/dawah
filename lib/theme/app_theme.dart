@@ -17,12 +17,12 @@ abstract final class AppColors {
   static const Color inkSoft = Color(0xFF33473C);
   static const Color inkMuted = Color(0xFF2F4639);
   static const Color border = Color(0xFFDCD8C4);
-  static const Color borderStrong = Color(0xFFAEB99B);
+  static const Color borderStrong = Color(0xFF8FA382);
 
   // Sage accents. sage600 on ivory is about 6.2:1 (WCAG AA);
   static const Color sage300 = Color(0xFFCDE3D2);
   static const Color sage400 = Color(0xFFA9CBB4);
-  static const Color sage500 = Color(0xFF5E8F73);
+  static const Color sage500 = Color(0xFF47755C);
   static const Color sage600 = Color(0xFF2A6347);
   static const Color sage700 = Color(0xFF1E4D36);
   static const Color sageTint = Color(0x1F2A6347);
