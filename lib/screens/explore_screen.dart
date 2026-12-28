@@ -1522,7 +1522,7 @@ Text(
                                         vertical: 5,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.adaptiveWarm(context),
+                                        color: AppColors.adaptiveSurface(context),
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
@@ -1629,7 +1629,7 @@ Text(
                                         vertical: 5,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.adaptiveWarm(context),
+                                        color: AppColors.adaptiveSurface(context),
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
@@ -1736,7 +1736,7 @@ Text(
                                         vertical: 5,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.adaptiveWarm(context),
+                                        color: AppColors.adaptiveSurface(context),
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
@@ -1757,6 +1757,20 @@ Text(
                     },
                   ),
                 ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 28),
+            child: ContentContainer(
+              maxWidth: 880,
+              child: Center(
+                child: OutlinedButton.icon(
+                  key: const Key('explore-show-fewer'),
+                  onPressed: () => setState(() => _showMoreSections = false),
+                  icon: const Icon(Icons.expand_less_rounded, size: 20),
+                  label: Text(AppStrings.t('show_fewer')),
+                ),
               ),
             ),
           ),
