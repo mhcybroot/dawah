@@ -332,10 +332,10 @@ class _HeroBanner extends StatelessWidget {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               icon: const Icon(Icons.menu_book_rounded, size: 18),
-              label: const Text(
+              label: Text(
                 AppStrings.t('cta_start_reading'),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontWeight: FontWeight.w600),
+                style: const TextStyle(fontWeight: FontWeight.w600),
               ),
             ),
             OutlinedButton(
@@ -350,7 +350,7 @@ class _HeroBanner extends StatelessWidget {
               child: const Text(
                 'See all ayat',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontWeight: FontWeight.w600),
+                style: const TextStyle(fontWeight: FontWeight.w600),
               ),
             ),
           ],
