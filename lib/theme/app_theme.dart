@@ -101,6 +101,30 @@ abstract final class AppTextStyles {
   static double _safeLetterSpacing(double spacing) =>
       const {'bn', 'ur', 'hi'}.contains(AppStrings.locale) ? 0 : spacing;
 
+  /// The current language's own bundled face. Hindi reached only
+  /// through fallback rendered as replacement boxes wherever a
+  /// plain style or the default text theme carried no fallback,
+  /// because CanvasKit has no system fonts to fall back to. The
+  /// script face must be first, fallback is only for mixed text.
+  static String get _localeFace => switch (AppStrings.locale) {
+        'bn' => bengaliFont,
+        'hi' => devanagariFont,
+        'ur' => urduFont,
+        _ => bodyFont,
+      };
+
+  static bool get _scriptLocale =>
+      const {'bn', 'hi', 'ur'}.contains(AppStrings.locale);
+
+  /// Script faces bundle only 400 and 700. Asking for w500 or
+  /// w600 quietly fell back to a thin or missing cut.
+  static FontWeight _scriptWeight(FontWeight weight) {
+    if (!_scriptLocale) return weight;
+    return weight.index >= FontWeight.w600.index
+        ? FontWeight.w700
+        : FontWeight.w400;
+  }
+
   static const List<String> _scriptFallback = [
     arabicFont,
     'Noto Nastaliq Urdu',
@@ -117,11 +141,11 @@ abstract final class AppTextStyles {
     double letterSpacing = -0.3,
   }) {
     return TextStyle(
-      fontFamily: displayFont,
+      fontFamily: _scriptLocale ? _localeFace : displayFont,
       fontFamilyFallback: const [..._scriptFallback, 'Georgia', 'Noto Serif', 'serif'],
       fontSize: size,
       color: color,
-      fontWeight: weight,
+      fontWeight: _scriptWeight(weight),
       fontStyle: style,
       height: _minDisplayHeight(height),
       letterSpacing: _safeLetterSpacing(letterSpacing),
@@ -137,11 +161,11 @@ abstract final class AppTextStyles {
     double letterSpacing = 0,
   }) {
     return TextStyle(
-      fontFamily: bodyFont,
+      fontFamily: _localeFace,
       fontFamilyFallback: const [..._scriptFallback, 'Roboto', 'Segoe UI', 'Helvetica Neue', 'sans-serif'],
       fontSize: size,
       color: color,
-      fontWeight: weight,
+      fontWeight: _scriptWeight(weight),
       fontStyle: style,
       height: _minBodyHeight(height),
       letterSpacing: _safeLetterSpacing(letterSpacing),
@@ -246,6 +270,32 @@ ButtonStyle _focusRingStyle(Color ring, {Color? restingSide}) {
   );
 }
 
+/// Every default text style carries the script face and fallback.
+/// Without this, any Text with a plain style (settings headings,
+/// chip labels) used the default theme font alone and Hindi,
+/// Bangla and Urdu painted as replacement boxes on the web.
+TextTheme _scriptTextTheme(Color ink) {
+  TextStyle s(double size, FontWeight weight, double height) =>
+      AppTextStyles.body(size, color: ink, weight: weight, height: height);
+  return TextTheme(
+    displayLarge: s(57, FontWeight.w400, 1.12),
+    displayMedium: s(45, FontWeight.w400, 1.16),
+    displaySmall: s(36, FontWeight.w400, 1.22),
+    headlineLarge: s(32, FontWeight.w400, 1.25),
+    headlineMedium: s(28, FontWeight.w400, 1.29),
+    headlineSmall: s(24, FontWeight.w400, 1.33),
+    titleLarge: s(22, FontWeight.w500, 1.27),
+    titleMedium: s(16, FontWeight.w600, 1.5),
+    titleSmall: s(14, FontWeight.w600, 1.43),
+    bodyLarge: s(16, FontWeight.w400, 1.5),
+    bodyMedium: s(14, FontWeight.w400, 1.43),
+    bodySmall: s(12, FontWeight.w400, 1.33),
+    labelLarge: s(14, FontWeight.w600, 1.43),
+    labelMedium: s(12, FontWeight.w600, 1.33),
+    labelSmall: s(11, FontWeight.w600, 1.45),
+  );
+}
+
 ThemeData buildAppTheme() {
   final colorScheme = const ColorScheme.light(
     primary: AppColors.pine900,
@@ -282,6 +332,8 @@ ThemeData buildAppTheme() {
       style: _focusRingStyle(AppColors.sage600),
     ),
     fontFamily: AppTextStyles.bodyFont,
+    textTheme: _scriptTextTheme(AppColors.onPine),
+    textTheme: _scriptTextTheme(AppColors.ink),
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.pine950,
       foregroundColor: AppColors.onPine,
