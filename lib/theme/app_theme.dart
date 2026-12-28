@@ -188,7 +188,6 @@ ThemeData buildAppTheme() {
     colorScheme: colorScheme,
     scaffoldBackgroundColor: AppColors.paper,
     cardTheme: CardThemeData(elevation: 0, margin: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: BorderSide(color: AppColors.border))),
-    chipTheme: ChipThemeData(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)), padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6)),
     dividerTheme: const DividerThemeData(space: 32, thickness: 1),
     focusColor: AppColors.gold600.withValues(alpha: 0.22),
     filledButtonTheme: FilledButtonThemeData(
@@ -219,7 +218,7 @@ ThemeData buildAppTheme() {
       backgroundColor: AppColors.navy950,
       indicatorColor: const Color(0x2AE0B366),
       surfaceTintColor: Colors.transparent,
-      height: 74,
+      height: 68,
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return AppTextStyles.body(
@@ -240,7 +239,7 @@ ThemeData buildAppTheme() {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: AppColors.paper,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: AppColors.borderStrong),
@@ -285,7 +284,6 @@ ThemeData buildAppDarkTheme() {
     colorScheme: darkColorScheme,
     scaffoldBackgroundColor: darkBg,
     cardTheme: CardThemeData(elevation: 0, margin: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24), side: BorderSide(color: AppColors.onNavyBorder))),
-    chipTheme: ChipThemeData(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)), padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6)),
     dividerTheme: const DividerThemeData(space: 32, thickness: 1),
     focusColor: AppColors.gold300.withValues(alpha: 0.26),
     filledButtonTheme: FilledButtonThemeData(
@@ -316,7 +314,7 @@ ThemeData buildAppDarkTheme() {
       backgroundColor: AppColors.navy950,
       indicatorColor: const Color(0x2AE0B366),
       surfaceTintColor: Colors.transparent,
-      height: 74,
+      height: 68,
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return AppTextStyles.body(
@@ -337,7 +335,7 @@ ThemeData buildAppDarkTheme() {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: darkSurface,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: AppColors.onNavyBorder),
