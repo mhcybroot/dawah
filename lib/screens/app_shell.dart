@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../config/app_config.dart';
 import '../l10n/app_strings.dart';
 import '../models/ayat_entry.dart';
 import '../state/app_controller.dart';
@@ -165,7 +164,7 @@ class _AppShellState extends State<AppShell> {
             titleSpacing: 16,
             title: Semantics(
               button: true,
-              label: 'Why Are We Here, go to home page',
+              label: '${AppStrings.t('hero_title')}, ${AppStrings.t('tooltip_home')}',
               child: InkWell(
               onTap: () => _goTab(AppTab.home),
               borderRadius: BorderRadius.circular(8),
@@ -178,7 +177,7 @@ class _AppShellState extends State<AppShell> {
                     if (!compactBar) ...[
                       const SizedBox(width: 10),
                       Text(
-                        AppConfig.appTitle,
+                        AppStrings.t('hero_title'),
                         style: AppTextStyles.display(
                           22,
                           color: AppColors.onPine,
@@ -246,25 +245,25 @@ class _AppShellState extends State<AppShell> {
                       icon: Icon(Icons.nights_stay_outlined),
                       selectedIcon: Icon(Icons.nights_stay_rounded),
                       label: AppStrings.t('nav_home'),
-                      tooltip: 'Home page',
+                      tooltip: AppStrings.t('tooltip_home'),
                     ),
                     NavigationDestination(
                       icon: Icon(Icons.explore_outlined),
                       selectedIcon: Icon(Icons.explore_rounded),
                       label: AppStrings.t('nav_explore'),
-                      tooltip: 'Find answers to big questions',
+                      tooltip: AppStrings.t('tooltip_explore'),
                     ),
                     NavigationDestination(
                       icon: Icon(Icons.auto_stories_outlined),
                       selectedIcon: Icon(Icons.auto_stories_rounded),
                       label: AppStrings.t('nav_archive'),
-                      tooltip: 'See all ayat in one place',
+                      tooltip: AppStrings.t('tooltip_archive'),
                     ),
                     NavigationDestination(
                       icon: Icon(Icons.info_outline_rounded),
                       selectedIcon: Icon(Icons.info_rounded),
                       label: AppStrings.t('nav_about'),
-                      tooltip: 'About this page and our promise',
+                      tooltip: AppStrings.t('tooltip_about'),
                     ),
                   ],
                 ),
@@ -295,7 +294,7 @@ class _AppShellState extends State<AppShell> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Reading Settings',
+                    AppStrings.t('reading_settings'),
                     style: AppTextStyles.display(
                       26,
                       color: Theme.of(ctx).colorScheme.onSurface,
@@ -303,8 +302,7 @@ class _AppShellState extends State<AppShell> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Make reading easy for your eyes. '
-                    'Changes save on this device.',
+AppStrings.t('reading_settings_body'),
                     style: AppTextStyles.body(14, color: AppColors.adaptiveInkMuted(ctx)),
                   ),
                   const SizedBox(height: 12),
@@ -352,7 +350,7 @@ class _AppShellState extends State<AppShell> {
                       ),
                       subtitle: Text(
                         language.isReady
-                            ? 'Ready'
+                            ? AppStrings.t('ready')
                             : 'Translation research pending, English for now',
                       ),
                       onTap: () => c.setLanguage(language.code),
@@ -367,8 +365,8 @@ class _AppShellState extends State<AppShell> {
                     title: Text(AppStrings.t('dark_mode')),
                     subtitle: Text(
                       c.isDarkMode
-                          ? 'Dark screen is on, easier at night'
-                          : 'Light screen is on, use the switch for dark',
+                          ? AppStrings.t('dark_screen_on')
+                          : AppStrings.t('light_screen_on'),
                       style: AppTextStyles.body(
                         13.5,
                         color: AppColors.adaptiveInkSoft(ctx),
@@ -399,8 +397,8 @@ class _AppShellState extends State<AppShell> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text(
-                        'Text size',
+                      Text(
+                        AppStrings.t('text_size'),
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -408,7 +406,7 @@ class _AppShellState extends State<AppShell> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Choose small, medium or large letters.',
+                        AppStrings.t('text_size_body'),
                         style: AppTextStyles.body(
                           13.5,
                           color: AppColors.adaptiveInkSoft(ctx),
@@ -420,10 +418,10 @@ class _AppShellState extends State<AppShell> {
                         spacing: 8,
                         runSpacing: 8,
                         children: [
-                          for (final (value, label) in const [
-                            (0.95, 'Small'),
-                            (1.0, 'Medium'),
-                            (1.15, 'Large'),
+                          for (final (value, label) in [
+                            (0.95, AppStrings.t('small')),
+                            (1.0, AppStrings.t('medium')),
+                            (1.15, AppStrings.t('large')),
                           ])
                             ChoiceChip(
                               label: Text(label),
