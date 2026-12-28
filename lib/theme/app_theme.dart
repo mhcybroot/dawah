@@ -273,7 +273,7 @@ ThemeData buildAppTheme() {
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: ButtonStyle(
         backgroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.pine900 : AppColors.surface),
-        foregroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.onPine : AppColors.inkSoft),
+        foregroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.onPine : AppColors.ink),
         side: const WidgetStatePropertyAll(BorderSide(color: AppColors.borderStrong)),
         textStyle: WidgetStatePropertyAll(AppTextStyles.body(13.5, weight: FontWeight.w600, height: 1.2)),
       ),
@@ -283,7 +283,7 @@ ThemeData buildAppTheme() {
       selectedColor: AppColors.pine900,
       checkmarkColor: AppColors.onPine,
       side: const BorderSide(color: AppColors.borderStrong),
-      labelStyle: AppTextStyles.body(13.5, color: AppColors.inkSoft, weight: FontWeight.w600, height: 1.2),
+      labelStyle: AppTextStyles.body(13.5, color: AppColors.ink, weight: FontWeight.w600, height: 1.2),
       secondaryLabelStyle: AppTextStyles.body(13.5, color: AppColors.onPine, weight: FontWeight.w600, height: 1.2),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
