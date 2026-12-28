@@ -24,7 +24,10 @@ String _localizedTafsir(AyatEntry entry, TafsirCitation t) {
   final head = parts.first.replaceFirst('Summary: ', '');
   final localized = CuratedStrings.entry(entry.slug, 'tafsir.$i', head);
   if (parts.length == 1) return localized;
-  return '$localized\n\nFull tafsir${parts.sublist(1).join('\n\nFull tafsir')}';
+  // The summary above is in the reader language. The full meaning
+  // text below stays in English with its source named, and the
+  // heading says so in the reader language too.
+  return '$localized\n\n${AppStrings.t('full_tafsir_label')}${parts.sublist(1).join('\n\nFull tafsir')}';
 }
 
 class AyatDetailScreen extends StatefulWidget {
@@ -1119,6 +1122,10 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       padding: const EdgeInsets.only(bottom: 14),
                       child: _TafsirCard(
                         tafsir: entry.step4Tafsirs[i],
+                        summary: _localizedTafsir(
+                          entry,
+                          entry.step4Tafsirs[i],
+                        ),
                         index: i,
                         total: entry.step4Tafsirs.length,
                       ),
@@ -1668,11 +1675,18 @@ class _ContextMetaBox extends StatelessWidget {
 class _TafsirCard extends StatelessWidget {
   const _TafsirCard({
     required this.tafsir,
+    required this.summary,
     required this.index,
     required this.total,
   });
 
   final TafsirCitation tafsir;
+
+  /// Summary in the reader language, wired by the caller through
+  /// _localizedTafsir. Never the raw English tafsir.summary here,
+  /// or Bangla, Urdu, Hindi and Spanish readers see English cards
+  /// while the compare table shows their language.
+  final String summary;
   final int index;
   final int total;
 
@@ -1723,7 +1737,7 @@ class _TafsirCard extends StatelessWidget {
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 680),
             child: Text(
-              tafsir.summary,
+              summary,
               style: AppTextStyles.body(
                 15.5,
                 color: isPending
