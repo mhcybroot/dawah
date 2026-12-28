@@ -317,6 +317,7 @@ class _AppShellState extends State<AppShell> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
+                          fontFamilyFallback: [AppTextStyles.arabicFont],
                         ),
                       ),
                     ],
@@ -346,6 +347,7 @@ class _AppShellState extends State<AppShell> {
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
+                          fontFamilyFallback: [AppTextStyles.arabicFont],
                         ),
                       ),
                       subtitle: Text(
