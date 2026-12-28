@@ -56,7 +56,7 @@ Text(
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 48),
+            padding: const EdgeInsets.symmetric(vertical: 32),
             child: ContentContainer(
               maxWidth: 920,
               child: Column(
@@ -69,12 +69,12 @@ Text(
                   const SizedBox(height: 14),
                   Text(
                     'Each Facebook post asks one simple question. This app and site show the full research behind that post, in calm, plain English, for non-Muslims and anyone curious about Islam.',
-                    style: AppTextStyles.body(15.5, color: AppColors.inkSoft),
+                    style: AppTextStyles.body(16, color: AppColors.ink, height: 1.65),
                   ),
                   const SizedBox(height: 12),
                   Text(
                     'There is no sectarian arguing, no politics, no belittling, and no depiction of Allah or any prophet anywhere. Every question is offered gently, with room to think at your own pace.',
-                    style: AppTextStyles.body(15.5, color: AppColors.inkSoft),
+                    style: AppTextStyles.body(16, color: AppColors.ink, height: 1.65),
                   ),
                   const SizedBox(height: 30),
                   Text('New here? Start in 3 easy steps', style: AppTextStyles.display(26,color: AppColors.pine900)),
@@ -139,7 +139,7 @@ Text(
           ),
           Container(
             color: AppColors.ivoryWarm,
-            padding: const EdgeInsets.symmetric(vertical: 48),
+            padding: const EdgeInsets.symmetric(vertical: 32),
             child: ContentContainer(
               maxWidth: 920,
               child: Column(
