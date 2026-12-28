@@ -481,7 +481,14 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Entries ${widget.controller.seededOrLiveCount} of 6,236 · Published ${widget.controller.publishedCount} · Approved ${widget.controller.approvedDraftCount} · Drafts ${widget.controller.draftCount} · Tafsirs ${widget.controller.totalVerifiedTafsirs} checked, ${widget.controller.totalPendingTafsirs} pending', style: AppTextStyles.body(13.5, color: AppColors.inkSoft, weight: FontWeight.w600)),
+                  _AdminSummaryStrip(
+                    entries: widget.controller.seededOrLiveCount,
+                    published: widget.controller.publishedCount,
+                    approved: widget.controller.approvedDraftCount,
+                    drafts: widget.controller.draftCount,
+                    verified: widget.controller.totalVerifiedTafsirs,
+                    pending: widget.controller.totalPendingTafsirs,
+                  ),
                   const SizedBox(height: 18),
                   Row(
                     children: [
@@ -959,6 +966,63 @@ class _EditorCardState extends State<_EditorCard> {
               ),
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+
+class _AdminSummaryStrip extends StatelessWidget {
+  const _AdminSummaryStrip({
+    required this.entries,
+    required this.published,
+    required this.approved,
+    required this.drafts,
+    required this.verified,
+    required this.pending,
+  });
+
+  final int entries;
+  final int published;
+  final int approved;
+  final int drafts;
+  final int verified;
+  final int pending;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget item(String label, String value) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(label.toUpperCase(),
+              style: AppTextStyles.body(10.5,
+                  color: AppColors.onPineMuted,
+                  weight: FontWeight.w700,
+                  letterSpacing: 0.9)),
+          const SizedBox(height: 2),
+          Text(value, style: AppTextStyles.display(19, color: AppColors.onPine)),
+        ],
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: AppColors.pine900,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Wrap(
+        spacing: 28,
+        runSpacing: 10,
+        children: [
+          item('Entries', '$entries / 6,236'),
+          item('Published', '$published'),
+          item('Approved', '$approved'),
+          item('Drafts', '$drafts'),
+          item('Tafsirs checked', '$verified checked, $pending pending'),
         ],
       ),
     );
