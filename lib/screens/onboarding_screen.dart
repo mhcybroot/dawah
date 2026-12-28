@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_strings.dart';
 
 import '../config/app_config.dart';
 import '../theme/app_theme.dart';
@@ -24,7 +25,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
 
   static const _pages = [
     (
-      eyebrow: 'Welcome',
+      eyebrow: AppStrings.t('welcome'),
       title: 'For curious minds.\nNo pressure.',
       body:
           'You do not need to be Muslim. You do not need to know Arabic. Read one question at a time, in simple English. You can close this and come back any time.',
@@ -71,7 +72,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                       minimumSize: const Size(48, 48),
                     ),
                     icon: const Icon(Icons.close, size: 18),
-                    label: const Text('Skip for now'),
+                    label: Text(AppStrings.t('skip_now')),
                   ),
                 ],
               ),
@@ -111,7 +112,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Step ${_step + 1} of ${_pages.length}',
+                    AppStrings.t('step_of', {'step': _step + 1, 'total': _pages.length}),
                     style: AppTextStyles.body(
                       12.5,
                       color: AppColors.onPineMuted,
@@ -133,7 +134,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                         minimumSize: const Size(48, 48),
                       ),
                       icon: const Icon(Icons.arrow_back, size: 18),
-                      label: const Text('Back'),
+                      label: Text(AppStrings.t('back')),
                     ),
                   if (_step < _pages.length - 1)
                     FilledButton.icon(
@@ -145,7 +146,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                         shape: const StadiumBorder(),
                       ),
                       icon: const Icon(Icons.arrow_forward, size: 18),
-                      label: const Text('Next step'),
+                      label: Text(AppStrings.t('next_step')),
                     )
                   else
                     FilledButton.icon(
@@ -160,7 +161,7 @@ class _OnboardingSheetState extends State<OnboardingSheet> {
                         shape: const StadiumBorder(),
                       ),
                       icon: const Icon(Icons.play_arrow, size: 18),
-                      label: const Text('Start with Question 1'),
+                      label: Text(AppStrings.t('start_question_1')),
                     ),
                 ],
               ),
