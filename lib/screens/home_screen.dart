@@ -306,7 +306,7 @@ class _HeroBanner extends StatelessWidget {
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
           child: Text(
-            '${AppConfig.subtitle} One ayat a day, with its sources.',
+            'One ayat a day. Read it slowly, with five tafsirs and clear sources.',
             textAlign: isWide ? TextAlign.left : TextAlign.center,
             style: AppTextStyles.body(
               16,
@@ -380,17 +380,17 @@ class _HeroBanner extends StatelessWidget {
                   Expanded(flex: 4, child: words),
                   const SizedBox(width: 36),
                   SizedBox(
-                    width: 360,
+                    width: 380,
                     child: Stack(
                       alignment: Alignment.topCenter,
                       children: [
-                        const DawnArchMotif(height: 360),
+                        const DawnArchMotif(height: 380),
                         if (entry != null)
                           Padding(
-                            padding: const EdgeInsets.fromLTRB(42, 54, 42, 0),
+                            padding: const EdgeInsets.fromLTRB(46, 58, 46, 0),
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                              decoration: BoxDecoration(color: AppColors.pine950.withValues(alpha: 0.62), borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.onPineBorder)),
+                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+                              decoration: BoxDecoration(color: AppColors.pine950.withValues(alpha: 0.72), borderRadius: BorderRadius.circular(18), border: Border.all(color: AppColors.onPineBorder)),
                               child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -399,10 +399,16 @@ class _HeroBanner extends StatelessWidget {
                                   child: Text(
                                     entry!.step2Ayat.arabic,
                                     textAlign: TextAlign.center,
-                                    style: AppTextStyles.arabic(27, color: AppColors.onPine, weight: FontWeight.w700, height: 1.9),
+                                    style: AppTextStyles.arabic(24, color: AppColors.onPine, weight: FontWeight.w700, height: 1.8),
                                   ),
                                 ),
                                 const SizedBox(height: 10),
+                                Text(
+                                  entry!.step2Ayat.translation,
+                                  textAlign: TextAlign.center,
+                                  style: AppTextStyles.body(13.5, color: AppColors.onPineSoft, height: 1.45),
+                                ),
+                                const SizedBox(height: 8),
                                 Text(
                                   '${entry!.surahName} ${entry!.shortRef}',
                                   style: AppTextStyles.body(13.5, color: AppColors.onPineSoft, weight: FontWeight.w600),
