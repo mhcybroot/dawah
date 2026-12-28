@@ -408,12 +408,53 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       alignment: Alignment.centerLeft,
                     );
                     if (constraints.maxWidth >= 720) {
+                      // Balance the row. Photo left, and the right
+                      // side carries the caption plus the ayat facts,
+                      // so no empty beige half is left beside it.
                       return Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SizedBox(width: 260, child: photo),
-                          const SizedBox(width: 20),
-                          Expanded(child: caption),
+                          const SizedBox(width: 24),
+                          Expanded(
+                            child: Column(
+                              key: const Key('ayat-photo-info'),
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                caption,
+                                const SizedBox(height: 16),
+                                Text(
+                                  entry.reference,
+                                  style: AppTextStyles.display(
+                                    24,
+                                    color: AppColors.adaptiveHeading(context),
+                                    weight: FontWeight.w600,
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  '${entry.topic} · ${entry.statusLabel}',
+                                  style: AppTextStyles.body(
+                                    14.5,
+                                    color: AppColors.adaptiveInkSoft(context),
+                                    height: 1.5,
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    for (final t in entry.topics.take(4))
+                                      Chip(
+                                        label: Text(t),
+                                        visualDensity: VisualDensity.compact,
+                                      ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
                       );
                     }
