@@ -347,7 +347,7 @@ class _AdminHeader extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'WEB ADMIN',
+                    'Web admin',
                     style: AppTextStyles.eyebrow(color: AppColors.sage300),
                   ),
                   const SizedBox(height: 6),
