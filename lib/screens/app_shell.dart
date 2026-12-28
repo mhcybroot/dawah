@@ -298,13 +298,18 @@ AppStrings.t('reading_settings_body'),
                       // Vertical padding gives the tall Nastaliq
                       // ascenders room so اردو never clips at the
                       // top of its row.
+                      // Nastaliq ink rises far above the baseline
+                      // and the tile clips at its border, so the
+                      // Urdu row gets deep top and bottom padding
+                      // plus a taller floor. 14 was not enough:
+                      // the top of اردو still touched the border.
                       contentPadding: EdgeInsets.fromLTRB(
                         10,
-                        language.code == 'ur' ? 14 : 6,
+                        language.code == 'ur' ? 22 : 6,
                         10,
-                        6,
+                        language.code == 'ur' ? 14 : 6,
                       ),
-                      minTileHeight: language.code == 'ur' ? 100 : 68,
+                      minTileHeight: language.code == 'ur' ? 124 : 68,
                       selected: c.languageCode == language.code,
                       // Selected row must read at a glance on the
                       // dark sheet too, where pine800 on pine900
@@ -334,7 +339,7 @@ AppStrings.t('reading_settings_body'),
                         // Extra headroom above the Nastaliq label,
                         // whose strokes rise well above the line.
                         padding: EdgeInsets.only(
-                          top: language.code == 'ur' ? 6 : 0,
+                          top: language.code == 'ur' ? 10 : 0,
                         ),
                         child: Text(
                           language.code == 'en'

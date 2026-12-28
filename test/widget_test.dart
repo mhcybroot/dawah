@@ -505,9 +505,23 @@ void main() {
     final urduTile = tester.widget<ListTile>(
       find.byKey(const Key('language-option-ur')),
     );
-    expect(urduTile.minTileHeight, greaterThanOrEqualTo(96));
+    expect(urduTile.minTileHeight, greaterThanOrEqualTo(120));
     expect(urduTile.contentPadding!.resolve(TextDirection.ltr).top,
-        greaterThanOrEqualTo(10));
+        greaterThanOrEqualTo(20));
+    expect(urduTile.contentPadding!.resolve(TextDirection.ltr).bottom,
+        greaterThanOrEqualTo(12));
+    // Render proof, not just numbers on the widget: the painted
+    // Urdu label must sit inside its tile with clear headroom
+    // above it, and the tile must actually render tall.
+    final urduTileRect =
+        tester.getRect(find.byKey(const Key('language-option-ur')));
+    final urduLabelRect = tester.getRect(find.text('اردو (Urdu)'));
+    expect(urduTileRect.height, greaterThanOrEqualTo(120));
+    expect(urduLabelRect.top - urduTileRect.top,
+        greaterThanOrEqualTo(28));
+    expect(urduTileRect.bottom - urduLabelRect.bottom,
+        greaterThanOrEqualTo(24));
+    expect(tester.takeException(), isNull);
     expect(find.byKey(const Key('language-option-hi')), findsOneWidget);
     expect(find.textContaining('Spanish'), findsWidgets);
     expect(
