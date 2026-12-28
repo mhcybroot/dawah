@@ -14,7 +14,7 @@ abstract final class AppColors {
   // Ivory surfaces. inkMuted on ivory is about 6.8:1 (WCAG AA).
   static const Color ivory = Color(0xFFF7F3E8);
   static const Color ivoryWarm = Color(0xFFEFE9D8);
-  static const Color surface = Color(0xFFFFFDF6);
+  static const Color surface = Color(0xFFFFFFFF); // clean white cards on ivory, never beige slabs
   static const Color ink = Color(0xFF14231C);
   static const Color inkSoft = Color(0xFF263B30);
   static const Color inkMuted = Color(0xFF243B2F);
