@@ -332,7 +332,6 @@ ThemeData buildAppTheme() {
       style: _focusRingStyle(AppColors.sage600),
     ),
     fontFamily: AppTextStyles.bodyFont,
-    textTheme: _scriptTextTheme(AppColors.onPine),
     textTheme: _scriptTextTheme(AppColors.ink),
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.pine950,
@@ -509,6 +508,7 @@ ThemeData buildAppDarkTheme() {
       style: _focusRingStyle(AppColors.sage300),
     ),
     fontFamily: AppTextStyles.bodyFont,
+    textTheme: _scriptTextTheme(AppColors.onPine),
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.pine950,
       foregroundColor: AppColors.onPine,
