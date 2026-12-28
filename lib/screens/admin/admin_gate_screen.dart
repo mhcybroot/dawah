@@ -110,7 +110,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
               child: ContentContainer(
                 maxWidth: 680,
                 child: Container(
-                  padding: const EdgeInsets.all(28),
+                  padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: AppColors.surface,
                     borderRadius: BorderRadius.circular(24),
@@ -139,7 +139,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                       const SizedBox(height: 16),
                       Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.all(30),
+                        padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           color: AppColors.navy950,
                           borderRadius: BorderRadius.circular(24),
@@ -207,7 +207,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
             child: ContentContainer(
               maxWidth: 460,
               child: Container(
-                padding: const EdgeInsets.all(28),
+                padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   color: AppColors.surface,
                   borderRadius: BorderRadius.circular(24),
