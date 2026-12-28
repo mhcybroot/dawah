@@ -107,8 +107,29 @@ class AppwriteAyatRepository implements AyatRepository {
         // published 51:56 and approved draft 52:35 always count.
         final seed = await _seed.fetchEntries(includeDrafts: includeDrafts);
         final slugs = entries.map((e) => e.slug).toSet();
+        final seedBySlug = {for (final e in seed) e.slug: e};
+        // Appwrite rows saved before photos were attached carry no
+        // photo. Fill only that gap from the bundled seed entry, so
+        // the reader sees the entry photo without an admin re-save.
+        final enriched = entries.map((e) {
+          final seedPhoto = seedBySlug[e.slug]?.facebook.photo;
+          if ((e.facebook.photo ?? '').trim().isNotEmpty ||
+              seedPhoto == null ||
+              seedPhoto.trim().isEmpty) {
+            return e;
+          }
+          return e.copyWith(
+            facebook: FacebookInfo(
+              postUrl: e.facebook.postUrl,
+              photo: seedPhoto,
+              photoAlt: e.facebook.photoAlt.isNotEmpty
+                  ? e.facebook.photoAlt
+                  : seedBySlug[e.slug]!.facebook.photoAlt,
+            ),
+          );
+        }).toList();
         final merged = [
-          ...entries,
+          ...enriched,
           ...seed.where((e) => !slugs.contains(e.slug)),
         ];
         return sortEntries(merged);
