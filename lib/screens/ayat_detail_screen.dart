@@ -727,14 +727,12 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                       });
                                     },
                               semanticFormatterCallback: (value) =>
-                                  'Audio position '
-                                  '${formatAudioTime(_audioPosition)} of '
-                                  '${formatAudioTime(_audioDuration)}',
+                                  'Audio position ${formatAudioTime(_audioPosition)} of ${_audioDuration == Duration.zero ? 'loading' : formatAudioTime(_audioDuration)}',
                               ),
                             ),
                           ),
                           Text(
-                            formatAudioTime(_audioDuration),
+                            _audioDuration == Duration.zero ? '--:--' : formatAudioTime(_audioDuration),
                             style: AppTextStyles.body(
                               12.5,
                               color: AppColors.adaptiveInkMuted(context),
