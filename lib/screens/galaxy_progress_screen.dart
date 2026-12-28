@@ -8,7 +8,7 @@ import '../theme/app_theme.dart';
 import '../widgets/common_widgets.dart';
 
 /// Displays all 6,236 Quran ayat as stars in a calm night sky.
-/// Lit gold = published/read, soft gold = published/unread, dim = upcoming.
+/// Bright ivory = published/read, soft sage = published/unread, dim = upcoming.
 /// Respects reduced-motion (`MediaQuery.disableAnimationsOf(context)`).
 class GalaxyProgressScreen extends StatefulWidget {
   const GalaxyProgressScreen({super.key, required this.controller});
@@ -51,7 +51,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
       'read' =>
         'Bright stars are ayat you have read. You have read $readCount so far.',
       'published' =>
-        'Gold stars are ayat ready to read now. $publishedCount of 6,236 ayat are ready.',
+        'Bright stars are ayat ready to read now. $publishedCount of 6,236 ayat are ready.',
       'dim' =>
         'Small dim stars are ayat coming later. $remainingCount ayat are still to come, one each day.',
       _ =>
@@ -67,7 +67,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
-              color: AppColors.navy950,
+              color: AppColors.pine950,
               padding: const EdgeInsets.symmetric(vertical: 28),
               child: ContentContainer(
                 maxWidth: 960,
@@ -76,7 +76,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                   children: [
                     Text(
                       'OUR LONG JOURNEY',
-                      style: AppTextStyles.eyebrow(color: AppColors.gold300),
+                      style: AppTextStyles.eyebrow(color: AppColors.sage300),
                     ),
                     const SizedBox(height: 6),
                     Text(
@@ -86,7 +86,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                     const SizedBox(height: 8),
                     Text(
                       'The Quran has 6,236 ayat. One new ayat comes each day. When it is ready, its star lights up.',
-                      style: AppTextStyles.body(14.5, color: AppColors.onNavySoft),
+                      style: AppTextStyles.body(14.5, color: AppColors.onPineSoft),
                     ),
                     const SizedBox(height: 20),
                     ClipRRect(
@@ -94,8 +94,8 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                       child: Container(
                         height: 320,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF060D18),
-                          border: Border.all(color: AppColors.onNavyBorder),
+                          color: const Color(0xFF041A12),
+                          border: Border.all(color: AppColors.onPineBorder),
                           borderRadius: BorderRadius.circular(26),
                         ),
                         child: Semantics(
@@ -126,7 +126,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                       runSpacing: 10,
                       children: [
                         _LegendChip(
-                          color: AppColors.gold300,
+                          color: AppColors.sage300,
                           label: 'You read ($readCount)',
                           selected: _selectedLegendKey == 'read',
                           onTap: () => setState(() {
@@ -135,7 +135,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                           }),
                         ),
                         _LegendChip(
-                          color: AppColors.gold500,
+                          color: AppColors.sage500,
                           label: 'Ready to read ($publishedCount)',
                           selected: _selectedLegendKey == 'published',
                           onTap: () => setState(() {
@@ -160,16 +160,16 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                     Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: AppColors.navy900,
+                        color: AppColors.pine900,
                         borderRadius: BorderRadius.circular(26),
-                        border: Border.all(color: AppColors.onNavyBorder),
+                        border: Border.all(color: AppColors.onPineBorder),
                       ),
                       child: Row(
                         children: [
                           const Icon(
                             Icons.info_outline_rounded,
                             size: 18,
-                            color: AppColors.gold300,
+                            color: AppColors.sage300,
                           ),
                           const SizedBox(width: 10),
                           Expanded(
@@ -177,7 +177,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                               legendInfo,
                               style: AppTextStyles.body(
                                 13.5,
-                                color: AppColors.onNavySoft,
+                                color: AppColors.onPineSoft,
                               ),
                             ),
                           ),
@@ -215,10 +215,10 @@ class _LegendChip extends StatelessWidget {
       selected: selected,
       onSelected: (_) => onTap(),
       showCheckmark: false,
-      backgroundColor: AppColors.navy900,
-      selectedColor: AppColors.navy800,
+      backgroundColor: AppColors.pine900,
+      selectedColor: AppColors.pine800,
       side: BorderSide(
-        color: selected ? AppColors.gold300 : AppColors.onNavyBorder,
+        color: selected ? AppColors.sage300 : AppColors.onPineBorder,
       ),
       avatar: Container(
         width: 12,
@@ -229,7 +229,7 @@ class _LegendChip extends StatelessWidget {
         label,
         style: AppTextStyles.body(
           13,
-          color: selected ? AppColors.gold300 : AppColors.onNavySoft,
+          color: selected ? AppColors.sage300 : AppColors.onPineSoft,
           weight: FontWeight.w600,
         ),
       ),
@@ -253,11 +253,11 @@ class _GalaxyPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final dimPaint = Paint()..color = Colors.white.withValues(alpha: 0.16);
-    final publishedPaint = Paint()..color = AppColors.gold500;
+    final publishedPaint = Paint()..color = AppColors.sage500;
     final readPaint = Paint()
-      ..color = AppColors.gold300.withValues(alpha: 0.8 + 0.2 * pulse);
+      ..color = AppColors.sage300.withValues(alpha: 0.8 + 0.2 * pulse);
     final glowPaint = Paint()
-      ..color = AppColors.gold300.withValues(alpha: 0.25 + 0.15 * pulse);
+      ..color = AppColors.sage300.withValues(alpha: 0.25 + 0.15 * pulse);
 
     // Deterministic spiral-galaxy distribution for all 6,236 stars.
     final cx = size.width / 2;
