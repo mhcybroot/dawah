@@ -80,8 +80,7 @@ Text(
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Search by surah, number or word, then read in '
-                    '7 calm steps.',
+                    'Search by surah, number or word.'
                     style:
                         AppTextStyles.body(15, color: AppColors.onPineSoft),
                   ),
@@ -171,7 +170,7 @@ Text(
                       padding: const EdgeInsets.all(32),
                       decoration: BoxDecoration(
                         color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(24),
+                        borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: AppColors.border),
                       ),
                       child: Column(
@@ -222,7 +221,7 @@ Text(
                   else
                     LayoutBuilder(
                       builder: (context, constraints) {
-                        final cols = constraints.maxWidth >= 760 ? 2 : 1;
+                        final cols = 1;
                         const spacing = 18.0;
                         final itemWidth =
                             (constraints.maxWidth - spacing * (cols - 1)) /
@@ -256,11 +255,11 @@ Text(
                     collapsedBackgroundColor: AppColors.surface,
                     backgroundColor: AppColors.surface,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(12),
                       side: const BorderSide(color: AppColors.border),
                     ),
                     collapsedShape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(12),
                       side: const BorderSide(color: AppColors.border),
                     ),
                     leading: const Icon(

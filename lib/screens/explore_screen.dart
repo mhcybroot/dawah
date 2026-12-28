@@ -82,7 +82,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   color: AppColors.pine900,
-                  borderRadius: BorderRadius.circular(26),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -178,7 +178,7 @@ Text(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('FEELING FINDER', style: AppTextStyles.eyebrow()),
+                  Text('How do you feel today?', style: AppTextStyles.eyebrow()),
                   const SizedBox(height: 6),
                   Text(
                     'How are you feeling right now?',
@@ -210,17 +210,17 @@ Text(
                                 width: w,
                                 child: Material(
                                   color: AppColors.surface,
-                                  borderRadius: BorderRadius.circular(22),
+                                  borderRadius: BorderRadius.circular(14),
                                   child: Semantics(
                                     button: true,
                                     label: '${f.label}. ${f.subtitle} Tap to read.',
                                     child: InkWell(
                                     onTap: () => _openFeelingDialog(f),
-                                    borderRadius: BorderRadius.circular(22),
+                                    borderRadius: BorderRadius.circular(14),
                                     child: Container(
                                       padding: const EdgeInsets.all(18),
                                       decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(22),
+                                        borderRadius: BorderRadius.circular(14),
                                         border: Border.all(color: AppColors.border),
                                       ),
                                       child: Column(
@@ -292,7 +292,7 @@ Text(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('MISCONCEPTIONS LIBRARY', style: AppTextStyles.eyebrow()),
+                  Text('Common questions', style: AppTextStyles.eyebrow()),
                   const SizedBox(height: 6),
                   Text(
                     'Honest answers with Quran references',
@@ -317,7 +317,7 @@ Text(
                               padding: const EdgeInsets.all(14),
                               decoration: BoxDecoration(
                                 color: AppColors.surface,
-                                borderRadius: BorderRadius.circular(22),
+                                borderRadius: BorderRadius.circular(14),
                                 border: Border.all(color: AppColors.border),
                               ),
                               child: Column(
@@ -355,7 +355,7 @@ Text(
                                       style: FilledButton.styleFrom(
                                         backgroundColor: AppColors.pine900,
                                         foregroundColor: AppColors.onPine,
-                                        shape: const StadiumBorder(),
+                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                       ),
                                       icon: const Icon(
                                         Icons.auto_stories_outlined,
@@ -389,7 +389,7 @@ Text(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('NAMES OF ALLAH', style: AppTextStyles.eyebrow()),
+                  Text('Names of Allah', style: AppTextStyles.eyebrow()),
                   const SizedBox(height: 6),
                   Text(
                     'Getting to know the Creator',
@@ -411,7 +411,7 @@ Text(
                               padding: const EdgeInsets.all(18),
                               decoration: BoxDecoration(
                                 color: AppColors.surface,
-                                borderRadius: BorderRadius.circular(22),
+                                borderRadius: BorderRadius.circular(14),
                                 border: Border.all(color: AppColors.border),
                               ),
                               child: Column(
@@ -470,7 +470,7 @@ Text(
                     },
                   ),
                   const SizedBox(height: 30),
-                  Text('DUA COLLECTION', style: AppTextStyles.eyebrow()),
+                  Text('Duas with sources', style: AppTextStyles.eyebrow()),
                   const SizedBox(height: 6),
                   Text(
                     'Simple prayers (Research pending)',
@@ -484,7 +484,7 @@ Text(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(26),
+                        borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: AppColors.border),
                       ),
                       child: Column(
@@ -525,14 +525,14 @@ Text(
                     ),
                   ),
                   const SizedBox(height: 24),
-                  Text('HADITH OF THE DAY', style: AppTextStyles.eyebrow()),
+                  Text('Hadith of the day', style: AppTextStyles.eyebrow()),
                   const SizedBox(height: 6),
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: AppColors.pine900,
-                      borderRadius: BorderRadius.circular(22),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -565,7 +565,7 @@ Text(
                           style: FilledButton.styleFrom(
                             backgroundColor: AppColors.sage400,
                             foregroundColor: AppColors.pine950,
-                            shape: const StadiumBorder(),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           ),
                           icon: const Icon(
                             Icons.auto_stories_outlined,
@@ -578,7 +578,7 @@ Text(
                   ),
                   const SizedBox(height: 28),
                   // Quiz & Reflection (from seeded ayat only)
-                  Text('QUIZ & REFLECTION', style: AppTextStyles.eyebrow()),
+                  Text('Think and answer', style: AppTextStyles.eyebrow()),
                   const SizedBox(height: 6),
                   Text(
                     'Check what you read (51:56 & 52:35)',
@@ -612,7 +612,7 @@ Text(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(26),
+                        borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: AppColors.border),
                       ),
                       child: Column(
@@ -672,7 +672,7 @@ Text(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: AppColors.surface,
-                      borderRadius: BorderRadius.circular(26),
+                      borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: AppColors.border),
                     ),
                     child: Column(
@@ -748,7 +748,7 @@ Text(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
                       color: AppColors.pine900,
-                      borderRadius: BorderRadius.circular(22),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -793,7 +793,7 @@ Text(
                           style: FilledButton.styleFrom(
                             backgroundColor: AppColors.sage400,
                             foregroundColor: AppColors.pine950,
-                            shape: const StadiumBorder(),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           ),
                           icon: const Icon(Icons.group_add_outlined, size: 18),
                           label: const Text('Copy invite link'),
@@ -831,7 +831,7 @@ Text(
                         color: entry != null
                             ? AppColors.surface
                             : AppColors.ivoryWarm,
-                        borderRadius: BorderRadius.circular(26),
+                        borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: AppColors.border),
                       ),
                       child: Row(
@@ -878,7 +878,7 @@ Text(
                               style: FilledButton.styleFrom(
                                 backgroundColor: AppColors.pine900,
                                 foregroundColor: AppColors.onPine,
-                                shape: const StadiumBorder(),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                               ),
                                 child: const Text('Read now'),
                               ),
@@ -935,7 +935,7 @@ Text(
                                   padding: const EdgeInsets.all(14),
                                   decoration: BoxDecoration(
                                     color: AppColors.surface,
-                                    borderRadius: BorderRadius.circular(22),
+                                    borderRadius: BorderRadius.circular(14),
                                     border: Border.all(color: AppColors.border),
                                   ),
                                   child: Column(
@@ -1035,7 +1035,7 @@ Text(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(26),
+                        borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: AppColors.border),
                       ),
                       child: Column(
@@ -1091,7 +1091,7 @@ Text(
                       elevation: 0,
                       margin: const EdgeInsets.only(bottom: 10),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(26),
+                        borderRadius: BorderRadius.circular(14),
                         side: const BorderSide(color: AppColors.border),
                       ),
                       child: ExpansionTile(
@@ -1131,7 +1131,7 @@ Text(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(14),
                   border: Border.all(color: AppColors.border),
                 ),
                 child: Column(
@@ -1277,7 +1277,7 @@ Text(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             color: Theme.of(context).colorScheme.surfaceContainerLow,
-                            borderRadius: BorderRadius.circular(22),
+                            borderRadius: BorderRadius.circular(14),
                             border: Border.all(
                               color: Theme.of(context).colorScheme.outlineVariant,
                             ),
@@ -1399,7 +1399,7 @@ Text(
                                 padding: const EdgeInsets.all(18),
                                 decoration: BoxDecoration(
                                   color: AppColors.surface,
-                                  borderRadius: BorderRadius.circular(24),
+                                  borderRadius: BorderRadius.circular(14),
                                   border: Border.all(color: AppColors.border),
                                 ),
                                 child: Column(
@@ -1508,7 +1508,7 @@ Text(
                                 padding: const EdgeInsets.all(18),
                                 decoration: BoxDecoration(
                                   color: AppColors.surface,
-                                  borderRadius: BorderRadius.circular(24),
+                                  borderRadius: BorderRadius.circular(14),
                                   border: Border.all(color: AppColors.border),
                                 ),
                                 child: Column(
@@ -1617,7 +1617,7 @@ Text(
                                 padding: const EdgeInsets.all(18),
                                 decoration: BoxDecoration(
                                   color: AppColors.surface,
-                                  borderRadius: BorderRadius.circular(24),
+                                  borderRadius: BorderRadius.circular(14),
                                   border: Border.all(color: AppColors.border),
                                 ),
                                 child: Column(
