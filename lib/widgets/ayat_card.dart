@@ -32,7 +32,7 @@ class AyatCard extends StatelessWidget {
         explicitChildNodes: true,
         label:
             '${AppStrings.t('card_read_semantics', {'surah': entry.surahName, 'ref': entry.shortRef})} '
-            CuratedStrings.t('entry.${entry.slug}.headline', entry.step1Question.headline),
+            '${CuratedStrings.t('entry.${entry.slug}.headline', entry.step1Question.headline)}',
         child: InkWell(
         onTap: onOpen,
         borderRadius: BorderRadius.circular(12),
