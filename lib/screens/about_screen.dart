@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_strings.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common_widgets.dart';
 
@@ -43,12 +44,12 @@ class AboutScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
 Text(
-                    'A 17-year journey, one ayat a day',
+                    AppStrings.t('about_title'),
                     style: AppTextStyles.display(42, color: AppColors.onPine, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'One ayat (one verse of the Qur\'an) every day. None skipped. No pressure. Simple English for curious minds everywhere.',
+                    AppStrings.t('about_sub'),
                     style: AppTextStyles.body(15.5, color: AppColors.onPineSoft),
                   ),
                 ],
@@ -63,41 +64,41 @@ Text(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Read slowly. Think freely. No debate, no pressure',
+                    AppStrings.t('about_read_title'),
                     style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    'Each Facebook post asks one simple question. This app and site show the full research behind that post, in plain English, for non-Muslims and anyone curious about Islam.',
+                    AppStrings.t('about_body_1'),
                     style: AppTextStyles.body(16, color: AppColors.adaptiveInk(context), height: 1.65),
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'There is no sectarian arguing, no politics, no belittling, and no depiction of Allah or any prophet anywhere. Read at your own pace.',
+                    AppStrings.t('about_body_2'),
                     style: AppTextStyles.body(16, color: AppColors.adaptiveInk(context), height: 1.65),
                   ),
                   const SizedBox(height: 30),
-                  Text('New here? Start in 3 easy steps', style: AppTextStyles.display(26,color: AppColors.adaptiveHeading(context), weight: FontWeight.w600)),
+                  Text(AppStrings.t('about_steps_title'), style: AppTextStyles.display(26,color: AppColors.adaptiveHeading(context), weight: FontWeight.w600)),
                   const SizedBox(height: 12),
-                  const _EasyStep(number: '1', title: 'Read one question', text: 'Open today\'s ayat and read the simple question first.'),
-                  const _EasyStep(number: '2', title: 'See what it means', text: 'Read the ayat, then the five explanations and the lessons.'),
-                  const _EasyStep(number: '3', title: 'Think in your own time', text: 'Answer the last question for yourself. No one will push you.'),
+                  _EasyStep(number: '1', title: AppStrings.t('about_step1_title'), text: AppStrings.t('about_step1_body')),
+                  _EasyStep(number: '2', title: AppStrings.t('about_step2_title'), text: AppStrings.t('about_step2_body')),
+                  _EasyStep(number: '3', title: AppStrings.t('about_step3_title'), text: AppStrings.t('about_step3_body')),
                   const SizedBox(height: 30),
                   LayoutBuilder(
                     builder: (context, constraints) {
                       final wide = constraints.maxWidth >= 560;
                       final cards = [
                         (
-                          '17 years',
-                          'One ayat every day until all 6,236 verses are explored.'
+                          AppStrings.t('stat_years'),
+                          AppStrings.t('stat_years_body')
                         ),
                         (
-                          '0 skipped',
-                          'Following the order in which it was revealed, from Al-Alaq 96:1, after 7 opening questions.'
+                          AppStrings.t('stat_zero'),
+                          AppStrings.t('stat_zero_body')
                         ),
                         (
-                          '5 tafsirs',
-                          'Researched and cited side-by-side for every single ayat.'
+                          AppStrings.t('stat_tafsirs'),
+                          AppStrings.t('stat_tafsirs_body')
                         ),
                       ];
                       if (wide) {
@@ -146,12 +147,12 @@ Text(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Five explanation books checked for every ayat',
+                    AppStrings.t('about_tafsir_title'),
                     style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'A tafsir is a book that explains the Qur\'an. We read five of them for each ayat and link every source. If we cannot check one yet, we write "Research pending" honestly. We never make up a quote.',
+                    AppStrings.t('about_tafsir_body'),
                     style: AppTextStyles.body(15.5, color: AppColors.adaptiveInk(context)),
                   ),
                   const SizedBox(height: 20),
@@ -203,7 +204,7 @@ Text(
                             vertical: 16,
                           ),
                         ),
-                        label: const Text('See all ayat'),
+                        label: Text(AppStrings.t('see_all_ayat')),
                       ),
                     ],
                   ),
