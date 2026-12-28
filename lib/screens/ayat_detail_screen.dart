@@ -341,7 +341,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
           ),
           // Step jump strip
           Container(
-            color: AppColors.ivoryWarm,
+            color: AppColors.adaptiveWarm(context),
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: ContentContainer(
               maxWidth: 820,
@@ -360,14 +360,14 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         child: OutlinedButton(
                           onPressed: () => _jumpToStep(i),
                           style: OutlinedButton.styleFrom(
-                            backgroundColor: AppColors.surface,
-                            foregroundColor: AppColors.pine900,
-                            side: const BorderSide(color: AppColors.borderStrong),
+                            backgroundColor: AppColors.adaptiveSurface(context),
+                            foregroundColor: AppColors.adaptiveHeading(context),
+                            side: BorderSide(color: AppColors.adaptiveBorder(context)),
                             minimumSize: const Size(0, 52),
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           ),
-                          child: Text(stepLabels[i], maxLines: 2, textAlign: TextAlign.center, style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600, height: 1.25)),
+                          child: Text(stepLabels[i], maxLines: 2, textAlign: TextAlign.center, style: AppTextStyles.body(13.5, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600, height: 1.25)),
                         ),
                       ),
                     ),
@@ -467,14 +467,14 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             minimumSize: const Size(0, 48),
                             backgroundColor: _ayatViewTab == value
                                 ? AppColors.pine900
-                                : AppColors.surface,
+                                : AppColors.adaptiveSurface(context),
                             foregroundColor: _ayatViewTab == value
                                 ? AppColors.onPine
-                                : AppColors.pine900,
+                                : AppColors.adaptiveHeading(context),
                             side: BorderSide(
                               color: _ayatViewTab == value
                                   ? AppColors.pine900
-                                  : AppColors.borderStrong,
+                                  : AppColors.adaptiveBorder(context),
                             ),
                             padding: const EdgeInsets.symmetric(
                               horizontal: 16,
@@ -490,7 +490,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                               14,
                               color: _ayatViewTab == value
                                   ? AppColors.onPine
-                                  : AppColors.pine900,
+                                  : AppColors.adaptiveHeading(context),
                               weight: FontWeight.w700,
                               height: 1.2,
                             ),
@@ -510,7 +510,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         decoration: BoxDecoration(
                           color: AppColors.adaptiveWarm(context),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.adaptiveBorder(context)),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1011,7 +1011,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           horizontal: 14,
                           vertical: 12,
                         ),
-                        color: AppColors.ivoryWarm,
+                        color: AppColors.adaptiveWarm(context),
                         child: Row(
                           children: [
                             SizedBox(
@@ -1189,13 +1189,13 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: AppColors.ivoryWarm,
+                      color: AppColors.adaptiveWarm(context),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: AppColors.adaptiveBorder(context)),
                     ),
                     child: Text(
                       CuratedStrings.entry(entry.slug, 'compareNote', entry.step5Comparison.note),
-                      style: AppTextStyles.body(13.5, color: AppColors.inkSoft),
+                      style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkSoft(context)),
                     ),
                   ),
                 ],
@@ -1388,9 +1388,9 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: AppColors.ivoryWarm,
+                      color: AppColors.adaptiveWarm(context),
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: AppColors.adaptiveBorder(context)),
                     ),
                     child: Wrap(
                       alignment: WrapAlignment.spaceBetween,
