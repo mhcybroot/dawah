@@ -141,9 +141,9 @@ class AppwriteAyatRepository implements AyatRepository {
             var filled = false;
             final tafsirs = result.step4Tafsirs.map((t) {
               final seedTafsir = seedTafsirs[t.name];
-              if (t.summary.contains('Full tafsir meaning:') ||
+              if (t.summary.contains('Full tafsir meaning') ||
                   seedTafsir == null ||
-                  !seedTafsir.summary.contains('Full tafsir meaning:')) {
+                  !seedTafsir.summary.contains('Full tafsir meaning')) {
                 return t;
               }
               filled = true;
