@@ -237,7 +237,7 @@ ThemeData buildAppTheme() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: AppColors.surface,
+      fillColor: Colors.white,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
@@ -251,14 +251,14 @@ ThemeData buildAppTheme() {
         borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: AppColors.sage600, width: 1.8),
       ),
-      labelStyle: AppTextStyles.body(14, color: AppColors.inkSoft),
-      hintStyle: AppTextStyles.body(14, color: AppColors.inkMuted),
+      labelStyle: AppTextStyles.body(14, color: AppColors.pine900, weight: FontWeight.w600),
+      hintStyle: AppTextStyles.body(14, color: AppColors.inkSoft),
     ),
     checkboxTheme: CheckboxThemeData(
       fillColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.selected)
             ? AppColors.pine900
-            : AppColors.surface,
+            : Colors.white,
       ),
       checkColor: const WidgetStatePropertyAll(AppColors.onPine),
       side: const BorderSide(color: AppColors.borderStrong, width: 1.4),

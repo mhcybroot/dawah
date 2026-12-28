@@ -550,35 +550,55 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
             ),
           ),
         ),
-        // Sticky step tabs: always visible above the save bar.
+        // Sticky step tabs: every part stays in sight, never cut off
+        // at the right edge. Wide screens get one row of nine equal
+        // tabs, narrow screens two rows of five, small phones three
+        // rows of three, so no sideways scrolling is ever needed.
         Container(
           key: const Key('admin-step-tabs'),
           width: double.infinity,
           decoration: const BoxDecoration(color: AppColors.ivory, border: Border(bottom: BorderSide(color: AppColors.borderStrong))),
           padding: EdgeInsets.fromLTRB(MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 6, MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 6),
-          child: ContentContainer(maxWidth: 1020, padding: EdgeInsets.zero, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-SingleChildScrollView(
-  scrollDirection: Axis.horizontal,
-  child: Row(children: [
-    for (var i = 0; i < _stepLabels.length; i++) Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: ChoiceChip(
-        label: Text(_stepLabels[i]),
-        selected: _adminStep == i,
-        onSelected: (_) => _goToStep(i),
-        showCheckmark: false,
-        visualDensity: VisualDensity.compact,
-        labelStyle: AppTextStyles.body(13.5, color: _adminStep == i ? AppColors.onPine : AppColors.pine900, weight: FontWeight.w600),
-        selectedColor: AppColors.pine900,
-        backgroundColor: AppColors.surface,
-        side: const BorderSide(color: AppColors.borderStrong),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      ),
-    ),
-  ]),
-),
-
-          ])),
+          child: ContentContainer(
+            maxWidth: 1020,
+            padding: EdgeInsets.zero,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final cols = constraints.maxWidth >= 900 ? 9 : constraints.maxWidth >= 480 ? 5 : 3;
+                const spacing = 6.0;
+                final w = (constraints.maxWidth - spacing * (cols - 1)) / cols;
+                return Wrap(
+                  spacing: spacing,
+                  runSpacing: spacing,
+                  children: [
+                    for (var i = 0; i < _stepLabels.length; i++)
+                      SizedBox(
+                        width: w,
+                        height: 40,
+                        child: Semantics(
+                          button: true,
+                          selected: _adminStep == i,
+                          child: OutlinedButton(
+                            onPressed: () => _goToStep(i),
+                            style: OutlinedButton.styleFrom(
+                              backgroundColor: _adminStep == i ? AppColors.pine900 : AppColors.surface,
+                              foregroundColor: _adminStep == i ? AppColors.onPine : AppColors.pine900,
+                              side: BorderSide(color: _adminStep == i ? AppColors.pine900 : AppColors.borderStrong),
+                              padding: const EdgeInsets.symmetric(horizontal: 4),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(_stepLabels[i], maxLines: 1, style: AppTextStyles.body(13.5, color: _adminStep == i ? AppColors.onPine : AppColors.pine900, weight: FontWeight.w700, height: 1.2)),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ),
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -806,7 +826,7 @@ SingleChildScrollView(
                                   margin: const EdgeInsets.only(bottom: 14),
                                   padding: const EdgeInsets.all(14),
                                   decoration: BoxDecoration(
-                                    color: AppColors.surface,
+                                    color: AppColors.ivory,
                                     borderRadius: BorderRadius.circular(12),
                                     border: Border.all(color: AppColors.border),
                                   ),
@@ -1177,8 +1197,8 @@ class _AdminSummaryStrip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(label,
-              style: AppTextStyles.body(12,
-                  color: AppColors.inkMuted,
+              style: AppTextStyles.body(12.5,
+                  color: AppColors.pine800,
                   weight: FontWeight.w700,
                   letterSpacing: 0.1)),
           const SizedBox(height: 2),
@@ -1190,7 +1210,7 @@ class _AdminSummaryStrip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.borderStrong),
       ),
