@@ -30,6 +30,7 @@ class TafsirCitation {
     required this.citation,
     this.sourceUrl,
     this.sourceNote = '',
+    this.textKind = 'faithful',
     this.id,
   });
 
@@ -43,6 +44,19 @@ class TafsirCitation {
   final String citation;
   final String? sourceUrl;
   final String sourceNote;
+
+  /// How the words on this site relate to the source book:
+  /// 'exact' word for word, 'faithful' full meaning in our words,
+  /// 'summary' short summary only. Never claim exact when it is not.
+  final String textKind;
+
+  bool get isExactText => textKind == 'exact';
+  bool get isSummaryOnly => textKind == 'summary';
+  String get textKindLabelKey => switch (textKind) {
+        'exact' => 'tafsir_text_exact',
+        'summary' => 'tafsir_text_summary',
+        _ => 'tafsir_text_faithful',
+      };
 
   bool get isVerified => status == 'verified';
   bool get isPending => !isVerified;
@@ -58,6 +72,7 @@ class TafsirCitation {
     String? citation,
     String? sourceUrl,
     String? sourceNote,
+    String? textKind,
   }) {
     return TafsirCitation(
       id: id ?? this.id,
@@ -70,6 +85,7 @@ class TafsirCitation {
       citation: citation ?? this.citation,
       sourceUrl: sourceUrl ?? this.sourceUrl,
       sourceNote: sourceNote ?? this.sourceNote,
+      textKind: textKind ?? this.textKind,
     );
   }
 
@@ -87,6 +103,11 @@ class TafsirCitation {
       citation: (json['citation'] ?? '').toString(),
       sourceUrl: (url == null || url.isEmpty) ? null : url,
       sourceNote: (json['sourceNote'] ?? '').toString(),
+      textKind: (json['textKind'] ??
+              ((json['summary'] ?? '').toString().contains('Full tafsir')
+                  ? 'faithful'
+                  : 'summary'))
+          .toString(),
     );
   }
 
@@ -100,7 +121,12 @@ class TafsirCitation {
     'citation': citation,
     'sourceUrl': sourceUrl,
     'sourceNote': sourceNote,
+    'textKind': textKind,
   };
+
+  /// Appwrite payload. textKind stays out until that column exists
+  /// in the live collection, unknown attributes break admin save.
+  Map<String, dynamic> toAppwriteJson() => toJson()..remove('textKind');
 }
 
 class LessonItem {
