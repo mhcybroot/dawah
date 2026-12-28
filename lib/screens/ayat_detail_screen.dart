@@ -1070,14 +1070,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                       label: AppStrings.t('pending'),
                                       tone: BadgeTone.pending,
                                     )
-                                  : Text(
-                                      AppStrings.t('source_checked'),
-                                      style: AppTextStyles.body(
-                                        13,
-                                        color: AppColors.adaptiveAccent(context),
-                                        weight: FontWeight.w700,
-                                      ),
-                                    );
+                                  : const SizedBox.shrink();
                               if (constraints.maxWidth < 560) {
                                 return Column(
                                   crossAxisAlignment:
@@ -1808,7 +1801,15 @@ class _TafsirCard extends StatelessWidget {
                   start: BorderSide(color: AppColors.sage500, width: 2.5),
                 ),
               ),
-              child: Text(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppStrings.t('tafsir_text_exact'),
+                    style: AppTextStyles.body(12.5, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700, height: 1.4),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
                 tafsir.quotedPhrase!,
                 style: AppTextStyles.display(
                   19,
@@ -1816,6 +1817,8 @@ class _TafsirCard extends StatelessWidget {
                   style: FontStyle.italic,
                   height: 1.3,
                 ),
+                  ),
+                ],
               ),
             ),
           Divider(height: 22, color: AppColors.adaptiveBorder(context)),
