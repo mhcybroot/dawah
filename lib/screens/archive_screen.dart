@@ -102,9 +102,9 @@ Text(
                     decoration: InputDecoration(
                       labelText: 'Search ayat',
                       hintText: '52:35, At-Tur, worship, creator',
-                      prefixIcon: const Icon(
+                      prefixIcon: Icon(
                         Icons.search_rounded,
-                        color: AppColors.inkMuted,
+                        color: AppColors.adaptiveInkMuted(context),
                       ),
                       suffixIcon: _searchController.text.isNotEmpty
                           ? IconButton(
@@ -135,7 +135,7 @@ Text(
                       ),
                       Text(
                         controller.isLoading && controller.entries.isEmpty ? 'Loading ayat' : filtered.length == 1 ? '1 ayat' : '${filtered.length} ayat',
-                        style: AppTextStyles.body(13.5, color: AppColors.inkSoft, weight: FontWeight.w600),
+                        style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkSoft(context), weight: FontWeight.w600),
                       ),
                     ],
                   ),
@@ -145,19 +145,19 @@ Text(
                       label: 'Loading ayat',
                       child: Column(children: [
                         for (int i = 0; i < 2; i++) ...[
-                          Container(height: 118, decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border))),
+                          Container(height: 118, decoration: BoxDecoration(color: AppColors.adaptiveSurface(context), borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.adaptiveBorder(context)))),
                           const SizedBox(height: 14),
                         ],
-                        Text('Loading ayat, please wait', style: AppTextStyles.body(14.5, color: AppColors.inkSoft, weight: FontWeight.w600)),
+                        Text('Loading ayat, please wait', style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(context), weight: FontWeight.w600)),
                       ]),
                     )
                   else if (filtered.isEmpty)
                     Container(
                       padding: const EdgeInsets.all(32),
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.adaptiveSurface(context),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.adaptiveBorder(context)),
                       ),
                       child: Column(
                         children: [
@@ -166,7 +166,7 @@ Text(
                                 ? Icons.bookmark_border_rounded
                                 : Icons.search_off_rounded,
                             size: 40,
-                            color: AppColors.sage600,
+                            color: AppColors.adaptiveAccent(context),
                           ),
                           const SizedBox(height: 14),
                           Text(
@@ -176,7 +176,7 @@ Text(
                             textAlign: TextAlign.center,
                             style: AppTextStyles.display(
                               26,
-                              color: AppColors.pine900,
+                              color: AppColors.adaptiveHeading(context),
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -189,7 +189,7 @@ Text(
                             textAlign: TextAlign.center,
                             style: AppTextStyles.body(
                               14.5,
-                              color: AppColors.inkMuted,
+                              color: AppColors.adaptiveInkMuted(context),
                             ),
                           ),
                           const SizedBox(height: 18),
@@ -248,25 +248,25 @@ Text(
                   const SizedBox(height: 18),
                   ExpansionTile(
                     tilePadding: const EdgeInsets.symmetric(horizontal: 18),
-                    collapsedBackgroundColor: AppColors.surface,
-                    backgroundColor: AppColors.surface,
+                    collapsedBackgroundColor: AppColors.adaptiveSurface(context),
+                    backgroundColor: AppColors.adaptiveSurface(context),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
-                      side: const BorderSide(color: AppColors.border),
+                      side: BorderSide(color: AppColors.adaptiveBorder(context)),
                     ),
                     collapsedShape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
-                      side: const BorderSide(color: AppColors.border),
+                      side: BorderSide(color: AppColors.adaptiveBorder(context)),
                     ),
-                    leading: const Icon(
+                    leading: Icon(
                       Icons.menu_book_outlined,
-                      color: AppColors.sage600,
+                      color: AppColors.adaptiveAccent(context),
                     ),
                     title: Text(
                       'About each surah, in simple words',
                       style: AppTextStyles.body(
                         15,
-                        color: AppColors.pine900,
+                        color: AppColors.adaptiveHeading(context),
                         weight: FontWeight.w600,
                       ),
                     ),
@@ -282,7 +282,7 @@ Text(
                               '(${s.arabicName}), "${s.meaning}"',
                               style: AppTextStyles.body(
                                 14.5,
-                                color: AppColors.pine900,
+                                color: AppColors.adaptiveHeading(context),
                                 weight: FontWeight.w600,
                               ),
                             ),
@@ -292,7 +292,7 @@ Text(
                                 '${s.period}\n${s.summary}',
                                 style: AppTextStyles.body(
                                   13.5,
-                                  color: AppColors.inkSoft,
+                                  color: AppColors.adaptiveInkSoft(context),
                                 ),
                               ),
                             ),
