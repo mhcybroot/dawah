@@ -604,16 +604,15 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           child: SingleChildScrollView(
             key: const Key('admin-scroll'),
             controller: _scrollController,
-            // Top scroll padding keeps the first form content clear
-            // of the sticky search and step tabs. The save bar sits
-            // below the scroll viewport, so a small bottom padding
-            // is enough and no blank tail is left under the form.
-            padding: const EdgeInsets.fromLTRB(0, 24, 0, 24),
+            // Compact top padding brings Status above the fold.
+            // Generous bottom padding lets the last fields scroll
+            // fully clear of the save bar at the bottom.
+            padding: const EdgeInsets.fromLTRB(0, 12, 0, 72),
             child: Column(
               children: [
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(vertical: 28),
+            padding: const EdgeInsets.symmetric(vertical: 16),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
@@ -665,7 +664,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(0, 24, 0, 24),
+            padding: const EdgeInsets.fromLTRB(0, 16, 0, 16),
             child: ContentContainer(
               maxWidth: 1020,
               child: Column(
@@ -680,7 +679,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                     pending: widget.controller.totalPendingTafsirs,
                     isLoading: widget.controller.isLoading && widget.controller.entries.isEmpty,
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 12),
                   Form(
                     key: _formKey,
                     // Every part stays alive so typed values survive tab
@@ -704,10 +703,6 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                 _field(_surahArabic, 'Surah Arabic name', width: 200, rtl: true),
                                 _field(_topic, 'Primary topic', required: true, width: 220),
                                 _field(_topicsCsv, 'Topic tags (comma-separated)', required: true, width: 320),
-                                _field(_keywordsCsv, 'Keywords (comma-separated)', width: 320),
-                                _field(_publishedDate, 'Date (YYYY-MM-DD)', required: true, width: 180),
-                                _field(_pubOrder, 'Publication order #', width: 160),
-                                _field(_revOrder, 'Revelation rank (optional)', width: 190),
                               ],
                             ),
                             const SizedBox(height: 12),
@@ -717,6 +712,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                               crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
                                 Column(
+                                  key: const Key('admin-status-field'),
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -730,6 +726,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                     ),
                                     SizedBox(width: 260, child: DropdownButtonFormField<String>(
                                       isExpanded: true,
+                                      menuMaxHeight: 240,
                                       value: _status,
                                       decoration: const InputDecoration(isDense: true),
                                   items: const [
@@ -764,6 +761,17 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             ),
                             const SizedBox(height: 10),
                             _field(_statusLabel, 'Status label', required: true),
+                            const SizedBox(height: 12),
+                            Wrap(
+                              spacing: 12,
+                              runSpacing: 12,
+                              children: [
+                                _field(_keywordsCsv, 'Keywords (comma-separated)', width: 320),
+                                _field(_publishedDate, 'Date (YYYY-MM-DD)', required: true, width: 180),
+                                _field(_pubOrder, 'Publication order #', width: 160),
+                                _field(_revOrder, 'Revelation rank (optional)', width: 190),
+                              ],
+                            ),
                             const SizedBox(height: 10),
                             _field(_metaDesc, 'SEO / Open Graph summary'),
                             const SizedBox(height: 10),
