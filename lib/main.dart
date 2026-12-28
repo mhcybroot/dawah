@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'config/app_config.dart';
 import 'l10n/app_strings.dart';
@@ -9,8 +10,61 @@ import 'services/url_strategy.dart';
 import 'state/app_controller.dart';
 import 'theme/app_theme.dart';
 
-void main() {
+/// Load every bundled font family before the first frame, so text
+/// never paints in a fallback face and then jumps when the real
+/// font arrives. Script fonts matter most: Bangla, Urdu and Hindi
+/// readers saw a flash or tofu while their font loaded on demand.
+/// A short timeout means a slow font can never block opening.
+Future<void> _preloadFonts() async {
+  const families = <String, List<String>>{
+    'Noto Serif Display': [
+      'assets/fonts/NotoSerifDisplay-Regular.ttf',
+      'assets/fonts/NotoSerifDisplay-SemiBold.ttf',
+      'assets/fonts/NotoSerifDisplay-Italic.ttf',
+      'assets/fonts/NotoSerifDisplay-SemiBoldItalic.ttf',
+    ],
+    'Noto Sans': [
+      'assets/fonts/NotoSans-Regular.ttf',
+      'assets/fonts/NotoSans-Medium.ttf',
+      'assets/fonts/NotoSans-SemiBold.ttf',
+      'assets/fonts/NotoSans-Bold.ttf',
+    ],
+    'Noto Naskh Arabic': [
+      'assets/fonts/NotoNaskhArabic-Regular.ttf',
+      'assets/fonts/NotoNaskhArabic-Bold.ttf',
+    ],
+    'Noto Sans Bengali': [
+      'assets/fonts/NotoSansBengali-Regular.ttf',
+      'assets/fonts/NotoSansBengali-Bold.ttf',
+    ],
+    'Noto Sans Devanagari': [
+      'assets/fonts/NotoSansDevanagari-Regular.ttf',
+      'assets/fonts/NotoSansDevanagari-Bold.ttf',
+    ],
+    'Noto Nastaliq Urdu': [
+      'assets/fonts/NotoNastaliqUrdu-Regular.ttf',
+      'assets/fonts/NotoNastaliqUrdu-Bold.ttf',
+    ],
+  };
+  try {
+    await Future.wait([
+      for (final entry in families.entries)
+        () async {
+          final loader = FontLoader(entry.key);
+          for (final path in entry.value) {
+            loader.addFont(rootBundle.load(path));
+          }
+          await loader.load();
+        }(),
+    ]).timeout(const Duration(seconds: 3));
+  } catch (_) {
+    // Fonts still load on demand as before. Never block opening.
+  }
+}
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await _preloadFonts();
   // Clean browser paths: /, /explore, /archive, /about, /ayat/51-56.
   configureUrlStrategy();
   final controller = AppController()..initialize();

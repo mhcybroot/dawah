@@ -53,4 +53,34 @@ void main() {
     expect(detail, isNot(contains('tafsir.summary,')));
     expect(detail, contains("AppStrings.t('full_tafsir_label')"));
   });
+  test('every bundled font is preloaded, no font flash', () {
+    final html = File('web/index.html').readAsStringSync();
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    final assets = RegExp(r'assets/fonts/[A-Za-z-]+\.ttf')
+        .allMatches(pubspec)
+        .map((m) => m.group(0)!)
+        .toSet();
+    expect(assets.length, greaterThanOrEqualTo(16));
+    for (final asset in assets) {
+      // Preloaded in the page head and warmed before first frame.
+      expect(html, contains('assets/$asset'), reason: asset);
+    }
+    final main = File('lib/main.dart').readAsStringSync();
+    expect(main, contains('_preloadFonts'));
+    expect(main, contains('FontLoader'));
+    for (final family in [
+      'Noto Serif Display',
+      'Noto Sans',
+      'Noto Naskh Arabic',
+      'Noto Sans Bengali',
+      'Noto Sans Devanagari',
+      'Noto Nastaliq Urdu',
+    ]) {
+      expect(main, contains(family), reason: family);
+    }
+    // No unbundled family in the fallback chain.
+    final theme = File('lib/theme/app_theme.dart').readAsStringSync();
+    expect(theme, isNot(contains('Noto Serif Bengali')));
+    expect(theme, isNot(contains('Noto Serif Devanagari')));
+  });
 }
