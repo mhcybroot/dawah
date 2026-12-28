@@ -1765,6 +1765,16 @@ class _TafsirCard extends StatelessWidget {
                   weight: FontWeight.w500,
                 ),
               ),
+              const SizedBox(height: 4),
+              Text(
+                AppStrings.t(tafsir.textKindLabelKey),
+                style: AppTextStyles.body(
+                  13.5,
+                  color: AppColors.adaptiveAccent(context),
+                  weight: FontWeight.w700,
+                  height: 1.45,
+                ),
+              ),
               if (isPending) ...[
                 const SizedBox(height: 8),
                 StatusBadge(label: AppStrings.t('research_pending'), tone: BadgeTone.pending),
