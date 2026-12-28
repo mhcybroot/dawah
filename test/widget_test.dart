@@ -830,6 +830,17 @@ void main() {
     // Sticky stack stays compact so the form keeps the screen.
     final stickyHeight = tester.getSize(find.byKey(const Key('admin-sticky-search'))).height + tester.getSize(find.byKey(const Key('admin-step-tabs'))).height + tester.getSize(find.byKey(const Key('admin-save-bar'))).height;
     expect(stickyHeight, lessThan(230));
+    // Scroll padding at the top keeps form content clear of the
+    // sticky bars, and the bottom padding stays small so no
+    // blank tail sits under the last field.
+    final adminScroll = tester.widget<SingleChildScrollView>(
+        find.byKey(const Key('admin-scroll')));
+    expect((adminScroll.padding as EdgeInsets).top, greaterThanOrEqualTo(24));
+    expect((adminScroll.padding as EdgeInsets).bottom, lessThanOrEqualTo(32));
+    final firstField = tester.widget<TextFormField>(
+        find.byType(TextFormField).first);
+    expect(firstField.scrollPadding.top, greaterThanOrEqualTo(96));
+    expect(firstField.scrollPadding.bottom, greaterThanOrEqualTo(160));
     // Every step tab is fully on screen at 555, none cut at the edge.
     for (final label in ['Details', '1 Question', '5 Compare', '7 Think', 'Tools']) {
       final rect = tester.getRect(find.text(label));
