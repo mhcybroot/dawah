@@ -153,7 +153,7 @@ class AdminOpsPanel extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: AppColors.paper,
+                    color: AppColors.ivory,
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(color: AppColors.border),
                   ),
@@ -331,7 +331,7 @@ class _OpsCard extends StatelessWidget {
         children: [
           Text(
             title,
-            style: AppTextStyles.display(22, color: AppColors.navy900),
+            style: AppTextStyles.display(22, color: AppColors.pine900),
           ),
           const SizedBox(height: 12),
           child,
@@ -352,13 +352,13 @@ class _StatChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.paper,
+        color: AppColors.ivory,
         borderRadius: BorderRadius.circular(26),
         border: Border.all(color: AppColors.border),
       ),
       child: Text(
         '$label: $value',
-        style: AppTextStyles.body(14, color: AppColors.navy900, weight: FontWeight.w600),
+        style: AppTextStyles.body(14, color: AppColors.pine900, weight: FontWeight.w600),
       ),
     );
   }
