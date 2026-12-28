@@ -397,4 +397,39 @@ void main() {
     expect(fieldTexts, contains('56'));
     expect(find.byKey(const Key('admin-step-tabs')), findsOneWidget);
   });
+
+  testWidgets('Admin Tools has no blank tail or Step 7 heading', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    final controller = AppController();
+    await tester.runAsync(() => controller.initialize());
+    await tester.pumpWidget(MaterialApp(
+      theme: buildAppTheme(),
+      home: Scaffold(body: AdminEditorScreen(controller: controller, onExitAdmin: () {})),
+    ));
+    await settle(tester);
+    final sections = find.byKey(const Key('admin-form-sections'));
+    final detailsHeight = tester.getSize(sections).height;
+    expect(detailsHeight, greaterThan(0));
+    // Tallest part first, then Tools: height must collapse, not keep
+    // the tallest section height as a blank tail.
+    await tester.tap(find.text('4 Tafsirs'));
+    await settle(tester);
+    final tafsirHeight = tester.getSize(sections).height;
+    expect(tafsirHeight, greaterThan(detailsHeight));
+    await tester.tap(find.text('Tools'));
+    await settle(tester);
+    expect(find.text('Tools'), findsWidgets);
+    expect(find.text('Step 7: Think About It'), findsNothing);
+    expect(tester.getSize(sections).height, 0);
+    final scroll = tester.state<ScrollableState>(
+      find.descendant(of: find.byKey(const Key('admin-scroll')), matching: find.byType(Scrollable)),
+    );
+    expect(scroll.position.pixels, 0);
+    // Typed values survive the round trip through Tools.
+    await tester.tap(find.text('Details'));
+    await settle(tester);
+    expect(tester.getSize(sections).height, detailsHeight);
+  });
 }
