@@ -616,7 +616,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                           value: _isThematicOpening,
                                           onChanged: (v) => setState(() => _isThematicOpening = v ?? false),
                                         ),
-                                        const Text('Opening question ayat (first 7 days)'),
+                                        const Flexible(child: Text('Opening question ayat (first 7 days)')),
                                       ],
                                     ),
                                   ),
@@ -630,12 +630,15 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             const SizedBox(height: 10),
                             _field(_fbPostUrl, 'Facebook post URL'),
                             const SizedBox(height: 12),
-                            Row(
+                            Wrap(
+                              spacing: 12,
+                              runSpacing: 10,
+                              crossAxisAlignment: WrapCrossAlignment.end,
                               children: [
-                                Expanded(
+                                SizedBox(
+                                  width: 340,
                                   child: _field(_photoUrl, 'Companion photo URL (Appwrite Storage)'),
                                 ),
-                                const SizedBox(width: 12),
                                 OutlinedButton.icon(
                                   onPressed: _uploadingPhoto ? null : _pickAndUploadPhoto,
                                   icon: const Icon(Icons.upload_rounded, size: 17),
@@ -696,9 +699,13 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Row(
+                                      Wrap(
+                                        spacing: 16,
+                                        runSpacing: 10,
+                                        crossAxisAlignment: WrapCrossAlignment.start,
                                         children: [
-                                          Expanded(
+                                          ConstrainedBox(
+                                            constraints: const BoxConstraints(maxWidth: 300),
                                             child: Text(
                                               tf.name,
                                               style: AppTextStyles.display(
