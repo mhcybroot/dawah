@@ -466,6 +466,120 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
     // always one tap away, however long the ayat entry is.
     return Column(
       children: [
+        // Sticky search: finding an ayat stays one tap away while the
+        // long form scrolls. At narrow widths (555 and below) the row
+        // compacts, the hint shortens and entry chips scroll sideways
+        // in one line instead of stacking and pushing the form down.
+        Container(
+          key: const Key('admin-sticky-search'),
+          width: double.infinity,
+          decoration: const BoxDecoration(color: AppColors.ivory, border: Border(bottom: BorderSide(color: AppColors.borderStrong))),
+          padding: EdgeInsets.fromLTRB(MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 8, MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 2),
+          child: ContentContainer(
+            maxWidth: 1020,
+            padding: EdgeInsets.zero,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final narrow = constraints.maxWidth < 600;
+                final entries = widget.controller.entries.where((e) {
+                  final q = _adminSearch.text.trim().toLowerCase();
+                  return q.isEmpty || e.searchText.contains(q);
+                }).toList();
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (!narrow) ...[
+                                Text(
+                                  'Find an ayat',
+                                  style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600),
+                                ),
+                                const SizedBox(height: 6),
+                              ],
+                              TextField(
+                                controller: _adminSearch,
+                                textInputAction: TextInputAction.search,
+                                onChanged: (_) => setState(() {}),
+                                decoration: InputDecoration(
+                                  filled: true,
+                                  fillColor: AppColors.surface,
+                                  isDense: narrow,
+                                  hintText: narrow ? 'Surah, 52:35, or topic' : 'Type a surah name, number like 52:35, or topic',
+                                  prefixIcon: const Icon(Icons.search_rounded),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        FilledButton.icon(
+                          onPressed: _confirmStartNew,
+                          icon: const Icon(Icons.add_rounded, size: 18),
+                          label: Text(narrow ? 'New' : 'Start a new ayat'),
+                        ),
+                      ],
+                    ),
+                    if (entries.isNotEmpty && (!narrow || _adminSearch.text.trim().isNotEmpty))
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.only(top: 8, bottom: 6),
+                        child: Row(
+                          children: [
+                            for (final e in entries)
+                              Padding(
+                                padding: const EdgeInsets.only(right: 8),
+                                child: ChoiceChip(
+                                  label: Text('${e.shortRef} ${e.surahName} (${e.status})'),
+                                  selected: _selectedSlug == e.slug,
+                                  onSelected: (_) => _loadEntry(e),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+        // Sticky step tabs: always visible above the save bar.
+        Container(
+          key: const Key('admin-step-tabs'),
+          width: double.infinity,
+          decoration: const BoxDecoration(color: AppColors.ivory, border: Border(bottom: BorderSide(color: AppColors.borderStrong))),
+          padding: EdgeInsets.fromLTRB(MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 6, MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 6),
+          child: ContentContainer(maxWidth: 1020, padding: EdgeInsets.zero, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+SingleChildScrollView(
+  scrollDirection: Axis.horizontal,
+  child: Row(children: [
+    for (var i = 0; i < _stepLabels.length; i++) Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: ChoiceChip(
+        label: Text(_stepLabels[i]),
+        selected: _adminStep == i,
+        onSelected: (_) => _goToStep(i),
+        showCheckmark: false,
+        visualDensity: VisualDensity.compact,
+        labelStyle: AppTextStyles.body(13.5, color: _adminStep == i ? AppColors.onPine : AppColors.pine900, weight: FontWeight.w600),
+        selectedColor: AppColors.pine900,
+        backgroundColor: AppColors.surface,
+        side: const BorderSide(color: AppColors.borderStrong),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      ),
+    ),
+  ]),
+),
+
+          ])),
+        ),
         Expanded(
           child: SingleChildScrollView(
             key: const Key('admin-scroll'),
@@ -834,120 +948,6 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
               ],
             ),
           ),
-        ),
-        // Sticky search: finding an ayat stays one tap away while the
-        // long form scrolls. At narrow widths (555 and below) the row
-        // compacts, the hint shortens and entry chips scroll sideways
-        // in one line instead of stacking and pushing the form down.
-        Container(
-          key: const Key('admin-sticky-search'),
-          width: double.infinity,
-          decoration: const BoxDecoration(color: AppColors.ivory, border: Border(top: BorderSide(color: AppColors.borderStrong))),
-          padding: EdgeInsets.fromLTRB(MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 8, MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 2),
-          child: ContentContainer(
-            maxWidth: 1020,
-            padding: EdgeInsets.zero,
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final narrow = constraints.maxWidth < 600;
-                final entries = widget.controller.entries.where((e) {
-                  final q = _adminSearch.text.trim().toLowerCase();
-                  return q.isEmpty || e.searchText.contains(q);
-                }).toList();
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              if (!narrow) ...[
-                                Text(
-                                  'Find an ayat',
-                                  style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600),
-                                ),
-                                const SizedBox(height: 6),
-                              ],
-                              TextField(
-                                controller: _adminSearch,
-                                textInputAction: TextInputAction.search,
-                                onChanged: (_) => setState(() {}),
-                                decoration: InputDecoration(
-                                  filled: true,
-                                  fillColor: AppColors.surface,
-                                  isDense: narrow,
-                                  hintText: narrow ? 'Surah, 52:35, or topic' : 'Type a surah name, number like 52:35, or topic',
-                                  prefixIcon: const Icon(Icons.search_rounded),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        FilledButton.icon(
-                          onPressed: _confirmStartNew,
-                          icon: const Icon(Icons.add_rounded, size: 18),
-                          label: Text(narrow ? 'New' : 'Start a new ayat'),
-                        ),
-                      ],
-                    ),
-                    if (entries.isNotEmpty && (!narrow || _adminSearch.text.trim().isNotEmpty))
-                      SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.only(top: 8, bottom: 6),
-                        child: Row(
-                          children: [
-                            for (final e in entries)
-                              Padding(
-                                padding: const EdgeInsets.only(right: 8),
-                                child: ChoiceChip(
-                                  label: Text('${e.shortRef} ${e.surahName} (${e.status})'),
-                                  selected: _selectedSlug == e.slug,
-                                  onSelected: (_) => _loadEntry(e),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                  ],
-                );
-              },
-            ),
-          ),
-        ),
-        // Sticky step tabs: always visible above the save bar.
-        Container(
-          key: const Key('admin-step-tabs'),
-          width: double.infinity,
-          decoration: const BoxDecoration(color: AppColors.ivory, border: Border(top: BorderSide(color: AppColors.borderStrong))),
-          padding: EdgeInsets.fromLTRB(MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 6, MediaQuery.sizeOf(context).width < 600 ? 12 : 20, 6),
-          child: ContentContainer(maxWidth: 1020, padding: EdgeInsets.zero, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-SingleChildScrollView(
-  scrollDirection: Axis.horizontal,
-  child: Row(children: [
-    for (var i = 0; i < _stepLabels.length; i++) Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: ChoiceChip(
-        label: Text(_stepLabels[i]),
-        selected: _adminStep == i,
-        onSelected: (_) => _goToStep(i),
-        showCheckmark: false,
-        visualDensity: VisualDensity.compact,
-        labelStyle: AppTextStyles.body(13.5, color: _adminStep == i ? AppColors.onPine : AppColors.pine900, weight: FontWeight.w600),
-        selectedColor: AppColors.pine900,
-        backgroundColor: AppColors.surface,
-        side: const BorderSide(color: AppColors.borderStrong),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      ),
-    ),
-  ]),
-),
-
-          ])),
         ),
         Container(
           key: const Key('admin-save-bar'),
