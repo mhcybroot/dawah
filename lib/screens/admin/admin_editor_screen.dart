@@ -608,8 +608,9 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                         weight: FontWeight.w600,
                                       ),
                                     ),
-                                    DropdownButton<String>(
-                                      value: _status,
+                                    SizedBox(width: 220, child: DropdownButtonFormField<String>(
+                                      initialValue: _status,
+                                      decoration: const InputDecoration(),
                                   items: const [
                                     DropdownMenuItem(value: 'draft', child: Text('Draft')),
                                     DropdownMenuItem(value: 'approved-draft', child: Text('Approved Draft')),
@@ -618,7 +619,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                       onChanged: (v) => setState(
                                         () => _status = v ?? 'draft',
                                       ),
-                                    ),
+                                    )),
                                   ],
                                 ),
                                 Row(
@@ -920,10 +921,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           style: rtl
               ? AppTextStyles.arabic(20, color: AppColors.pine950, height: 1.7)
               : null,
-          decoration: InputDecoration(
-            hintText: label,
-            hintStyle: AppTextStyles.body(13.5, color: AppColors.inkMuted),
-          ),
+          decoration: const InputDecoration(),
           validator: required
               ? (v) => (v == null || v.trim().isEmpty) ? 'Required' : null
               : null,
