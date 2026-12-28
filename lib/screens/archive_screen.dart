@@ -85,10 +85,10 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [AppColors.navy950, AppColors.navy900],
+                colors: [AppColors.pine950, AppColors.pine900],
               ),
               border: Border(
-                bottom: BorderSide(color: Color(0x33E0B366)),
+                bottom: BorderSide(color: Color(0x33A9CBB4)),
               ),
             ),
             child: ContentContainer(
@@ -97,7 +97,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                 children: [
                   Text(
                     'ARCHIVE',
-                    style: AppTextStyles.eyebrow(color: AppColors.gold300),
+                    style: AppTextStyles.eyebrow(color: AppColors.sage300),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -114,7 +114,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                       'Search by surah, ayat number, topic, or keyword. Entries are ordered by publication order during the ${AppConfig.openingPostsCount} thematic opening posts, followed by revelation order starting at ${AppConfig.firstRevelationRef}.',
                       style: AppTextStyles.body(
                         15,
-                        color: AppColors.onNavySoft,
+                        color: AppColors.onPineSoft,
                       ),
                     ),
                   ),
@@ -246,7 +246,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                       'Surah Introductions (${CuratedGuides.surahIntros.length} surahs)',
                       style: AppTextStyles.body(
                         14,
-                        color: AppColors.navy900,
+                        color: AppColors.pine900,
                         weight: FontWeight.w600,
                       ),
                     ),
@@ -257,7 +257,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                               'Surah ${s.surahNumber}: ${s.name} (${s.arabicName}), "${s.meaning}"',
                               style: AppTextStyles.body(
                                 14,
-                                color: AppColors.navy900,
+                                color: AppColors.pine900,
                                 weight: FontWeight.w600,
                               ),
                             ),
@@ -282,7 +282,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                       vertical: 12,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.paperWarm,
+                      color: AppColors.ivoryWarm,
                       borderRadius: BorderRadius.circular(24),
                       border: Border.all(color: AppColors.border),
                     ),
@@ -368,7 +368,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                       child: Column(
                         children: [
                           const CircularProgressIndicator(
-                            color: AppColors.gold600,
+                            color: AppColors.sage600,
                           ),
                           const SizedBox(height: 16),
                           Text(
@@ -401,7 +401,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                                 ? Icons.bookmark_border_rounded
                                 : Icons.search_off_rounded,
                             size: 40,
-                            color: AppColors.gold600,
+                            color: AppColors.sage600,
                           ),
                           const SizedBox(height: 14),
                           Text(
@@ -413,7 +413,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                             textAlign: TextAlign.center,
                             style: AppTextStyles.display(
                               26,
-                              color: AppColors.navy900,
+                              color: AppColors.pine900,
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -465,7 +465,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                                     height: 10,
                                     margin: const EdgeInsets.only(right: 14),
                                     decoration: const BoxDecoration(
-                                      color: AppColors.gold500,
+                                      color: AppColors.sage500,
                                       shape: BoxShape.circle,
                                     ),
                                   ),
@@ -487,7 +487,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                                           entry.step1Question.headline,
                                           style: AppTextStyles.display(
                                             22,
-                                            color: AppColors.navy900,
+                                            color: AppColors.pine900,
                                           ),
                                         ),
                                       ],
@@ -502,7 +502,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                         Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: AppColors.paperWarm,
+                            color: AppColors.ivoryWarm,
                             borderRadius: BorderRadius.circular(26),
                             border: Border.all(color: AppColors.border),
                           ),
@@ -511,7 +511,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                               const Icon(
                                 Icons.schedule_rounded,
                                 size: 18,
-                                color: AppColors.gold600,
+                                color: AppColors.sage600,
                               ),
                               const SizedBox(width: 12),
                               Expanded(
@@ -540,12 +540,12 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                               children: [
                                 CircleAvatar(
                                   radius: 16,
-                                  backgroundColor: AppColors.navy900,
+                                  backgroundColor: AppColors.pine900,
                                   child: Text(
                                     '${item.order}',
                                     style: AppTextStyles.body(
                                       13,
-                                      color: AppColors.gold300,
+                                      color: AppColors.sage300,
                                       weight: FontWeight.w600,
                                     ),
                                   ),
@@ -560,7 +560,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                                         '${item.name} · ${item.surahRef} · ${item.period}',
                                         style: AppTextStyles.body(
                                           14,
-                                          color: AppColors.navy900,
+                                          color: AppColors.pine900,
                                           weight: FontWeight.w600,
                                         ),
                                       ),
@@ -650,7 +650,7 @@ class _TopicChip extends StatelessWidget {
             Icon(
               icon,
               size: 15,
-              color: selected ? AppColors.gold300 : AppColors.inkSoft,
+              color: selected ? AppColors.sage300 : AppColors.inkSoft,
             ),
             const SizedBox(width: 5),
           ],
@@ -660,14 +660,14 @@ class _TopicChip extends StatelessWidget {
       selected: selected,
       onSelected: (_) => onTap(),
       showCheckmark: false,
-      selectedColor: AppColors.navy900,
-      backgroundColor: AppColors.paper,
+      selectedColor: AppColors.pine900,
+      backgroundColor: AppColors.ivory,
       side: BorderSide(
-        color: selected ? AppColors.navy900 : AppColors.borderStrong,
+        color: selected ? AppColors.pine900 : AppColors.borderStrong,
       ),
       labelStyle: AppTextStyles.body(
         13,
-        color: selected ? AppColors.gold300 : AppColors.inkSoft,
+        color: selected ? AppColors.sage300 : AppColors.inkSoft,
         weight: selected ? FontWeight.w600 : FontWeight.w500,
         height: 1.2,
       ),
