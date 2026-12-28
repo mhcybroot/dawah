@@ -969,7 +969,7 @@ SingleChildScrollView(
               children: [
                 Text(
                   _selectedSlug == null
-                      ? 'New ayat, not saved yet'
+                      ? (MediaQuery.sizeOf(context).width < 600 ? 'New ayat' : 'New ayat, not saved yet')
                       : MediaQuery.sizeOf(context).width < 600 ? 'Ayat $_selectedSlug' : 'Editing ayat $_selectedSlug',
                   style: AppTextStyles.body(
                     14,
@@ -979,7 +979,7 @@ SingleChildScrollView(
                 ),
                 Wrap(spacing: 8, children: [
                   OutlinedButton(onPressed: _adminStep == 0 ? null : () => _goToStep(_adminStep - 1), child: const Text('Back')),
-                  OutlinedButton(onPressed: _adminStep >= _stepLabels.length - 1 ? null : () => _goToStep(_adminStep + 1), child: const Text('Next part')),
+                  OutlinedButton(onPressed: _adminStep >= _stepLabels.length - 1 ? null : () => _goToStep(_adminStep + 1), child: Text(MediaQuery.sizeOf(context).width < 600 ? 'Next' : 'Next part')),
                 ]),
                 FilledButton.icon(
                   onPressed: _saving ? null : _save,
@@ -994,7 +994,7 @@ SingleChildScrollView(
                   ),
                   icon: const Icon(Icons.save_outlined, size: 18),
                   label: Text(
-                    _saving ? 'Saving, please wait...' : 'Save this ayat',
+                    _saving ? 'Saving...' : (MediaQuery.sizeOf(context).width < 600 ? 'Save' : 'Save this ayat'),
                   ),
                 ),
               ],
