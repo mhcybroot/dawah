@@ -34,4 +34,8 @@ abstract final class CuratedStrings {
 
   static Set<String> keysFor(String code) =>
       _tables[code]?.keys.toSet() ?? const {};
+
+  /// Every curated value in [code], for replacement scans.
+  static List<String> allValuesFor(String code) =>
+      _tables[code]?.values.toList() ?? const [];
 }
