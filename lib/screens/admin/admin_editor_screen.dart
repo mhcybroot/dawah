@@ -488,6 +488,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                     drafts: widget.controller.draftCount,
                     verified: widget.controller.totalVerifiedTafsirs,
                     pending: widget.controller.totalPendingTafsirs,
+                    isLoading: widget.controller.isLoading && widget.controller.entries.isEmpty,
                   ),
                   const SizedBox(height: 18),
                   Row(
@@ -1001,6 +1002,7 @@ class _AdminSummaryStrip extends StatelessWidget {
     required this.drafts,
     required this.verified,
     required this.pending,
+    this.isLoading = false,
   });
 
   final int entries;
@@ -1009,6 +1011,7 @@ class _AdminSummaryStrip extends StatelessWidget {
   final int drafts;
   final int verified;
   final int pending;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -1038,11 +1041,11 @@ class _AdminSummaryStrip extends StatelessWidget {
         spacing: 28,
         runSpacing: 10,
         children: [
-          item('Entries', '$entries / 6,236'),
-          item('Published', '$published'),
-          item('Approved', '$approved'),
-          item('Drafts', '$drafts'),
-          item('Tafsirs checked', '$verified checked, $pending pending'),
+          item('Entries', isLoading ? 'Loading' : '$entries / 6,236'),
+          item('Published', isLoading ? '…' : '$published'),
+          item('Approved', isLoading ? '…' : '$approved'),
+          item('Drafts', isLoading ? '…' : '$drafts'),
+          item('Tafsirs checked', isLoading ? 'Loading' : '$verified checked, $pending pending'),
         ],
       ),
     );
