@@ -140,7 +140,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 36),
+            padding: const EdgeInsets.symmetric(vertical: 28),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
@@ -172,7 +172,7 @@ Text(
           // 0. Feeling Finder, Anxious, Lonely, Grateful, Searching
           Container(
             color: AppColors.ivoryWarm,
-            padding: const EdgeInsets.symmetric(vertical: 46),
+            padding: const EdgeInsets.symmetric(vertical: 28),
             child: ContentContainer(
               maxWidth: 880,
               child: Column(
@@ -284,7 +284,7 @@ Text(
           ),
           // 0.5 Misconceptions Library
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 46),
+            padding: const EdgeInsets.symmetric(vertical: 28),
             child: ContentContainer(
               maxWidth: 880,
               child: Column(
@@ -379,7 +379,7 @@ Text(
           // 0.75 Names of Allah, Dua Collection, Hadith of the Day
           Container(
             color: AppColors.ivoryWarm,
-            padding: const EdgeInsets.symmetric(vertical: 46),
+            padding: const EdgeInsets.symmetric(vertical: 28),
             child: ContentContainer(
               maxWidth: 880,
               child: Column(
@@ -650,7 +650,7 @@ Text(
                   const SizedBox(height: 20),
                   // Gratitude Journal (local save)
                   Text(
-                    'Write one quiet thank-you today',
+                    'Write one thank-you today',
                     style: AppTextStyles.display(28, color: AppColors.pine900),
                   ),
                   const SizedBox(height: 10),

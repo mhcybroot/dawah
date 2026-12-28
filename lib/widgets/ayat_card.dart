@@ -35,7 +35,7 @@ class AyatCard extends StatelessWidget {
         onTap: onOpen,
         borderRadius: BorderRadius.circular(12),
         child: Container(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: AppColors.border),
@@ -125,7 +125,7 @@ class AyatCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const Divider(height: 22, color: AppColors.border),
+              const Divider(height: 18, color: AppColors.border),
               Text(
                 '“${entry.step2Ayat.translation}”',
                 style: AppTextStyles.body(
