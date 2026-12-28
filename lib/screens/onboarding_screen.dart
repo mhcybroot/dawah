@@ -23,24 +23,21 @@ class OnboardingSheet extends StatefulWidget {
 class _OnboardingSheetState extends State<OnboardingSheet> {
   int _step = 0;
 
-  static const _pages = [
+  List<({String eyebrow, String title, String body})> get _pages => [
     (
       eyebrow: AppStrings.t('welcome'),
-      title: 'For curious minds.\nNo pressure.',
-      body:
-          'You do not need to be Muslim. You do not need to know Arabic. Read one question at a time, in simple English. You can close this and come back any time.',
+      title: AppStrings.t('onboard1_title'),
+      body: AppStrings.t('onboard1_body'),
     ),
     (
-      eyebrow: 'How each ayat works',
-      title: 'Seven easy steps,\nfive real sources.',
-      body:
-          'An ayat is one verse of the Quran. A tafsir is an explanation of that verse. Each ayat page shows: 1) a question, 2) the verse in Arabic and simple English, 3) its background, 4) five explanations with sources, 5) where they agree or differ, 6) lessons for daily life, and 7) one question to think about.',
+      eyebrow: AppStrings.t('onboard2_eyebrow'),
+      title: AppStrings.t('onboard2_title'),
+      body: AppStrings.t('onboard2_body'),
     ),
     (
-      eyebrow: 'The 17-year journey',
-      title: 'From 7 big questions\nto all 6,236 ayat.',
-      body:
-          'First, we ask 7 big questions. The first is "Why are we here?" (Quran 51:56). Then we read every ayat, one each day, in the order the verses were first revealed, starting with Al-Alaq 96:1. No ayat is skipped.',
+      eyebrow: AppStrings.t('onboard3_eyebrow'),
+      title: AppStrings.t('onboard3_title'),
+      body: AppStrings.t('onboard3_body'),
     ),
   ];
 
