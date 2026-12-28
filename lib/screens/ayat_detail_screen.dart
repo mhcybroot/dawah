@@ -147,10 +147,10 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
       '1. Question',
       '2. Ayat',
       '3. Context',
-      '4. Five Scholars',
-      '5. Agree or Differ',
-      '6. Lessons for You',
-      '7. Think About It',
+      '4. Tafsirs',
+      '5. Agree',
+      '6. Lessons',
+      '7. Think',
     ];
 
     return SingleChildScrollView(
@@ -288,11 +288,6 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    '7 small steps.',
-                    style: AppTextStyles.body(14, color: AppColors.onPineSoft),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
                     entry.step1Question.headline,
                     style: AppTextStyles.display(
                       38,
@@ -348,7 +343,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             backgroundColor: AppColors.surface,
                             foregroundColor: AppColors.pine900,
                             side: const BorderSide(color: AppColors.borderStrong),
-                            minimumSize: const Size(0, 60),
+                            minimumSize: const Size(0, 52),
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           ),
@@ -1614,14 +1609,6 @@ class _TafsirCard extends StatelessWidget {
                 runSpacing: 6,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Text(
-                    '${index + 1} of $total',
-                    style: AppTextStyles.body(
-                      12,
-                      color: AppColors.adaptiveAccent(context),
-                      weight: FontWeight.w700,
-                      letterSpacing: 0.1,
-                    ),
                   ),
                   if (isPending)
                     const StatusBadge(label: 'Research pending', tone: BadgeTone.pending),
