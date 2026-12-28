@@ -10,7 +10,7 @@ void main() {
   });
   test('names of Allah cited from Quran 59', () {
     final ready = CuratedGuides.namesOfAllah.where((n) => !n.pending).toList();
-    expect(ready.length, 50);
+    expect(ready.length, 60);
     expect(ready.every((n) => n.source.contains('Quran')), isTrue);
     expect(ready.map((n) => n.name), containsAll(<String>['Ar-Rahman', 'Al-Malik', 'Al-Mutakabbir', 'Al-Bari', 'Al-Musawwir', 'Al-Hakim']));
     // Ayat al-Kursi names and the four names of Al-Hadid, each cited.
@@ -37,11 +37,14 @@ void main() {
     expect(ready.map((n) => n.name), containsAll(<String>['Al-Ghafur', 'Al-Halim', 'Ash-Shakur', "As-Sami'", 'Al-Baseer', 'Al-Lateef', 'Al-Khabeer', 'Al-Haqq', 'Al-Wakeel', 'Al-Qadeer']));
     expect(ready.singleWhere((n) => n.name == 'Al-Baseer').source, 'Quran 42:11');
     expect(ready.where((n) => n.source == 'Quran 67:14').length, 2);
+    expect(ready.map((n) => n.name), containsAll(<String>["Ar-Ra'uf", 'Malik al-Mulk', 'Dhul-Jalali wal-Ikram', 'Al-Jami', 'Al-Ghaniyy', 'Al-Hamid', 'Al-Mubdi', "Al-Mu'id", 'Al-Muhyi', 'Al-Mumit']));
+    expect(ready.singleWhere((n) => n.name == 'Al-Jami').source, 'Quran 3:9');
+    expect(ready.where((n) => n.source == 'Quran 85:13').length, 2);
     // No duplicate names, and the pending remainder stays honest.
     expect(ready.map((n) => n.name).toSet().length, ready.length);
     expect(
       CuratedGuides.namesOfAllah.singleWhere((n) => n.pending).name,
-      'Remaining 49 Names',
+      'Remaining 39 Names',
     );
   });
   test('early surah intros present', () {
