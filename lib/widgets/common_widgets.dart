@@ -526,7 +526,7 @@ class EntryPhoto extends StatelessWidget {
       // every baked-in word visible, never cropped.
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 460),
+          constraints: const BoxConstraints(maxWidth: 380),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(borderRadius),
             child: AspectRatio(
