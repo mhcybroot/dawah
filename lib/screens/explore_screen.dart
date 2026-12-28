@@ -512,8 +512,8 @@ Text(
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '${CuratedGuides.namesOfAllah.where((n) => !n.pending).length} names so far, each with its Quran source under it. '
-                    'The rest are added one by one, only with a checked source.',
+                    '${CuratedGuides.namesOfAllah.where((n) => !n.pending).length} names, each with its Quran source under it. '
+                    'Allah\'s names are not limited to these, and every name here is cited.',
                     style: AppTextStyles.body(15, color: AppColors.adaptiveInkSoft(context)),
                   ),
                   const SizedBox(height: 16),
