@@ -856,7 +856,7 @@ Text(
                             );
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
+                                SnackBar(
                                   content: Text(AppStrings.t('invite_copied')),
                                 ),
                               );

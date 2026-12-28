@@ -84,7 +84,7 @@ Future<void> showReportErrorDialog(
             onPressed: () async {
               if (descCtrl.text.trim().isEmpty) {
                 ScaffoldMessenger.of(dialogCtx).showSnackBar(
-                  const SnackBar(
+                  SnackBar(
                     content: Text(AppStrings.t('report_write_first')),
                   ),
                 );
@@ -98,7 +98,7 @@ Future<void> showReportErrorDialog(
               if (dialogCtx.mounted) Navigator.of(dialogCtx).pop();
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
+                  SnackBar(
                     content: Text(AppStrings.t('report_thanks')),
                   ),
                 );

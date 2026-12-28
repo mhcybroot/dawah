@@ -63,7 +63,7 @@ class AyatCard extends StatelessWidget {
                           ),
                         ),
                         if (isRead)
-                          const StatusBadge(
+                          StatusBadge(
                             label: AppStrings.t('you_read_this'),
                             tone: BadgeTone.accent,
                           ),
