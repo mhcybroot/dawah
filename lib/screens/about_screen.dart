@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../config/app_config.dart';
-import '../services/link_helper.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common_widgets.dart';
 
@@ -28,7 +26,7 @@ class AboutScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 44),
+            padding: const EdgeInsets.symmetric(vertical: 36),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
@@ -40,7 +38,7 @@ class AboutScreen extends StatelessWidget {
               ),
             ),
             child: ContentContainer(
-              maxWidth: 820,
+              maxWidth: 760,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -51,7 +49,7 @@ class AboutScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     'A 17-year journey, one ayat a day',
-                    style: AppTextStyles.display(38, color: Colors.white),
+                    style: AppTextStyles.display(42, color: AppColors.onPine, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 10),
                   Text(
@@ -63,9 +61,9 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 40),
+            padding: const EdgeInsets.symmetric(vertical: 48),
             child: ContentContainer(
-              maxWidth: 820,
+              maxWidth: 760,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -148,9 +146,9 @@ class AboutScreen extends StatelessWidget {
           ),
           Container(
             color: AppColors.ivoryWarm,
-            padding: const EdgeInsets.symmetric(vertical: 40),
+            padding: const EdgeInsets.symmetric(vertical: 48),
             child: ContentContainer(
-              maxWidth: 820,
+              maxWidth: 760,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -169,15 +167,11 @@ class AboutScreen extends StatelessWidget {
                   ...tafsirs.map(
                     (t) => Container(
                       width: double.infinity,
-                      margin: const EdgeInsets.only(bottom: 10),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 18,
-                        vertical: 14,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(26),
-                        border: Border.all(color: AppColors.border),
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      decoration: const BoxDecoration(
+                        border: Border(
+                          top: BorderSide(color: AppColors.borderStrong),
+                        ),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -218,21 +212,6 @@ class AboutScreen extends StatelessWidget {
                           ),
                         ),
                         label: const Text('See all ayat'),
-                      ),
-                      OutlinedButton.icon(
-                        onPressed: () => openExternalUrl(
-                          context,
-                          'mailto:${AppConfig.contactEmail}',
-                        ),
-                        style: OutlinedButton.styleFrom(
-                          shape: const StadiumBorder(),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 22,
-                            vertical: 16,
-                          ),
-                        ),
-                        icon: const Icon(Icons.mail_outline_rounded, size: 17),
-                        label: const Text('Email us: ${AppConfig.contactEmail}'),
                       ),
                     ],
                   ),
