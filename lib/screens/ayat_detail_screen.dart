@@ -487,7 +487,15 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                           Text(
                                             w.arabic,
                                             textDirection: TextDirection.rtl,
-                                            style: AppTextStyles.arabic(28),
+                                            // Dark pine on ivory, ivory on dark:
+                                            // the arabic() default is ivory and
+                                            // vanished on the light card.
+                                            style: AppTextStyles.arabic(
+                                              30,
+                                              color: AppColors.adaptiveHeading(context),
+                                              weight: FontWeight.w600,
+                                              height: 1.8,
+                                            ),
                                           ),
                                           const SizedBox(height: 6),
                                           Text(
@@ -519,7 +527,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                                     TextDirection.rtl,
                                                 style: AppTextStyles.body(
                                                   12,
-                                                  color: AppColors.adaptiveInkMuted(context),
+                                                  color: AppColors.adaptiveHeading(context),
+                                                  weight: FontWeight.w600,
                                                 ),
                                               ),
                                             ),
