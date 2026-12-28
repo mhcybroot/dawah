@@ -28,6 +28,8 @@ flutter:
     - assets/seed/index.json
     - assets/seed/51-56.json
     - assets/seed/52-35.json
+    - assets/images/ayat-51-56.png
+    - assets/images/ayat-52-35.webp
   # Bundled fonts, no webfont request and no flash of fallback text.
   fonts:
     - family: Noto Serif Display
