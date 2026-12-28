@@ -13,6 +13,23 @@ void main() {
       expect(AppStrings.optionFor(code).isReady, isTrue);
     }
   });
+  test('collection labels follow language, stored keys stay English', () {
+    const expected = {
+      'bn': ['পছন্দের', 'আবার পড়ব', 'বন্ধুদের সঙ্গে ভাগ করব'],
+      'ur': ['پسندیدہ', 'دوبارہ پڑھیں', 'دوستوں کے ساتھ بانٹیں'],
+      'hi': ['पसंदीदा', 'फिर से पढ़ें', 'दोस्तों के साथ साझा करें'],
+      'es': ['Favoritos', 'Para volver a leer', 'Compartir con amigos'],
+    };
+    const keys = ['Favorites', 'To Revisit', 'Share with Friends'];
+    expected.forEach((code, labels) {
+      AppStrings.setLocale(code);
+      for (var i = 0; i < keys.length; i++) {
+        expect(AppStrings.collectionLabel(keys[i]), labels[i],
+            reason: '$code ${keys[i]}');
+      }
+      expect(AppStrings.collectionLabel('My own list'), 'My own list');
+    });
+  });
   test('ayat translations cited for both entries in four languages', () {
     for (final code in ['bn', 'ur', 'hi', 'es']) {
       expect(AppStrings.ayatCoverage(code), 2, reason: code);

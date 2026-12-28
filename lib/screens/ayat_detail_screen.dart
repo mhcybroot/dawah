@@ -1490,7 +1490,10 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                               .contains(entry.slug);
                           final dark = AppColors.isDark(context);
                           return FilterChip(
-                            label: Text(col),
+                            key: Key('collection-chip-$col'),
+                            // Stored key stays English, words on
+                            // screen follow the reader language.
+                            label: Text(AppStrings.collectionLabel(col)),
                             selected: inCol,
                             backgroundColor:
                                 dark ? AppColors.pine800 : AppColors.ivoryWarm,
