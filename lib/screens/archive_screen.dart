@@ -89,7 +89,7 @@ Text(
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 30),
+            padding: const EdgeInsets.symmetric(vertical: 20),
             child: ContentContainer(
               maxWidth: 840,
               child: Column(
