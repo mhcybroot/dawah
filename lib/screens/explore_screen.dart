@@ -523,7 +523,7 @@ Text(
                       return Wrap(
                         spacing: spacing,
                         runSpacing: spacing,
-                        children: (_showAllNames ? CuratedGuides.namesOfAllah : CuratedGuides.namesOfAllah.take(8)).map((n) {
+                        children: (_showAllNames ? CuratedGuides.namesOfAllah.where((n) => !n.pending) : CuratedGuides.namesOfAllah.where((n) => !n.pending).take(8)).map((n) {
                           return SizedBox(
                             width: w,
                             child: Container(
@@ -569,12 +569,13 @@ Text(
                                   Text(
                                     n.meaning,
                                     style: AppTextStyles.body(
-                                      14,
+                                      14.5,
                                       color: AppColors.adaptiveInkSoft(context),
+                                      height: 1.55,
                                     ),
                                   ),
                                   const SizedBox(height: 10),
-                                  Text(n.source, style: AppTextStyles.body(14, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700)),
+                                  Text('Source: ${n.source}', style: AppTextStyles.body(14.5, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700, height: 1.4)),
                                 ],
                               ),
                             ),
