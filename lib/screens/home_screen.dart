@@ -431,7 +431,7 @@ class _FeaturedAyatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(34),
+      padding: const EdgeInsets.all(26),
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(28),
@@ -576,7 +576,7 @@ class _ProgressPanel extends StatelessWidget {
     final ratio = (seeded / total).clamp(0.0, 1.0);
 
     return Container(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppColors.navy900,
         borderRadius: BorderRadius.circular(28),
@@ -835,7 +835,7 @@ class _ErrorNotice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.pendingBg,
         borderRadius: BorderRadius.circular(12),
@@ -859,7 +859,7 @@ class _EmptyAyatNotice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(28),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.paperWarm,
         borderRadius: BorderRadius.circular(16),
