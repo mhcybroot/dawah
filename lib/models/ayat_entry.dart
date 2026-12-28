@@ -51,10 +51,23 @@ class TafsirCitation {
   final String textKind;
 
   bool get isExactText => textKind == 'exact';
-  bool get isSummaryOnly => textKind == 'summary';
+
+  /// True when the words actually shown carry the full meaning
+  /// section, whatever an older Appwrite row stored as textKind.
+  /// The reader label must describe the text on screen, never a
+  /// stale stored value, so a full meaning can never be labelled
+  /// as a short summary still to add.
+  bool get hasFullMeaning {
+    final lower = summary.toLowerCase();
+    return lower.contains('full tafsir meaning') ||
+        lower.contains('full meaning of this tafsir') ||
+        lower.contains('full tafsir text');
+  }
+
+  bool get isSummaryOnly => !hasFullMeaning && textKind == 'summary';
   String get textKindLabelKey => switch (textKind) {
         'exact' => 'tafsir_text_exact',
-        'summary' => 'tafsir_text_summary',
+        'summary' when !hasFullMeaning => 'tafsir_text_summary',
         _ => 'tafsir_text_faithful',
       };
 
@@ -103,11 +116,7 @@ class TafsirCitation {
       citation: (json['citation'] ?? '').toString(),
       sourceUrl: (url == null || url.isEmpty) ? null : url,
       sourceNote: (json['sourceNote'] ?? '').toString(),
-      textKind: (json['textKind'] ??
-              ((json['summary'] ?? '').toString().contains('Full tafsir')
-                  ? 'faithful'
-                  : 'summary'))
-          .toString(),
+      textKind: _normalizedTextKind(json),
     );
   }
 
@@ -127,6 +136,18 @@ class TafsirCitation {
   /// Appwrite payload. textKind stays out until that column exists
   /// in the live collection, unknown attributes break admin save.
   Map<String, dynamic> toAppwriteJson() => toJson()..remove('textKind');
+}
+
+String _normalizedTextKind(Map<String, dynamic> json) {
+  final stored = (json['textKind'] ?? '').toString().trim().toLowerCase();
+  if (stored == 'exact') return 'exact';
+  final summary = (json['summary'] ?? '').toString().toLowerCase();
+  final hasFull = summary.contains('full tafsir meaning') ||
+      summary.contains('full meaning of this tafsir') ||
+      summary.contains('full tafsir text');
+  if (hasFull) return 'faithful';
+  if (stored == 'faithful' || stored == 'summary') return stored;
+  return 'summary';
 }
 
 class LessonItem {

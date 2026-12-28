@@ -104,6 +104,16 @@ test('opening entries carry bundled photos with alt text', () async {
     final short = TafsirCitation.fromJson({'name': 'x', 'summary': 'short'});
     expect(short.textKind, 'summary');
     expect(short.isSummaryOnly, isTrue);
+    // An older Appwrite row may store summary while the words shown
+    // already carry the full meaning. The label follows the words.
+    final stale = TafsirCitation.fromJson({
+      'name': 'Tafsir Ibn Kathir',
+      'textKind': 'summary',
+      'summary': 'Summary: x\n\nFull tafsir meaning text: y',
+    });
+    expect(stale.textKind, 'faithful');
+    expect(stale.isSummaryOnly, isFalse);
+    expect(stale.textKindLabelKey, 'tafsir_text_faithful');
   });
 
 
