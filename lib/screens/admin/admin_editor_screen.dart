@@ -590,7 +590,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                     ),
                                     SizedBox(width: 220, child: DropdownButtonFormField<String>(
                                       value: _status,
-                                      decoration: const InputDecoration(),
+                                      decoration: const InputDecoration(isDense: true, contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10)),
                                   items: const [
                                     DropdownMenuItem(value: 'draft', child: Text('Draft')),
                                     DropdownMenuItem(value: 'approved-draft', child: Text('Approved Draft')),
@@ -652,7 +652,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                           children: [
                             _field(_qHeadline, 'Headline question', required: true),
                             const SizedBox(height: 10),
-                            _field(_qHook, 'Gentle opening hook', maxLines: 3, required: true),
+                            _field(_qHook, 'Opening hook', maxLines: 3, required: true),
                           ],
                         ),
                         _EditorCard(
@@ -793,9 +793,9 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                         _EditorCard(
                           title: 'Step 7: Think About It',
                           children: [
-                            _field(_closingQ, 'Gentle closing question', maxLines: 2, required: true),
+                            _field(_closingQ, 'Closing question', maxLines: 2, required: true),
                             const SizedBox(height: 10),
-                            _field(_closingInv, 'Quiet closing invitation', required: true),
+                            _field(_closingInv, 'Closing invitation', required: true),
                           ],
                         ),
                       ],
@@ -842,8 +842,8 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                       ? 'New ayat, not saved yet'
                       : 'Editing ayat $_selectedSlug',
                   style: AppTextStyles.body(
-                    13.5,
-                    color: AppColors.inkSoft,
+                    14,
+                    color: AppColors.ink,
                     weight: FontWeight.w600,
                   ),
                 ),
@@ -1019,11 +1019,11 @@ class _AdminSummaryStrip extends StatelessWidget {
         children: [
           Text(label,
               style: AppTextStyles.body(12,
-                  color: AppColors.onPineMuted,
+                  color: AppColors.onPineSoft,
                   weight: FontWeight.w700,
                   letterSpacing: 0.1)),
           const SizedBox(height: 2),
-          Text(value, style: AppTextStyles.display(19, color: AppColors.onPine)),
+          Text(value, style: AppTextStyles.display(20, color: AppColors.onPine, weight: FontWeight.w600)),
         ],
       );
     }
