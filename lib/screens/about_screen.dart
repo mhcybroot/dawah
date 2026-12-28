@@ -196,7 +196,7 @@ Text(
                         style: FilledButton.styleFrom(
                           backgroundColor: AppColors.pine900,
                           foregroundColor: AppColors.onPine,
-                          shape: const StadiumBorder(),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 24,
                             vertical: 16,
@@ -264,7 +264,7 @@ class _EasyStep extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.border),
       ),
       child: Row(

@@ -261,7 +261,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                 horizontal: 14,
                                 vertical: 10,
                               ),
-                              shape: const StadiumBorder(),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                             ),
                             icon: Icon(
                               isRead
@@ -359,7 +359,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
               child: ContentContainer(
                 maxWidth: 820,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(22),
+                  borderRadius: BorderRadius.circular(14),
                   child: AspectRatio(
                     aspectRatio: 16 / 9,
                     child: Image.network(
@@ -431,7 +431,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: AppColors.adaptiveWarm(context),
-                      borderRadius: BorderRadius.circular(22),
+                      borderRadius: BorderRadius.circular(14),
                       border: Border.all(
                         color: AppColors.adaptiveBorder(context),
                       ),
@@ -467,7 +467,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     padding: const EdgeInsets.all(26),
                     decoration: BoxDecoration(
                       color: AppColors.pine900,
-                      borderRadius: BorderRadius.circular(26),
+                      borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: AppColors.onPineBorder),
                     ),
                     child: Column(
@@ -508,7 +508,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.pine900,
-                      borderRadius: BorderRadius.circular(26),
+                      borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: AppColors.onPineBorder),
                       boxShadow: const [
                         BoxShadow(
@@ -572,7 +572,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: AppColors.adaptiveWarm(context),
-                      borderRadius: BorderRadius.circular(26),
+                      borderRadius: BorderRadius.circular(14),
                       border: Border.all(
                         color: AppColors.adaptiveBorder(context),
                       ),
@@ -594,7 +594,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   ),
                   decoration: BoxDecoration(
                     color: AppColors.adaptiveSurface(context),
-                    borderRadius: BorderRadius.circular(26),
+                    borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: AppColors.adaptiveBorder(context)),
                   ),
                   child: Column(
@@ -1101,7 +1101,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: AppColors.adaptiveSurface(context),
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: AppColors.adaptiveBorder(context)),
                     boxShadow: const [
                       BoxShadow(
@@ -1194,7 +1194,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   ),
                   decoration: BoxDecoration(
                     color: AppColors.pine900,
-                    borderRadius: BorderRadius.circular(26),
+                    borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: AppColors.onPineBorder),
                     boxShadow: const [
                       BoxShadow(
@@ -1236,7 +1236,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                               ? AppColors.sage300
                               : Colors.transparent,
                           side: const BorderSide(color: Color(0x66CDE3D2)),
-                          shape: const StadiumBorder(),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                         ),
                         icon: Icon(
                           isRead
@@ -1259,7 +1259,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: AppColors.ivoryWarm,
-                      borderRadius: BorderRadius.circular(26),
+                      borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: AppColors.border),
                     ),
                     child: Wrap(
@@ -1293,7 +1293,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   padding: const EdgeInsets.all(26),
                   decoration: BoxDecoration(
                     color: AppColors.adaptiveSurface(context),
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: AppColors.adaptiveBorder(context)),
                   ),
                   child: Column(
@@ -1347,7 +1347,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   padding: const EdgeInsets.all(26),
                   decoration: BoxDecoration(
                     color: AppColors.adaptiveSurface(context),
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: AppColors.adaptiveBorder(context)),
                   ),
                   child: Column(
@@ -1516,7 +1516,7 @@ class _ContextMetaBox extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.adaptiveSurface(context),
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.adaptiveBorder(context)),
       ),
       child: Column(
@@ -1568,7 +1568,7 @@ class _TafsirCard extends StatelessWidget {
     final isPending = tafsir.isPending;
     // Alternate a quiet card with a plain ruled passage, so five long
     // summaries do not read as five identical boxes.
-    final plain = index.isOdd;
+    final plain = true;
     return Container(
       padding: plain
           ? const EdgeInsets.fromLTRB(20, 6, 4, 6)
@@ -1586,7 +1586,7 @@ class _TafsirCard extends StatelessWidget {
               color: isPending
                   ? AppColors.adaptiveWarm(context)
                   : AppColors.adaptiveSurface(context),
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(color: AppColors.adaptiveBorder(context)),
             ),
       child: Column(
@@ -1739,7 +1739,7 @@ class _ComparisonBox extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.adaptiveSurface(context),
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.adaptiveBorder(context)),
       ),
       child: Column(
@@ -1807,14 +1807,14 @@ class _PagerCard extends StatelessWidget {
       color: enabled
           ? AppColors.adaptiveSurface(context)
           : Colors.transparent,
-      borderRadius: BorderRadius.circular(26),
+      borderRadius: BorderRadius.circular(14),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(14),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: AppColors.adaptiveBorder(context),
             ),
