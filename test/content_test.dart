@@ -1,4 +1,5 @@
 import 'package:why_are_we_here/data/curated_guides.dart';
+import 'package:why_are_we_here/models/ayat_entry.dart';
 import 'package:why_are_we_here/data/word_by_word.dart';
 import 'dart:convert';
 
@@ -90,5 +91,18 @@ test('opening entries carry bundled photos with alt text', () async {
       final bytes = await rootBundle.load(facebook['photo'] as String);
       expect(bytes.lengthInBytes, greaterThan(10000));
     }
+  });
+
+  test('tafsir text kind is honest and stays out of Appwrite payload', () {
+    final faithful = TafsirCitation.fromJson({
+      'name': 'Tafsir Ibn Kathir',
+      'summary': 'Summary: x\n\nFull tafsir meaning: y',
+    });
+    expect(faithful.textKind, 'faithful');
+    expect(faithful.isExactText, isFalse);
+    expect(faithful.toAppwriteJson().containsKey('textKind'), isFalse);
+    final short = TafsirCitation.fromJson({'name': 'x', 'summary': 'short'});
+    expect(short.textKind, 'summary');
+    expect(short.isSummaryOnly, isTrue);
   });
 }
