@@ -152,7 +152,7 @@ Text(
                   const SizedBox(height: 12),
                   Text(
                     'A tafsir is a book that explains the Qur\'an. We read five of them for each ayat and link every source. If we cannot check one yet, we write "Research pending" honestly. We never make up a quote.',
-                    style: AppTextStyles.body(15, color: AppColors.inkSoft),
+                    style: AppTextStyles.body(15.5, color: AppColors.ink),
                   ),
                   const SizedBox(height: 20),
                   ...tafsirs.map(
@@ -243,7 +243,7 @@ class _JourneyStatCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             text,
-            style: AppTextStyles.body(14, color: AppColors.inkSoft),
+            style: AppTextStyles.body(14.5, color: AppColors.inkSoft, weight: FontWeight.w500),
           ),
         ],
       ),
@@ -280,7 +280,7 @@ class _EasyStep extends StatelessWidget {
               children: [
                 Text(title, style: AppTextStyles.display(20, color: AppColors.pine900)),
                 const SizedBox(height: 4),
-                Text(text, style: AppTextStyles.body(14.5, color: AppColors.inkSoft)),
+                Text(text, style: AppTextStyles.body(15, color: AppColors.ink)),
               ],
             ),
           ),
