@@ -542,7 +542,15 @@ class _FeaturedAyatCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          if ((entry.facebook.photo ?? '').trim().isNotEmpty) ...[
+            const SizedBox(height: 14),
+            EntryPhoto(
+              photo: entry.facebook.photo!,
+              alt: entry.facebook.photoAlt,
+              borderRadius: 12,
+            ),
+          ],
+          const SizedBox(height: 16),
           Text(
             CuratedStrings.t('entry.${entry.slug}.headline', entry.step1Question.headline),
             style: AppTextStyles.display(
@@ -566,7 +574,7 @@ class _FeaturedAyatCard extends StatelessWidget {
                 textAlign: TextAlign.right,
                 style: AppTextStyles.arabic(
                   27,
-                  color: AppColors.pine950,
+                  color: AppColors.adaptiveHeading(context),
                   height: 2.0,
                 ),
               ),
@@ -577,7 +585,7 @@ class _FeaturedAyatCard extends StatelessWidget {
             '“${AppStrings.ayatTranslation(entry.slug)?.text ?? entry.step2Ayat.translation}”',
             style: AppTextStyles.display(
               22,
-              color: AppColors.pine850,
+              color: AppColors.adaptiveInkSoft(context),
               style: FontStyle.italic,
               height: 1.32,
             ),
