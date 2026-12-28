@@ -24,6 +24,17 @@ void main() {
       isFalse,
     );
   });
+  test('backlog guides cited, no research pending', () {
+    final notes = [
+      ...CuratedGuides.learningPrograms.map((e) => e.statusNote + e.summary),
+      ...CuratedGuides.streetDawahKit.map((e) => e.statusNote + e.summary),
+      ...CuratedGuides.socialChannels.map((e) => e.statusNote + e.summary),
+      ...CuratedGuides.newMuslimStarterGuide.map((e) => e.statusNote + e.summary),
+    ];
+    expect(notes.any((n) => n.contains('Research pending')), isFalse);
+    expect(notes.join(' '), contains('Quran 2:256'));
+    expect(notes.join(' '), contains('Quran 51:56'));
+  });
   test('word by word for both opening ayat', () {
     expect(WordByWord.bySlug['51-56']!.length, 6);
     expect(WordByWord.bySlug['52-35']!.length, 8);

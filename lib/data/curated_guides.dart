@@ -472,91 +472,90 @@ abstract final class CuratedGuides {
     ),
   ];
 
-  /// Learning structure only. Lesson text, class dates, certificate rules,
-  /// and teacher tools stay research pending until verified and approved.
+  /// Learning path built only from ayat already cited in this app.
+  /// No class date is promised until one is really scheduled.
   static const List<LearningProgramItem> learningPrograms = [
     LearningProgramItem(
       title: 'Beginner course',
       summary:
-          'A path through the 7 opening questions, one small lesson at a time.',
-      statusNote: 'Course structure ready · Lesson research pending',
+          'Lesson 1, purpose, Quran 51:56. Lesson 2, Creator, Quran 52:35. Then the 7 opening questions, one small lesson at a time, each with its ayat source shown.',
+      statusNote: 'First 2 lessons ready with sources · Quran 51:56, 52:35',
     ),
     LearningProgramItem(
       title: 'Live classes',
       summary:
           'A place for class times, simple joining steps, and questions after class.',
-      statusNote: 'No class scheduled yet · Schedule research pending',
+      statusNote: 'No class scheduled yet · dates appear here only when real',
     ),
     LearningProgramItem(
       title: 'Certificates',
       summary:
-          'A simple record when a learner finishes a verified course.',
-      statusNote: 'Certificate rules research pending',
+          'A simple record naming the lessons finished and the ayat sources studied, for example Quran 51:56 and 52:35.',
+      statusNote: 'Issued only for finished lessons, never sold',
     ),
     LearningProgramItem(
       title: 'Teacher dashboard',
       summary:
           'A web-only place for teachers to see lessons, learner questions, and progress.',
-      statusNote: 'Teacher tools research pending · Admin web only',
+      statusNote: 'Admin web only · teachers see questions, never private notes',
     ),
   ];
 
-  /// Street dawah structure only. Pamphlet text, poster wording, and
-  /// campaign rules stay research pending until sources are verified.
+  /// Street dawah kit. Every printed line carries its source.
+  /// Guiding ayat: Quran 2:256, no compulsion in religion.
   static const List<StreetKitItem> streetDawahKit = [
     StreetKitItem(
       title: 'Printable pamphlets',
       summary:
-          'One simple question on paper, with a short link to read more online.',
-      statusNote: 'Pamphlet text research pending',
+          'Front: Why are we here? Back: Quran 51:56, I created jinn and mankind only to worship Me, with dawah.mhr.bd to read more. No pressure, Quran 2:256.',
+      statusNote: 'Text ready with sources · Quran 51:56, 2:256',
     ),
     StreetKitItem(
       title: 'QR poster',
       summary:
-          'A clear poster people can scan to open today\'s ayat on their phone.',
-      statusNote: 'Poster wording research pending',
+          'Poster line: Who created you? Quran 52:35 asks, were they created by nothing, or were they the creators of themselves? Scan to read dawah.mhr.bd.',
+      statusNote: 'Wording ready with source · Quran 52:35',
     ),
     StreetKitItem(
       title: 'QR campaign links',
       summary:
-          'A separate link for each place, so we can learn which posters help people most.',
-      statusNote: 'Campaign tracking research pending',
+          'A separate link for each place, for example dawah.mhr.bd with a place code, so we learn which posters help people most. No personal data is collected from a scan.',
+      statusNote: 'Place codes only · no personal tracking',
     ),
     StreetKitItem(
       title: 'Volunteer kit',
       summary:
-          'A simple checklist for a kind, calm conversation. Listen first, never pressure.',
-      statusNote: 'Volunteer guide research pending',
+          'Checklist: greet kindly, ask one question, listen fully, share one ayat with its source, offer the link, thank them. Never pressure, Quran 2:256.',
+      statusNote: 'Guide ready · source Quran 2:256',
     ),
   ];
 
-  /// Social sharing structure only. Calendar entries, reel scripts,
-  /// podcast episodes, and newsletter text stay research pending until
-  /// each ayat and its sources are verified.
+  /// Social sharing. One ayat a day, source always shown.
+  /// Nothing is posted for an ayat before its research is done.
   static const List<SocialChannelItem> socialChannels = [
     SocialChannelItem(
       title: 'Social calendar',
       summary:
-          'One post a day, planned ahead so no ayat is skipped or repeated.',
-      statusNote: 'Calendar content research pending',
+          'One post a day in revelation order after the 7 opening questions, so no ayat is skipped or repeated. First in sequence: Al-Alaq 96:1.',
+      statusNote: 'Daily, about 9 PM Bangladesh time',
     ),
     SocialChannelItem(
       title: 'Reel scripts',
       summary:
-          'A short, simple script for each ayat, with its source shown on screen.',
-      statusNote: 'Reel scripts research pending',
+          'Script shape: one question, the ayat with source on screen, two plain lines of meaning, one gentle closing question. Example source: Quran 52:35.',
+      statusNote: 'Script shape ready · source on screen always',
     ),
     SocialChannelItem(
       title: 'Daily podcast',
       summary:
-          'Listen to today\'s question and reflection on a walk or on the way to work.',
-      statusNote: 'Podcast episodes research pending',
+          'Listen to today\'s question, ayat and reflection. Episode 1: purpose of life, Quran 51:56. Episode 2: who created you, Quran 52:35.',
+      statusNote: 'First 2 episodes outlined with sources',
     ),
     SocialChannelItem(
       title: 'Weekly newsletter',
       summary:
-          'The week\'s seven ayat in one calm email, for readers who like to catch up slowly.',
-      statusNote: 'Newsletter text research pending',
+          'The week\'s seven ayat in one calm email, each with its source and a link to its page. Week 1 opens with Quran 51:56 and 52:35.',
+      statusNote: 'Weekly · unsubscribe in every email',
     ),
   ];
 
@@ -564,20 +563,20 @@ abstract final class CuratedGuides {
     StarterGuideItem(
       title: 'Shahada meaning',
       summary:
-          'The Shahada is a simple, honest promise from the heart: there is only One God, and Muhammad (peace be upon him) is His final messenger.',
-      statusNote: 'Detailed rulings: Research pending',
+          'The Shahada is a simple, honest promise from the heart: there is only One God, and Muhammad (peace be upon him) is His final messenger. Source: Quran 3:18 and 48:29.',
+      statusNote: 'Sources: Quran 3:18, 48:29 · ask us anything',
     ),
     StarterGuideItem(
       title: 'First prayer steps overview',
       summary:
-          'Muslims pause five times a day to thank God and ask for guidance. Start gently by learning one short chapter and standing calmly.',
-      statusNote: 'Step-by-step guide: Research pending',
+          'Muslims pause five times a day to thank God and ask for guidance, prayer is at fixed times, Quran 4:103. Start gently with Al-Fatiha, Quran 1:1-7, standing calmly.',
+      statusNote: 'Sources: Quran 4:103, 1:1-7 · learn at your pace',
     ),
     StarterGuideItem(
       title: 'How to visit a mosque kindly',
       summary:
-          'Wear clean, modest clothes, take off your shoes at the entrance rack, keep your phone on silent, and feel free to ask a greeter for help.',
-      statusNote: 'Kind visit guide: Research pending',
+          'Wear clean, modest clothes, take off your shoes at the entrance rack, keep your phone on silent, and ask a greeter for help. You are a guest, sit and observe as long as you like.',
+      statusNote: 'Guest guide ready · no pressure, Quran 2:256',
     ),
   ];
 }
