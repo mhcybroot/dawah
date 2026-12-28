@@ -37,6 +37,16 @@ abstract final class AppStrings {
         'Existence & Reason' => t('topic_existence'),
         _ => topic,
       };
+  /// Display name for a saved collection. The stored key stays the
+  /// English default so old saves keep working in every language;
+  /// only the words on screen change. A collection the reader named
+  /// themselves is shown exactly as they wrote it.
+  static String collectionLabel(String name) => switch (name) {
+        'Favorites' => t('collection_favorites'),
+        'To Revisit' => t('collection_revisit'),
+        'Share with Friends' => t('collection_share'),
+        _ => name,
+      };
   static int get interfaceKeyCount => _en.length;
   static int interfaceCoverage(String code) => _tables[code]?.length ?? 0;
   static int ayatCoverage(String code) => _ayatTranslations.values.where((m) => m.containsKey(code)).length;
@@ -199,6 +209,9 @@ abstract final class AppStrings {
     'related_title': 'Related Ayat & Hadith',
     'related_empty': 'No additional verified hadith or cross-reference attached to this entry yet.',
     'collection_notes_title': 'Save to Collection & Personal Notes',
+    'collection_favorites': 'Favorites',
+    'collection_revisit': 'To Revisit',
+    'collection_share': 'Share with Friends',
     'personal_note_label': 'Personal reflection note (saved on device)',
     'personal_note_hint': 'Write a private thought or question...',
     'personal_note_saved': 'Personal note saved.',
@@ -503,6 +516,9 @@ abstract final class AppStrings {
     'related_title': 'সম্পর্কিত আয়াত ও হাদিস',
     'related_empty': 'এই লেখায় এখনো বাড়তি যাচাই করা হাদিস বা সম্পর্কিত সূত্র যোগ হয়নি।',
     'collection_notes_title': 'সংগ্রহে সেভ ও নিজের নোট',
+    'collection_favorites': 'পছন্দের',
+    'collection_revisit': 'আবার পড়ব',
+    'collection_share': 'বন্ধুদের সঙ্গে ভাগ করব',
     'personal_note_label': 'নিজের ভাবনার নোট (ডিভাইসে সেভ থাকে)',
     'personal_note_hint': 'নিজের একটি ভাবনা বা প্রশ্ন লিখুন...',
     'personal_note_saved': 'নিজের নোট সেভ হয়েছে।',
@@ -807,6 +823,9 @@ abstract final class AppStrings {
     'related_title': 'متعلقہ آیات اور حدیث',
     'related_empty': 'اس تحریر میں ابھی مزید جانچی ہوئی حدیث یا متعلقہ حوالہ شامل نہیں ہوا۔',
     'collection_notes_title': 'مجموعے میں محفوظ کریں اور ذاتی نوٹ',
+    'collection_favorites': 'پسندیدہ',
+    'collection_revisit': 'دوبارہ پڑھیں',
+    'collection_share': 'دوستوں کے ساتھ بانٹیں',
     'personal_note_label': 'ذاتی غور کا نوٹ (آلے میں محفوظ)',
     'personal_note_hint': 'اپنا خیال یا سوال لکھیں...',
     'personal_note_saved': 'ذاتی نوٹ محفوظ ہو گیا۔',
@@ -1111,6 +1130,9 @@ abstract final class AppStrings {
     'related_title': 'संबंधित आयतें और हदीस',
     'related_empty': 'इस लेख में अभी और जाँची हुई हदीस या संबंधित संदर्भ नहीं जोड़ा गया।',
     'collection_notes_title': 'संग्रह में सहेजें और निजी नोट',
+    'collection_favorites': 'पसंदीदा',
+    'collection_revisit': 'फिर से पढ़ें',
+    'collection_share': 'दोस्तों के साथ साझा करें',
     'personal_note_label': 'निजी चिंतन नोट (डिवाइस में सहेजा गया)',
     'personal_note_hint': 'अपना विचार या प्रश्न लिखें...',
     'personal_note_saved': 'निजी नोट सहेजा गया।',
@@ -1415,6 +1437,9 @@ abstract final class AppStrings {
     'related_title': 'Aleyas y hadices relacionados',
     'related_empty': 'Aún no hay hadices revisados ni referencias adicionales en esta entrada.',
     'collection_notes_title': 'Guardar en colección y notas personales',
+    'collection_favorites': 'Favoritos',
+    'collection_revisit': 'Para volver a leer',
+    'collection_share': 'Compartir con amigos',
     'personal_note_label': 'Nota personal de reflexión (guardada en el dispositivo)',
     'personal_note_hint': 'Escribe un pensamiento o una pregunta privada...',
     'personal_note_saved': 'Nota personal guardada.',
