@@ -284,6 +284,8 @@ abstract final class AppStrings {
     'onboard3_eyebrow': 'The 17-year journey',
     'onboard3_title': 'From 7 big questions\nto all 6,236 ayat.',
     'onboard3_body': 'First, we ask 7 big questions. The first is "Why are we here?" (Quran 51:56). Then we read every ayat, one each day, in the order the verses were first revealed, starting with Al-Alaq 96:1. No ayat is skipped.',
+    'tap_to_read': 'Tap to read',
+    'coming_soon': 'Coming soon',
   };
   static const Map<String, String> _bn = {
     'nav_home': 'হোম',
@@ -519,6 +521,8 @@ abstract final class AppStrings {
     'onboard3_eyebrow': '১৭ বছরের যাত্রা',
     'onboard3_title': '৭ বড় প্রশ্ন থেকে\nসব ৬,২৩৬ আয়াত।',
     'onboard3_body': 'আগে ৭টা বড় প্রশ্ন করি। প্রথমটা, আমরা এখানে কেন? (কুরআন ৫১:৫৬)। তারপর প্রতিদিন একটা করে সব আয়াত পড়ি, নাজিলের ক্রমে, আল-আলাক ৯৬:১ থেকে। কোনো আয়াত বাদ নয়।',
+    'tap_to_read': 'পড়তে চাপুন',
+    'coming_soon': 'শীঘ্রই আসছে',
   };
   static const Map<String, String> _ur = {
     'nav_home': 'ہوم',
@@ -754,6 +758,8 @@ abstract final class AppStrings {
     'onboard3_eyebrow': '17 سال کا سفر',
     'onboard3_title': '7 بڑے سوالوں سے\nتمام 6,236 آیات تک۔',
     'onboard3_body': 'پہلے 7 بڑے سوال پوچھتے ہیں۔ پہلا، ہم یہاں کیوں ہیں؟ (قرآن 51:56)۔ پھر روز ایک کر کے تمام آیات پڑھتے ہیں، نزول کی ترتیب سے، العلق 96:1 سے۔ کوئی آیت نہیں چھوٹتی۔',
+    'tap_to_read': 'پڑھنے کے لیے دبائیں',
+    'coming_soon': 'جلد آ رہا ہے',
   };
   static const Map<String, String> _hi = {
     'nav_home': 'होम',
@@ -989,6 +995,8 @@ abstract final class AppStrings {
     'onboard3_eyebrow': '17 साल की यात्रा',
     'onboard3_title': '7 बड़े सवालों से\nसभी 6,236 आयतों तक।',
     'onboard3_body': 'पहले 7 बड़े सवाल पूछते हैं। पहला, हम यहाँ क्यों हैं? (क़ुरआन 51:56)। फिर रोज़ एक करके सभी आयतें पढ़ते हैं, नाज़िल होने के क्रम से, अल-अलक़ 96:1 से। कोई आयत नहीं छूटती।',
+    'tap_to_read': 'पढ़ने के लिए दबाएँ',
+    'coming_soon': 'जल्द आ रहा है',
   };
   static const Map<String, String> _es = {
     'nav_home': 'Inicio',
@@ -1224,5 +1232,7 @@ abstract final class AppStrings {
     'onboard3_eyebrow': 'El viaje de 17 años',
     'onboard3_title': 'De 7 grandes preguntas\na los 6.236 ayat.',
     'onboard3_body': 'Primero hacemos 7 grandes preguntas. La primera es "¿Por qué estamos aquí?" (Corán 51:56). Luego leemos cada ayat, uno cada día, en orden de revelación, desde Al-Alaq 96:1. Ninguno se salta.',
+    'tap_to_read': 'Toca para leer',
+    'coming_soon': 'Próximamente',
   };
 }
