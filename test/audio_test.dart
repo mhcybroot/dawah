@@ -18,4 +18,10 @@ void main() {
     expect(surahAyahCounts.length, 114);
     expect(surahAyahCounts.fold<int>(0, (a, b) => a + b), 6236);
   });
+
+  test('Audio clock text is plain and correct', () {
+    expect(formatAudioTime(Duration.zero), '0:00');
+    expect(formatAudioTime(const Duration(seconds: 7)), '0:07');
+    expect(formatAudioTime(const Duration(seconds: 65)), '1:05');
+  });
 }
