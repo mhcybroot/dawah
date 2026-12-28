@@ -901,18 +901,17 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
 }
 
 class _EditorCard extends StatefulWidget {
-  const _EditorCard({required this.title, required this.children, this.initiallyExpanded = true});
+  const _EditorCard({required this.title, required this.children});
 
   final String title;
   final List<Widget> children;
-  final bool initiallyExpanded;
 
   @override
   State<_EditorCard> createState() => _EditorCardState();
 }
 
 class _EditorCardState extends State<_EditorCard> {
-  late bool _open = widget.initiallyExpanded;
+  bool _open = true;
 
   @override
   Widget build(BuildContext context) {
