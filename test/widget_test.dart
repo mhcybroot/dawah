@@ -145,6 +145,13 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Read in 7 easy steps').first);
     await settle(tester);
+    // Photo row lower right is filled with the facts panel,
+    // stretched to the bottom of the info column.
+    expect(find.byKey(const Key('ayat-photo-facts')), findsOneWidget);
+    expect(
+        tester.getRect(find.byKey(const Key('ayat-photo-facts'))).bottom,
+        closeTo(
+            tester.getRect(find.byKey(const Key('ayat-photo-info'))).bottom, 2));
     expect(find.text('The Question'), findsOneWidget);
     expect(find.text('The Ayat'), findsOneWidget);
     expect(find.text('The Context'), findsOneWidget);
