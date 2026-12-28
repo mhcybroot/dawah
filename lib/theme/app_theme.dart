@@ -291,6 +291,28 @@ ThemeData buildAppTheme() {
     ),
     sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage600, inactiveTrackColor: AppColors.borderStrong, thumbColor: AppColors.pine900, trackHeight: 6, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 9), overlayShape: RoundSliderOverlayShape(overlayRadius: 12)),
     dividerColor: AppColors.border,
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: AppColors.ivory,
+      surfaceTintColor: Colors.transparent,
+      dragHandleColor: AppColors.sage600,
+    ),
+    dialogTheme: const DialogThemeData(
+      backgroundColor: AppColors.ivory,
+      surfaceTintColor: Colors.transparent,
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? AppColors.onPine
+            : AppColors.sage600,
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? AppColors.pine800
+            : AppColors.ivoryWarm,
+      ),
+      trackOutlineColor: const WidgetStatePropertyAll(AppColors.borderStrong),
+    ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: AppColors.pine900,
       contentTextStyle: AppTextStyles.body(14, color: AppColors.onPine),
@@ -396,6 +418,38 @@ ThemeData buildAppDarkTheme() {
     sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage300, inactiveTrackColor: AppColors.sage500, thumbColor: AppColors.onPine, trackHeight: 6, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 9), overlayShape: RoundSliderOverlayShape(overlayRadius: 12)),
     segmentedButtonTheme: SegmentedButtonThemeData(style: ButtonStyle(backgroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.sage300 : darkSurface), foregroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.pine950 : AppColors.onPineSoft), side: const WidgetStatePropertyAll(BorderSide(color: AppColors.onPineBorder)))),
     dividerColor: AppColors.onPineBorder,
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: AppColors.pine900,
+      surfaceTintColor: Colors.transparent,
+      dragHandleColor: AppColors.sage300,
+    ),
+    dialogTheme: const DialogThemeData(
+      backgroundColor: AppColors.pine900,
+      surfaceTintColor: Colors.transparent,
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? AppColors.pine950
+            : AppColors.onPineMuted,
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? AppColors.sage300
+            : AppColors.pine800,
+      ),
+      trackOutlineColor: const WidgetStatePropertyAll(AppColors.sage400),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: darkSurface,
+      selectedColor: AppColors.sage300,
+      checkmarkColor: AppColors.pine950,
+      side: const BorderSide(color: AppColors.onPineBorder),
+      labelStyle: AppTextStyles.body(13.5, color: AppColors.onPine, weight: FontWeight.w600, height: 1.2),
+      secondaryLabelStyle: AppTextStyles.body(13.5, color: AppColors.pine950, weight: FontWeight.w600, height: 1.2),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+    ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: AppColors.pine850,
       contentTextStyle: AppTextStyles.body(14, color: AppColors.onPine),
