@@ -956,7 +956,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         child: const Row(
                           children: [
                             SizedBox(
-                              width: MediaQuery.sizeOf(context).width < 420 ? 132 : 150,
+                              width: 150,
                               child: Text(
                                 'Tafsir',
                                 style: TextStyle(fontWeight: FontWeight.w700),
