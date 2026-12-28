@@ -81,7 +81,7 @@ class AdminOpsPanel extends StatelessWidget {
           child: controller.entries.isEmpty
               ? Text(
                   'No ayat entries yet. Add the first entry in the editor above.',
-                  style: AppTextStyles.body(13.5, color: AppColors.inkMuted),
+                  style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkMuted(context)),
                 )
               : Column(
             children: controller.entries
@@ -153,13 +153,13 @@ class AdminOpsPanel extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: AppColors.ivory,
+                    color: AppColors.adaptiveWarm(context),
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: AppColors.adaptiveBorder(context)),
                   ),
                   child: SelectableText(
                     caption,
-                    style: AppTextStyles.body(13.5, color: AppColors.ink),
+                    style: AppTextStyles.body(13.5, color: AppColors.adaptiveInk(context)),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -194,7 +194,7 @@ class AdminOpsPanel extends StatelessWidget {
                   controller.errorReports.isEmpty)
                 Text(
                   'Nothing here yet. New questions and mistake reports will show here.',
-                  style: AppTextStyles.body(13.5, color: AppColors.inkMuted),
+                  style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkMuted(context)),
                 )
               else ...[
                 ...controller.questionsInbox.map(
@@ -229,7 +229,7 @@ class AdminOpsPanel extends StatelessWidget {
             children: [
               Text(
                 'Send each entry for scholar review before marking it reviewed. No reviewed badge is shown until a named scholar approves it.',
-                style: AppTextStyles.body(13.5, color: AppColors.inkMuted),
+                style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkMuted(context)),
               ),
               const SizedBox(height: 10),
               ...controller.entries.map(
@@ -290,7 +290,7 @@ class AdminOpsPanel extends StatelessWidget {
                 const SizedBox(height: 10),
                 Text(
                   'No changes recorded yet.',
-                  style: AppTextStyles.body(13.5, color: AppColors.inkMuted),
+                  style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkMuted(context)),
                 ),
               ],
               if (controller.auditLogs.isNotEmpty) ...[
@@ -298,7 +298,7 @@ class AdminOpsPanel extends StatelessWidget {
                 ...controller.auditLogs.take(8).map(
                   (log) => Text(
                     '• ${log.timestamp.substring(0, 16)} · ${log.actor} · ${log.action} (${log.targetSlug})',
-                    style: AppTextStyles.body(13.5, color: AppColors.inkMuted),
+                    style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkMuted(context)),
                   ),
                 ),
               ],
@@ -322,16 +322,16 @@ class _OpsCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.adaptiveSurface(context),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.adaptiveBorder(context)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
             title,
-            style: AppTextStyles.display(22, color: AppColors.pine900),
+            style: AppTextStyles.display(22, color: AppColors.adaptiveHeading(context)),
           ),
           const SizedBox(height: 12),
           child,
@@ -352,13 +352,13 @@ class _StatChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.ivory,
+        color: AppColors.adaptiveWarm(context),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.adaptiveBorder(context)),
       ),
       child: Text(
         '$label: $value',
-        style: AppTextStyles.body(14, color: AppColors.pine900, weight: FontWeight.w600),
+        style: AppTextStyles.body(14, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
       ),
     );
   }
@@ -385,7 +385,7 @@ class _CheckRow extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: AppTextStyles.body(13.5, color: AppColors.inkSoft),
+              style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkSoft(context)),
             ),
           ),
         ],
