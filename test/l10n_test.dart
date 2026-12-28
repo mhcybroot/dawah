@@ -212,11 +212,14 @@ void main() {
   });
 
   test('native script rows use own face, Urdu line cannot clip', () {
-    // Bangla must be set in the bundled Bengali face first, never
-    // reached through the Devanagari fallback, or বাংলা reads as
-    // Hindi system fallback on the settings sheet.
+    // Bangla label is set explicitly in Noto Sans Bengali,
+    // compared against Hind Siliguri at label size. Hind stays
+    // the Bangla body face and the label fallback, and the
+    // label is never reached through the Devanagari fallback,
+    // or বাংলা reads as Hindi system fallback on the sheet.
     final bn = AppTextStyles.nativeScript('bn', 17, color: AppColors.ink);
-    expect(bn.fontFamily, 'Hind Siliguri');
+    expect(bn.fontFamily, 'Noto Sans Bengali');
+    expect(bn.fontFamilyFallback, contains('Hind Siliguri'));
     final fallback = AppTextStyles.body(16).fontFamilyFallback!;
     expect(fallback.indexOf('Hind Siliguri'),
         lessThan(fallback.indexOf('Noto Sans Devanagari')));
