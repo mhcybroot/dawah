@@ -77,6 +77,25 @@ void main() {
     expect(AppStrings.ayatTranslation('52-35')!.text, endsWith('؟'));
     expect(AppStrings.t('ayat_count', {'count': 2}), contains('2'));
   });
+  test('explore headings chips cards settings translated', () {
+    const keys = [
+      'explore_hero_title', 'chip_feelings', 'chip_duas', 'duas_body',
+      'answers_refs_title', 'names_heading', 'quiz_q1', 'gratitude_label',
+      'opening7_title', 'ask_label', 'settings_help_title', 'offline_title',
+      'card_read_steps', 'surah_word', 'topic_purpose', 'order_opening',
+    ];
+    for (final code in ['bn', 'ur', 'hi', 'es']) {
+      AppStrings.setLocale(code);
+      for (final key in keys) {
+        expect(AppStrings.t(key), isNot(key), reason: '$code $key');
+      }
+      expect(AppStrings.t('explore_hero_title'),
+          isNot('Start with your curiosity'));
+      expect(AppStrings.topicLabel('Purpose of Life'),
+          isNot('Purpose of Life'));
+      expect(AppStrings.t('names_note', {'count': 50}), contains('50'));
+    }
+  });
   test('unknown ayat falls back honestly to English entry', () {
     AppStrings.setLocale('bn');
     expect(AppStrings.ayatTranslation('96-1'), isNull);
