@@ -210,7 +210,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                               foregroundColor: AppColors.onPineSoft,
                             ),
                             icon: const Icon(Icons.flag_outlined, size: 17),
-                            label: const Text('Report a mistake'),
+                            label: const Text('Report'),
                           ),
                           TextButton.icon(
                             onPressed: () => _copyPrintableSummary(entry),
