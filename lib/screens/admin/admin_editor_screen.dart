@@ -806,6 +806,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
             ),
           ),
                 const SiteFooter(),
+                const SizedBox(height: 32),
               ],
             ),
           ),
