@@ -321,11 +321,11 @@ AppStrings.t('reading_settings_body'),
                       // the top of اردو still touched the border.
                       contentPadding: EdgeInsets.fromLTRB(
                         10,
-                        language.code == 'ur' ? 26 : 6,
+                        language.code == 'ur' ? 36 : 8,
                         10,
-                        language.code == 'ur' ? 14 : 6,
+                        language.code == 'ur' ? 22 : 8,
                       ),
-                      minTileHeight: language.code == 'ur' ? 140 : 68,
+                      minTileHeight: language.code == 'ur' ? 180 : 84,
                       selected: c.languageCode == language.code,
                       // Selected row must read at a glance on the
                       // dark sheet too, where pine800 on pine900
@@ -355,30 +355,51 @@ AppStrings.t('reading_settings_body'),
                         // Extra headroom above the Nastaliq label,
                         // whose strokes rise well above the line.
                         padding: EdgeInsets.only(
-                          top: language.code == 'ur' ? 10 : 0,
+                          top: language.code == 'ur' ? 16 : 0,
                         ),
                         child: Text(
-                          language.code == 'en'
-                              ? 'English'
-                              : '${language.nativeName} (${language.englishName})',
-                          // Script fallback for every native name:
-                          // हिन्दी needs Devanagari, বাংলা needs
-                          // Bengali, اردو needs Nastaliq. Arabic
-                          // alone rendered Hindi blank. Colour is
-                          // explicit ivory on dark, ink on light, so
-                          // বাংলা stays clear on the dark sheet.
-                          style: AppTextStyles.nativeScript(
-                            language.code,
-                            17,
+                          // Native name only, no English suffix. The
+                          // English name stays as the screen reader
+                          // label so the row is still announced
+                          // clearly in every interface language.
+                          language.nativeName,
+                          semanticsLabel: language.englishName,
+                          // Explicit family per row, set here on the
+                          // row itself: हिन्दी in Devanagari, বাংলা
+                          // in Hind Siliguri, اردو in Nastaliq,
+                          // English and Español in Noto Sans. Never
+                          // the active locale face, never fallback
+                          // order, or a name paints blank or thin
+                          // while the interface is in English.
+                          // Size 22 so each name reads at a glance.
+                          // Colour is explicit ivory on dark, ink on
+                          // light, so বাংলা stays clear on the dark
+                          // sheet. Script faces bundle only 400 and
+                          // 700, so script rows ask for the bold cut.
+                          style: TextStyle(
+                            fontFamily:
+                                AppTextStyles.nativeFontFor(language.code),
+                            fontFamilyFallback: const [
+                              AppTextStyles.arabicFont,
+                              AppTextStyles.urduFont,
+                              AppTextStyles.bengaliFont,
+                              AppTextStyles.bengaliFallbackFont,
+                              AppTextStyles.devanagariFont,
+                              AppTextStyles.bodyFont,
+                            ],
+                            fontSize: 22,
                             color: AppColors.adaptiveInk(ctx),
+                            fontWeight: const {'bn', 'hi', 'ur'}
+                                    .contains(language.code)
+                                ? FontWeight.w700
+                                : FontWeight.w600,
+                            height: language.code == 'ur' ? 2.65 : 1.8,
+                            letterSpacing: 0,
                           ),
                           strutStyle: StrutStyle(
-                            fontFamily: AppTextStyles.nativeScript(
-                              language.code,
-                              17,
-                              color: AppColors.adaptiveInk(ctx),
-                            ).fontFamily,
-                            fontSize: 17,
+                            fontFamily:
+                                AppTextStyles.nativeFontFor(language.code),
+                            fontSize: 22,
                             height: language.code == 'ur' ? 2.65 : 1.8,
                             forceStrutHeight: true,
                           ),
