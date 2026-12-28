@@ -22,3 +22,11 @@ int globalAyahNumber(int surahNumber, int ayahNumber) {
 String ayatAudioUrl(int surahNumber, int ayahNumber) =>
     'https://cdn.islamic.network/quran/audio/128/ar.alafasy/'
     '${globalAyahNumber(surahNumber, ayahNumber)}.mp3';
+
+/// Plain clock text for the audio bar, for example 0:07 or 1:05.
+String formatAudioTime(Duration value) {
+  final totalSeconds = value.inSeconds < 0 ? 0 : value.inSeconds;
+  final minutes = totalSeconds ~/ 60;
+  final seconds = totalSeconds % 60;
+  return '$minutes:${seconds.toString().padLeft(2, '0')}';
+}

@@ -106,7 +106,6 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                     textInputAction: TextInputAction.search,
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
-                      labelText: 'Search',
                       hintText: 'Try: 52:35, At-Tur, worship, creator',
                       prefixIcon: const Icon(
                         Icons.search_rounded,

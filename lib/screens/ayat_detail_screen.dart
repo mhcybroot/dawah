@@ -40,6 +40,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
   double _audioSpeed = 1.0;
   final AyatAudioPlayer _player = AyatAudioPlayer();
   bool _playing = false;
+  Duration _audioPosition = Duration.zero;
+  Duration _audioDuration = Duration.zero;
 
   @override
   void initState() {
@@ -309,7 +311,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     entry.step1Question.headline,
                     style: AppTextStyles.display(
                       38,
-                      color: Colors.white,
+                      color: AppColors.onPine,
                       height: 1.12,
                     ),
                   ),
@@ -500,7 +502,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           textAlign: TextAlign.center,
                           style: AppTextStyles.display(
                             25,
-                            color: Colors.white,
+                            color: AppColors.onPine,
                             style: FontStyle.italic,
                             height: 1.4,
                           ),
@@ -544,7 +546,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             textAlign: TextAlign.center,
                             style: AppTextStyles.arabic(
                               34,
-                              color: Colors.white,
+                              color: AppColors.onPine,
                               height: 2.15,
                             ),
                           ),
@@ -614,14 +616,17 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     borderRadius: BorderRadius.circular(26),
                     border: Border.all(color: AppColors.adaptiveBorder(context)),
                   ),
-                  child: Wrap(
-                    alignment: WrapAlignment.spaceBetween,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 12,
-                    runSpacing: 10,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
+                      Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 12,
+                        runSpacing: 10,
+                        children: [
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
                             Icons.volume_up_outlined,
@@ -666,6 +671,14 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                   setState(() => _playing = false);
                                 }
                               };
+                              _player.onProgress = (position, duration) {
+                                if (mounted) {
+                                  setState(() {
+                                    _audioPosition = position;
+                                    _audioDuration = duration;
+                                  });
+                                }
+                              };
                               final ok = await _player.toggle(
                                 url,
                                 _audioSpeed,
@@ -684,6 +697,54 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                               size: 18,
                             ),
                             label: Text(_playing ? 'Pause' : 'Play'),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          Text(
+                            formatAudioTime(_audioPosition),
+                            style: AppTextStyles.body(
+                              12.5,
+                              color: AppColors.adaptiveInkMuted(context),
+                              weight: FontWeight.w600,
+                            ),
+                          ),
+                          Expanded(
+                            child: Slider(
+                              key: const Key('ayat-audio-progress'),
+                              value: _audioDuration == Duration.zero
+                                  ? 0
+                                  : (_audioPosition.inMilliseconds /
+                                          _audioDuration.inMilliseconds)
+                                      .clamp(0.0, 1.0),
+                              onChanged: _audioDuration == Duration.zero
+                                  ? null
+                                  : (value) {
+                                      _player.seekToFraction(value);
+                                      setState(() {
+                                        _audioPosition = Duration(
+                                          milliseconds:
+                                              (_audioDuration.inMilliseconds *
+                                                      value)
+                                                  .round(),
+                                        );
+                                      });
+                                    },
+                              semanticFormatterCallback: (value) =>
+                                  'Audio position '
+                                  '${formatAudioTime(_audioPosition)} of '
+                                  '${formatAudioTime(_audioDuration)}',
+                            ),
+                          ),
+                          Text(
+                            formatAudioTime(_audioDuration),
+                            style: AppTextStyles.body(
+                              12.5,
+                              color: AppColors.adaptiveInkMuted(context),
+                              weight: FontWeight.w600,
+                            ),
                           ),
                         ],
                       ),
@@ -769,7 +830,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           (s) => InkWell(
                             onTap: () => openExternalUrl(context, s.url),
                             child: Text(
-                              '↗ ${s.label}',
+                              s.label,
                               style: AppTextStyles.body(
                                 13,
                                 color: AppColors.adaptiveAccent(context),
@@ -882,12 +943,17 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           ),
                           child: LayoutBuilder(
                             builder: (context, constraints) {
-                              final summary = Text(
-                                '${t.summary}\nSource: ${t.citation}',
-                                style: AppTextStyles.body(
-                                  14.5,
-                                  height: 1.55,
-                                  color: AppColors.adaptiveInkSoft(context),
+                              final summary = ConstrainedBox(
+                                constraints:
+                                    const BoxConstraints(maxWidth: 680),
+                                child: Text(
+                                  '${t.summary}\nSource: ${t.citation}',
+                                  style: AppTextStyles.body(
+                                    15,
+                                    height: 1.7,
+                                    color:
+                                        AppColors.adaptiveInkSoft(context),
+                                  ),
                                 ),
                               );
                               final badge = StatusBadge(
@@ -945,12 +1011,15 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     ],
                   )
                 else
-                  ...entry.step4Tafsirs.map(
-                    (tafsir) => Padding(
+                  for (var i = 0; i < entry.step4Tafsirs.length; i++)
+                    Padding(
                       padding: const EdgeInsets.only(bottom: 14),
-                      child: _TafsirCard(tafsir: tafsir),
+                      child: _TafsirCard(
+                        tafsir: entry.step4Tafsirs[i],
+                        index: i,
+                        total: entry.step4Tafsirs.length,
+                      ),
                     ),
-                  ),
               ],
             ),
           ),
@@ -1152,7 +1221,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         textAlign: TextAlign.center,
                         style: AppTextStyles.display(
                           27,
-                          color: Colors.white,
+                          color: AppColors.onPine,
                           style: FontStyle.italic,
                           height: 1.32,
                         ),
@@ -1321,13 +1390,21 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         }).toList(),
                       ),
                       const SizedBox(height: 14),
+                      Text(
+                        'Personal reflection note (saved on device)',
+                        style: AppTextStyles.body(
+                          13.5,
+                          color: AppColors.adaptiveHeading(context),
+                          weight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
                       TextField(
                         controller: _noteCtrl,
                         maxLines: 3,
                         textInputAction: TextInputAction.done,
                         keyboardType: TextInputType.multiline,
                         decoration: const InputDecoration(
-                          labelText: 'Personal reflection note (saved on device)',
                           hintText: 'Write a private thought or question...',
                         ),
                       ),
@@ -1486,33 +1563,42 @@ class _ContextMetaBox extends StatelessWidget {
 }
 
 class _TafsirCard extends StatelessWidget {
-  const _TafsirCard({required this.tafsir});
+  const _TafsirCard({
+    required this.tafsir,
+    required this.index,
+    required this.total,
+  });
 
   final TafsirCitation tafsir;
+  final int index;
+  final int total;
 
   @override
   Widget build(BuildContext context) {
     final isPending = tafsir.isPending;
+    // Alternate a quiet card with a plain ruled passage, so five long
+    // summaries do not read as five identical boxes.
+    final plain = index.isOdd;
     return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: isPending
-            ? AppColors.adaptiveWarm(context)
-            : AppColors.adaptiveSurface(context),
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: AppColors.adaptiveBorder(context),
-        ),
-        boxShadow: isPending
-            ? null
-            : const [
-                BoxShadow(
-                  color: Color(0x0A06231A),
-                  blurRadius: 16,
-                  offset: Offset(0, 5),
+      padding: plain
+          ? const EdgeInsets.fromLTRB(20, 6, 4, 6)
+          : const EdgeInsets.all(22),
+      decoration: plain
+          ? BoxDecoration(
+              border: Border(
+                left: BorderSide(
+                  color: AppColors.adaptiveAccent(context),
+                  width: 2.5,
                 ),
-              ],
-      ),
+              ),
+            )
+          : BoxDecoration(
+              color: isPending
+                  ? AppColors.adaptiveWarm(context)
+                  : AppColors.adaptiveSurface(context),
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: AppColors.adaptiveBorder(context)),
+            ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1535,22 +1621,41 @@ class _TafsirCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              StatusBadge(
-                label: isPending ? 'Research pending' : 'Verified source',
-                tone: isPending ? BadgeTone.pending : BadgeTone.verified,
+              Wrap(
+                spacing: 10,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    '${index + 1} of $total',
+                    style: AppTextStyles.body(
+                      12,
+                      color: AppColors.adaptiveAccent(context),
+                      weight: FontWeight.w700,
+                      letterSpacing: 0.6,
+                    ),
+                  ),
+                  StatusBadge(
+                    label: isPending ? 'Research pending' : 'Verified source',
+                    tone: isPending ? BadgeTone.pending : BadgeTone.verified,
+                  ),
+                ],
               ),
             ],
           ),
           const SizedBox(height: 12),
-          Text(
-            tafsir.summary,
-            style: AppTextStyles.body(
-              15,
-              color: isPending
-                  ? AppColors.adaptiveInkMuted(context)
-                  : AppColors.adaptiveInkSoft(context),
-              style: isPending ? FontStyle.italic : FontStyle.normal,
-              height: 1.7,
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: Text(
+              tafsir.summary,
+              style: AppTextStyles.body(
+                15.5,
+                color: isPending
+                    ? AppColors.adaptiveInkMuted(context)
+                    : AppColors.adaptiveInkSoft(context),
+                style: isPending ? FontStyle.italic : FontStyle.normal,
+                height: 1.75,
+              ),
             ),
           ),
           if (tafsir.quotedPhrase != null && tafsir.quotedPhrase!.isNotEmpty)
@@ -1592,13 +1697,24 @@ class _TafsirCard extends StatelessWidget {
               if (tafsir.sourceUrl != null && tafsir.sourceUrl!.isNotEmpty)
                 InkWell(
                   onTap: () => openExternalUrl(context, tafsir.sourceUrl!),
-                  child: Text(
-                    'Open source ↗',
-                    style: AppTextStyles.body(
-                      12.5,
-                      color: AppColors.adaptiveAccent(context),
-                      weight: FontWeight.w600,
-                    ).copyWith(decoration: TextDecoration.underline),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Open source',
+                        style: AppTextStyles.body(
+                          12.5,
+                          color: AppColors.adaptiveAccent(context),
+                          weight: FontWeight.w600,
+                        ).copyWith(decoration: TextDecoration.underline),
+                      ),
+                      const SizedBox(width: 4),
+                      Icon(
+                        Icons.open_in_new_rounded,
+                        size: 14,
+                        color: AppColors.adaptiveAccent(context),
+                      ),
+                    ],
                   ),
                 ),
             ],
@@ -1652,12 +1768,13 @@ class _ComparisonBox extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    '•  ',
-                    style: AppTextStyles.body(
-                      15,
+                  Container(
+                    margin: const EdgeInsets.only(top: 8, right: 12),
+                    width: 7,
+                    height: 7,
+                    decoration: BoxDecoration(
                       color: AppColors.adaptiveAccent(context),
-                      weight: FontWeight.w700,
+                      shape: BoxShape.circle,
                     ),
                   ),
                   Expanded(
