@@ -77,13 +77,13 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
               Text(
                 'Web-only admin workspace',
                 textAlign: TextAlign.center,
-                style: AppTextStyles.display(28, color: AppColors.pine900),
+                style: AppTextStyles.display(28, color: AppColors.adaptiveHeading(context)),
               ),
               const SizedBox(height: 10),
               Text(
                 'Daily ayat editing and publishing are available only in the web build.',
                 textAlign: TextAlign.center,
-                style: AppTextStyles.body(15, color: AppColors.inkSoft),
+                style: AppTextStyles.body(15, color: AppColors.adaptiveInkSoft(context)),
               ),
               const SizedBox(height: 18),
               FilledButton(
@@ -112,9 +112,9 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                 child: Container(
                   padding: const EdgeInsets.all(28),
                   decoration: BoxDecoration(
-                    color: AppColors.surface,
+                    color: AppColors.adaptiveSurface(context),
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: AppColors.adaptiveBorder(context)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,13 +128,13 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                         'Connect Appwrite to unlock admin publishing',
                         style: AppTextStyles.display(
                           30,
-                          color: AppColors.pine900,
+                          color: AppColors.adaptiveHeading(context),
                         ),
                       ),
                       const SizedBox(height: 10),
                       Text(
                         'This build is running safely from local seed entries (51:56 and 52:35). No credentials or API keys are stored in the repository. To enable Appwrite Auth, database publishing, and Storage photo uploads, rebuild the Docker image with these values set, or set them locally:',
-                        style: AppTextStyles.body(15, color: AppColors.inkSoft),
+                        style: AppTextStyles.body(15, color: AppColors.adaptiveInkSoft(context)),
                       ),
                       const SizedBox(height: 16),
                       Container(
@@ -166,7 +166,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                         'Once connected, only Appwrite Auth users carrying the "${AppConfig.appwriteAdminLabel}" label can sign in and edit entries. Readers continue to browse published ayat freely.',
                         style: AppTextStyles.body(
                           14,
-                          color: AppColors.inkMuted,
+                          color: AppColors.adaptiveInkMuted(context),
                         ),
                       ),
                       const SizedBox(height: 22),
@@ -193,7 +193,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              CircularProgressIndicator(color: AppColors.pine900),
+              CircularProgressIndicator(color: AppColors.adaptiveAccent(context)),
               SizedBox(height: 16),
               Text('Checking your editor session'),
             ],
@@ -224,9 +224,9 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
               child: Container(
                 padding: const EdgeInsets.all(28),
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
+                  color: AppColors.adaptiveSurface(context),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: AppColors.adaptiveBorder(context)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -235,7 +235,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                       'Admin email',
                       style: AppTextStyles.body(
                         13.5,
-                        color: AppColors.pine900,
+                        color: AppColors.adaptiveHeading(context),
                         weight: FontWeight.w600,
                       ),
                     ),
@@ -255,7 +255,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                       'Password',
                       style: AppTextStyles.body(
                         13.5,
-                        color: AppColors.pine900,
+                        color: AppColors.adaptiveHeading(context),
                         weight: FontWeight.w600,
                       ),
                     ),
