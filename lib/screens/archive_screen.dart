@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/curated_guides.dart';
 import '../l10n/app_strings.dart';
+import '../l10n/curated_strings.dart';
 import '../models/ayat_entry.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
@@ -262,7 +263,7 @@ Text(
                       color: AppColors.adaptiveAccent(context),
                     ),
                     title: Text(
-                      'About each surah, in simple words',
+                      AppStrings.t('surah_about_heading'),
                       style: AppTextStyles.body(
                         15,
                         color: AppColors.adaptiveHeading(context),
@@ -278,7 +279,7 @@ Text(
                             ),
                             title: Text(
                               '${AppStrings.t('surah_word')} ${s.surahNumber}: ${s.name} '
-                              '(${s.arabicName}), "${s.meaning}"',
+                              '(${s.arabicName}) · ${CuratedStrings.t('surah.${s.surahNumber}.meaning', s.meaning)}',
                               style: AppTextStyles.body(
                                 14.5,
                                 color: AppColors.adaptiveHeading(context),
@@ -288,7 +289,7 @@ Text(
                             subtitle: Padding(
                               padding: const EdgeInsets.only(top: 4),
                               child: Text(
-                                '${s.period}\n${s.summary}',
+                                '${CuratedStrings.t('surah.${s.surahNumber}.period', s.period)}\n${CuratedStrings.t('surah.${s.surahNumber}.summary', s.summary)}',
                                 style: AppTextStyles.body(
                                   13.5,
                                   color: AppColors.adaptiveInkSoft(context),

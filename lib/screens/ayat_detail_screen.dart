@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../l10n/app_strings.dart';
+import '../l10n/curated_strings.dart';
 import 'package:flutter/services.dart';
 
 import '../data/word_by_word.dart';
@@ -77,8 +78,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
 
   Future<void> _copyPrintableSummary(AyatEntry entry) async {
     final buf = StringBuffer()
-      ..writeln('# ${entry.step1Question.headline}')
-      ..writeln('${entry.reference}, ${entry.topic}')
+      ..writeln('# ${CuratedStrings.t('entry.${entry.slug}.headline', entry.step1Question.headline)}')
+      ..writeln('${entry.reference} · ${AppStrings.topicLabel(entry.topic)}')
       ..writeln()
       ..writeln('1. THE QUESTION')
       ..writeln(entry.step1Question.hook)
@@ -285,7 +286,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    entry.step1Question.headline,
+                    CuratedStrings.t('entry.${entry.slug}.headline', entry.step1Question.headline),
                     style: AppTextStyles.display(
                       38,
                       color: AppColors.onPine,
@@ -389,7 +390,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 StepSectionHeading(number: 1, title: AppStrings.t('step_1')),
                 const SizedBox(height: 18),
                 Text(
-                  entry.step1Question.headline,
+                  CuratedStrings.t('entry.${entry.slug}.headline', entry.step1Question.headline),
                   style: AppTextStyles.display(
                     28,
                     color: AppColors.adaptiveHeading(context),

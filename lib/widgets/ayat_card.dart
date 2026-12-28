@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../l10n/app_strings.dart';
+import '../l10n/curated_strings.dart';
 
 import '../models/ayat_entry.dart';
 import '../theme/app_theme.dart';
@@ -31,7 +32,7 @@ class AyatCard extends StatelessWidget {
         explicitChildNodes: true,
         label:
             '${AppStrings.t('card_read_semantics', {'surah': entry.surahName, 'ref': entry.shortRef})} '
-            '${entry.step1Question.headline}',
+            CuratedStrings.t('entry.${entry.slug}.headline', entry.step1Question.headline),
         child: InkWell(
         onTap: onOpen,
         borderRadius: BorderRadius.circular(12),
@@ -106,7 +107,7 @@ class AyatCard extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                entry.step1Question.headline,
+                CuratedStrings.t('entry.${entry.slug}.headline', entry.step1Question.headline),
                 style: AppTextStyles.display(
                   24,
                   color: AppColors.adaptiveHeading(context),
