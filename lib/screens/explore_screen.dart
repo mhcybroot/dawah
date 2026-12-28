@@ -174,12 +174,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
 Text(
-                    'Start with your curiosity',
+                    AppStrings.t('explore_hero_title'),
                     style: AppTextStyles.display(42, color: AppColors.onPine, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'Start where you are. Feelings, duas with sources, and honest answers, one question at a time.',
+                    AppStrings.t('explore_hero_body'),
                     style: AppTextStyles.body(15, color: AppColors.onPineSoft),
                   ),
                   const SizedBox(height: 16),
@@ -188,13 +188,13 @@ Text(
                     runSpacing: 8,
                     children: [
                       for (final (label, key) in <(String, GlobalKey)>[
-                        ('Feelings', _feelingsKey),
-                        ('Duas', _duasKey),
-                        ('Answers', _answersKey),
-                        ('Names of Allah', _namesKey),
-                        ('7 questions', _questionsKey),
-                        ('Topics', _topicsKey),
-                        ('Courses', _coursesKey),
+                        (AppStrings.t('chip_feelings'), _feelingsKey),
+                        (AppStrings.t('chip_duas'), _duasKey),
+                        (AppStrings.t('chip_answers'), _answersKey),
+                        (AppStrings.t('names_of_allah'), _namesKey),
+                        (AppStrings.t('chip_questions7'), _questionsKey),
+                        (AppStrings.t('topics'), _topicsKey),
+                        (AppStrings.t('courses'), _coursesKey),
                       ])
                         ActionChip(
                           key: Key('explore-jump-$label'),
@@ -336,13 +336,13 @@ Text(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Duas you can say today',
+                    AppStrings.t('duas'),
                     key: _duasKey,
                     style: AppTextStyles.display(32, color: AppColors.onPine, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Short prayers in Arabic, how they sound, what they mean, and the source under each one.',
+                    AppStrings.t('duas_body'),
                     style: AppTextStyles.body(15, color: AppColors.onPineSoft),
                   ),
                   const SizedBox(height: 18),
@@ -410,7 +410,7 @@ Text(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Answers with Quran references',
+                    AppStrings.t('answers_refs_title'),
                     key: _answersKey,
                     style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
@@ -481,7 +481,7 @@ Text(
                                     )
                                   else
                                     const StatusBadge(
-                                      label: 'Coming in sequence',
+                                      label: AppStrings.t('coming_sequence'),
                                       tone: BadgeTone.pending,
                                     ),
                                 ],
@@ -506,14 +506,13 @@ Text(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Getting to know the Creator',
+                    AppStrings.t('names_heading'),
                     key: _namesKey,
                     style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '${CuratedGuides.namesOfAllah.where((n) => !n.pending).length} names, each with its Quran source under it. '
-                    'Allah\'s names are not limited to these, and every name here is cited.',
+                    AppStrings.t('names_note', {'count': CuratedGuides.namesOfAllah.where((n) => !n.pending).length}),
                     style: AppTextStyles.body(15, color: AppColors.adaptiveInkSoft(context)),
                   ),
                   const SizedBox(height: 16),
@@ -655,24 +654,24 @@ Text(
                   const SizedBox(height: 20),
                   // Quiz & Reflection (from seeded ayat only)
                   Text(
-                    'Check what you read (51:56 & 52:35)',
+                    AppStrings.t('quiz_title'),
                     style: AppTextStyles.display(28, color: AppColors.adaptiveHeading(context)),
                   ),
                   const SizedBox(height: 12),
                   ...[
                     (
-                      q: '1. In Quran 51:56, why did God create jinn and mankind?',
+                      q: AppStrings.t('quiz_q1'),
                       options: [
-                        'To worship Him alone (not because He needs us)',
-                        'Because God needed help from His creation',
+                        AppStrings.t('quiz_q1_a'),
+                        AppStrings.t('quiz_q1_b'),
                       ],
                       correct: 0,
                     ),
                     (
-                      q: '2. In Quran 52:35, what two impossible options does the verse ask about?',
+                      q: AppStrings.t('quiz_q2'),
                       options: [
-                        'Created by nothing, or creators of themselves',
-                        'Living forever, or never sleeping',
+                        AppStrings.t('quiz_q2_a'),
+                        AppStrings.t('quiz_q2_b'),
                       ],
                       correct: 0,
                     ),
@@ -736,7 +735,7 @@ Text(
                   const SizedBox(height: 20),
                   // Gratitude Journal (local save)
                   Text(
-                    'Write one thank-you today',
+                    AppStrings.t('gratitude_title'),
                     style: AppTextStyles.display(28, color: AppColors.adaptiveHeading(context)),
                   ),
                   const SizedBox(height: 10),
@@ -755,9 +754,9 @@ Text(
                           maxLines: 2,
                           textInputAction: TextInputAction.done,
                           keyboardType: TextInputType.multiline,
-                          decoration: const InputDecoration(
-                            labelText: 'What are you grateful for today?',
-                            hintText: 'Saved privately on this device...',
+                          decoration: InputDecoration(
+                            labelText: AppStrings.t('gratitude_label'),
+                            hintText: AppStrings.t('gratitude_hint'),
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -829,14 +828,14 @@ Text(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Reading together',
+                              AppStrings.t('reading_together'),
                               style: AppTextStyles.eyebrow(
                                 color: AppColors.onPineSoft,
                               ),
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Invite a friend to read one ayat a day with you',
+                              AppStrings.t('invite_friend'),
                               style: AppTextStyles.body(
                                 14.5,
                                 color: AppColors.onPine,
@@ -849,10 +848,7 @@ Text(
                         FilledButton.icon(
                           onPressed: () async {
                             await Clipboard.setData(
-                              const ClipboardData(
-                                text:
-                                    'Let\'s read "Why Are We Here?" together, one question and one ayat a day, no pressure: ${AppConfig.canonicalBase}',
-                              ),
+                              ClipboardData(text: AppStrings.t('invite_text', {'url': AppConfig.canonicalBase})),
                             );
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
@@ -886,7 +882,7 @@ Text(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'The 7 opening questions before Al-Alaq 96:1',
+                    AppStrings.t('opening7_title'),
                     key: _questionsKey,
                     style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
@@ -985,7 +981,7 @@ Text(
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Each topic opens ayat pages. Every ayat page shows its sources in full.',
+                    AppStrings.t('topics_body'),
                     style: AppTextStyles.body(13, color: AppColors.adaptiveInkMuted(context)),
                   ),
                   const SizedBox(height: 16),
@@ -1093,7 +1089,7 @@ Text(
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Simple word meanings only. A checked source for each word is still being added, so please read the ayat pages for full sources.',
+                    AppStrings.t('glossary_body'),
                     style: AppTextStyles.body(13, color: AppColors.adaptiveInkMuted(context)),
                   ),
                   const SizedBox(height: 16),
@@ -1148,7 +1144,7 @@ Text(
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Tap a question to open its answer.',
+                    AppStrings.t('answers_tap'),
                     style: AppTextStyles.body(14, color: AppColors.adaptiveInkMuted(context)),
                   ),
                   const SizedBox(height: 12),
@@ -1204,7 +1200,7 @@ Text(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'Have a question we haven\'t covered yet?',
+                      AppStrings.t('ask_uncovered'),
                       style: AppTextStyles.display(
                         28,
                         color: AppColors.adaptiveHeading(context),
@@ -1212,7 +1208,7 @@ Text(
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Send it to ${AppConfig.contactEmail} or save it directly to our inbox. No question is too basic.',
+                      AppStrings.t('ask_send_body', {'email': AppConfig.contactEmail}),
                       style: AppTextStyles.body(14, color: AppColors.adaptiveInkSoft(context)),
                     ),
                     const SizedBox(height: 16),
@@ -1221,9 +1217,9 @@ Text(
                       maxLines: 3,
                       textInputAction: TextInputAction.next,
                       keyboardType: TextInputType.multiline,
-                      decoration: const InputDecoration(
-                        labelText: 'Type your question here',
-                        hintText: 'Ask anything gently...',
+                      decoration: InputDecoration(
+                        labelText: AppStrings.t('ask_label'),
+                        hintText: AppStrings.t('ask_hint'),
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -1232,14 +1228,14 @@ Text(
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.done,
                       autofillHints: const [AutofillHints.email],
-                      decoration: const InputDecoration(
-                        labelText: 'Your email, only if you want a reply',
+                      decoration: InputDecoration(
+                        labelText: AppStrings.t('ask_email_label'),
                       ),
                     ),
                     if (_submitted) ...[
                       const SizedBox(height: 12),
                       Text(
-                        'Thank you! Your question has been recorded.',
+                        AppStrings.t('ask_thanks'),
                         style: AppTextStyles.body(
                           13.5,
                           color: AppColors.verifiedInk,
@@ -1327,7 +1323,7 @@ Text(
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Gentle first steps in simple English. No rush, no pressure.',
+                      AppStrings.t('guide_body'),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
@@ -1435,7 +1431,7 @@ Text(
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Simple learning paths are being prepared. Nothing here is final until its sources are checked.',
+                    AppStrings.t('courses_body'),
                     style: AppTextStyles.body(14, color: AppColors.adaptiveInkSoft(context)),
                   ),
                   const SizedBox(height: 18),
@@ -1542,7 +1538,7 @@ Text(
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Simple paper and QR tools are being prepared. Nothing here is final until its sources are checked.',
+                    AppStrings.t('kit_body'),
                     style: AppTextStyles.body(14, color: AppColors.adaptiveInkSoft(context)),
                   ),
                   const SizedBox(height: 18),
@@ -1644,12 +1640,12 @@ Text(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'One ayat, many ways to share',
+                    AppStrings.t('share_title'),
                     style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Posts, short videos, listening, and email are being prepared. Every piece will cite its ayat source before it goes out.',
+                    AppStrings.t('share_body'),
                     style: AppTextStyles.body(14, color: AppColors.adaptiveInkSoft(context)),
                   ),
                   const SizedBox(height: 18),
