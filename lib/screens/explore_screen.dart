@@ -381,7 +381,7 @@ Text(
                                   const SizedBox(height: 8),
                                   Text(lines[2], style: AppTextStyles.body(15.5, color: AppColors.adaptiveInk(context))),
                                   const SizedBox(height: 14),
-                                  Text(lines[3], style: AppTextStyles.body(13, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700)),
+                                  Text(lines[3], style: AppTextStyles.body(14, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700)),
                                   if (d.pending) ...[
                                     const SizedBox(height: 10),
                                     const StatusBadge(label: 'Research pending', tone: BadgeTone.pending),
@@ -567,7 +567,7 @@ Text(
                                     ),
                                   ),
                                   const SizedBox(height: 10),
-                                  Text(n.source, style: AppTextStyles.body(13, color: AppColors.adaptiveAccent(context), weight: FontWeight.w600)),
+                                  Text(n.source, style: AppTextStyles.body(14, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700)),
                                 ],
                               ),
                             ),
