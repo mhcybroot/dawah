@@ -327,6 +327,47 @@ void main() {
     expect(find.textContaining('admin'), findsWidgets);
   });
 
+  testWidgets('Small 320 phone holds every public screen', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+      tester.platformDispatcher.clearTextScaleFactorTestValue();
+    });
+    final controller = AppController();
+    await tester.runAsync(() => controller.initialize());
+    final errors = <FlutterErrorDetails>[];
+    final oldOnError = FlutterError.onError;
+    FlutterError.onError = errors.add;
+    addTearDown(() => FlutterError.onError = oldOnError);
+    await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
+    await settle(tester);
+    expect(errors, isEmpty, reason: 'Home overflowed on 320 phone');
+    expect(find.text('Start reading'), findsOneWidget);
+    for (final label in ['Explore', 'Archive', 'About']) {
+      errors.clear();
+      await tester.tap(find.text(label).last);
+      await settle(tester);
+      for (final details in errors) {
+        debugPrint('SMALL $label ${details.context}');
+        debugPrint(details.toString());
+      }
+      expect(errors, isEmpty, reason: '$label overflowed on 320 phone');
+      expect(tester.takeException(), isNull);
+    }
+    errors.clear();
+    await tester.tap(find.text('Home').last);
+    await settle(tester);
+    await tester.ensureVisible(find.text('Start reading'));
+    await tester.tap(find.text('Start reading'));
+    await settle(tester);
+    expect(errors, isEmpty, reason: 'Ayat overflowed on 320 phone');
+    expect(find.text('The Question'), findsOneWidget);
+    FlutterError.onError = oldOnError;
+  });
+
   testWidgets('Reading Settings shows language picker', (tester) async {
     final controller = AppController();
     await tester.runAsync(() => controller.initialize());
