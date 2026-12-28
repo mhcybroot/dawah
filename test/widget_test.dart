@@ -110,6 +110,22 @@ void main() {
     expect(find.text('Think About It'), findsOneWidget);
     expect(find.text('Verified source'), findsWidgets);
 
+    // Audio player is present with a real Play button and speed controls.
+    expect(find.byKey(const Key('ayat-audio-play')), findsOneWidget);
+    expect(find.text('Play'), findsOneWidget);
+    expect(find.textContaining('verified link pending'), findsNothing);
+
+    // Compare table rows wrap to full height, text is not cut off.
+    await tester.ensureVisible(find.text('Compare View'));
+    await settle(tester);
+    await tester.tap(find.text('Compare View'));
+    await settle(tester);
+    expect(find.byKey(const Key('tafsir-compare-table')), findsOneWidget);
+    expect(find.text('Core Summary & Citation'), findsOneWidget);
+    final summaryFinder = find.textContaining('Full tafsir meaning text');
+    expect(summaryFinder, findsWidgets);
+    expect(tester.getSize(summaryFinder.first).height, greaterThan(60));
+
     // Toggle bookmark & mark read.
     await tester.tap(find.text('Save').first);
     await settle(tester);
