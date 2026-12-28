@@ -44,6 +44,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final publishedCount = widget.controller.publishedCount;
     final readCount = widget.controller.readCount;
+    final loadingCounts = widget.controller.isLoading && widget.controller.entries.isEmpty;
     final remainingCount =
         (AppConfig.totalQuranAyat - publishedCount).clamp(0, AppConfig.totalQuranAyat);
 
@@ -100,7 +101,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                         ),
                         child: Semantics(
                           label:
-                              'Star picture. $publishedCount ayat are ready to read. '
+                              loadingCounts ? 'Star picture loading. ' : 'Star picture. $publishedCount ayat are ready to read. '
                               'You have read $readCount. $remainingCount ayat are coming later.',
                           child: AnimatedBuilder(
                           animation: _pulseCtrl,
@@ -127,7 +128,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                       children: [
                         _LegendChip(
                           color: AppColors.sage300,
-                          label: 'You read ($readCount)',
+                          label: loadingCounts ? 'You read' : 'You read ($readCount)',
                           selected: _selectedLegendKey == 'read',
                           onTap: () => setState(() {
                             _selectedLegendKey =
@@ -136,7 +137,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                         ),
                         _LegendChip(
                           color: AppColors.sage500,
-                          label: 'Ready to read ($publishedCount)',
+                          label: loadingCounts ? 'Ready to read' : 'Ready to read ($publishedCount)',
                           selected: _selectedLegendKey == 'published',
                           onTap: () => setState(() {
                             _selectedLegendKey =
