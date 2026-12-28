@@ -202,8 +202,12 @@ abstract final class AppTextStyles {
   /// The bundled face for one language code, named explicitly so
   /// a settings row can set its own family per row instead of
   /// relying on the active locale face or on fallback order.
+  // Bangla label face, compared at size 22 bold: Hind Siliguri
+  // paints বাংলা, but Noto Sans Bengali is the explicit label
+  // face, with fuller Bengali coverage. Hind Siliguri stays
+  // the Bangla body face and the label fallback.
   static String nativeFontFor(String code) => switch (code) {
-        'bn' => bengaliFont,
+        'bn' => bengaliFallbackFont,
         'hi' => devanagariFont,
         'ur' => urduFont,
         _ => bodyFont,
