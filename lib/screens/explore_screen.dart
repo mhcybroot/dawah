@@ -162,7 +162,7 @@ Text(
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'Start where you are. One question at a time.',
+                    'Start where you are. Feelings, duas with sources, and honest answers, one question at a time.',
                     style: AppTextStyles.body(15, color: AppColors.onPineSoft),
                   ),
                 ],
@@ -275,6 +275,81 @@ Text(
                               ),
                             )
                             .toList(),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+          // Duas, visible near the top so a visitor finds them at once.
+          Container(
+            key: const Key('explore-duas-section'),
+            color: AppColors.pine900,
+            padding: const EdgeInsets.symmetric(vertical: 26),
+            child: ContentContainer(
+              maxWidth: 880,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Duas you can say today',
+                    style: AppTextStyles.display(32, color: AppColors.onPine, weight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Short prayers in Arabic, how they sound, what they mean, and the source under each one.',
+                    style: AppTextStyles.body(15, color: AppColors.onPineSoft),
+                  ),
+                  const SizedBox(height: 18),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final cols = constraints.maxWidth >= 680 ? 2 : 1;
+                      const spacing = 14.0;
+                      final w = (constraints.maxWidth - spacing * (cols - 1)) / cols;
+                      return Wrap(
+                        spacing: spacing,
+                        runSpacing: spacing,
+                        children: CuratedGuides.duas.map((d) {
+                          final lines = d.note.split('\n');
+                          return SizedBox(
+                            width: w,
+                            child: Container(
+                              padding: const EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                color: AppColors.surface,
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(color: AppColors.borderStrong),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(d.title, style: AppTextStyles.display(23, color: AppColors.pine900, weight: FontWeight.w600)),
+                                  const SizedBox(height: 14),
+                                  Align(
+                                    alignment: Alignment.centerRight,
+                                    child: Text(
+                                      lines[0],
+                                      textDirection: TextDirection.rtl,
+                                      textAlign: TextAlign.right,
+                                      style: AppTextStyles.arabic(27, color: AppColors.pine900, height: 1.9),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Text(lines[1], style: AppTextStyles.body(14.5, color: AppColors.sage700, style: FontStyle.italic)),
+                                  const SizedBox(height: 8),
+                                  Text(lines[2], style: AppTextStyles.body(15.5, color: AppColors.ink)),
+                                  const SizedBox(height: 14),
+                                  Text(lines[3], style: AppTextStyles.body(13, color: AppColors.sage700, weight: FontWeight.w700)),
+                                  if (d.pending) ...[
+                                    const SizedBox(height: 10),
+                                    const StatusBadge(label: 'Research pending', tone: BadgeTone.pending),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          );
+                        }).toList(),
                       );
                     },
                   ),
@@ -457,60 +532,6 @@ Text(
                         }).toList(),
                       );
                     },
-                  ),
-                  const SizedBox(height: 22),
-                  Text(
-                    'Simple prayers, with sources',
-                    style: AppTextStyles.display(28, color: AppColors.pine900),
-                  ),
-                  const SizedBox(height: 12),
-                  ...CuratedGuides.duas.map(
-                    (d) => Container(
-                      width: double.infinity,
-                      margin: const EdgeInsets.only(bottom: 10),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppColors.border),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: Text(
-                                d.title,
-                                style: AppTextStyles.body(
-                                  15,
-                                  color: AppColors.pine900,
-                                  weight: FontWeight.w600,
-                                ),
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              if (d.pending)
-                                const Flexible(
-                                  child: StatusBadge(
-                                    label: 'Research pending',
-                                    tone: BadgeTone.pending,
-                                  ),
-                                ),
-                            ],
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            d.note,
-                            style: AppTextStyles.body(
-                              13.5,
-                              color: AppColors.inkMuted,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
                   ),
                   const SizedBox(height: 24),
                   Container(
