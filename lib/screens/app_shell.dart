@@ -600,7 +600,9 @@ class _TopNavButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = active ? AppColors.sage300 : AppColors.onPineSoft;
+    // Active page is a solid ivory sage pill with deep green text.
+    // A faint tint looked almost the same as the other pages.
+    final fg = active ? AppColors.pine950 : AppColors.onPineSoft;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
       child: Semantics(
@@ -612,7 +614,7 @@ class _TopNavButton extends StatelessWidget {
         style: TextButton.styleFrom(
           foregroundColor: fg,
           backgroundColor:
-              active ? const Color(0x24A9CBB4) : Colors.transparent,
+              active ? AppColors.sage300 : Colors.transparent,
           shape: const StadiumBorder(),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         ),
@@ -621,7 +623,7 @@ class _TopNavButton extends StatelessWidget {
           style: AppTextStyles.body(
             13.5,
             color: fg,
-            weight: active ? FontWeight.w600 : FontWeight.w500,
+            weight: active ? FontWeight.w700 : FontWeight.w500,
           ),
         ),
         ),
