@@ -306,11 +306,21 @@ AppStrings.t('reading_settings_body'),
                       ),
                       minTileHeight: language.code == 'ur' ? 88 : 68,
                       selected: c.languageCode == language.code,
+                      // Selected row must read at a glance on the
+                      // dark sheet too, where pine800 on pine900
+                      // was nearly invisible.
                       selectedTileColor: AppColors.isDark(ctx)
-                          ? AppColors.pine800
+                          ? AppColors.pine700
                           : AppColors.verifiedBg,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
+                        side: BorderSide(
+                          color: c.languageCode == language.code
+                              ? AppColors.adaptiveAccent(ctx)
+                              : AppColors.adaptiveBorder(ctx),
+                          width:
+                              c.languageCode == language.code ? 1.6 : 1,
+                        ),
                       ),
                       leading: Icon(
                         c.languageCode == language.code
