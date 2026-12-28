@@ -98,7 +98,7 @@ class HomeScreen extends StatelessWidget {
             ),
           // Featured today's/latest ayat + honest 6,236 progress panel
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 44),
+            padding: const EdgeInsets.symmetric(vertical: 60),
             child: ContentContainer(
               child: controller.isLoading
                   ? Center(
@@ -164,7 +164,7 @@ class HomeScreen extends StatelessWidget {
           // How the journey works (order of revelation)
           Container(
             color: AppColors.paperWarm,
-            padding: const EdgeInsets.symmetric(vertical: 44),
+            padding: const EdgeInsets.symmetric(vertical: 60),
             child: ContentContainer(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -195,7 +195,7 @@ class HomeScreen extends StatelessWidget {
           // Entries currently available
           if (controller.entries.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 44),
+              padding: const EdgeInsets.symmetric(vertical: 60),
               child: ContentContainer(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -322,11 +322,11 @@ class _HeroBanner extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(
             horizontal: 24,
-            vertical: isWide ? 84 : 58,
+            vertical: isWide ? 110 : 72,
           ),
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 660),
+              constraints: const BoxConstraints(maxWidth: 760),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -334,7 +334,7 @@ class _HeroBanner extends StatelessWidget {
                     AppConfig.appTitle,
                     textAlign: TextAlign.center,
                     style: AppTextStyles.display(
-                      isWide ? 60 : 42,
+                      isWide ? 72 : 46,
                       color: Colors.white,
                       height: 1.06,
                       letterSpacing: -0.8,
@@ -431,16 +431,16 @@ class _FeaturedAyatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(26),
+      padding: const EdgeInsets.all(34),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(28),
         border: Border.all(color: AppColors.border),
         boxShadow: const [
           BoxShadow(
             color: Color(0x10091322),
-            blurRadius: 28,
-            offset: Offset(0, 10),
+            blurRadius: 44,
+            offset: Offset(0, 18),
           ),
         ],
       ),
@@ -579,7 +579,7 @@ class _ProgressPanel extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: AppColors.navy900,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(28),
         border: Border.all(color: AppColors.onNavyBorder),
         boxShadow: const [
           BoxShadow(
