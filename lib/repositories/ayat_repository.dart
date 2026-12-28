@@ -112,21 +112,51 @@ class AppwriteAyatRepository implements AyatRepository {
         // photo. Fill only that gap from the bundled seed entry, so
         // the reader sees the entry photo without an admin re-save.
         final enriched = entries.map((e) {
-          final seedPhoto = seedBySlug[e.slug]?.facebook.photo;
-          if ((e.facebook.photo ?? '').trim().isNotEmpty ||
-              seedPhoto == null ||
-              seedPhoto.trim().isEmpty) {
-            return e;
+          final seedEntry = seedBySlug[e.slug];
+          final seedPhoto = seedEntry?.facebook.photo;
+          var result = e;
+          if ((e.facebook.photo ?? '').trim().isEmpty &&
+              seedPhoto != null &&
+              seedPhoto.trim().isNotEmpty) {
+            result = result.copyWith(
+              facebook: FacebookInfo(
+                postUrl: e.facebook.postUrl,
+                photo: seedPhoto,
+                photoAlt: e.facebook.photoAlt.isNotEmpty
+                    ? e.facebook.photoAlt
+                    : seedEntry!.facebook.photoAlt,
+              ),
+            );
           }
-          return e.copyWith(
-            facebook: FacebookInfo(
-              postUrl: e.facebook.postUrl,
-              photo: seedPhoto,
-              photoAlt: e.facebook.photoAlt.isNotEmpty
-                  ? e.facebook.photoAlt
-                  : seedBySlug[e.slug]!.facebook.photoAlt,
-            ),
-          );
+          // Appwrite rows saved before the full tafsir meaning was
+          // researched carry only a short summary. Fill that gap
+          // from the bundled seed entry, same name by same name, so
+          // the reader gets summary plus full meaning in this site
+          // without an admin re-save. A row that already carries
+          // the full meaning is never overwritten.
+          if (seedEntry != null) {
+            final seedTafsirs = {
+              for (final t in seedEntry.step4Tafsirs) t.name: t,
+            };
+            var filled = false;
+            final tafsirs = result.step4Tafsirs.map((t) {
+              final seedTafsir = seedTafsirs[t.name];
+              if (t.summary.contains('Full tafsir meaning:') ||
+                  seedTafsir == null ||
+                  !seedTafsir.summary.contains('Full tafsir meaning:')) {
+                return t;
+              }
+              filled = true;
+              return t.copyWith(
+                summary: seedTafsir.summary,
+                sourceUrl: seedTafsir.sourceUrl,
+                sourceNote: seedTafsir.sourceNote,
+                textKind: seedTafsir.textKind,
+              );
+            }).toList();
+            if (filled) result = result.copyWith(step4Tafsirs: tafsirs);
+          }
+          return result;
         }).toList();
         final merged = [
           ...enriched,
