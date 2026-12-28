@@ -126,7 +126,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 foregroundColor: AppColors.onPine,
               ),
               icon: const Icon(Icons.auto_stories_outlined, size: 17),
-              label: const Text('Read all 7 steps'),
+              label: const Text('Read this ayat'),
             ),
         ],
       ),
@@ -140,7 +140,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 28),
+            padding: const EdgeInsets.symmetric(vertical: 22),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
@@ -172,7 +172,7 @@ Text(
           // 0. Feeling Finder, Anxious, Lonely, Grateful, Searching
           Container(
             color: AppColors.ivoryWarm,
-            padding: const EdgeInsets.symmetric(vertical: 28),
+            padding: const EdgeInsets.symmetric(vertical: 22),
             child: ContentContainer(
               maxWidth: 880,
               child: Column(
@@ -180,7 +180,7 @@ Text(
                 children: [
                   Text(
                     'How are you feeling right now?',
-                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -284,7 +284,7 @@ Text(
           ),
           // 0.5 Misconceptions Library
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 28),
+            padding: const EdgeInsets.symmetric(vertical: 22),
             child: ContentContainer(
               maxWidth: 880,
               child: Column(
@@ -292,7 +292,7 @@ Text(
                 children: [
                   Text(
                     'Answers with Quran references',
-                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -357,7 +357,7 @@ Text(
                                         Icons.auto_stories_outlined,
                                         size: 17,
                                       ),
-                                      label: const Text('Read all 7 steps'),
+                                      label: const Text('Read this ayat'),
                                     )
                                   else
                                     const StatusBadge(
@@ -379,7 +379,7 @@ Text(
           // 0.75 Names of Allah, Dua Collection, Hadith of the Day
           Container(
             color: AppColors.ivoryWarm,
-            padding: const EdgeInsets.symmetric(vertical: 28),
+            padding: const EdgeInsets.symmetric(vertical: 22),
             child: ContentContainer(
               maxWidth: 880,
               child: Column(
@@ -387,7 +387,7 @@ Text(
                 children: [
                   Text(
                     'Getting to know the Creator',
-                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -449,12 +449,7 @@ Text(
                                     ),
                                   ),
                                   const SizedBox(height: 10),
-                                  StatusBadge(
-                                    label: n.source,
-                                    tone: n.pending
-                                        ? BadgeTone.pending
-                                        : BadgeTone.verified,
-                                  ),
+                                  Text(n.source, style: AppTextStyles.body(13, color: AppColors.sage700, weight: FontWeight.w600)),
                                 ],
                               ),
                             ),
@@ -801,7 +796,7 @@ Text(
                 children: [
                   Text(
                     'The 7 opening questions before Al-Alaq 96:1',
-                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
                   ...CuratedGuides.beginnerPath.map((step) {
@@ -893,7 +888,7 @@ Text(
                 children: [
                   Text(
                     'Explore by big life topic',
-                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
                   Text(
@@ -1001,7 +996,7 @@ Text(
                 children: [
                   Text(
                     'Key words in plain English',
-                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
                   Text(
@@ -1056,7 +1051,7 @@ Text(
                   const SizedBox(height: 22),
                   Text(
                     'Answers for first-time readers',
-                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -1342,7 +1337,7 @@ Text(
                 children: [
                   Text(
                     'Courses and live classes',
-                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -1449,7 +1444,7 @@ Text(
                 children: [
                   Text(
                     'Street dawah kit',
-                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -1556,7 +1551,7 @@ Text(
                 children: [
                   Text(
                     'One ayat, many ways to share',
-                    style: AppTextStyles.display(33, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
