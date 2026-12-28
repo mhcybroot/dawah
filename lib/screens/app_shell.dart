@@ -571,7 +571,8 @@ class _TopNavButton extends StatelessWidget {
         button: true,
         selected: active,
         label: active ? AppStrings.t('nav_this_page', {'label': label}) : label,
-        child: TextButton(
+        child: ExcludeSemantics(
+          child: TextButton(
         onPressed: onTap,
         style: TextButton.styleFrom(
           foregroundColor: fg,
@@ -645,7 +646,8 @@ class _BottomNav extends StatelessWidget {
       button: true,
       selected: active,
       label: active ? AppStrings.t('nav_this_page', {'label': label}) : label,
-      child: InkWell(
+      child: ExcludeSemantics(
+        child: InkWell(
         key: Key('bottom-nav-${tab.name}'),
         onTap: () => onTap(tab),
         child: Column(
@@ -680,6 +682,7 @@ class _BottomNav extends StatelessWidget {
               ),
             ),
           ],
+          ),
         ),
       ),
     );

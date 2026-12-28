@@ -664,7 +664,7 @@ void main() {
     // bottom tab may claim to be the open page.
     for (final label in ['Home', 'Explore', 'Archive', 'About']) {
       expect(
-        find.bySemanticsLabel('$label · this page is open'),
+        find.bySemanticsLabel(RegExp('^$label · this page is open')),
         findsNothing,
         reason: '$label must not be active on an ayat page',
       );
@@ -676,7 +676,7 @@ void main() {
       MaterialApp(home: AppShell(controller: controller)),
     );
     await settle(tester);
-    expect(find.bySemanticsLabel('Home · this page is open'), findsOneWidget);
-    expect(find.bySemanticsLabel('Archive · this page is open'), findsNothing);
+    expect(find.bySemanticsLabel(RegExp(r'^Home · this page is open')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp(r'^Archive · this page is open')), findsNothing);
   });
 }
