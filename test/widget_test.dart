@@ -346,9 +346,13 @@ void main() {
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 250));
     }
+    FlutterError.onError = oldOnError;
+    for (final details in errors) {
+      debugPrint('SMALL HOME OVERFLOW WHERE: ${details.context}');
+      debugPrint(details.toString());
+    }
     expect(errors, isEmpty, reason: 'Home overflowed on 320 phone');
     expect(find.text('Start reading'), findsOneWidget);
-    FlutterError.onError = oldOnError;
   });
 
   testWidgets('Reading Settings shows language picker', (tester) async {

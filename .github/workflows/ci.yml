@@ -27,5 +27,7 @@ jobs:
         shell: bash
         run: |
           flutter analyze --no-fatal-infos 2>&1 | tee /tmp/analyze.txt; test ${PIPESTATUS[0]} -eq 0 || { tail -20 /tmp/analyze.txt | while IFS= read -r line; do echo "::error::$line"; done; exit 1; }
-      - name: Run tests
-        run: timeout 600s flutter test -r expanded --timeout 90s -j 4
+      - name: Run unit tests
+        run: timeout 90s flutter test -r expanded --timeout 30s test/audio_test.dart test/appwrite_payload_test.dart test/plain_text_test.dart
+      - name: Run widget tests
+        run: timeout 240s flutter test -r expanded --timeout 45s test/widget_test.dart
