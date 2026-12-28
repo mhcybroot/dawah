@@ -136,11 +136,11 @@ abstract final class AppTextStyles {
 
   static TextStyle eyebrow({Color color = AppColors.sage700}) {
     return body(
-      12.5,
+      13,
       color: color,
       weight: FontWeight.w600,
-      height: 1.3,
-      letterSpacing: 0.8,
+      height: 1.35,
+      letterSpacing: 0.2,
     );
   }
 }
