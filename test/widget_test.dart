@@ -800,6 +800,13 @@ void main() {
     await settle(tester);
     final sections = find.byKey(const Key('admin-form-sections'));
     expect(tester.getSize(sections).height, greaterThan(0));
+    // Status sits fully above the bottom save bar at first paint,
+    // never clipped by the fold.
+    expect(find.byKey(const Key('admin-status-field')), findsOneWidget);
+    expect(
+        tester.getRect(find.byKey(const Key('admin-status-field'))).bottom,
+        lessThanOrEqualTo(
+            tester.getRect(find.byKey(const Key('admin-save-bar'))).top));
     await tester.ensureVisible(find.text('Tools'));
     await tester.pump();
     await tester.tap(find.text('Tools'));
@@ -835,13 +842,14 @@ void main() {
     // Sticky stack stays compact so the form keeps the screen.
     final stickyHeight = tester.getSize(find.byKey(const Key('admin-sticky-search'))).height + tester.getSize(find.byKey(const Key('admin-step-tabs'))).height + tester.getSize(find.byKey(const Key('admin-save-bar'))).height;
     expect(stickyHeight, lessThan(230));
-    // Scroll padding at the top keeps form content clear of the
-    // sticky bars, and the bottom padding stays small so no
-    // blank tail sits under the last field.
+    // Compact top padding brings Status toward the fold, and
+    // bottom padding lets last fields clear the save bar.
     final adminScroll = tester.widget<SingleChildScrollView>(
         find.byKey(const Key('admin-scroll')));
-    expect((adminScroll.padding as EdgeInsets).top, greaterThanOrEqualTo(24));
-    expect((adminScroll.padding as EdgeInsets).bottom, lessThanOrEqualTo(32));
+    expect((adminScroll.padding as EdgeInsets).top, lessThanOrEqualTo(12));
+    expect((adminScroll.padding as EdgeInsets).bottom,
+        greaterThanOrEqualTo(72));
+    expect((adminScroll.padding as EdgeInsets).bottom, lessThanOrEqualTo(96));
     final firstField = tester.widget<TextField>(find.descendant(
         of: find.byType(TextFormField).first,
         matching: find.byType(TextField)));
