@@ -15,7 +15,7 @@ abstract final class AppColors {
   static const Color surface = Color(0xFFFFFDF6);
   static const Color ink = Color(0xFF14231C);
   static const Color inkSoft = Color(0xFF33473C);
-  static const Color inkMuted = Color(0xFF43594C);
+  static const Color inkMuted = Color(0xFF2F4639);
   static const Color border = Color(0xFFDCD8C4);
   static const Color borderStrong = Color(0xFFAEB99B);
 
@@ -134,13 +134,13 @@ abstract final class AppTextStyles {
     );
   }
 
-  static TextStyle eyebrow({Color color = AppColors.sage600}) {
+  static TextStyle eyebrow({Color color = AppColors.sage700}) {
     return body(
-      11.5,
+      12.5,
       color: color,
       weight: FontWeight.w600,
       height: 1.3,
-      letterSpacing: 1.5,
+      letterSpacing: 0.8,
     );
   }
 }
