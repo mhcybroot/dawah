@@ -104,9 +104,9 @@ void main() {
   });
   test('curated card bodies localized in four languages', () {
     final bnKeys = CuratedStrings.keysFor('bn');
-    expect(bnKeys.length, 245);
+    expect(bnKeys.length, 296);
     for (final code in ['ur', 'hi', 'es']) {
-      expect(CuratedStrings.coverage(code), 245, reason: code);
+      expect(CuratedStrings.coverage(code), 296, reason: code);
       expect(CuratedStrings.keysFor(code), bnKeys, reason: code);
     }
     for (final code in ['bn', 'ur', 'hi', 'es']) {
@@ -119,6 +119,13 @@ void main() {
         'surah.51.summary', 'journey.purpose-of-life.title',
         'beginner.1.question', 'entry.51-56.headline',
         'misc.0.a', 'hadith.text',
+        'entry.51-56.hook', 'entry.51-56.context',
+        'entry.51-56.tafsir.0', 'entry.51-56.tafsir.4',
+        'entry.51-56.reflection.2', 'entry.51-56.lesson.3',
+        'entry.51-56.closing', 'entry.52-35.hook',
+        'entry.52-35.reason', 'entry.52-35.tafsir.3',
+        'entry.52-35.agree.1', 'entry.52-35.differ.1',
+        'entry.52-35.lesson.0', 'entry.52-35.meta',
       ]) {
         expect(CuratedStrings.t(key, 'ENGLISH_FALLBACK'),
             isNot('ENGLISH_FALLBACK'), reason: '$code $key');
