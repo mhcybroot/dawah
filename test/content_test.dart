@@ -110,7 +110,7 @@ test('opening entries carry bundled photos with alt text', () async {
 
   testWidgets('hero arch is wide enough for the ayat panel', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: DawnArchMotif(height: 400)));
-    final size = tester.getSize(find.byType(CustomPaint).first);
+    final size = tester.getSize(find.byType(DawnArchMotif));
     expect(size.width, greaterThanOrEqualTo(380));
     expect(size.height, 400);
   });
