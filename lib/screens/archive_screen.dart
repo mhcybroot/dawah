@@ -91,7 +91,7 @@ Text(
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: ContentContainer(
-              maxWidth: 1040,
+              maxWidth: 920,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
