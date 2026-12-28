@@ -488,6 +488,11 @@ void main() {
     expect(find.byKey(const Key('admin-step-tabs')), findsOneWidget);
     expect(find.text('Find an ayat'), findsNothing);
     expect(find.text('New'), findsOneWidget);
+    expect(tester.getTopLeft(find.byKey(const Key('admin-sticky-search'))).dy, 0);
+    expect(tester.getTopLeft(find.byKey(const Key('admin-step-tabs'))).dy,
+        greaterThan(tester.getTopLeft(find.byKey(const Key('admin-sticky-search'))).dy));
+    expect(tester.getTopLeft(find.byKey(const Key('admin-scroll'))).dy,
+        greaterThan(tester.getTopLeft(find.byKey(const Key('admin-step-tabs'))).dy));
     // Sticky stack stays compact so the form keeps the screen.
     final stickyHeight = tester.getSize(find.byKey(const Key('admin-sticky-search'))).height + tester.getSize(find.byKey(const Key('admin-step-tabs'))).height + tester.getSize(find.byKey(const Key('admin-save-bar'))).height;
     expect(stickyHeight, lessThan(230));
