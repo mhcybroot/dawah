@@ -102,4 +102,33 @@ void main() {
     expect(main, isNot(contains('.timeout(')));
     expect(main, contains('await _preloadFonts()'));
   });
+
+  test('entry photo contains, home card shows it, admin cards adapt', () {
+    final common =
+        File('lib/widgets/common_widgets.dart').readAsStringSync();
+    // Square post photos carry baked words. Cover cropped the
+    // headline off in the archive and ayat banner, so the photo
+    // must contain on a deep green backdrop, never cover.
+    expect(common, contains('fit: BoxFit.contain'));
+    expect(common, isNot(contains('fit: BoxFit.cover')));
+    final home = File('lib/screens/home_screen.dart').readAsStringSync();
+    expect(home, contains('EntryPhoto('));
+    // Admin cards were fixed cream while labels turned ivory in
+    // dark mode, cream on cream. No fixed light surface or ink
+    // may return to the admin screens.
+    for (final path in [
+      'lib/screens/admin/admin_editor_screen.dart',
+      'lib/screens/admin/admin_ops_panel.dart',
+      'lib/screens/admin/admin_gate_screen.dart',
+    ]) {
+      final admin = File(path).readAsStringSync();
+      expect(admin, isNot(contains('color: AppColors.surface,')),
+          reason: path);
+      expect(admin, isNot(contains('color: AppColors.ivory,')),
+          reason: path);
+      expect(admin, isNot(contains('color: AppColors.ink')),
+          reason: path);
+      expect(admin, contains('adaptiveSurface(context)'), reason: path);
+    }
+  });
 }

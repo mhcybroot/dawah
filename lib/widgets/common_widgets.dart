@@ -504,13 +504,13 @@ class EntryPhoto extends StatelessWidget {
     final image = trimmed.startsWith('assets/')
         ? Image.asset(
             trimmed,
-            fit: BoxFit.cover,
+            fit: BoxFit.contain,
             semanticLabel: alt.isEmpty ? null : alt,
             errorBuilder: (_, _, _) => placeholder,
           )
         : Image.network(
             trimmed,
-            fit: BoxFit.cover,
+            fit: BoxFit.contain,
             semanticLabel: alt.isEmpty ? null : alt,
             loadingBuilder: (_, child, progress) =>
                 progress == null ? child : placeholder,
@@ -521,7 +521,14 @@ class EntryPhoto extends StatelessWidget {
       label: alt.isEmpty ? null : alt,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(borderRadius),
-        child: AspectRatio(aspectRatio: aspectRatio, child: image),
+        child: AspectRatio(
+          aspectRatio: aspectRatio,
+          // Contain, never cover: the post photos are square with
+          // words baked in, and cover cropped the headline off.
+          // The deep green backdrop fills the side bars so the
+          // whole photo, words included, stays visible.
+          child: ColoredBox(color: AppColors.pine950, child: image),
+        ),
       ),
     );
   }
