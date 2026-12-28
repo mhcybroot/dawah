@@ -142,7 +142,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
   // Step navigation only changes which part is shown. It must never
   // load, clear, or replace the entry being edited.
   void _goToStep(int step) {
-    setState(() => _adminStep = step.clamp(0, _stepLabels.length - 1));
+    setState(() => _adminStep = step < 0 ? 0 : (step >= _stepLabels.length ? _stepLabels.length - 1 : step));
   }
 
   Future<void> _confirmStartNew() async {
