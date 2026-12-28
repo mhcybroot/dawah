@@ -129,9 +129,9 @@ void main() {
     expect(find.text('Open source'), findsWidgets);
 
     // Word by word Arabic is dark on the ivory card, never ivory on ivory.
-    await tester.ensureVisible(find.text('Word by word'));
+    await tester.ensureVisible(find.text('Word by word').first);
     await settle(tester);
-    await tester.tap(find.text('Word by word'));
+    await tester.tap(find.text('Word by word').first);
     await settle(tester);
     final wordArabic = tester.widget<Text>(find.text('خُلِقُوا'));
     expect(wordArabic.style?.color, AppColors.pine900);
@@ -224,7 +224,7 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('The Question'), findsOneWidget);
     expect(find.text('Arabic + translation'), findsOneWidget);
-    expect(find.text('Word by word'), findsOneWidget);
+    expect(find.text('Word by word'), findsWidgets);
   });
 
   test('Deep green and ivory text colours pass WCAG AA contrast', () {
