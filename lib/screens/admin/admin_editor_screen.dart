@@ -32,6 +32,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
   bool _uploadingPhoto = false;
   String? _selectedSlug;
   int _adminStep = 0;
+  final _scrollController = ScrollController();
   static const _stepLabels = ['Details','1 Question','2 Ayat','3 Context','4 Tafsirs','5 Compare','6 Lessons','7 Think','Tools'];
 
   // Core metadata
@@ -94,6 +95,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
   @override
   void dispose() {
     _adminSearch.dispose();
+    _scrollController.dispose();
     for (final c in [
       _surahNum,
       _surahName,
@@ -143,6 +145,11 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
   // load, clear, or replace the entry being edited.
   void _goToStep(int step) {
     setState(() => _adminStep = step < 0 ? 0 : (step >= _stepLabels.length ? _stepLabels.length - 1 : step));
+    // A shorter part must not inherit a long part's scroll offset,
+    // which left a blank tail under Tools.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) _scrollController.jumpTo(0);
+    });
   }
 
   Future<void> _confirmStartNew() async {
@@ -461,6 +468,8 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
       children: [
         Expanded(
           child: SingleChildScrollView(
+            key: const Key('admin-scroll'),
+            controller: _scrollController,
             child: Column(
               children: [
           Container(
@@ -593,10 +602,13 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                   const SizedBox(height: 22),
                   Form(
                     key: _formKey,
-                    // IndexedStack keeps every part alive, so moving
-                    // between tabs can never drop typed field values.
-                    child: IndexedStack(
-                      index: _adminStep > 7 ? 7 : _adminStep,
+                    // Every part stays alive so typed values survive tab
+                    // moves, but only the active part sets the height.
+                    // IndexedStack sized to the tallest part, leaving a
+                    // blank tail under short parts and under Tools.
+                    child: _ActiveOnlyStack(
+                      key: const Key('admin-form-sections'),
+                      index: _adminStep,
                       children: [
                         _EditorCard(
                           title: 'Ayat details and Facebook link',
@@ -1002,6 +1014,29 @@ SingleChildScrollView(
       return SizedBox(width: width, child: field);
     }
     return field;
+  }
+}
+
+/// Keeps every child alive (field state survives) while only the
+/// active child contributes height. An index past the last child,
+/// such as Tools, shows none of them and takes no height.
+class _ActiveOnlyStack extends StatelessWidget {
+  const _ActiveOnlyStack({super.key, required this.index, required this.children});
+
+  final int index;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        for (var i = 0; i < children.length; i++)
+          Offstage(
+            offstage: i != index,
+            child: TickerMode(enabled: i == index, child: children[i]),
+          ),
+      ],
+    );
   }
 }
 
