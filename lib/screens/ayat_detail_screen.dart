@@ -1488,9 +1488,34 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           final inCol = (controller.bookmarkCollections[col] ??
                                   const [])
                               .contains(entry.slug);
+                          final dark = AppColors.isDark(context);
                           return FilterChip(
                             label: Text(col),
                             selected: inCol,
+                            backgroundColor:
+                                dark ? AppColors.pine800 : AppColors.ivoryWarm,
+                            selectedColor:
+                                dark ? AppColors.sage300 : AppColors.pine900,
+                            checkmarkColor:
+                                dark ? AppColors.pine950 : AppColors.onPine,
+                            side: BorderSide(
+                              color: dark
+                                  ? AppColors.sage400
+                                  : AppColors.sage700,
+                              width: 1.4,
+                            ),
+                            labelStyle: AppTextStyles.body(
+                              13.5,
+                              color: inCol
+                                  ? (dark
+                                      ? AppColors.pine950
+                                      : AppColors.onPine)
+                                  : (dark
+                                      ? AppColors.onPine
+                                      : AppColors.ink),
+                              weight: FontWeight.w600,
+                              height: 1.2,
+                            ),
                             onSelected: (_) =>
                                 controller.toggleCollectionMembership(
                               col,

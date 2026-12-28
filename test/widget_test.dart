@@ -250,6 +250,21 @@ void main() {
     expect(ratio(AppColors.pendingInk, AppColors.pendingBg), greaterThan(4.5));
     // Card borders are non-text, they must clear 3 to 1 on ivory.
     expect(ratio(AppColors.border, AppColors.ivory), greaterThan(3));
+    // Collection buttons sit on a card. Their fill and border must
+    // separate from that card, and the label must clear AA on the
+    // fill, in light and dark, selected and unselected.
+    expect(ratio(AppColors.ink, AppColors.ivoryWarm), greaterThan(4.5));
+    expect(ratio(AppColors.onPine, AppColors.pine900), greaterThan(4.5));
+    expect(ratio(AppColors.sage700, AppColors.surface), greaterThan(3));
+    expect(ratio(AppColors.onPine, AppColors.pine800), greaterThan(4.5));
+    expect(ratio(AppColors.pine950, AppColors.sage300), greaterThan(4.5));
+    expect(
+        ratio(AppColors.sage400, const Color(0xFF0E3528)), greaterThan(3));
+    for (final theme in [buildAppTheme(), buildAppDarkTheme()]) {
+      final chip = theme.chipTheme;
+      expect(chip.backgroundColor, isNot(chip.selectedColor));
+      expect(chip.side!.width, greaterThanOrEqualTo(1.4));
+    }
   });
 
   test('Keyboard focus ring is clear on buttons, light and dark', () {
