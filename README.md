@@ -23,6 +23,16 @@ One Flutter codebase powering the **Android & iOS reader app** first, plus the *
 
 ---
 
+## Design and routes
+
+Deep green and ivory everywhere, with a drawn dawn arch and rising sun
+as the motif. Fonts are bundled with the app, so there is no webfont
+flash. Every page is a real URL: `/`, `/explore`, `/archive`, `/about`,
+`/ayat/51-56`, `/journey`, and the web-only `/admin` reached from the
+small footer link. Settings is one small icon in the top bar.
+
+---
+
 ## Tech Stack
 
 - **App & Web Frontend:** Flutter (Dart), single codebase targeting Android, iOS, and Web
@@ -40,7 +50,7 @@ One Flutter codebase powering the **Android & iOS reader app** first, plus the *
 ```text
 lib/
 ├── config/app_config.dart             # Public identity + --dart-define Appwrite placeholders
-├── theme/app_theme.dart               # Calm dawn-and-night-sky palette & typography
+├── theme/app_theme.dart               # Deep green and ivory palette, bundled fonts
 ├── models/ayat_entry.dart             # 7-step Ayat model, TafsirCitation, LessonItem
 ├── repositories/
 │   ├── ayat_repository.dart           # SeedAyatRepository ↔ AppwriteAyatRepository
@@ -156,7 +166,7 @@ The website is live at https://dawah.mhr.bd on Dokploy.
 ## Adding the Next Daily Ayat
 
 ### Option A, Via Web Admin Portal (Once Appwrite is Connected)
-1. Open the web build and visit `/admin` (or **About → Editor portal (web only)**).
+1. Open the web build and visit `/admin` (or the small **Admin** link in the footer). Admin is never in the public top navigation.
 2. Sign in with your Appwrite account carrying the `admin` label.
 3. Click **New ayat entry**, fill in all 7 steps, all 5 tafsir citations (honestly marking any unverified tafsir as **Research pending**), **3-5 short Lessons from this Ayat** drawn strictly from the verified tafsirs, optional photo upload, and Facebook post URL.
 4. Click **Save to Appwrite**.
