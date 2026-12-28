@@ -1,3 +1,4 @@
+import '../l10n/app_strings.dart';
 import 'dart:convert';
 
 import 'reader_extras.dart';
@@ -389,13 +390,14 @@ class AyatEntry {
       normalizedStatus == 'approved-draft' || normalizedStatus == 'approved';
   String get shortRef => '$surahNumber:$ayahNumber';
 
-  String get displayOrderLabel {
+  String get displayOrderLabel => localizedOrderLabel;
+  String get localizedOrderLabel {
     if (revelationOrder != null) {
-      return 'Revelation #$revelationOrder';
+      return AppStrings.t('order_revelation', {'n': revelationOrder});
     }
-    return isThematicOpening
-        ? 'Opening #$publicationOrder'
-        : 'Entry #$publicationOrder';
+    return AppStrings.t(
+        isThematicOpening ? 'order_opening' : 'order_entry',
+        {'n': publicationOrder});
   }
 
   int get verifiedTafsirCount =>
