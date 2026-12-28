@@ -168,9 +168,44 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
+    // Reserved bar, never an overlay. When the long stack is open,
+    // Show fewer sits in its own strip above the scroll area, so it
+    // can never float over and hide card text while reading.
+    return Column(
       children: [
-        SingleChildScrollView(
+        if (_showMoreSections)
+          Container(
+            key: const Key('explore-show-fewer-bar'),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: AppColors.adaptiveSurface(context),
+              border: Border(
+                bottom: BorderSide(color: AppColors.adaptiveBorder(context)),
+              ),
+            ),
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            child: Center(
+              child: FilledButton.icon(
+                key: const Key('explore-show-fewer-top'),
+                onPressed: _showFewer,
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.pine900,
+                  foregroundColor: AppColors.onPine,
+                  elevation: 0,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(999),
+                    side: const BorderSide(color: AppColors.sage400),
+                  ),
+                ),
+                icon: const Icon(Icons.expand_less_rounded, size: 20),
+                label: Text(AppStrings.t('show_fewer')),
+              ),
+            ),
+          ),
+        Expanded(
+          child: SingleChildScrollView(
           controller: _scrollController,
           child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1790,35 +1825,8 @@ Text(
           const SiteFooter(),
           ],
           ),
-        ),
-        // Sticky fold control. Once the long stack is open, Show
-        // fewer stays pinned at the top of the screen instead of
-        // sitting screens below the expanded sections.
-        if (_showMoreSections)
-          Positioned(
-            top: 12,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: FilledButton.icon(
-                key: const Key('explore-show-fewer-top'),
-                onPressed: _showFewer,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.pine900,
-                  foregroundColor: AppColors.onPine,
-                  elevation: 6,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(999),
-                    side: const BorderSide(color: AppColors.sage400),
-                  ),
-                ),
-                icon: const Icon(Icons.expand_less_rounded, size: 20),
-                label: Text(AppStrings.t('show_fewer')),
-              ),
-            ),
           ),
+        ),
       ],
     );
   }
