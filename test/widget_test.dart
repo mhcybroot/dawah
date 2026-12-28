@@ -110,6 +110,15 @@ void main() {
     expect(find.ancestor(
         of: find.byKey(const Key('explore-show-fewer-top')),
         matching: find.byType(Positioned)), findsNothing);
+    // Scroll padding keeps content clear of the reserved bar:
+    // the scroll viewport starts below the bar and its top
+    // padding leaves air before the first content.
+    final exploreScroll = tester.widget<SingleChildScrollView>(
+        find.byKey(const Key('explore-scroll')));
+    expect((exploreScroll.padding as EdgeInsets).top, greaterThanOrEqualTo(24));
+    expect(tester.getRect(find.byKey(const Key('explore-scroll'))).top,
+        greaterThanOrEqualTo(
+            tester.getRect(find.byKey(const Key('explore-show-fewer-bar'))).bottom));
     // Duas are a visible named section near the top of Explore,
     // with both cited duas, not buried under another heading.
     expect(find.byKey(const Key('explore-duas-section')), findsOneWidget);
