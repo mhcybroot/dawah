@@ -81,7 +81,9 @@ void main() {
       lessThan(fallback.indexOf('Noto Sans Devanagari')),
     );
     final native = AppTextStyles.nativeScript('bn', 17, color: Colors.black);
-    expect(native.fontFamilyFallback, contains('Noto Sans Bengali'));
+    // Label face is Noto Sans Bengali explicitly, Hind fallback.
+    expect(native.fontFamily, 'Noto Sans Bengali');
+    expect(native.fontFamilyFallback, contains('Hind Siliguri'));
   });
 
   test('Urdu line heights clear the 2.5em Nastaliq metrics', () {
@@ -108,10 +110,11 @@ void main() {
         ..addFont(rootBundle.load(entry.value));
       await loader.load();
     }
-    Future<int> inkPixels(String text, TextStyle style) async {
+    Future<int> inkPixels(String text, TextStyle style,
+        {TextDirection direction = TextDirection.ltr}) async {
       final painter = TextPainter(
         text: TextSpan(text: text, style: style),
-        textDirection: TextDirection.ltr,
+        textDirection: direction,
       )..layout();
       expect(painter.width, greaterThan(0), reason: text);
       final recorder = ui.PictureRecorder();
@@ -137,8 +140,26 @@ void main() {
         greaterThan(50));
     expect(await inkPixels('\u09F2', AppTextStyles.body(32)),
         greaterThan(0));
+    // Render proof, Hind compared with Noto at the settings
+    // label size and weight: both paint বাংলা, and the label
+    // uses Noto Sans Bengali explicitly, Hind as fallback.
+    for (final family in ['Hind Siliguri', 'Noto Sans Bengali']) {
+      expect(
+          await inkPixels(
+              'বাংলা',
+              TextStyle(
+                  fontFamily: family,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  height: 1.8)),
+          greaterThan(50),
+          reason: family);
+    }
     AppStrings.setLocale('ur');
-    expect(await inkPixels('اردو', AppTextStyles.body(32)),
+    // Urdu paints right to left, as its settings row is set.
+    expect(
+        await inkPixels('اردو', AppTextStyles.body(32),
+            direction: TextDirection.rtl),
         greaterThan(50));
   });
 }
