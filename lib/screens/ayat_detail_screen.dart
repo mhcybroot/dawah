@@ -209,7 +209,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                               foregroundColor: AppColors.onPineSoft,
                             ),
                             icon: const Icon(Icons.flag_outlined, size: 17),
-                            label: const Text('Report'),
+                            label: const Text('Report a mistake'),
                           ),
                           TextButton.icon(
                             onPressed: () => _copyPrintableSummary(entry),
@@ -343,11 +343,11 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             backgroundColor: AppColors.surface,
                             foregroundColor: AppColors.pine900,
                             side: const BorderSide(color: AppColors.borderStrong),
-                            minimumSize: const Size(0, 52),
+                            minimumSize: const Size(0, 48),
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           ),
-                          child: Text(stepLabels[i], textAlign: TextAlign.center, style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600, height: 1.25)),
+                          child: FittedBox(fit: BoxFit.scaleDown, child: Text(stepLabels[i], maxLines: 1, textAlign: TextAlign.center, style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600, height: 1.25))),
                         ),
                       ),
                     ),
@@ -872,7 +872,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Summaries of five commentaries, each with its citation and source link. Any slot not yet checked from a real source is marked "Research pending."',
+                  'Five commentaries. Each one names its source. If a source is not checked yet, we say so plainly.',
                   style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(context)),
                 ),
                 const SizedBox(height: 20),
@@ -1601,16 +1601,10 @@ class _TafsirCard extends StatelessWidget {
                   weight: FontWeight.w500,
                 ),
               ),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 10,
-                runSpacing: 6,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  if (isPending)
-                    const StatusBadge(label: 'Research pending', tone: BadgeTone.pending),
-                ],
-              ),
+              if (isPending) ...[
+                const SizedBox(height: 8),
+                const StatusBadge(label: 'Research pending', tone: BadgeTone.pending),
+              ],
             ],
           ),
           const SizedBox(height: 12),
