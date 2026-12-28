@@ -289,7 +289,7 @@ ThemeData buildAppTheme() {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
     ),
-    sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage600, inactiveTrackColor: AppColors.borderStrong, thumbColor: AppColors.pine900, trackHeight: 6, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 9), overlayShape: RoundSliderOverlayShape(overlayRadius: 12)),
+    sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage600, inactiveTrackColor: AppColors.borderStrong, thumbColor: AppColors.pine900, trackHeight: 8, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 11), overlayShape: RoundSliderOverlayShape(overlayRadius: 16)),
     dividerColor: AppColors.border,
     listTileTheme: ListTileThemeData(
       iconColor: AppColors.sage700,
@@ -437,7 +437,7 @@ ThemeData buildAppDarkTheme() {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
     ),
     dropdownMenuTheme: const DropdownMenuThemeData(menuStyle: MenuStyle(backgroundColor: WidgetStatePropertyAll(darkSurface), surfaceTintColor: WidgetStatePropertyAll(Colors.transparent))),
-    sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage300, inactiveTrackColor: AppColors.sage500, thumbColor: AppColors.onPine, trackHeight: 6, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 9), overlayShape: RoundSliderOverlayShape(overlayRadius: 12)),
+    sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage300, inactiveTrackColor: AppColors.sage500, thumbColor: AppColors.onPine, trackHeight: 8, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 11), overlayShape: RoundSliderOverlayShape(overlayRadius: 16)),
     segmentedButtonTheme: SegmentedButtonThemeData(style: ButtonStyle(backgroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.sage300 : darkSurface), foregroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.pine950 : AppColors.onPineSoft), side: const WidgetStatePropertyAll(BorderSide(color: AppColors.onPineBorder)))),
     dividerColor: AppColors.onPineBorder,
     listTileTheme: ListTileThemeData(
