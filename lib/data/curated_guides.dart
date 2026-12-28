@@ -114,13 +114,21 @@ abstract final class CuratedGuides {
   static const List<({String title, String note, bool pending})> duas = [
     (
       title: 'Dua for Guidance & Clarity',
-      note: 'Research pending, verified Arabic text, simple English meaning, and authentic source link will be added here.',
-      pending: true,
+      note:
+          'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى\n'
+          'Allahumma inni as’aluka al-huda, wat-tuqa, wal-‘afafa, wal-ghina.\n'
+          'O Allah, I ask You for guidance, piety, chastity and self-sufficiency.\n'
+          'Source: Sahih Muslim 2721, reported by Abdullah ibn Mas’ud.',
+      pending: false,
     ),
     (
       title: 'Dua for Peace in Hard Times',
-      note: 'Research pending, verified Arabic text, simple English meaning, and authentic source link will be added here.',
-      pending: true,
+      note:
+          'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ\n'
+          'Allahumma inni a’udhu bika minal-hammi wal-hazan, wal-‘ajzi wal-kasal, wal-bukhli wal-jubn, wa dala’id-dayni wa ghalabatir-rijal.\n'
+          'O Allah, I seek refuge in You from worry and grief, from inability and laziness, from miserliness and cowardice, from the burden of debt and from being overpowered by men.\n'
+          'Source: Sahih al-Bukhari 6369, reported by Anas ibn Malik.',
+      pending: false,
     ),
   ];
 
@@ -235,6 +243,51 @@ abstract final class CuratedGuides {
       summary:
           'Addresses skeptics in Makkah with calm, direct questions about existence, creation, and revelation, inviting listeners to pause and think honestly rather than dismiss the message out of habit.',
     ),
+    SurahIntro(
+      surahNumber: 96,
+      name: 'Al-Alaq',
+      arabicName: 'العلق',
+      meaning: 'The Clinging Clot',
+      period: 'Early Meccan, first revelation 96:1-5',
+      summary:
+          'Begins with the command to read in the name of the Creator who taught by the pen, then warns against pride and self-sufficiency. Source: Quran 96:1-19; revelation order method in the archive note.',
+    ),
+    SurahIntro(
+      surahNumber: 68,
+      name: 'Al-Qalam',
+      arabicName: 'القلم',
+      meaning: 'The Pen',
+      period: 'Early Meccan',
+      summary:
+          'Opens with an oath by the pen, defends the Prophet’s character, and tells of garden owners who withheld from the poor. Source: Quran 68:1-52.',
+    ),
+    SurahIntro(
+      surahNumber: 73,
+      name: 'Al-Muzzammil',
+      arabicName: 'المزمل',
+      meaning: 'The Enwrapped One',
+      period: 'Early Meccan',
+      summary:
+          'Calls to night prayer and measured recitation, preparing the heart for a weighty word with patience. Source: Quran 73:1-20.',
+    ),
+    SurahIntro(
+      surahNumber: 74,
+      name: 'Al-Muddaththir',
+      arabicName: 'المدثر',
+      meaning: 'The Cloaked One',
+      period: 'Early Meccan',
+      summary:
+          'The call to arise and warn, magnify the Lord, purify garments and shun idols, with patience for His sake. Source: Quran 74:1-56.',
+    ),
+    SurahIntro(
+      surahNumber: 1,
+      name: 'Al-Fatiha',
+      arabicName: 'الفاتحة',
+      meaning: 'The Opening',
+      period: 'Meccan',
+      summary:
+          'Seven ayat of praise, mercy, worship, seeking help, and asking for guidance on the straight path. Source: Quran 1:1-7.',
+    ),
   ];
 
   static const List<({int order, String surahRef, String name, String period, String note})>
@@ -244,35 +297,35 @@ abstract final class CuratedGuides {
       surahRef: 'Surah 96 (96:1)',
       name: 'Al-Alaq',
       period: 'Makkah (Early Meccan)',
-      note: 'First revelation ("Read!"). Full surah introduction: Research pending.',
+      note: 'First revelation, Read in the name of your Lord. Introduction added above. Source: Quran 96:1-5.',
     ),
     (
       order: 2,
       surahRef: 'Surah 68',
       name: 'Al-Qalam',
       period: 'Makkah (Early Meccan)',
-      note: 'Full surah introduction & daily ayat: Research pending.',
+      note: 'Introduction added above. Daily ayat follow in revelation order.',
     ),
     (
       order: 3,
       surahRef: 'Surah 73',
       name: 'Al-Muzzammil',
       period: 'Makkah (Early Meccan)',
-      note: 'Full surah introduction & daily ayat: Research pending.',
+      note: 'Introduction added above. Daily ayat follow in revelation order.',
     ),
     (
       order: 4,
       surahRef: 'Surah 74',
       name: 'Al-Muddaththir',
       period: 'Makkah (Early Meccan)',
-      note: 'Full surah introduction & daily ayat: Research pending.',
+      note: 'Introduction added above. Daily ayat follow in revelation order.',
     ),
     (
       order: 5,
       surahRef: 'Surah 1',
       name: 'Al-Fatiha',
       period: 'Makkah (Early Meccan)',
-      note: 'Full surah introduction & daily ayat: Research pending.',
+      note: 'Introduction added above. Daily ayat follow in revelation order.',
     ),
   ];
 
