@@ -114,7 +114,7 @@ void main() {
     expect(common, contains('this.aspectRatio = 1'));
     expect(common, contains('this.maxWidth = 380'));
     final detail2 = File('lib/screens/ayat_detail_screen.dart').readAsStringSync();
-    expect(detail2, contains('maxWidth: 260'));
+    expect(detail2, contains('maxWidth: 180'));
     expect(common, isNot(contains('fit: BoxFit.cover')));
     final home = File('lib/screens/home_screen.dart').readAsStringSync();
     expect(home, contains('EntryPhoto('));
