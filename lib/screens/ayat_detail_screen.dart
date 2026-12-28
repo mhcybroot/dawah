@@ -428,6 +428,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       (2, 'Word by Word'),
                     ])
                       ChoiceChip(
+                        showCheckmark: false,
                         label: Text(label),
                         selected: _ayatViewTab == value,
                         onSelected: (_) =>
@@ -536,7 +537,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             entry.step2Ayat.arabic,
                             textAlign: TextAlign.center,
                             style: AppTextStyles.arabic(
-                              40,
+                              44,
                               color: AppColors.onPine,
                               height: 2.3,
                             ),
@@ -642,6 +643,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         children: [
                           for (final speed in [0.75, 1.0, 1.25])
                             ChoiceChip(
+                              showCheckmark: false,
                               label: Text('${speed}x'),
                               selected: _audioSpeed == speed,
                               onSelected: (_) {
@@ -1683,7 +1685,7 @@ class _TafsirCard extends StatelessWidget {
                         child: Text(
                         'Open source',
                         style: AppTextStyles.body(
-                          13.5,
+                          14.5,
                           color: AppColors.adaptiveAccent(context),
                           weight: FontWeight.w600,
                         ).copyWith(decoration: TextDecoration.underline),
