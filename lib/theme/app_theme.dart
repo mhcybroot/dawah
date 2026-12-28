@@ -134,13 +134,14 @@ abstract final class AppTextStyles {
     );
   }
 
+  // Small label above a heading. Plain sentence words at a size a
+  // young reader can read, never tiny tracked capitals.
   static TextStyle eyebrow({Color color = AppColors.sage700}) {
     return body(
-      13,
+      13.5,
       color: color,
-      weight: FontWeight.w600,
+      weight: FontWeight.w700,
       height: 1.35,
-      letterSpacing: 0.2,
     );
   }
 }

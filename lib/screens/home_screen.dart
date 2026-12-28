@@ -380,14 +380,14 @@ class _HeroBanner extends StatelessWidget {
                   Expanded(flex: 4, child: words),
                   const SizedBox(width: 36),
                   SizedBox(
-                    width: 380,
+                    width: 400,
                     child: Stack(
                       alignment: Alignment.topCenter,
                       children: [
-                        const DawnArchMotif(height: 380),
+                        const DawnArchMotif(height: 400),
                         if (entry != null)
                           Padding(
-                            padding: const EdgeInsets.fromLTRB(46, 58, 46, 0),
+                            padding: const EdgeInsets.fromLTRB(64, 66, 64, 0),
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
                               decoration: BoxDecoration(color: AppColors.pine950.withValues(alpha: 0.72), borderRadius: BorderRadius.circular(18), border: Border.all(color: AppColors.onPineBorder)),
@@ -399,7 +399,7 @@ class _HeroBanner extends StatelessWidget {
                                   child: Text(
                                     entry!.step2Ayat.arabic,
                                     textAlign: TextAlign.center,
-                                    style: AppTextStyles.arabic(24, color: AppColors.onPine, weight: FontWeight.w700, height: 1.8),
+                                    style: AppTextStyles.arabic(22, color: AppColors.onPine, weight: FontWeight.w700, height: 1.8),
                                   ),
                                 ),
                                 const SizedBox(height: 10),

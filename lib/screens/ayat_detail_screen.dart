@@ -576,7 +576,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     child: Column(
                       children: [
                         Text(
-                          'TRANSLITERATION',
+                          'How it sounds',
                           style: AppTextStyles.eyebrow(color: AppColors.sage300),
                         ),
                         const SizedBox(height: 12),
@@ -865,7 +865,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           entry.step3Context.periodCertainty == 'uncertain',
                     );
                     final reasonCard = _ContextMetaBox(
-                      label: 'REASON FOR REVELATION',
+                      label: 'Reason for revelation',
                       value: _certaintyLabel(
                         entry.step3Context.reasonCertainty,
                       ),
