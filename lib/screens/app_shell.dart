@@ -469,7 +469,7 @@ AppStrings.t('reading_settings_body'),
                   ],
                   const Divider(height: 20),
                   Row(
-                    children: const [
+                    children: [
                       Icon(Icons.accessibility_new_rounded, size: 20),
                       SizedBox(width: 8),
                       Text(
