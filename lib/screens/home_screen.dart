@@ -230,7 +230,7 @@ Text(
                       ],
                     ),
                     const SizedBox(height: 22),
-                    for (final entry in controller.entries)
+                    for (final entry in controller.entries.where((e) => e.slug != featured?.slug))
                       InkWell(
                         onTap: () => onOpenAyat(entry),
                         child: Padding(
@@ -243,7 +243,7 @@ Text(
                                   children: [
                                     Text(entry.step1Question.headline, style: AppTextStyles.display(22, color: AppColors.pine900, height: 1.25)),
                                     const SizedBox(height: 4),
-                                    Text('${entry.surahName} ${entry.shortRef} · ${entry.topic}', style: AppTextStyles.body(13.5, color: AppColors.ink, weight: FontWeight.w600)),
+                                    Text('${entry.surahName} ${entry.shortRef} · ${entry.topic}', style: AppTextStyles.body(14, color: AppColors.inkSoft, weight: FontWeight.w600)),
                                   ],
                                 ),
                               ),
@@ -387,12 +387,12 @@ class _HeroBanner extends StatelessWidget {
                   SizedBox(
                     width: 330,
                     child: Stack(
-                      alignment: Alignment.center,
+                      alignment: Alignment.topCenter,
                       children: [
                         const DawnArchMotif(height: 330),
                         if (entry != null)
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 54),
+                            padding: const EdgeInsets.fromLTRB(58, 74, 58, 0),
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -401,7 +401,7 @@ class _HeroBanner extends StatelessWidget {
                                   child: Text(
                                     entry!.step2Ayat.arabic,
                                     textAlign: TextAlign.center,
-                                    style: AppTextStyles.arabic(30, color: AppColors.onPine, height: 1.9),
+                                    style: AppTextStyles.arabic(27, color: AppColors.onPine, height: 1.8),
                                   ),
                                 ),
                                 const SizedBox(height: 10),
@@ -550,7 +550,7 @@ class _FeaturedAyatCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             entry.reference,
-            style: AppTextStyles.body(13, color: AppColors.inkMuted),
+            style: AppTextStyles.body(13.5, color: AppColors.inkSoft, weight: FontWeight.w600),
           ),
           const SizedBox(height: 14),
           Text(
