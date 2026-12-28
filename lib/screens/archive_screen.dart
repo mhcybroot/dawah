@@ -148,8 +148,8 @@ Text(
                             : '${filtered.length} ayat',
                         style: AppTextStyles.body(
                           13.5,
-                          color: AppColors.inkMuted,
-                          weight: FontWeight.w500,
+                          color: AppColors.ink,
+                          weight: FontWeight.w600,
                         ),
                       ),
                     ],
@@ -222,7 +222,7 @@ Text(
                   else
                     LayoutBuilder(
                       builder: (context, constraints) {
-                        final cols = constraints.maxWidth >= 700 ? 2 : 1;
+                        final cols = constraints.maxWidth >= 760 ? 2 : 1;
                         const spacing = 18.0;
                         final itemWidth =
                             (constraints.maxWidth - spacing * (cols - 1)) /
