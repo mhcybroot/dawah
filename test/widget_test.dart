@@ -423,9 +423,7 @@ void main() {
     expect(find.text('Tools'), findsWidgets);
     expect(find.text('Step 7: Think About It'), findsNothing);
     expect(tester.getSize(sections).height, 0);
-    final scroll = tester.state<ScrollableState>(
-      find.descendant(of: find.byKey(const Key('admin-scroll')), matching: find.byType(Scrollable)),
-    );
+    final scroll = tester.state<ScrollableState>(find.byType(Scrollable).first);
     expect(scroll.position.pixels, 0);
     // Typed values survive the round trip through Tools.
     await tester.tap(find.text('Details'));
