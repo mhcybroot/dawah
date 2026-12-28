@@ -683,7 +683,12 @@ void main() {
     }
     // On a real tab page that tab, and only that tab, is open.
     await tester.pumpWidget(
-      MaterialApp(home: AppShell(controller: controller)),
+      MaterialApp(
+        home: AppShell(
+          key: const ValueKey('home-shell'),
+          controller: controller,
+        ),
+      ),
     );
     await settle(tester);
     expect(find.bySemanticsLabel(RegExp(r'^Home · this page is open')), findsOneWidget);
