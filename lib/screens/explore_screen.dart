@@ -89,13 +89,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
             children: [
               Text(
                 feeling.reflection,
-                style: AppTextStyles.body(15, color: AppColors.inkSoft),
+                style: AppTextStyles.body(15, color: AppColors.adaptiveInkSoft(context)),
               ),
               const SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: AppColors.pine900,
+                  color: AppColors.adaptiveHeading(context),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Column(
@@ -209,7 +209,7 @@ Text(
           ),
           // 0. Feeling Finder, Anxious, Lonely, Grateful, Searching
           Container(
-            color: AppColors.ivoryWarm,
+            color: AppColors.adaptiveWarm(context),
             padding: const EdgeInsets.symmetric(vertical: 22),
             child: ContentContainer(
               maxWidth: 880,
@@ -219,12 +219,12 @@ Text(
                   Text(
                     'How are you feeling right now?',
                     key: _feelingsKey,
-                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Tap a feeling. We will show one ayat for it.',
-                    style: AppTextStyles.body(14.5, color: AppColors.inkSoft),
+                    style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(context)),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -246,7 +246,7 @@ Text(
                               (f) => SizedBox(
                                 width: w,
                                 child: Material(
-                                  color: AppColors.surface,
+                                  color: AppColors.adaptiveSurface(context),
                                   borderRadius: BorderRadius.circular(14),
                                   child: Semantics(
                                     button: true,
@@ -259,7 +259,7 @@ Text(
                                       padding: const EdgeInsets.all(18),
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(14),
-                                        border: Border.all(color: AppColors.border),
+                                        border: Border.all(color: AppColors.adaptiveBorder(context)),
                                       ),
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -267,14 +267,14 @@ Text(
                                           Container(
                                             width: 44, height: 44,
                                             decoration: const BoxDecoration(color: AppColors.sageTint, shape: BoxShape.circle),
-                                            child: Icon(iconFor(f.id), size: 22, color: AppColors.sage700),
+                                            child: Icon(iconFor(f.id), size: 22, color: AppColors.adaptiveAccent(context)),
                                           ),
                                           const SizedBox(height: 10),
                                           Text(
                                             f.label,
                                             style: AppTextStyles.display(
                                               24,
-                                              color: AppColors.pine900,
+                                              color: AppColors.adaptiveHeading(context),
                                             ),
                                           ),
                                           const SizedBox(height: 4),
@@ -282,7 +282,7 @@ Text(
                                             f.subtitle,
                                             style: AppTextStyles.body(
                                               13,
-                                              color: AppColors.inkMuted,
+                                              color: AppColors.adaptiveInkMuted(context),
                                             ),
                                           ),
                                           const SizedBox(height: 12),
@@ -293,16 +293,16 @@ Text(
                                                 'Tap to read',
                                                 style: AppTextStyles.body(
                                                   13,
-                                                  color: AppColors.sage600,
+                                                  color: AppColors.adaptiveAccent(context),
                                                   weight: FontWeight.w600,
                                                 ),
                                                 ),
                                               ),
                                               const SizedBox(width: 4),
-                                              const Icon(
+                                              Icon(
                                                 Icons.arrow_forward_outlined,
                                                 size: 16,
-                                                color: AppColors.sage600,
+                                                color: AppColors.adaptiveAccent(context),
                                               ),
                                             ],
                                           ),
@@ -358,14 +358,14 @@ Text(
                             child: Container(
                               padding: const EdgeInsets.all(20),
                               decoration: BoxDecoration(
-                                color: AppColors.surface,
+                                color: AppColors.adaptiveSurface(context),
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(color: AppColors.borderStrong),
                               ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(d.title, style: AppTextStyles.display(23, color: AppColors.pine900, weight: FontWeight.w600)),
+                                  Text(d.title, style: AppTextStyles.display(23, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600)),
                                   const SizedBox(height: 14),
                                   Align(
                                     alignment: Alignment.centerRight,
@@ -373,15 +373,15 @@ Text(
                                       lines[0],
                                       textDirection: TextDirection.rtl,
                                       textAlign: TextAlign.right,
-                                      style: AppTextStyles.arabic(27, color: AppColors.pine900, height: 1.9),
+                                      style: AppTextStyles.arabic(27, color: AppColors.adaptiveHeading(context), height: 1.9),
                                     ),
                                   ),
                                   const SizedBox(height: 12),
-                                  Text(lines[1], key: const Key('dua-transliteration'), style: AppTextStyles.body(15.5, color: AppColors.pine800, weight: FontWeight.w600, style: FontStyle.italic, height: 1.55)),
+                                  Text(lines[1], key: Key('dua-transliteration'), style: AppTextStyles.body(15.5, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600, style: FontStyle.italic, height: 1.55)),
                                   const SizedBox(height: 8),
-                                  Text(lines[2], style: AppTextStyles.body(15.5, color: AppColors.ink)),
+                                  Text(lines[2], style: AppTextStyles.body(15.5, color: AppColors.adaptiveInk(context))),
                                   const SizedBox(height: 14),
-                                  Text(lines[3], style: AppTextStyles.body(13, color: AppColors.sage700, weight: FontWeight.w700)),
+                                  Text(lines[3], style: AppTextStyles.body(13, color: AppColors.adaptiveAccent(context), weight: FontWeight.w700)),
                                   if (d.pending) ...[
                                     const SizedBox(height: 10),
                                     const StatusBadge(label: 'Research pending', tone: BadgeTone.pending),
@@ -409,7 +409,7 @@ Text(
                   Text(
                     'Answers with Quran references',
                     key: _answersKey,
-                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -429,9 +429,9 @@ Text(
                             child: Container(
                               padding: const EdgeInsets.all(14),
                               decoration: BoxDecoration(
-                                color: AppColors.surface,
+                                color: AppColors.adaptiveSurface(context),
                                 borderRadius: BorderRadius.circular(14),
-                                border: Border.all(color: AppColors.border),
+                                border: Border.all(color: AppColors.adaptiveBorder(context)),
                               ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -440,7 +440,7 @@ Text(
                                     m.reference,
                                     style: AppTextStyles.body(
                                       12,
-                                      color: AppColors.sage700,
+                                      color: AppColors.adaptiveAccent(context),
                                       weight: FontWeight.w700,
                                       letterSpacing: 0.1,
                                     ),
@@ -450,7 +450,7 @@ Text(
                                     m.question,
                                     style: AppTextStyles.display(
                                       24,
-                                      color: AppColors.pine900,
+                                      color: AppColors.adaptiveHeading(context),
                                     ),
                                   ),
                                   const SizedBox(height: 8),
@@ -458,7 +458,7 @@ Text(
                                     m.answer,
                                     style: AppTextStyles.body(
                                       14,
-                                      color: AppColors.inkSoft,
+                                      color: AppColors.adaptiveInkSoft(context),
                                     ),
                                   ),
                                   const SizedBox(height: 14),
@@ -495,7 +495,7 @@ Text(
           ),
           // 0.75 Names of Allah, Dua Collection, Hadith of the Day
           Container(
-            color: AppColors.ivoryWarm,
+            color: AppColors.adaptiveWarm(context),
             padding: const EdgeInsets.symmetric(vertical: 22),
             child: ContentContainer(
               maxWidth: 880,
@@ -505,7 +505,7 @@ Text(
                   Text(
                     'Getting to know the Creator',
                     key: _namesKey,
-                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -522,9 +522,9 @@ Text(
                             child: Container(
                               padding: const EdgeInsets.all(18),
                               decoration: BoxDecoration(
-                                color: AppColors.surface,
+                                color: AppColors.adaptiveSurface(context),
                                 borderRadius: BorderRadius.circular(14),
-                                border: Border.all(color: AppColors.border),
+                                border: Border.all(color: AppColors.adaptiveBorder(context)),
                               ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -538,7 +538,7 @@ Text(
                                         n.name,
                                         style: AppTextStyles.display(
                                           23,
-                                          color: AppColors.pine900,
+                                          color: AppColors.adaptiveHeading(context),
                                         ),
                                         ),
                                       ),
@@ -550,7 +550,7 @@ Text(
                                           n.arabic,
                                           style: AppTextStyles.arabic(
                                             22,
-                                            color: AppColors.sage600,
+                                            color: AppColors.adaptiveAccent(context),
                                             height: 1.4,
                                           ),
                                         ),
@@ -563,11 +563,11 @@ Text(
                                     n.meaning,
                                     style: AppTextStyles.body(
                                       14,
-                                      color: AppColors.inkSoft,
+                                      color: AppColors.adaptiveInkSoft(context),
                                     ),
                                   ),
                                   const SizedBox(height: 10),
-                                  Text(n.source, style: AppTextStyles.body(13, color: AppColors.sage700, weight: FontWeight.w600)),
+                                  Text(n.source, style: AppTextStyles.body(13, color: AppColors.adaptiveAccent(context), weight: FontWeight.w600)),
                                 ],
                               ),
                             ),
@@ -630,7 +630,7 @@ Text(
                   // Quiz & Reflection (from seeded ayat only)
                   Text(
                     'Check what you read (51:56 & 52:35)',
-                    style: AppTextStyles.display(28, color: AppColors.pine900),
+                    style: AppTextStyles.display(28, color: AppColors.adaptiveHeading(context)),
                   ),
                   const SizedBox(height: 12),
                   ...[
@@ -659,9 +659,9 @@ Text(
                       margin: const EdgeInsets.only(bottom: 12),
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.adaptiveSurface(context),
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.adaptiveBorder(context)),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -670,7 +670,7 @@ Text(
                             item.q,
                             style: AppTextStyles.body(
                               14.5,
-                              color: AppColors.pine900,
+                              color: AppColors.adaptiveHeading(context),
                               weight: FontWeight.w600,
                             ),
                           ),
@@ -711,15 +711,15 @@ Text(
                   // Gratitude Journal (local save)
                   Text(
                     'Write one thank-you today',
-                    style: AppTextStyles.display(28, color: AppColors.pine900),
+                    style: AppTextStyles.display(28, color: AppColors.adaptiveHeading(context)),
                   ),
                   const SizedBox(height: 10),
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: AppColors.adaptiveSurface(context),
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: AppColors.adaptiveBorder(context)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -766,8 +766,8 @@ Text(
                                     ),
                                     width: 6,
                                     height: 6,
-                                    decoration: const BoxDecoration(
-                                      color: AppColors.sage600,
+                                    decoration: BoxDecoration(
+                                      color: AppColors.adaptiveAccent(context),
                                       shape: BoxShape.circle,
                                     ),
                                   ),
@@ -776,7 +776,7 @@ Text(
                                       g,
                                       style: AppTextStyles.body(
                                         13.5,
-                                        color: AppColors.inkSoft,
+                                        color: AppColors.adaptiveInkSoft(context),
                                       ),
                                     ),
                                   ),
@@ -793,7 +793,7 @@ Text(
                   Container(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: AppColors.pine900,
+                      color: AppColors.adaptiveHeading(context),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Column(
@@ -862,7 +862,7 @@ Text(
                   Text(
                     'The 7 opening questions before Al-Alaq 96:1',
                     key: _questionsKey,
-                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
                   ...CuratedGuides.beginnerPath.map((step) {
@@ -874,10 +874,10 @@ Text(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: entry != null
-                            ? AppColors.surface
-                            : AppColors.ivoryWarm,
+                            ? AppColors.adaptiveSurface(context)
+                            : AppColors.adaptiveWarm(context),
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.adaptiveBorder(context)),
                       ),
                       child: Row(
                         children: [
@@ -888,8 +888,8 @@ Text(
                               style: AppTextStyles.display(
                                 22,
                                 color: entry != null
-                                    ? AppColors.sage600
-                                    : AppColors.inkMuted,
+                                    ? AppColors.adaptiveAccent(context)
+                                    : AppColors.adaptiveInkMuted(context),
                                 weight: FontWeight.w600,
                               ),
                             ),
@@ -902,7 +902,7 @@ Text(
                                   step.question,
                                   style: AppTextStyles.body(
                                     15,
-                                    color: AppColors.pine900,
+                                    color: AppColors.adaptiveHeading(context),
                                     weight: FontWeight.w600,
                                   ),
                                 ),
@@ -910,7 +910,7 @@ Text(
                                   step.status,
                                   style: AppTextStyles.body(
                                     12.5,
-                                    color: AppColors.inkMuted,
+                                    color: AppColors.adaptiveInkMuted(context),
                                   ),
                                 ),
                               ],
@@ -945,7 +945,7 @@ Text(
           ),
           // 2. Guided Topic Journeys
           Container(
-            color: AppColors.ivoryWarm,
+            color: AppColors.adaptiveWarm(context),
             padding: const EdgeInsets.symmetric(vertical: 38),
             child: ContentContainer(
               maxWidth: 880,
@@ -955,12 +955,12 @@ Text(
                   Text(
                     'Explore by big life topic',
                     key: _topicsKey,
-                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     'Each topic opens ayat pages. Every ayat page shows its sources in full.',
-                    style: AppTextStyles.body(13, color: AppColors.inkMuted),
+                    style: AppTextStyles.body(13, color: AppColors.adaptiveInkMuted(context)),
                   ),
                   const SizedBox(height: 16),
                   LayoutBuilder(
@@ -978,9 +978,9 @@ Text(
                                 child: Container(
                                   padding: const EdgeInsets.all(14),
                                   decoration: BoxDecoration(
-                                    color: AppColors.surface,
+                                    color: AppColors.adaptiveSurface(context),
                                     borderRadius: BorderRadius.circular(14),
-                                    border: Border.all(color: AppColors.border),
+                                    border: Border.all(color: AppColors.adaptiveBorder(context)),
                                   ),
                                   child: Column(
                                     crossAxisAlignment:
@@ -990,7 +990,7 @@ Text(
                                         j.subtitle.toUpperCase(),
                                         style: AppTextStyles.body(
                                           11,
-                                          color: AppColors.sage600,
+                                          color: AppColors.adaptiveAccent(context),
                                           weight: FontWeight.w600,
                                           letterSpacing: 0.9,
                                         ),
@@ -1000,7 +1000,7 @@ Text(
                                         j.title,
                                         style: AppTextStyles.display(
                                           25,
-                                          color: AppColors.pine900,
+                                          color: AppColors.adaptiveHeading(context),
                                         ),
                                       ),
                                       const SizedBox(height: 8),
@@ -1008,7 +1008,7 @@ Text(
                                         j.description,
                                         style: AppTextStyles.body(
                                           14,
-                                          color: AppColors.inkSoft,
+                                          color: AppColors.adaptiveInkSoft(context),
                                         ),
                                       ),
                                       const SizedBox(height: 12),
@@ -1016,7 +1016,7 @@ Text(
                                         j.statusNote,
                                         style: AppTextStyles.body(
                                           12,
-                                          color: AppColors.inkMuted,
+                                          color: AppColors.adaptiveInkMuted(context),
                                         ),
                                       ),
                                       if (j.ayatSlugs.isNotEmpty) ...[
@@ -1063,12 +1063,12 @@ Text(
                 children: [
                   Text(
                     'Key words in plain English',
-                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     'Simple word meanings only. A checked source for each word is still being added, so please read the ayat pages for full sources.',
-                    style: AppTextStyles.body(13, color: AppColors.inkMuted),
+                    style: AppTextStyles.body(13, color: AppColors.adaptiveInkMuted(context)),
                   ),
                   const SizedBox(height: 16),
                   ...CuratedGuides.glossary.map(
@@ -1076,9 +1076,9 @@ Text(
                       margin: const EdgeInsets.only(bottom: 10),
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.adaptiveSurface(context),
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.adaptiveBorder(context)),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1087,7 +1087,7 @@ Text(
                             g.term,
                                   style: AppTextStyles.body(
                                     15,
-                                    color: AppColors.pine900,
+                                    color: AppColors.adaptiveHeading(context),
                                     weight: FontWeight.w600,
                                   ),
                                 ),
@@ -1096,7 +1096,7 @@ Text(
                             g.meaning,
                             style: AppTextStyles.body(
                               14,
-                              color: AppColors.inkSoft,
+                              color: AppColors.adaptiveInkSoft(context),
                             ),
                           ),
                           const SizedBox(height: 6),
@@ -1106,7 +1106,7 @@ Text(
                               g.arabic,
                               style: AppTextStyles.arabic(
                                 22,
-                                color: AppColors.pine900,
+                                color: AppColors.adaptiveHeading(context),
                                 height: 1.5,
                               ),
                             ),
@@ -1118,12 +1118,12 @@ Text(
                   const SizedBox(height: 22),
                   Text(
                     'Answers for first-time readers',
-                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Tap a question to open its answer.',
-                    style: AppTextStyles.body(14, color: AppColors.inkMuted),
+                    style: AppTextStyles.body(14, color: AppColors.adaptiveInkMuted(context)),
                   ),
                   const SizedBox(height: 12),
                   ...CuratedGuides.faqs.map(
@@ -1132,14 +1132,14 @@ Text(
                       margin: const EdgeInsets.only(bottom: 10),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
-                        side: const BorderSide(color: AppColors.border),
+                        side: BorderSide(color: AppColors.adaptiveBorder(context)),
                       ),
                       child: ExpansionTile(
                         title: Text(
                           f.question,
                           style: AppTextStyles.body(
                             14.5,
-                            color: AppColors.pine900,
+                            color: AppColors.adaptiveHeading(context),
                             weight: FontWeight.w600,
                           ),
                         ),
@@ -1150,7 +1150,7 @@ Text(
                             f.answer,
                             style: AppTextStyles.body(
                               14,
-                              color: AppColors.inkSoft,
+                              color: AppColors.adaptiveInkSoft(context),
                             ),
                           ),
                         ],
@@ -1163,16 +1163,16 @@ Text(
           ),
           // 4. Ask a Question Form
           Container(
-            color: AppColors.ivoryWarm,
+            color: AppColors.adaptiveWarm(context),
             padding: const EdgeInsets.symmetric(vertical: 38),
             child: ContentContainer(
               maxWidth: 720,
               child: Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
+                  color: AppColors.adaptiveSurface(context),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: AppColors.adaptiveBorder(context)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1181,13 +1181,13 @@ Text(
                       'Have a question we haven\'t covered yet?',
                       style: AppTextStyles.display(
                         28,
-                        color: AppColors.pine900,
+                        color: AppColors.adaptiveHeading(context),
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       'Send it to ${AppConfig.contactEmail} or save it directly to our inbox. No question is too basic.',
-                      style: AppTextStyles.body(14, color: AppColors.inkSoft),
+                      style: AppTextStyles.body(14, color: AppColors.adaptiveInkSoft(context)),
                     ),
                     const SizedBox(height: 16),
                     TextField(
@@ -1283,7 +1283,7 @@ Text(
                         Icon(
                           Icons.volunteer_activism_outlined,
                           size: 20,
-                          color: AppColors.sage600,
+                          color: AppColors.adaptiveAccent(context),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
@@ -1395,7 +1395,7 @@ Text(
           // 5. Courses and classes structure. Content stays research
           // pending until each lesson and rule is verified.
           Container(
-            color: AppColors.ivoryWarm,
+            color: AppColors.adaptiveWarm(context),
             padding: const EdgeInsets.symmetric(vertical: 38),
             child: ContentContainer(
               maxWidth: 880,
@@ -1405,12 +1405,12 @@ Text(
                   Text(
                     'Courses and live classes',
                     key: _coursesKey,
-                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Simple learning paths are being prepared. Nothing here is final until its sources are checked.',
-                    style: AppTextStyles.body(14, color: AppColors.inkSoft),
+                    style: AppTextStyles.body(14, color: AppColors.adaptiveInkSoft(context)),
                   ),
                   const SizedBox(height: 18),
                   LayoutBuilder(
@@ -1435,9 +1435,9 @@ Text(
                               child: Container(
                                 padding: const EdgeInsets.all(18),
                                 decoration: BoxDecoration(
-                                  color: AppColors.surface,
+                                  color: AppColors.adaptiveSurface(context),
                                   borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(color: AppColors.border),
+                                  border: Border.all(color: AppColors.adaptiveBorder(context)),
                                 ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1447,7 +1447,7 @@ Text(
                                         Icon(
                                           icons[entry.key],
                                           size: 26,
-                                          color: AppColors.sage600,
+                                          color: AppColors.adaptiveAccent(context),
                                         ),
                                         const SizedBox(width: 10),
                                         Expanded(
@@ -1455,7 +1455,7 @@ Text(
                                             entry.value.title,
                                             style: AppTextStyles.body(
                                               17,
-                                              color: AppColors.pine900,
+                                              color: AppColors.adaptiveHeading(context),
                                               weight: FontWeight.w700,
                                             ),
                                           ),
@@ -1467,7 +1467,7 @@ Text(
                                       entry.value.summary,
                                       style: AppTextStyles.body(
                                         14,
-                                        color: AppColors.inkSoft,
+                                        color: AppColors.adaptiveInkSoft(context),
                                       ),
                                     ),
                                     const SizedBox(height: 12),
@@ -1477,14 +1477,14 @@ Text(
                                         vertical: 5,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.ivoryWarm,
+                                        color: AppColors.adaptiveWarm(context),
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
                                         entry.value.statusNote,
                                         style: AppTextStyles.body(
                                           12,
-                                          color: AppColors.inkMuted,
+                                          color: AppColors.adaptiveInkMuted(context),
                                           weight: FontWeight.w600,
                                         ),
                                       ),
@@ -1512,12 +1512,12 @@ Text(
                 children: [
                   Text(
                     'Street dawah kit',
-                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Simple paper and QR tools are being prepared. Nothing here is final until its sources are checked.',
-                    style: AppTextStyles.body(14, color: AppColors.inkSoft),
+                    style: AppTextStyles.body(14, color: AppColors.adaptiveInkSoft(context)),
                   ),
                   const SizedBox(height: 18),
                   LayoutBuilder(
@@ -1542,9 +1542,9 @@ Text(
                               child: Container(
                                 padding: const EdgeInsets.all(18),
                                 decoration: BoxDecoration(
-                                  color: AppColors.surface,
+                                  color: AppColors.adaptiveSurface(context),
                                   borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(color: AppColors.border),
+                                  border: Border.all(color: AppColors.adaptiveBorder(context)),
                                 ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1554,7 +1554,7 @@ Text(
                                         Icon(
                                           icons[entry.key],
                                           size: 26,
-                                          color: AppColors.sage600,
+                                          color: AppColors.adaptiveAccent(context),
                                         ),
                                         const SizedBox(width: 10),
                                         Expanded(
@@ -1562,7 +1562,7 @@ Text(
                                             entry.value.title,
                                             style: AppTextStyles.body(
                                               17,
-                                              color: AppColors.pine900,
+                                              color: AppColors.adaptiveHeading(context),
                                               weight: FontWeight.w700,
                                             ),
                                           ),
@@ -1574,7 +1574,7 @@ Text(
                                       entry.value.summary,
                                       style: AppTextStyles.body(
                                         14,
-                                        color: AppColors.inkSoft,
+                                        color: AppColors.adaptiveInkSoft(context),
                                       ),
                                     ),
                                     const SizedBox(height: 12),
@@ -1584,14 +1584,14 @@ Text(
                                         vertical: 5,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.ivoryWarm,
+                                        color: AppColors.adaptiveWarm(context),
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
                                         entry.value.statusNote,
                                         style: AppTextStyles.body(
                                           12,
-                                          color: AppColors.inkMuted,
+                                          color: AppColors.adaptiveInkMuted(context),
                                           weight: FontWeight.w600,
                                         ),
                                       ),
@@ -1619,12 +1619,12 @@ Text(
                 children: [
                   Text(
                     'One ayat, many ways to share',
-                    style: AppTextStyles.display(30, color: AppColors.pine900, weight: FontWeight.w600),
+                    style: AppTextStyles.display(30, color: AppColors.adaptiveHeading(context), weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Posts, short videos, listening, and email are being prepared. Every piece will cite its ayat source before it goes out.',
-                    style: AppTextStyles.body(14, color: AppColors.inkSoft),
+                    style: AppTextStyles.body(14, color: AppColors.adaptiveInkSoft(context)),
                   ),
                   const SizedBox(height: 18),
                   LayoutBuilder(
@@ -1649,9 +1649,9 @@ Text(
                               child: Container(
                                 padding: const EdgeInsets.all(18),
                                 decoration: BoxDecoration(
-                                  color: AppColors.surface,
+                                  color: AppColors.adaptiveSurface(context),
                                   borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(color: AppColors.border),
+                                  border: Border.all(color: AppColors.adaptiveBorder(context)),
                                 ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1661,7 +1661,7 @@ Text(
                                         Icon(
                                           icons[entry.key],
                                           size: 26,
-                                          color: AppColors.sage600,
+                                          color: AppColors.adaptiveAccent(context),
                                         ),
                                         const SizedBox(width: 10),
                                         Expanded(
@@ -1669,7 +1669,7 @@ Text(
                                             entry.value.title,
                                             style: AppTextStyles.body(
                                               17,
-                                              color: AppColors.pine900,
+                                              color: AppColors.adaptiveHeading(context),
                                               weight: FontWeight.w700,
                                             ),
                                           ),
@@ -1681,7 +1681,7 @@ Text(
                                       entry.value.summary,
                                       style: AppTextStyles.body(
                                         14,
-                                        color: AppColors.inkSoft,
+                                        color: AppColors.adaptiveInkSoft(context),
                                       ),
                                     ),
                                     const SizedBox(height: 12),
@@ -1691,14 +1691,14 @@ Text(
                                         vertical: 5,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.ivoryWarm,
+                                        color: AppColors.adaptiveWarm(context),
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
                                         entry.value.statusNote,
                                         style: AppTextStyles.body(
                                           12,
-                                          color: AppColors.inkMuted,
+                                          color: AppColors.adaptiveInkMuted(context),
                                           weight: FontWeight.w600,
                                         ),
                                       ),
