@@ -113,7 +113,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                   padding: const EdgeInsets.all(28),
                   decoration: BoxDecoration(
                     color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(24),
                     border: Border.all(color: AppColors.border),
                   ),
                   child: Column(
@@ -139,10 +139,10 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                       const SizedBox(height: 16),
                       Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(30),
                         decoration: BoxDecoration(
                           color: AppColors.navy950,
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(24),
                         ),
                         child: const SelectableText(
                           'APPWRITE_ENDPOINT=<your-appwrite-endpoint>\n'
@@ -210,7 +210,7 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
                 padding: const EdgeInsets.all(28),
                 decoration: BoxDecoration(
                   color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(24),
                   border: Border.all(color: AppColors.border),
                 ),
                 child: Column(
