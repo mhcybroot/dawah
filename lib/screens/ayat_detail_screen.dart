@@ -113,8 +113,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
     await Clipboard.setData(ClipboardData(text: buf.toString()));
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Printable 7-step summary copied to clipboard.'),
+        SnackBar(
+          content: Text(AppStrings.t('print_copied')),
         ),
       );
     }
@@ -132,10 +132,10 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
   }
 
   String _certaintyLabel(String raw) => switch (raw) {
-        'established' => 'Well established',
-        'majority-view' => 'Majority scholarly view',
-        'reported-context' => 'Reported later context',
-        _ => 'Uncertain',
+        'established' => AppStrings.t('certainty_established'),
+        'majority-view' => AppStrings.t('certainty_majority'),
+        'reported-context' => AppStrings.t('certainty_reported'),
+        _ => AppStrings.t('certainty_uncertain'),
       };
 
   @override
@@ -146,14 +146,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
     final isRead = controller.readSlugs.contains(entry.slug);
     final neighbors = controller.neighbors(entry.slug);
 
-    final stepLabels = const [
-      '1. Question',
-      '2. Ayat',
-      '3. Context',
-      '4. Tafsirs',
-      '5. Agree',
-      '6. Lessons',
-      '7. Think',
+    final stepLabels = [
+      for (var i = 1; i <= 7; i++) AppStrings.t('step_short_$i'),
     ];
 
     return SingleChildScrollView(
@@ -195,7 +189,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           ),
                         ),
                         icon: const Icon(Icons.arrow_back_rounded, size: 17),
-                        label: const Text('Archive'),
+                        label: Text(AppStrings.t('nav_archive')),
                       ),
                       Wrap(
                         spacing: 6,
@@ -212,7 +206,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                               foregroundColor: AppColors.onPineSoft,
                             ),
                             icon: const Icon(Icons.flag_outlined, size: 17),
-                            label: const Text('Report'),
+                            label: Text(AppStrings.t('report_short')),
                           ),
                           TextButton.icon(
                             onPressed: () => _copyPrintableSummary(entry),
@@ -220,7 +214,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                               foregroundColor: AppColors.onPineSoft,
                             ),
                             icon: const Icon(Icons.print_outlined, size: 17),
-                            label: const Text('Print'),
+                            label: Text(AppStrings.t('print')),
                           ),
                           TextButton.icon(
                             onPressed: () => shareAyatCard(context, entry),
@@ -228,7 +222,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                               foregroundColor: AppColors.onPineSoft,
                             ),
                             icon: const Icon(Icons.share_outlined, size: 17),
-                            label: const Text('Share'),
+                            label: Text(AppStrings.t('share')),
                           ),
                           TextButton.icon(
                             onPressed: () =>
@@ -244,7 +238,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                   : Icons.bookmark_border_rounded,
                               size: 18,
                             ),
-                            label: Text(isBookmarked ? 'Saved' : 'Save'),
+                            label: Text(isBookmarked ? AppStrings.t('saved') : AppStrings.t('save')),
                           ),
                           OutlinedButton.icon(
                             onPressed: () => controller.toggleRead(entry.slug),
@@ -273,7 +267,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                               size: 16,
                             ),
                             label: Text(
-                              isRead ? 'Read' : 'Mark read',
+                              isRead ? AppStrings.t('read_done') : AppStrings.t('mark_read'),
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
@@ -286,7 +280,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    '${entry.displayOrderLabel} · ${entry.verifiedTafsirCount} of 5 tafsirs checked',
+                    '${entry.displayOrderLabel} · ${AppStrings.t('tafsirs_checked', {'count': entry.verifiedTafsirCount})}',
                     style: AppTextStyles.body(13.5, color: AppColors.sage300, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 14),
@@ -316,6 +310,13 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         color: AppColors.onPineSoft,
                         height: 1.5,
                       ),
+                    ),
+                  ],
+                  if (AppStrings.locale != 'en') ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      AppStrings.t('english_fallback_note'),
+                      style: AppTextStyles.body(13.5, color: AppColors.onPineSoft, weight: FontWeight.w600),
                     ),
                   ],
                 ],
@@ -350,7 +351,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           ),
-                          child: FittedBox(fit: BoxFit.scaleDown, child: Text(stepLabels[i], maxLines: 1, textAlign: TextAlign.center, style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600, height: 1.25))),
+                          child: Text(stepLabels[i], maxLines: 2, textAlign: TextAlign.center, style: AppTextStyles.body(13.5, color: AppColors.pine900, weight: FontWeight.w600, height: 1.25)),
                         ),
                       ),
                     ),
@@ -385,7 +386,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const StepSectionHeading(number: 1, title: 'The Question'),
+                StepSectionHeading(number: 1, title: AppStrings.t('step_1')),
                 const SizedBox(height: 18),
                 Text(
                   entry.step1Question.headline,
@@ -412,7 +413,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const StepSectionHeading(number: 2, title: 'The Ayat'),
+                StepSectionHeading(number: 2, title: AppStrings.t('step_2')),
                 const SizedBox(height: 14),
                 // Chips wrap to the next line at large text sizes,
                 // a segmented bar would cut the words off.
@@ -424,10 +425,10 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    for (final (value, label) in const [
-                      (0, 'Arabic + English'),
-                      (1, 'Transliteration'),
-                      (2, 'Word by Word'),
+                    for (final (value, label) in [
+                      (0, AppStrings.t('arabic_translation')),
+                      (1, AppStrings.t('transliteration')),
+                      (2, AppStrings.t('word_by_word')),
                     ])
                       Semantics(
                         button: true,
@@ -489,7 +490,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Word by word',
+                              AppStrings.t('word_by_word'),
                               style: AppTextStyles.display(
                                 24,
                                 color: AppColors.adaptiveHeading(context),
@@ -498,8 +499,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             const SizedBox(height: 6),
                             Text(
                               words == null
-                                  ? 'Checked word meanings for this ayat are not added yet. We do not guess them.'
-                                  : 'Each Arabic word, how it sounds, and what it means. Source: Quranic Arabic Corpus, corpus.quran.com.',
+                                  ? AppStrings.t('word_by_word_missing')
+                                  : AppStrings.t('word_by_word_intro'),
                               style: AppTextStyles.body(
                                 14,
                                 color: AppColors.adaptiveInkSoft(context),
@@ -539,7 +540,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                             const SizedBox(height: 2),
                                             Text(words[wi].translit, style: AppTextStyles.body(13.5, color: AppColors.adaptiveAccent(context), weight: FontWeight.w600, style: FontStyle.italic, height: 1.35)),
                                             if (words[wi].root.isNotEmpty)
-                                              Text('Root ${words[wi].root}', style: AppTextStyles.body(12.5, color: AppColors.adaptiveInkSoft(context), height: 1.35)),
+                                              Text(AppStrings.t('root_label', {'root': words[wi].root}), style: AppTextStyles.body(12.5, color: AppColors.adaptiveInkSoft(context), height: 1.35)),
                                           ],
                                         ),
                                       ),
@@ -577,13 +578,13 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     child: Column(
                       children: [
                         Text(
-                          'How it sounds',
+                          AppStrings.t('how_it_sounds'),
                           style: AppTextStyles.eyebrow(color: AppColors.sage300),
                         ),
                         const SizedBox(height: 12),
                         Text(
                           entry.step2Ayat.transliteration ??
-                              'Transliteration pending.',
+                              AppStrings.t('transliteration_pending'),
                           textAlign: TextAlign.center,
                           style: AppTextStyles.display(
                             25,
@@ -723,7 +724,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           const SizedBox(width: 10),
                           Flexible(
                             child: Text(
-                            'Listen to this ayat, recited by Mishary Rashid Alafasy',
+                            AppStrings.t('listen_reciter'),
                             style: AppTextStyles.body(
                               13.5,
                               color: AppColors.adaptiveInkSoft(context),
@@ -784,7 +785,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                   : Icons.play_arrow_rounded,
                               size: 18,
                             ),
-                            label: Text(_playing ? 'Pause' : 'Play'),
+                            label: Text(_playing ? AppStrings.t('pause') : AppStrings.t('play')),
                           ),
                         ],
                       ),
@@ -851,13 +852,13 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const StepSectionHeading(number: 3, title: 'The Context'),
+                StepSectionHeading(number: 3, title: AppStrings.t('step_3')),
                 const SizedBox(height: 18),
                 LayoutBuilder(
                   builder: (context, constraints) {
                     final wide = constraints.maxWidth >= 600;
                     final periodCard = _ContextMetaBox(
-                      label: 'WHEN & WHERE REVEALED',
+                      label: AppStrings.t('context_when_where'),
                       value: entry.step3Context.period,
                       badge: _certaintyLabel(
                         entry.step3Context.periodCertainty,
@@ -866,13 +867,13 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           entry.step3Context.periodCertainty == 'uncertain',
                     );
                     final reasonCard = _ContextMetaBox(
-                      label: 'Reason for revelation',
+                      label: AppStrings.t('context_reason'),
                       value: _certaintyLabel(
                         entry.step3Context.reasonCertainty,
                       ),
                       badge: entry.step3Context.reasonCertainty == 'uncertain'
-                          ? 'No single confirmed incident'
-                          : 'See historical note below',
+                          ? AppStrings.t('no_single_incident')
+                          : AppStrings.t('see_historical_note'),
                       uncertain:
                           entry.step3Context.reasonCertainty == 'uncertain',
                     );
@@ -952,15 +953,15 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   children: [
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 300),
-                      child: const StepSectionHeading(
+                      child: StepSectionHeading(
                         number: 4,
-                        title: 'Five Tafsirs',
+                        title: AppStrings.t('step_4'),
                       ),
                     ),
                     SegmentedButton<bool>(
-                      segments: const [
-                        ButtonSegment(value: false, label: Text('Cards')),
-                        ButtonSegment(value: true, label: Text('Compare View')),
+                      segments: [
+                        ButtonSegment(value: false, label: Text(AppStrings.t('cards'))),
+                        ButtonSegment(value: true, label: Text(AppStrings.t('compare_view'))),
                       ],
                       selected: {_compareView},
                       showSelectedIcon: false,
@@ -970,7 +971,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Five commentaries. Each one names its source. If a source is not checked yet, we say so plainly.',
+                  AppStrings.t('tafsir_intro'),
                   style: AppTextStyles.body(14.5, color: AppColors.adaptiveInkSoft(context)),
                 ),
                 const SizedBox(height: 20),
@@ -985,25 +986,25 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           vertical: 12,
                         ),
                         color: AppColors.ivoryWarm,
-                        child: const Row(
+                        child: Row(
                           children: [
                             SizedBox(
                               width: 150,
                               child: Text(
-                                'Tafsir',
+                                AppStrings.t('step_4'),
                                 style: TextStyle(fontWeight: FontWeight.w700),
                               ),
                             ),
                             SizedBox(
                               width: 110,
                               child: Text(
-                                'Status',
+                                AppStrings.t('status'),
                                 style: TextStyle(fontWeight: FontWeight.w700),
                               ),
                             ),
                             Expanded(
                               child: Text(
-                                'Core Summary & Citation',
+                                AppStrings.t('core_summary_citation'),
                                 style: TextStyle(fontWeight: FontWeight.w700),
                               ),
                             ),
@@ -1029,7 +1030,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                 constraints:
                                     const BoxConstraints(maxWidth: 680),
                                 child: Text(
-                                  '${t.summary}\nSource: ${t.citation}',
+                                  '${t.summary}\n${AppStrings.t('source_label', {'source': t.citation})}',
                                   style: AppTextStyles.body(
                                     15,
                                     height: 1.7,
@@ -1039,12 +1040,12 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                 ),
                               );
                               final badge = t.isPending
-                                  ? const StatusBadge(
-                                      label: 'Pending',
+                                  ? StatusBadge(
+                                      label: AppStrings.t('pending'),
                                       tone: BadgeTone.pending,
                                     )
                                   : Text(
-                                      'Source checked',
+                                      AppStrings.t('source_checked'),
                                       style: AppTextStyles.body(
                                         13,
                                         color: AppColors.adaptiveAccent(context),
@@ -1118,20 +1119,20 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const StepSectionHeading(
+                StepSectionHeading(
                   number: 5,
-                  title: 'Where They Agree and Differ',
+                  title: AppStrings.t('step_5'),
                 ),
                 const SizedBox(height: 18),
                 LayoutBuilder(
                   builder: (context, constraints) {
                     final wide = constraints.maxWidth >= 620;
                     final agreeBox = _ComparisonBox(
-                      title: 'Where they agree',
+                      title: AppStrings.t('agree_title'),
                       items: entry.step5Comparison.agree,
                     );
                     final differBox = _ComparisonBox(
-                      title: 'Where emphasis differs',
+                      title: AppStrings.t('differ_title'),
                       items: entry.step5Comparison.differ,
                     );
                     if (wide) {
@@ -1177,9 +1178,9 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const StepSectionHeading(
+                StepSectionHeading(
                   number: 6,
-                  title: 'What This Means For You',
+                  title: AppStrings.t('step_6'),
                 ),
                 const SizedBox(height: 16),
                 ...entry.step6Reflection.paragraphs.map(
@@ -1214,7 +1215,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Lessons from this Ayat',
+                        AppStrings.t('lessons_title'),
                         style: AppTextStyles.display(
                           25,
                           color: AppColors.adaptiveHeading(context),
@@ -1222,7 +1223,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Drawn solely from the verified tafsirs researched on this page.',
+                        AppStrings.t('lessons_intro'),
                         style: AppTextStyles.body(
                           13,
                           color: AppColors.adaptiveInkMuted(context),
@@ -1236,7 +1237,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
-                                margin: const EdgeInsets.only(top: 8, right: 12),
+                                margin: const EdgeInsetsDirectional.only(top: 8, end: 12),
                                 width: 8,
                                 height: 8,
                                 decoration: const BoxDecoration(
@@ -1258,7 +1259,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                                     ),
                                     if (lesson.sourceTafsirs.isNotEmpty)
                                       Text(
-                                        'Source: ${lesson.sourceTafsirs}',
+                                        AppStrings.t('source_label', {'source': lesson.sourceTafsirs}),
                                         style: AppTextStyles.body(
                                           12,
                                           color: AppColors.adaptiveInkMuted(context),
@@ -1284,7 +1285,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const StepSectionHeading(number: 7, title: 'Think About It'),
+                StepSectionHeading(number: 7, title: AppStrings.t('step_7')),
                 const SizedBox(height: 18),
                 Container(
                   padding: const EdgeInsets.symmetric(
@@ -1345,8 +1346,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         ),
                         label: Text(
                           isRead
-                              ? 'Saved in reading progress'
-                              : 'Mark this ayat as read',
+                              ? AppStrings.t('saved_progress')
+                              : AppStrings.t('mark_ayat_read'),
                         ),
                       ),
                     ],
@@ -1368,7 +1369,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       runSpacing: 10,
                       children: [
                         Text(
-                          'This ayat also has a short post on Facebook.',
+                          AppStrings.t('facebook_post_note'),
                           style: AppTextStyles.body(
                             14,
                             color: AppColors.adaptiveInkSoft(context),
@@ -1380,7 +1381,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             entry.facebook.postUrl!,
                           ),
                           icon: const Icon(Icons.open_in_new_rounded, size: 16),
-                          label: const Text('View Facebook post'),
+                          label: Text(AppStrings.t('view_facebook_post')),
                         ),
                       ],
                     ),
@@ -1399,7 +1400,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Related Ayat & Hadith',
+                        AppStrings.t('related_title'),
                         style: AppTextStyles.display(
                           22,
                           color: AppColors.adaptiveHeading(context),
@@ -1409,7 +1410,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       if (entry.relatedAyatRefs.isEmpty &&
                           entry.relatedHadiths.isEmpty)
                         Text(
-                          'No additional verified hadith or cross-reference attached to this entry yet.',
+                          AppStrings.t('related_empty'),
                           style: AppTextStyles.body(
                             13.5,
                             color: AppColors.adaptiveInkMuted(context),
@@ -1453,7 +1454,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Save to Collection & Personal Notes',
+                        AppStrings.t('collection_notes_title'),
                         style: AppTextStyles.display(
                           22,
                           color: AppColors.adaptiveHeading(context),
@@ -1480,7 +1481,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                       ),
                       const SizedBox(height: 14),
                       Text(
-                        'Personal reflection note (saved on device)',
+                        AppStrings.t('personal_note_label'),
                         style: AppTextStyles.body(
                           13.5,
                           color: AppColors.adaptiveHeading(context),
@@ -1493,8 +1494,8 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                         maxLines: 3,
                         textInputAction: TextInputAction.done,
                         keyboardType: TextInputType.multiline,
-                        decoration: const InputDecoration(
-                          hintText: 'Write a private thought or question...',
+                        decoration: InputDecoration(
+                          hintText: AppStrings.t('personal_note_hint'),
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -1508,14 +1509,14 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                             );
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Personal note saved.'),
+                                SnackBar(
+                                  content: Text(AppStrings.t('personal_note_saved')),
                                 ),
                               );
                             }
                           },
                           icon: const Icon(Icons.save_outlined, size: 16),
-                          label: const Text('Save note'),
+                          label: Text(AppStrings.t('save_note')),
                         ),
                       ),
                     ],
@@ -1527,7 +1528,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   builder: (context, constraints) {
                     final wide = constraints.maxWidth >= 560;
                     final prevCard = _PagerCard(
-                      label: 'Previous ayat',
+                      label: AppStrings.t('previous_ayat'),
                       entry: neighbors.prev,
                       alignEnd: false,
                       onTap: neighbors.prev == null
@@ -1535,7 +1536,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                           : () => widget.onSelectAyat(neighbors.prev!),
                     );
                     final nextCard = _PagerCard(
-                      label: 'Next ayat',
+                      label: AppStrings.t('next_ayat'),
                       entry: neighbors.next,
                       alignEnd: wide,
                       onTap: neighbors.next == null
@@ -1667,10 +1668,10 @@ class _TafsirCard extends StatelessWidget {
     final isPending = tafsir.isPending;
     // Editorial ruled passage, never a box.
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 6, 4, 6),
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 6, 4, 6),
       decoration: BoxDecoration(
-        border: Border(
-          left: BorderSide(
+        border: BorderDirectional(
+          start: BorderSide(
             color: AppColors.adaptiveAccent(context),
             width: 2.5,
           ),
@@ -1701,7 +1702,7 @@ class _TafsirCard extends StatelessWidget {
               ),
               if (isPending) ...[
                 const SizedBox(height: 8),
-                const StatusBadge(label: 'Research pending', tone: BadgeTone.pending),
+                StatusBadge(label: AppStrings.t('research_pending'), tone: BadgeTone.pending),
               ],
             ],
           ),
@@ -1728,8 +1729,8 @@ class _TafsirCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppColors.adaptiveWarm(context),
                 borderRadius: BorderRadius.circular(6),
-                border: const Border(
-                  left: BorderSide(color: AppColors.sage500, width: 2.5),
+                border: const BorderDirectional(
+                  start: BorderSide(color: AppColors.sage500, width: 2.5),
                 ),
               ),
               child: Text(
@@ -1766,7 +1767,7 @@ class _TafsirCard extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                        'Open source',
+                        AppStrings.t('open_source'),
                         style: AppTextStyles.body(
                           14.5,
                           color: AppColors.adaptiveAccent(context),
@@ -1835,7 +1836,7 @@ class _ComparisonBox extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    margin: const EdgeInsets.only(top: 8, right: 12),
+                    margin: const EdgeInsetsDirectional.only(top: 8, end: 12),
                     width: 7,
                     height: 7,
                     decoration: BoxDecoration(
@@ -1899,7 +1900,7 @@ class _PagerCard extends StatelessWidget {
                 alignEnd ? CrossAxisAlignment.end : CrossAxisAlignment.start,
             children: [
               Text(
-                label.toUpperCase(),
+                label,
                 style: AppTextStyles.body(
                   11,
                   color: enabled
@@ -1913,8 +1914,8 @@ class _PagerCard extends StatelessWidget {
               Text(
                 enabled
                     ? '${entry!.surahName} ${entry!.shortRef}, ${entry!.topic}'
-                    : 'More entries coming soon',
-                textAlign: alignEnd ? TextAlign.right : TextAlign.left,
+                     : AppStrings.t('more_entries_soon'),
+                textAlign: alignEnd ? TextAlign.end : TextAlign.start,
                 style: AppTextStyles.display(
                   20,
                   color: enabled
