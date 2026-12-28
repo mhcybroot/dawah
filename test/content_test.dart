@@ -1,8 +1,12 @@
 import 'package:why_are_we_here/data/curated_guides.dart';
 import 'package:why_are_we_here/data/word_by_word.dart';
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   test('duas are cited and not pending', () {
     expect(CuratedGuides.duas.every((d) => !d.pending), isTrue);
     expect(CuratedGuides.duas[0].note, contains('Sahih Muslim 2721'));
@@ -75,5 +79,16 @@ void main() {
     expect(WordByWord.bySlug['51-56']!.length, 6);
     expect(WordByWord.bySlug['52-35']!.length, 8);
     expect(WordByWord.bySlug['51-56']!.last.meaning, contains('worship'));
+  });
+test('opening entries carry bundled photos with alt text', () async {
+    for (final slug in ['51-56', '52-35']) {
+      final raw = await rootBundle.loadString('assets/seed/$slug.json');
+      final entry = jsonDecode(raw) as Map<String, dynamic>;
+      final facebook = entry['facebook'] as Map<String, dynamic>;
+      expect(facebook['photo'], startsWith('assets/images/ayat-$slug.'));
+      expect((facebook['photoAlt'] as String).trim(), isNotEmpty);
+      final bytes = await rootBundle.load(facebook['photo'] as String);
+      expect(bytes.lengthInBytes, greaterThan(10000));
+    }
   });
 }
