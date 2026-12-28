@@ -130,10 +130,10 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(28),
                     decoration: BoxDecoration(
                       color: AppColors.surface,
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(22),
                       border: Border.all(color: AppColors.border),
                     ),
                     child: Column(
@@ -235,11 +235,11 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                     collapsedBackgroundColor: AppColors.surface,
                     backgroundColor: AppColors.surface,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(26),
                       side: const BorderSide(color: AppColors.border),
                     ),
                     collapsedShape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(26),
                       side: const BorderSide(color: AppColors.border),
                     ),
                     title: Text(
@@ -283,7 +283,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.paperWarm,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(24),
                       border: Border.all(color: AppColors.border),
                     ),
                     child: Text(
@@ -362,7 +362,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                       padding: const EdgeInsets.all(36),
                       decoration: BoxDecoration(
                         color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(22),
                         border: Border.all(color: AppColors.border),
                       ),
                       child: Column(
@@ -388,7 +388,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                       padding: const EdgeInsets.all(36),
                       decoration: BoxDecoration(
                         color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(22),
                         border: Border.all(
                           color: AppColors.borderStrong,
                           style: BorderStyle.solid,
@@ -450,10 +450,10 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                         ...filtered.map(
                           (entry) => Container(
                             margin: const EdgeInsets.only(bottom: 12),
-                            padding: const EdgeInsets.all(16),
+                            padding: const EdgeInsets.all(30),
                             decoration: BoxDecoration(
                               color: AppColors.surface,
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(26),
                               border: Border.all(color: AppColors.border),
                             ),
                             child: InkWell(
@@ -500,10 +500,10 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                           ),
                         ),
                         Container(
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(30),
                           decoration: BoxDecoration(
                             color: AppColors.paperWarm,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(26),
                             border: Border.all(color: AppColors.border),
                           ),
                           child: Row(
@@ -530,10 +530,10 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                         ...CuratedGuides.earlyRevelationSequence.map(
                           (item) => Container(
                             margin: const EdgeInsets.only(bottom: 10),
-                            padding: const EdgeInsets.all(16),
+                            padding: const EdgeInsets.all(30),
                             decoration: BoxDecoration(
                               color: AppColors.surface,
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(26),
                               border: Border.all(color: AppColors.border),
                             ),
                             child: Row(
