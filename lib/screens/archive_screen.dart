@@ -119,7 +119,10 @@ Text(
                     ),
                   ),
                   const SizedBox(height: 14),
-                  Row(
+                  Wrap(
+                    spacing: 14,
+                    runSpacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       SegmentedButton<bool>(
                         segments: [
@@ -130,7 +133,6 @@ Text(
                         showSelectedIcon: false,
                         onSelectionChanged: (v) => setState(() => _onlySaved = v.first),
                       ),
-                      const SizedBox(width: 14),
                       Text(
                         filtered.length == 1 ? '1 ayat' : '${filtered.length} ayat',
                         style: AppTextStyles.body(13.5, color: AppColors.inkSoft, weight: FontWeight.w600),
