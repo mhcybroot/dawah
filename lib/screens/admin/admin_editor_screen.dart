@@ -604,6 +604,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           child: SingleChildScrollView(
             key: const Key('admin-scroll'),
             controller: _scrollController,
+            padding: const EdgeInsets.only(bottom: 96),
             child: Column(
               children: [
           Container(
@@ -725,6 +726,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                     ),
                                     SizedBox(width: 260, child: DropdownButtonFormField<String>(
                                       isExpanded: true,
+                                      scrollPadding: const EdgeInsets.only(bottom: 160),
                                       value: _status,
                                       decoration: const InputDecoration(isDense: true),
                                   items: const [
@@ -985,7 +987,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
               ),
             ),
           ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 8),
                 const SiteFooter(),
               ],
             ),
