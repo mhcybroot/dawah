@@ -328,6 +328,9 @@ void main() {
   });
 
   testWidgets('Admin editor shows one step at a time with tabs', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
     final controller = AppController();
     await tester.runAsync(() => controller.initialize());
     await tester.pumpWidget(MaterialApp(theme: buildAppTheme(), home: Scaffold(body: AdminEditorScreen(controller: controller, onExitAdmin: () {}))));
