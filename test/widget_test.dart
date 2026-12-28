@@ -99,6 +99,9 @@ void main() {
     await tester.tap(find.byKey(const Key('explore-show-more')));
     await settle(tester);
     expect(find.text('The 7 opening questions before Al-Alaq 96:1'), findsOneWidget);
+    // Show fewer is pinned at the top once expanded, not buried
+    // screens below the long stack.
+    expect(find.byKey(const Key('explore-show-fewer-top')), findsOneWidget);
     // Duas are a visible named section near the top of Explore,
     // with both cited duas, not buried under another heading.
     expect(find.byKey(const Key('explore-duas-section')), findsOneWidget);
