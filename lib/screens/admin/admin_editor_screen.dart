@@ -635,7 +635,8 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                         weight: FontWeight.w600,
                                       ),
                                     ),
-                                    SizedBox(width: 220, child: DropdownButtonFormField<String>(
+                                    SizedBox(width: 260, child: DropdownButtonFormField<String>(
+                                      isExpanded: true,
                                       value: _status,
                                       decoration: const InputDecoration(isDense: true, filled: true, fillColor: Colors.white, contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10)),
                                   items: const [
