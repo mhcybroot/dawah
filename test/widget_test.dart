@@ -9,6 +9,7 @@ import 'package:why_are_we_here/screens/admin/admin_editor_screen.dart';
 import 'package:why_are_we_here/screens/admin/admin_gate_screen.dart';
 import 'package:why_are_we_here/screens/app_shell.dart';
 import 'package:why_are_we_here/theme/app_theme.dart';
+import 'package:why_are_we_here/l10n/app_strings.dart';
 
 void main() {
   // Bounded waiting only. pumpAndSettle can hang for minutes when a
@@ -128,9 +129,9 @@ void main() {
     expect(find.text('Open source'), findsWidgets);
 
     // Word by word Arabic is dark on the ivory card, never ivory on ivory.
-    await tester.ensureVisible(find.text('Word by Word'));
+    await tester.ensureVisible(find.text('Word by word'));
     await settle(tester);
-    await tester.tap(find.text('Word by Word'));
+    await tester.tap(find.text('Word by word'));
     await settle(tester);
     final wordArabic = tester.widget<Text>(find.text('خُلِقُوا'));
     expect(wordArabic.style?.color, AppColors.pine900);
@@ -222,8 +223,8 @@ void main() {
     // Ayat page at large text: step words and reading choices visible.
     expect(tester.takeException(), isNull);
     expect(find.text('The Question'), findsOneWidget);
-    expect(find.text('Arabic + English'), findsOneWidget);
-    expect(find.text('Word by Word'), findsOneWidget);
+    expect(find.text('Arabic + translation'), findsOneWidget);
+    expect(find.text('Word by word'), findsOneWidget);
   });
 
   test('Deep green and ivory text colours pass WCAG AA contrast', () {
@@ -395,6 +396,49 @@ void main() {
     }
     expect(errors, isEmpty, reason: 'Home overflowed on 320 phone');
     expect(find.text('Start reading'), findsOneWidget);
+  });
+
+
+  testWidgets('Urdu hero reads right to left', (tester) async {
+    final controller = AppController();
+    await tester.runAsync(() => controller.initialize());
+    await controller.setLanguage('ur');
+    addTearDown(() => AppStrings.setLocale('en'));
+    await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
+    await settle(tester);
+    final hero = find.text('ہم یہاں کیوں ہیں؟');
+    expect(hero, findsWidgets);
+    expect(
+      Directionality.of(tester.element(hero.first)),
+      TextDirection.rtl,
+    );
+    expect(find.textContaining('ہر روز ایک آیت'), findsOneWidget);
+  });
+
+  testWidgets('Hindi hero holds on 320 phone at large text', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+      tester.platformDispatcher.clearTextScaleFactorTestValue();
+      AppStrings.setLocale('en');
+    });
+    final controller = AppController();
+    await tester.runAsync(() => controller.initialize());
+    await controller.setLanguage('hi');
+    final errors = <FlutterErrorDetails>[];
+    final oldOnError = FlutterError.onError;
+    FlutterError.onError = errors.add;
+    await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 250));
+    }
+    FlutterError.onError = oldOnError;
+    expect(errors, isEmpty, reason: 'Hindi hero overflowed on 320 phone');
+    expect(find.text('हम यहाँ क्यों हैं?'), findsWidgets);
+    expect(find.text('पढ़ना शुरू करें'), findsOneWidget);
   });
 
   testWidgets('Reading Settings shows language picker', (tester) async {
