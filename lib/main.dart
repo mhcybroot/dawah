@@ -81,6 +81,9 @@ class WhyAreWeHereApp extends StatelessWidget {
           theme: buildAppTheme(),
           darkTheme: buildAppDarkTheme(),
           themeMode: controller.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+          // Change the whole screen at once. A slow theme fade left
+          // mixed light and dark cards on screen for a few frames.
+          themeAnimationDuration: Duration.zero,
           // No fixed initialRoute, so web deep links like /ayat/51-56,
           // /explore and /archive open where the link points, and every
           // tap inside the app pushes a named route that updates the URL.
