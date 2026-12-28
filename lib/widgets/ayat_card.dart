@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_strings.dart';
 
 import '../models/ayat_entry.dart';
 import '../theme/app_theme.dart';
@@ -63,7 +64,7 @@ class AyatCard extends StatelessWidget {
                         ),
                         if (isRead)
                           const StatusBadge(
-                            label: 'You read this',
+                            label: AppStrings.t('you_read_this'),
                             tone: BadgeTone.accent,
                           ),
                       ],
