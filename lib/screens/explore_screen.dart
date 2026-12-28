@@ -96,7 +96,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: AppColors.adaptiveHeading(context),
+                  color: AppColors.pine900,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Column(
@@ -105,9 +105,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     Text(
                       feeling.ayatRef,
                       style: AppTextStyles.body(
-                        12.5,
-                        color: AppColors.sage300,
-                        weight: FontWeight.w600,
+                        14,
+                        color: AppColors.onPineSoft,
+                        weight: FontWeight.w700,
+                        height: 1.4,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -622,8 +623,10 @@ Text(
                         Text(
                           CuratedGuides.hadithOfTheDay.source,
                           style: AppTextStyles.body(
-                            12.5,
-                            color: AppColors.sage300,
+                            14,
+                            color: AppColors.onPineSoft,
+                            weight: FontWeight.w700,
+                            height: 1.45,
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -815,7 +818,7 @@ Text(
                   Container(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: AppColors.adaptiveHeading(context),
+                      color: AppColors.pine900,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Column(
@@ -827,7 +830,7 @@ Text(
                             Text(
                               'Reading together',
                               style: AppTextStyles.eyebrow(
-                                color: AppColors.sage300,
+                                color: AppColors.onPineSoft,
                               ),
                             ),
                             const SizedBox(height: 4),

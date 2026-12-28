@@ -325,7 +325,7 @@ class _AppShellState extends State<AppShell> {
                   const SizedBox(height: 4),
                   Text(
                     AppStrings.t('settings_language_note'),
-                    style: AppTextStyles.body(12.5, color: AppColors.adaptiveInkMuted(ctx)),
+                    style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkSoft(ctx), height: 1.5),
                   ),
                   const SizedBox(height: 8),
                   for (final language in AppStrings.supportedLanguages)
@@ -410,8 +410,9 @@ class _AppShellState extends State<AppShell> {
                       Text(
                         'Choose small, medium or large letters.',
                         style: AppTextStyles.body(
-                          12.5,
-                          color: AppColors.adaptiveInkMuted(ctx),
+                          13.5,
+                          color: AppColors.adaptiveInkSoft(ctx),
+                          height: 1.5,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -491,7 +492,7 @@ class _AppShellState extends State<AppShell> {
                     'now. Sign language videos and braille files are '
                     'not ready yet, your choice is saved on this '
                     'device and will turn on when they are.',
-                    style: AppTextStyles.body(12.5, color: AppColors.adaptiveInkMuted(ctx)),
+                    style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkSoft(ctx), height: 1.5),
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
@@ -545,7 +546,7 @@ class _AppShellState extends State<AppShell> {
                     'Saved ayat open without internet. '
                     'On the web, use your browser menu, Add to Home screen, '
                     'to install this app.',
-                    style: AppTextStyles.body(12.5, color: AppColors.adaptiveInkMuted(ctx)),
+                    style: AppTextStyles.body(13.5, color: AppColors.adaptiveInkSoft(ctx), height: 1.5),
                   ),
                   const SizedBox(height: 8),
                   FilledButton.icon(
