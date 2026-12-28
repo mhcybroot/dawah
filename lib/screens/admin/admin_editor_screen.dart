@@ -986,7 +986,7 @@ SingleChildScrollView(
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.pine900,
                     foregroundColor: AppColors.onPine,
-                    padding: const EdgeInsets.symmetric(
+                    padding: EdgeInsets.symmetric(
                       horizontal: MediaQuery.sizeOf(context).width < 600 ? 18 : 28,
                       vertical: MediaQuery.sizeOf(context).width < 600 ? 12 : 16,
                     ),
