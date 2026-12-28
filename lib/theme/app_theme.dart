@@ -291,6 +291,12 @@ ThemeData buildAppTheme() {
     ),
     sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage600, inactiveTrackColor: AppColors.borderStrong, thumbColor: AppColors.pine900, trackHeight: 6, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 9), overlayShape: RoundSliderOverlayShape(overlayRadius: 12)),
     dividerColor: AppColors.border,
+    listTileTheme: ListTileThemeData(
+      iconColor: AppColors.sage700,
+      textColor: AppColors.ink,
+      titleTextStyle: AppTextStyles.body(16, color: AppColors.ink, weight: FontWeight.w600, height: 1.35),
+      subtitleTextStyle: AppTextStyles.body(13.5, color: AppColors.inkMuted, height: 1.45),
+    ),
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: AppColors.ivory,
       surfaceTintColor: Colors.transparent,
@@ -418,6 +424,12 @@ ThemeData buildAppDarkTheme() {
     sliderTheme: const SliderThemeData(activeTrackColor: AppColors.sage300, inactiveTrackColor: AppColors.sage500, thumbColor: AppColors.onPine, trackHeight: 6, thumbShape: RoundSliderThumbShape(enabledThumbRadius: 9), overlayShape: RoundSliderOverlayShape(overlayRadius: 12)),
     segmentedButtonTheme: SegmentedButtonThemeData(style: ButtonStyle(backgroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.sage300 : darkSurface), foregroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? AppColors.pine950 : AppColors.onPineSoft), side: const WidgetStatePropertyAll(BorderSide(color: AppColors.onPineBorder)))),
     dividerColor: AppColors.onPineBorder,
+    listTileTheme: ListTileThemeData(
+      iconColor: AppColors.sage300,
+      textColor: AppColors.onPine,
+      titleTextStyle: AppTextStyles.body(16, color: AppColors.onPine, weight: FontWeight.w600, height: 1.35),
+      subtitleTextStyle: AppTextStyles.body(13.5, color: AppColors.onPineMuted, height: 1.45),
+    ),
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: AppColors.pine900,
       surfaceTintColor: Colors.transparent,
