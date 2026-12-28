@@ -194,7 +194,7 @@ Text(
                       const spacing = 12.0;
                       final w = (constraints.maxWidth - spacing * (cols - 1)) / cols;
                       IconData iconFor(String id) => switch (id) {
-                            'anxious' => Icons.air_rounded,
+                            'anxious' => Icons.air_outlined,
                             'lonely' => Icons.nights_stay_outlined,
                             'grateful' => Icons.wb_sunny_outlined,
                             _ => Icons.explore_outlined,
@@ -260,7 +260,7 @@ Text(
                                               ),
                                               const SizedBox(width: 4),
                                               const Icon(
-                                                Icons.arrow_forward_rounded,
+                                                Icons.arrow_forward_outlined,
                                                 size: 16,
                                                 color: AppColors.sage600,
                                               ),
@@ -320,12 +320,12 @@ Text(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    m.reference.toUpperCase(),
+                                    m.reference,
                                     style: AppTextStyles.body(
                                       12,
-                                      color: AppColors.sage600,
-                                      weight: FontWeight.w600,
-                                      letterSpacing: 0.7,
+                                      color: AppColors.sage700,
+                                      weight: FontWeight.w700,
+                                      letterSpacing: 0.1,
                                     ),
                                   ),
                                   const SizedBox(height: 6),
@@ -634,9 +634,9 @@ Text(
                                 icon: Icon(
                                   selected
                                       ? (isRight
-                                          ? Icons.check_circle_outline_rounded
-                                          : Icons.info_outline_rounded)
-                                      : Icons.radio_button_unchecked_rounded,
+                                          ? Icons.check_circle_outline
+                                          : Icons.info_outline)
+                                      : Icons.radio_button_unchecked,
                                   size: 18,
                                 ),
                                 label: Text(opt.value),
@@ -687,7 +687,7 @@ Text(
                               backgroundColor: AppColors.pine900,
                               foregroundColor: AppColors.onPine,
                             ),
-                            icon: const Icon(Icons.favorite_border_rounded, size: 17),
+                            icon: const Icon(Icons.favorite_border_outlined, size: 17),
                             label: const Text('Save gratitude'),
                           ),
                         ),
