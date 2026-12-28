@@ -199,18 +199,23 @@ abstract final class AppTextStyles {
   /// thin 400 cut. On the dark sheet বাংলা then looked washed
   /// out beside the true semibold English rows. Map any weight
   /// at or above w600 to the bundled 700 bold instead.
+  /// The bundled face for one language code, named explicitly so
+  /// a settings row can set its own family per row instead of
+  /// relying on the active locale face or on fallback order.
+  static String nativeFontFor(String code) => switch (code) {
+        'bn' => bengaliFont,
+        'hi' => devanagariFont,
+        'ur' => urduFont,
+        _ => bodyFont,
+      };
+
   static TextStyle nativeScript(
     String code,
     double size, {
     required Color color,
     FontWeight weight = FontWeight.w600,
   }) {
-    final family = switch (code) {
-      'bn' => bengaliFont,
-      'hi' => devanagariFont,
-      'ur' => urduFont,
-      _ => bodyFont,
-    };
+    final family = nativeFontFor(code);
     final scriptWeight = switch (code) {
       'bn' || 'hi' || 'ur' =>
         weight.index >= FontWeight.w600.index ? FontWeight.w700 : weight,
