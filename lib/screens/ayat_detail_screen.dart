@@ -445,7 +445,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 const SizedBox(height: 16),
                 if (_ayatViewTab == 2)
                   Container(
-                    padding: const EdgeInsets.all(30),
+                    padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: AppColors.adaptiveWarm(context),
                       borderRadius: BorderRadius.circular(22),
@@ -481,7 +481,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                   )
                 else if (_ayatViewTab == 1)
                   Container(
-                    padding: const EdgeInsets.all(34),
+                    padding: const EdgeInsets.all(26),
                     decoration: BoxDecoration(
                       color: AppColors.navy900,
                       borderRadius: BorderRadius.circular(26),
@@ -586,7 +586,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 if (entry.step2Ayat.readingNote.isNotEmpty) ...[
                   const SizedBox(height: 14),
                   Container(
-                    padding: const EdgeInsets.all(30),
+                    padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: AppColors.adaptiveWarm(context),
                       borderRadius: BorderRadius.circular(26),
@@ -998,7 +998,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 if (entry.step5Comparison.note.isNotEmpty) ...[
                   const SizedBox(height: 14),
                   Container(
-                    padding: const EdgeInsets.all(28),
+                    padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: AppColors.paperWarm,
                       borderRadius: BorderRadius.circular(16),
@@ -1039,7 +1039,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 const SizedBox(height: 12),
                 // Distinct Lessons from this Ayat card (3-5 short bullets from researched tafsirs only)
                 Container(
-                  padding: const EdgeInsets.all(30),
+                  padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: AppColors.adaptiveSurface(context),
                     borderRadius: BorderRadius.circular(22),
@@ -1197,7 +1197,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 if (entry.facebook.postUrl != null) ...[
                   const SizedBox(height: 22),
                   Container(
-                    padding: const EdgeInsets.all(30),
+                    padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: AppColors.paperWarm,
                       borderRadius: BorderRadius.circular(26),
@@ -1231,7 +1231,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 const SizedBox(height: 22),
                 // Related Ayat & Related Hadith (never invented)
                 Container(
-                  padding: const EdgeInsets.all(34),
+                  padding: const EdgeInsets.all(26),
                   decoration: BoxDecoration(
                     color: AppColors.adaptiveSurface(context),
                     borderRadius: BorderRadius.circular(22),
@@ -1285,7 +1285,7 @@ class _AyatDetailScreenState extends State<AyatDetailScreen> {
                 const SizedBox(height: 16),
                 // Bookmark Collections & Personal Notes
                 Container(
-                  padding: const EdgeInsets.all(34),
+                  padding: const EdgeInsets.all(26),
                   decoration: BoxDecoration(
                     color: AppColors.adaptiveSurface(context),
                     borderRadius: BorderRadius.circular(22),
@@ -1446,7 +1446,7 @@ class _ContextMetaBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(30),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.adaptiveSurface(context),
         borderRadius: BorderRadius.circular(26),
@@ -1494,7 +1494,7 @@ class _TafsirCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isPending = tafsir.isPending;
     return Container(
-      padding: const EdgeInsets.all(28),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: isPending
             ? AppColors.adaptiveWarm(context)
@@ -1629,7 +1629,7 @@ class _ComparisonBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(28),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.adaptiveSurface(context),
         borderRadius: BorderRadius.circular(22),
@@ -1704,7 +1704,7 @@ class _PagerCard extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(26),
         child: Container(
-          padding: const EdgeInsets.all(30),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(26),
             border: Border.all(

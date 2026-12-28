@@ -158,7 +158,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                     ),
                     const SizedBox(height: 14),
                     Container(
-                      padding: const EdgeInsets.all(28),
+                      padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
                         color: AppColors.navy900,
                         borderRadius: BorderRadius.circular(26),

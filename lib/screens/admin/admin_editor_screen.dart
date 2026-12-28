@@ -668,7 +668,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                               .map(
                                 (tf) => Container(
                                   margin: const EdgeInsets.only(bottom: 14),
-                                  padding: const EdgeInsets.all(28),
+                                  padding: const EdgeInsets.all(14),
                                   decoration: BoxDecoration(
                                     color: AppColors.paper,
                                     borderRadius: BorderRadius.circular(24),
@@ -840,7 +840,7 @@ class _EditorCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 18),
-      padding: const EdgeInsets.all(28),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(22),
