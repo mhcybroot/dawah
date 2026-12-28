@@ -102,3 +102,36 @@ void main() {
     expect(AppStrings.ayatTranslation('96-1'), isNull);
     expect(AppStrings.t('english_fallback_note'), contains('ইংরেজিতে'));
   });
+  test('curated card bodies localized in four languages', () {
+    final bnKeys = CuratedStrings.keysFor('bn');
+    expect(bnKeys.length, 245);
+    for (final code in ['ur', 'hi', 'es']) {
+      expect(CuratedStrings.coverage(code), 245, reason: code);
+      expect(CuratedStrings.keysFor(code), bnKeys, reason: code);
+    }
+    for (final code in ['bn', 'ur', 'hi', 'es']) {
+      AppStrings.setLocale(code);
+      for (final key in [
+        'feeling.anxious.label', 'feeling.anxious.reflection',
+        'dua.0.title', 'dua.0.meaning', 'name.Al-Khaliq',
+        'name.Al-Fatir', 'glossary.0.meaning', 'faq.0.q',
+        'course.0.summary', 'kit.0.summary', 'guide.0.summary',
+        'surah.51.summary', 'journey.purpose-of-life.title',
+        'beginner.1.question', 'entry.51-56.headline',
+        'misc.0.a', 'hadith.text',
+      ]) {
+        expect(CuratedStrings.t(key, 'ENGLISH_FALLBACK'),
+            isNot('ENGLISH_FALLBACK'), reason: '$code $key');
+      }
+      expect(AppStrings.topicLabel('Worship & Meaning'),
+          isNot('Worship & Meaning'));
+      expect(AppStrings.topicLabel('Free Will'), isNot('Free Will'));
+      expect(AppStrings.topicLabel('Existence & Reason'),
+          isNot('Existence & Reason'));
+      final nav = AppStrings.t('nav_this_page', {'label': 'X'});
+      expect(nav, contains('X · '), reason: code);
+      expect(nav, isNot(contains('X,')), reason: code);
+      expect(nav, isNot(contains('X،')), reason: code);
+    }
+  });
+}
