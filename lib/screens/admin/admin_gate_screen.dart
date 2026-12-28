@@ -187,15 +187,15 @@ class _AdminGateScreenState extends State<AdminGateScreen> {
     }
 
     if (!widget.controller.isAdminChecked) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 96),
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 96),
         child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               CircularProgressIndicator(color: AppColors.adaptiveAccent(context)),
-              SizedBox(height: 16),
-              Text('Checking your editor session'),
+              const SizedBox(height: 16),
+              const Text('Checking your editor session'),
             ],
           ),
         ),
