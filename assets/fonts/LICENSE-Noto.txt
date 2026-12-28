@@ -1,0 +1,5 @@
+The bundled Noto Serif Display, Noto Sans and Noto Naskh Arabic fonts are
+from the Noto Fonts project and are licensed under the SIL Open Font
+License, Version 1.1. Latin fonts are subset to basic Latin and common
+punctuation for faster loading; the Arabic font is bundled in full so
+Quranic marks and letter shaping stay correct.
