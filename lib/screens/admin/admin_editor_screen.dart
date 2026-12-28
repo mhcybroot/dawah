@@ -562,7 +562,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                 _field(_surahNum, 'Surah #', required: true, width: 110),
                                 _field(_ayahNum, 'Ayah #', required: true, width: 110),
                                 _field(_surahName, 'Surah name', required: true, width: 220),
-                                _field(_surahArabic, 'Surah Arabic name', width: 200),
+                                _field(_surahArabic, 'Surah Arabic name', width: 200, rtl: true),
                                 _field(_topic, 'Primary topic', required: true, width: 220),
                                 _field(_topicsCsv, 'Topic tags (comma-separated)', required: true, width: 320),
                                 _field(_keywordsCsv, 'Keywords (comma-separated)', width: 320),
