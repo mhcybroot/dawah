@@ -826,9 +826,9 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                   margin: const EdgeInsets.only(bottom: 14),
                                   padding: const EdgeInsets.all(14),
                                   decoration: BoxDecoration(
-                                    color: AppColors.ivory,
+                                    color: AppColors.adaptiveWarm(context),
                                     borderRadius: BorderRadius.circular(12),
-                                    border: Border.all(color: AppColors.border),
+                                    border: Border.all(color: AppColors.adaptiveBorder(context)),
                                   ),
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -844,7 +844,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                               tf.name,
                                               style: AppTextStyles.display(
                                                 21,
-                                                color: AppColors.pine900,
+                                                color: AppColors.adaptiveHeading(context),
                                               ),
                                             ),
                                           ),
@@ -875,13 +875,34 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                         ],
                                       ),
                                       const SizedBox(height: 8),
-                                      _field(tf.summary, 'Faithful summary', maxLines: 3),
+                                      _field(tf.summary, 'Summary, then Full tafsir meaning in this site (no PDF)', maxLines: 8),
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        'Words on this site',
+                                        style: AppTextStyles.body(
+                                          13,
+                                          color: AppColors.adaptiveHeading(context),
+                                          weight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      DropdownButtonFormField<String>(
+                                        value: tf.textKind,
+                                        decoration: const InputDecoration(isDense: true),
+                                        items: const [
+                                          DropdownMenuItem(value: 'exact', child: Text('Exact words from the book')),
+                                          DropdownMenuItem(value: 'faithful', child: Text('Full meaning in our words')),
+                                          DropdownMenuItem(value: 'summary', child: Text('Short summary only')),
+                                        ],
+                                        onChanged: (v) => setState(() => tf.textKind = v ?? 'faithful'),
+                                      ),
                                       const SizedBox(height: 8),
                                       _field(tf.quotedPhrase, 'Short quoted phrase (optional)'),
                                       const SizedBox(height: 8),
                                       _field(tf.citation, 'Citation'),
                                       const SizedBox(height: 8),
                                       _field(tf.sourceUrl, 'Verified source URL'),
+                                      const SizedBox(height: 8),
+                                      _field(tf.sourceNote, 'Source note (how the text was checked)'),
                                     ],
                                   ),
                                 ),
@@ -1236,27 +1257,33 @@ class _TafsirFields {
   final String name;
   String? id;
   String status = 'pending';
+  String textKind = 'faithful';
   final summary = TextEditingController();
   final quotedPhrase = TextEditingController();
   final citation = TextEditingController();
   final sourceUrl = TextEditingController();
+  final sourceNote = TextEditingController();
 
   void reset() {
     id = null;
     status = 'pending';
+    textKind = 'faithful';
     summary.clear();
     quotedPhrase.clear();
     citation.clear();
     sourceUrl.clear();
+    sourceNote.clear();
   }
 
   void load(TafsirCitation c) {
     id = c.id;
     status = c.status;
+    textKind = c.textKind;
     summary.text = c.summary;
     quotedPhrase.text = c.quotedPhrase ?? '';
     citation.text = c.citation;
     sourceUrl.text = c.sourceUrl ?? '';
+    sourceNote.text = c.sourceNote;
   }
 
   TafsirCitation toCitation() {
@@ -1281,6 +1308,8 @@ class _TafsirFields {
           quotedPhrase.text.trim().isEmpty ? null : quotedPhrase.text.trim(),
       citation: citation.text.trim(),
       sourceUrl: sourceUrl.text.trim().isEmpty ? null : sourceUrl.text.trim(),
+      sourceNote: sourceNote.text.trim(),
+      textKind: textKind,
     );
   }
 
@@ -1289,6 +1318,7 @@ class _TafsirFields {
     quotedPhrase.dispose();
     citation.dispose();
     sourceUrl.dispose();
+    sourceNote.dispose();
   }
 }
 
