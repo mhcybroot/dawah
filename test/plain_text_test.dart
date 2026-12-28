@@ -134,4 +134,16 @@ void main() {
       expect(admin, contains('adaptiveSurface(context)'), reason: path);
     }
   });
+  test('admin has no blank tail or beige slabs', () {
+    final editor =
+        File('lib/screens/admin/admin_editor_screen.dart').readAsStringSync();
+    // The save bar sits below the scroll view, so a tall spacer
+    // before the footer only left a blank tail under the form.
+    expect(editor, isNot(contains('SizedBox(height: 120)')));
+    final ops =
+        File('lib/screens/admin/admin_ops_panel.dart').readAsStringSync();
+    expect(ops, isNot(contains('adaptiveWarm')));
+    final theme = File('lib/theme/app_theme.dart').readAsStringSync();
+    expect(theme, isNot(contains('backgroundColor: AppColors.ivoryWarm')));
+  });
 }
