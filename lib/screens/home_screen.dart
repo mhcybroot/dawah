@@ -423,8 +423,11 @@ class _HeroBanner extends StatelessWidget {
                 ],
               )
             : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  words,
                   if (!largeText && entry != null) ...[
+                    const SizedBox(height: 22),
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
@@ -451,9 +454,7 @@ class _HeroBanner extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 22),
                   ],
-                  words,
                 ],
               ),
       ),
