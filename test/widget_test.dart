@@ -137,9 +137,13 @@ void main() {
     expect(wordArabic.style?.color, AppColors.pine900);
     expect(find.text('Word by word'), findsWidgets);
     // Toggle back and forth, it must never look dead.
+    await tester.ensureVisible(find.byKey(const Key('ayat-view-tab-0')));
+    await settle(tester);
     await tester.tap(find.byKey(const Key('ayat-view-tab-0')));
     await settle(tester);
     expect(find.text('Word by word'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('ayat-view-tab-2')));
+    await settle(tester);
     await tester.tap(find.byKey(const Key('ayat-view-tab-2')));
     await settle(tester);
     expect(find.text('Word by word'), findsWidgets);
