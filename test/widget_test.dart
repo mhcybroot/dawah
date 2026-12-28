@@ -511,4 +511,32 @@ void main() {
     expect(find.byKey(const Key('admin-step-tabs')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Dark mode covers the full Explore page, no light cards left',
+      (tester) async {
+    final controller = AppController();
+    await tester.runAsync(() => controller.initialize());
+    await controller.setDarkMode(true);
+    await tester.pumpWidget(WhyAreWeHereApp(controller: controller));
+    await settle(tester);
+    await tester.tap(find.text('Explore').first);
+    await settle(tester);
+    expect(find.textContaining('Duas you can say'), findsWidgets);
+    // No card or band on the page may keep a light ivory surface in
+    // dark mode. The whole page must go deep green together.
+    final lightSurfaces = <Color>{};
+    for (final container
+        in tester.widgetList<Container>(find.byType(Container))) {
+      final decoration = container.decoration;
+      if (decoration is BoxDecoration) {
+        final color = decoration.color;
+        if (color == AppColors.surface || color == AppColors.ivoryWarm) {
+          lightSurfaces.add(color!);
+        }
+      }
+    }
+    expect(lightSurfaces, isEmpty,
+        reason: 'light card surfaces remain in dark mode: $lightSurfaces');
+    expect(tester.takeException(), isNull);
+  });
 }
