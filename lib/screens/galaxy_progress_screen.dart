@@ -76,7 +76,7 @@ class _GalaxyProgressScreenState extends State<GalaxyProgressScreen>
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'OUR LONG JOURNEY',
+                      'Our long journey',
                       style: AppTextStyles.eyebrow(color: AppColors.sage300),
                     ),
                     const SizedBox(height: 6),
