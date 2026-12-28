@@ -424,9 +424,34 @@ class _HeroBanner extends StatelessWidget {
               )
             : Column(
                 children: [
-                  if (!largeText) ...[
-                    const DawnArchMotif(height: 118),
-                    const SizedBox(height: 18),
+                  if (!largeText && entry != null) ...[
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+                      decoration: BoxDecoration(
+                        color: AppColors.pine950.withValues(alpha: 0.72),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: AppColors.onPineBorder),
+                      ),
+                      child: Column(
+                        children: [
+                          Directionality(
+                            textDirection: TextDirection.rtl,
+                            child: Text(
+                              entry!.step2Ayat.arabic,
+                              textAlign: TextAlign.center,
+                              style: AppTextStyles.arabic(22, color: AppColors.onPine, weight: FontWeight.w700, height: 1.8),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            '${entry!.surahName} ${entry!.shortRef}',
+                            style: AppTextStyles.body(13.5, color: AppColors.sage300, weight: FontWeight.w600),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 22),
                   ],
                   words,
                 ],
